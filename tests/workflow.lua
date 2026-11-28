@@ -34,6 +34,8 @@ local calls = {
   move_edge = 0, split = 0, join = 0, code_nav = 0,
   move_tab = 0, activate_tab = 0, close_side = 0,
   copy_md = 0, copy_html = 0, copy_code = 0, export_text = 0, export_code = 0,
+  copy_all_outputs = 0, export_cell_output = 0, export_all_outputs = 0,
+  copy_scene = 0, export_scene = 0,
   expand_outputs = 0, comment_line = 0, shift_line = 0, duplicate_line = 0,
   indent_line = 0,
 }
@@ -90,6 +92,11 @@ local app = {
   copy_notebook_code = function(self) calls.copy_code = calls.copy_code + 1 end,
   export_text = function(self) calls.export_text = calls.export_text + 1 end,
   export_code = function(self) calls.export_code = calls.export_code + 1 end,
+  copy_all_outputs = function(self) calls.copy_all_outputs = calls.copy_all_outputs + 1 end,
+  export_cell_output = function(self) calls.export_cell_output = calls.export_cell_output + 1 end,
+  export_all_outputs = function(self) calls.export_all_outputs = calls.export_all_outputs + 1 end,
+  copy_scene_json = function(self) calls.copy_scene = calls.copy_scene + 1 end,
+  export_scene_json = function(self) calls.export_scene = calls.export_scene + 1 end,
   toggle_markdown_format = function(self, prefix, suffix, label)
     if label == "bold" then calls.bold = calls.bold + 1
     elseif label == "italic" then calls.italic = calls.italic + 1
@@ -304,6 +311,15 @@ ui:run_palette_command("export-text")
 ui:run_palette_command("export-code")
 assert(calls.export_text == 1 and calls.export_code == 1,
   "palette text/code export commands are miswired")
+ui:run_palette_command("copy-all-outputs")
+ui:run_palette_command("export-cell-output")
+ui:run_palette_command("export-all-outputs")
+ui:run_palette_command("copy-scene-json")
+ui:run_palette_command("export-scene-json")
+assert(calls.copy_all_outputs == 1 and calls.export_cell_output == 1 and
+  calls.export_all_outputs == 1 and calls.copy_scene == 1 and
+  calls.export_scene == 1,
+  "palette output/scene commands are miswired")
 ui:run_palette_command("run-below")
 assert(calls.run_below == 2, "palette run-below command is miswired")
 ui:run_palette_command("run-above")

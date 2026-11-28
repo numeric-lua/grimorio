@@ -840,6 +840,22 @@ test("exports plain text and code-only files", function()
   eq(Format.code_text(notebook), "")
 end)
 
+test("collects cell outputs for copy and export", function()
+  local notebook = Notebook.new({ name = "outputs-test", cells = {
+    { kind = "code", source = "a", output = "one" },
+    { kind = "markdown", source = "prose" },
+    { kind = "code", source = "b", error = "boom" },
+    { kind = "code", source = "c", output = "" },
+  } })
+  local text = Format.outputs_text(notebook)
+  assert(text:find("--- cell 1 ---\none", 1, true))
+  assert(text:find("--- cell 3 ---\nboom", 1, true))
+  assert(not text:find("cell 2", 1, true))
+  assert(not text:find("cell 4", 1, true))
+  eq(Format.outputs_text(notebook, 1), "--- cell 1 ---\none")
+  eq(Format.outputs_text(notebook, 2), "")
+end)
+
 current = "html export"
 test("exports escaped standalone HTML", function()
   local notebook = Notebook.new({ name = "html-test", cells = {

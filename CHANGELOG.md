@@ -111,7 +111,12 @@
 - copy every code cell as a single Lua source;
 - export a plain-text rendering with cell boundaries and outputs to
   `exports/<name>.txt`;
-- export every code cell as runnable Lua to `exports/<name>.lua`.
+- export every code cell as runnable Lua to `exports/<name>.lua`;
+- copy all notebook outputs as a labeled text bundle;
+- export the selected cell output to `exports/<name>-cell-N.txt`;
+- export all outputs to `exports/<name>-outputs.txt`;
+- copy the selected scene JSON, marking it when truncated;
+- export the full selected scene JSON to `exports/<name>-cell-N.json`.
 
 Tests: `tests/workflow.lua` covers paste, run-above dispatch, save/restart-all
 dispatch, filetree keyboard navigation, and output-fold dispatch; `tests/run.lua`
@@ -123,7 +128,7 @@ run-next/run-insert/clear-rerun/restart-clear/stop-run-all dispatch, notebook
 name/move/duplicate/title/reveal flows and Markdown inline/block/link,
 task-list/rule/code/table/footnote insertion and cell split/join/edge/code
 navigation, tab move/number/close-side flows, and text/Markdown/HTML/code
-copy/export helpers; the browser Markdown suite
+copy/export helpers and output/scene export; the browser Markdown suite
 covers code-block badges/copy markup, heading anchor uniqueness, permalinks, and
 display math. The filetree overlay QA screenshot and
 `LUANB_SMOKE_WORKFLOW` (including save-all, restart-all, run-above, paste, and

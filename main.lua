@@ -1070,6 +1070,90 @@ function App:run_all_above()
   self:_run_next_all()
 end
 
+function App:copy_all_outputs()
+  local text = require("notebook.format").outputs_text(self:notebook())
+  if text == "" then
+    self.status = "no notebook outputs to copy"
+    return false
+  end
+  local ok = copy_text(text)
+  self.status = ok and "copied all notebook outputs" or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:export_cell_output()
+  local notebook = self:notebook()
+  local text = require("notebook.format").outputs_text(notebook,
+    notebook.active)
+  if text == "" then
+    self.status = "cell has no text output"
+    return false
+  end
+  local safe = notebook.name:gsub("[^%w_.-]", "_"):gsub("%.luanb$", "")
+  local path = string.format("exports/%s-cell-%d.txt", safe, notebook.active)
+  pcall(lovr.filesystem.createDirectory, "exports")
+  local ok, err = pcall(lovr.filesystem.write, path,
+    (text:gsub("^%-%-%- cell %d+ %-%-%-\n", "")))
+  self.status = ok and ("exported " .. path) or ("export failed: " ..
+    tostring(err))
+  return ok
+end
+
+function App:export_all_outputs()
+  local notebook = self:notebook()
+  local text = require("notebook.format").outputs_text(notebook)
+  if text == "" then
+    self.status = "no notebook outputs to export"
+    return false
+  end
+  local safe = notebook.name:gsub("[^%w_.-]", "_"):gsub("%.luanb$", "")
+  local path = "exports/" .. safe .. "-outputs.txt"
+  pcall(lovr.filesystem.createDirectory, "exports")
+  local ok, err = pcall(lovr.filesystem.write, path, text)
+  self.status = ok and ("exported " .. path) or ("export failed: " ..
+    tostring(err))
+  return ok
+end
+
+function App:copy_scene_json()
+  local cell = self:notebook():selected()
+  if cell == nil or cell.scene == nil then
+    self.status = "cell has no scene"
+    return false
+  end
+  local text, truncated = require("notebook.format").scene_json(cell.scene)
+  if text == nil then
+    self.status = "scene is not serializable"
+    return false
+  end
+  local ok = copy_text(text)
+  self.status = ok and (truncated and "copied truncated scene JSON" or
+    "copied scene JSON") or "clipboard is unavailable"
+  return ok
+end
+
+function App:export_scene_json()
+  local cell = self:notebook():selected()
+  if cell == nil or cell.scene == nil then
+    self.status = "cell has no scene"
+    return false
+  end
+  local text = require("notebook.format").scene_json(cell.scene, 10000000)
+  if text == nil then
+    self.status = "scene is not serializable"
+    return false
+  end
+  local notebook = self:notebook()
+  local safe = notebook.name:gsub("[^%w_.-]", "_"):gsub("%.luanb$", "")
+  local path = string.format("exports/%s-cell-%d.json", safe, notebook.active)
+  pcall(lovr.filesystem.createDirectory, "exports")
+  local ok, err = pcall(lovr.filesystem.write, path, text)
+  self.status = ok and ("exported " .. path) or ("export failed: " ..
+    tostring(err))
+  return ok
+end
+
 function App:export_html()
   local notebook = self:notebook()
   local safe = notebook.name:gsub("[^%w_.-]", "_"):gsub("%.luanb$", "")
@@ -2348,6 +2432,23 @@ function lovr.load()
     local code = lovr.filesystem.read("exports/" .. safe .. ".lua")
     print("SMOKE_EXPORT_TEXT=" .. tostring(text ~= nil) .. ":" ..
       tostring(code ~= nil))
+    lovr.event.quit()
+  elseif os.getenv("LUANB_SMOKE_EXPORT_OUTPUT") then
+    local notebook = app:notebook()
+    local cell = notebook:selected()
+    local safe = notebook.name:gsub("[^%w_.-]", "_"):gsub("%.luanb$", "")
+    cell.output = "smoke output"
+    app:export_cell_output()
+    local one = lovr.filesystem.read(string.format("exports/%s-cell-%d.txt",
+      safe, notebook.active))
+    app:export_all_outputs()
+    local all = lovr.filesystem.read("exports/" .. safe .. "-outputs.txt")
+    cell.scene = { type = "smoke", series = {} }
+    app:export_scene_json()
+    local scene = lovr.filesystem.read(string.format("exports/%s-cell-%d.json",
+      safe, notebook.active))
+    print("SMOKE_EXPORT_OUTPUT=" .. tostring(one == "smoke output") .. ":" ..
+      tostring(all ~= nil) .. ":" .. tostring(scene ~= nil))
     lovr.event.quit()
   elseif os.getenv("LUANB_SMOKE_TREE") then
     local before = #Format.list()

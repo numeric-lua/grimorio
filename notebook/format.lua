@@ -241,6 +241,21 @@ function Format.code_text(notebook)
   return text ~= "" and (text .. "\n") or ""
 end
 
+function Format.outputs_text(notebook, only_index)
+  local blocks = {}
+  for index, cell in ipairs(notebook.cells or {}) do
+    if cell.kind == "code" and
+       (only_index == nil or only_index == index) then
+      local text = cell.output or ""
+      if text == "" and cell.error then text = cell.error end
+      if text ~= "" then
+        blocks[#blocks + 1] = string.format("--- cell %d ---\n%s", index, text)
+      end
+    end
+  end
+  return table.concat(blocks, "\n\n")
+end
+
 function Format.to_text(notebook)
   local title = notebook:title()
   local lines = { title, string.rep("=", #title), "" }

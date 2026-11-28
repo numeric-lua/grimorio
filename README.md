@@ -452,7 +452,8 @@ remaining gaps.
 `make test` runs the pure model, widget, engine, remote-supervisor,
 process-kernel, sandbox, editor, filetree filtering/sorting/keyboard navigation,
 workflow shortcut dispatch, run-next/run-insert/clear-rerun, run-above, paste,
-notebook naming/move/duplicate/title/reveal, text/HTML/Markdown/code export,
+notebook naming/move/duplicate/title/reveal, text/HTML/Markdown/code and
+output/scene export,
 save/restart-all, bulk output
 folding, line/word editing, join, comment/duplicate/indent, Markdown inline/block/link
 formatting, task-list/rule/code/table/footnote insertion,
@@ -859,6 +860,13 @@ all code cells as a Lua source, export a plain-text rendering with cell
 boundaries and outputs, or write all code cells to `exports/<name>.lua`. Text
 exports go to `exports/<name>.txt`; HTML and Markdown exports keep their
 existing paths. Clipboard actions report when the clipboard is unavailable.
+
+The output actions add **Copy all notebook outputs**, **Export selected output
+as text**, **Export all outputs as text**, **Copy selected scene JSON**, and
+**Export selected scene JSON**. Output text files go to
+`exports/<name>-outputs.txt` or `exports/<name>-cell-N.txt`; scene files go to
+`exports/<name>-cell-N.json`. Copied scene JSON is truncated at the same limit
+used by the preview, while exported scene JSON keeps the full serialization.
 
 ## HTML export
 
