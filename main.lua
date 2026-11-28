@@ -361,7 +361,18 @@ function App:move_tab(delta)
       target.notebook = index + 1
     end
   end
+  for _, closed in ipairs(self.closed_notebooks or {}) do
+    local index = closed.index
+    if index == from then
+      closed.index = to
+    elseif from < to and index > from and index <= to then
+      closed.index = index - 1
+    elseif to < from and index >= to and index < from then
+      closed.index = index + 1
+    end
+  end
   self.active = to
+  self:save_session()
   self.status = string.format("moved tab to position %d", to)
   return true
 end
