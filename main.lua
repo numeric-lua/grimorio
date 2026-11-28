@@ -332,6 +332,72 @@ function App:set_tab(index)
   self.status = self.notebooks[index].name
 end
 
+function App:activate_tab_number(number)
+  number = tonumber(number)
+  if number == nil or number < 1 or number > #self.notebooks then
+    self.status = "no tab " .. tostring(number)
+    return false
+  end
+  self:set_tab(number)
+  return true
+end
+
+function App:move_tab(delta)
+  local from = self.active
+  local to = from + delta
+  if to < 1 or to > #self.notebooks then
+    self.status = "tab is already at the edge"
+    return false
+  end
+  local notebook = table.remove(self.notebooks, from)
+  table.insert(self.notebooks, to, notebook)
+  for _, target in pairs(self.pending) do
+    local index = target.notebook
+    if index == from then
+      target.notebook = to
+    elseif from < to and index > from and index <= to then
+      target.notebook = index - 1
+    elseif to < from and index >= to and index < from then
+      target.notebook = index + 1
+    end
+  end
+  self.active = to
+  self.status = string.format("moved tab to position %d", to)
+  return true
+end
+
+function App:close_tabs_side(direction)
+  local indices = {}
+  if direction == "right" then
+    for index = #self.notebooks, self.active + 1, -1 do
+      indices[#indices + 1] = index
+    end
+  else
+    for index = self.active - 1, 1, -1 do
+      indices[#indices + 1] = index
+    end
+  end
+  local closed, kept = 0, 0
+  for _, index in ipairs(indices) do
+    local notebook = self.notebooks[index]
+    if notebook.dirty then
+      kept = kept + 1
+    else
+      self:close_notebook(index, true)
+      closed = closed + 1
+    end
+  end
+  if closed == 0 and kept == 0 then
+    self.status = "no tabs on that side"
+  elseif kept > 0 then
+    self.status = string.format("closed %d clean tab(s); kept %d unsaved",
+      closed, kept)
+  else
+    self.status = string.format("closed %d tab(s) to the %s", closed, direction)
+  end
+  return closed, kept
+end
+
 function App:rename_symbol(old_word, new_word)
   local notebook = self:notebook()
   local cell = notebook.cells[notebook.active]
@@ -2186,6 +2252,23 @@ function lovr.load()
     local new = app:notebook().name
     print("SMOKE_RENAME=" .. old .. "->" .. new)
     app:delete_notebook(app:notebook()._path)
+    lovr.event.quit()
+  elseif os.getenv("LUANB_SMOKE_TABS") then
+    local base = app:notebook()
+    app:new_notebook()
+    local second_path = app:notebook()._path
+    local numbered = app:activate_tab_number(2) and app.active == 2
+    local moved_tab = app:notebook()
+    local moved = app:move_tab(1) and app.active == 3 and
+      app.notebooks[3] == moved_tab
+    app:activate_tab_number(2)
+    local closed_right, kept_right = app:close_tabs_side("right")
+    local right_ok = closed_right == 1 and kept_right == 0
+    local closed_left, kept_left = app:close_tabs_side("left")
+    local left_ok = closed_left == 1 and kept_left == 0
+    if second_path then app:delete_notebook(second_path) end
+    print(string.format("SMOKE_TABS=%s:%s:%s:%s", tostring(numbered),
+      tostring(moved), tostring(right_ok), tostring(left_ok)))
     lovr.event.quit()
   elseif os.getenv("LUANB_SMOKE_TREE") then
     local before = #Format.list()

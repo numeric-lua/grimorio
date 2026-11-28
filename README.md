@@ -707,6 +707,10 @@ code cell through the selected cell in source order. `Ctrl+V` pastes the
 clipboard at the caret as one undoable edit. `Ctrl+Alt+X` clears the selected
 cell's output, scene, widgets, and error (refusing while it is running), and
 `Ctrl+Alt+T` reopens the most recently closed tab with a fresh kernel.
+**Alt+1** through **Alt+9** switch directly to a tab, and
+**Ctrl+Shift+PageUp**/**PageDown** reorder the current tab. The palette adds
+**Close clean tabs to the left** and **Close clean tabs to the right**, which
+skip dirty tabs and report how many were kept.
 `Ctrl+Alt+W` closes every other tab that has no unsaved changes and reports how
 many dirty tabs it kept. `Ctrl+Alt+S` saves every dirty tab and `Ctrl+Alt+K`
 restarts every kernel. `Ctrl+Alt+G` opens a numeric **Go to cell** prompt;

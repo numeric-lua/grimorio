@@ -952,6 +952,10 @@ function UI:palette_commands()
     { id = "save-as", label = "Save notebook as…" },
     { id = "close", label = "Close current notebook tab  (Ctrl+W)" },
     { id = "close-others", label = "Close other clean tabs  (Ctrl+Alt+W)" },
+    { id = "move-tab-left", label = "Move tab left  (Ctrl+Shift+PgUp)" },
+    { id = "move-tab-right", label = "Move tab right  (Ctrl+Shift+PgDn)" },
+    { id = "close-tabs-left", label = "Close clean tabs to the left" },
+    { id = "close-tabs-right", label = "Close clean tabs to the right" },
     { id = "reopen-closed", label = "Reopen last closed notebook  (Ctrl+Alt+T)" },
     { id = "open-dialog", label = "Open notebook…" },
     { id = "load", label = "Load notebook  (F7)" },
@@ -1154,6 +1158,10 @@ function UI:run_palette_command(id)
   elseif id == "save-as" then self.app:save_as()
   elseif id == "close" then self:request_close()
   elseif id == "close-others" then self.app:close_other_notebooks()
+  elseif id == "move-tab-left" then self.app:move_tab(-1)
+  elseif id == "move-tab-right" then self.app:move_tab(1)
+  elseif id == "close-tabs-left" then self.app:close_tabs_side("left")
+  elseif id == "close-tabs-right" then self.app:close_tabs_side("right")
   elseif id == "reopen-closed" then self.app:reopen_closed_notebook()
   elseif id == "open-dialog" then self.app:open_dialog()
   elseif id:match("^recent:(%d+)$") then
@@ -1873,6 +1881,8 @@ function UI:draw_help(pass, width, height)
         { "Alt+Shift+J / K", "next / previous code cell" },
         { "Ctrl+Shift+Up / Down", "previous / next heading" },
         { "Ctrl+Tab", "next / previous notebook" },
+        { "Alt+1…9", "switch to tab number" },
+        { "Ctrl+Shift+PgUp/PgDn", "move tab left / right" },
         { "F2", "notebook filetree" },
         { "F1", "command palette" },
         { "PgUp / PgDn", "page palette/tags/outline/files" },
@@ -3443,6 +3453,18 @@ function UI:keypressed(key, modifiers)
     self.palette_query = ""
     self.palette_selected = 1
     self.palette_offset = 0
+    return
+  end
+  if ctrl_down and shift_down and key == "pageup" then
+    self.app:move_tab(-1)
+    return
+  end
+  if ctrl_down and shift_down and key == "pagedown" then
+    self.app:move_tab(1)
+    return
+  end
+  if alt_down and not ctrl_down and key:match("^%d$") then
+    self.app:activate_tab_number(tonumber(key))
     return
   end
   if ctrl_down and key == "tab" then

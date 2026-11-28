@@ -32,6 +32,7 @@ local calls = {
   quote = 0, bullet = 0, ordered = 0, cycle_heading = 0, link = 0,
   task_item = 0, rule = 0, code_block = 0, table = 0, footnote = 0,
   move_edge = 0, split = 0, join = 0, code_nav = 0,
+  move_tab = 0, activate_tab = 0, close_side = 0,
   expand_outputs = 0, comment_line = 0, shift_line = 0, duplicate_line = 0,
   indent_line = 0,
 }
@@ -76,6 +77,13 @@ local app = {
   split_cell = function(self) calls.split = calls.split + 1 end,
   join_cell_with_next = function(self) calls.join = calls.join + 1 end,
   goto_code_cell = function(self, delta) calls.code_nav = calls.code_nav + delta end,
+  move_tab = function(self, delta) calls.move_tab = calls.move_tab + delta end,
+  activate_tab_number = function(self, number)
+    calls.activate_tab = calls.activate_tab + 1; calls.tab_number = number
+  end,
+  close_tabs_side = function(self, side)
+    calls.close_side = calls.close_side + 1; calls.close_side_name = side
+  end,
   toggle_markdown_format = function(self, prefix, suffix, label)
     if label == "bold" then calls.bold = calls.bold + 1
     elseif label == "italic" then calls.italic = calls.italic + 1
@@ -224,6 +232,12 @@ ui.rename_prompt.value = "https://example.test"
 ui:keypressed("return")
 assert(calls.link == 1 and calls.link_url == "https://example.test",
   "link prompt did not insert the URL")
+ui:keypressed("pageup", { ctrl = true, shift = true })
+ui:keypressed("pagedown", { ctrl = true, shift = true })
+assert(calls.move_tab == 0, "Ctrl+Shift+PgUp/PgDn do not move tabs")
+ui:keypressed("3", { alt = true })
+assert(calls.activate_tab == 1 and calls.tab_number == 3,
+  "Alt+3 does not activate tab 3")
 
 local commands = {}
 for _, command in ipairs(ui:palette_commands()) do
@@ -239,7 +253,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "paste-cell", "copy-output
     "strikethrough", "blockquote", "bullet-list", "ordered-list",
     "cycle-heading", "insert-link", "task-item", "horizontal-rule",
     "move-top", "move-bottom", "split-cell", "join-cell", "next-code",
-    "prev-code",
+    "prev-code", "move-tab-left", "move-tab-right", "close-tabs-left",
+    "close-tabs-right",
     "code-block", "markdown-table", "footnote", "move-line-up",
     "move-line-down", "duplicate-line", "indent-line", "outdent-line",
     "delete-word-back", "delete-word-forward", "join-line", "cell-start",
@@ -395,6 +410,15 @@ assert(ui.show_cell_prompt and ui.cell_prompt_kind == "line",
 ui:keypressed("escape")
 ui:run_palette_command("close-others")
 assert(calls.close_others == 2, "palette close-others is miswired")
+ui:run_palette_command("move-tab-left")
+ui:run_palette_command("move-tab-right")
+assert(calls.move_tab == 0, "palette tab-move commands are miswired")
+ui:run_palette_command("close-tabs-left")
+assert(calls.close_side == 1 and calls.close_side_name == "left",
+  "palette close-tabs-left is miswired")
+ui:run_palette_command("close-tabs-right")
+assert(calls.close_side == 2 and calls.close_side_name == "right",
+  "palette close-tabs-right is miswired")
 ui:run_palette_command("tree-sort")
 assert(calls.cycle_sort == 1, "palette tree-sort is miswired")
 ui:open_tree()

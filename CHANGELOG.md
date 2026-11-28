@@ -100,7 +100,12 @@
 - move the selected cell to the bottom with **Alt+Shift+End**;
 - split the selected cell at the caret from the palette, clearing the old output;
 - join the selected cell with the next same-kind cell from the palette;
-- jump to the next or previous code cell with **Alt+Shift+J**/**Alt+Shift+K**.
+- jump to the next or previous code cell with **Alt+Shift+J**/**Alt+Shift+K**;
+- move the active tab left with **Ctrl+Shift+PageUp**;
+- move the active tab right with **Ctrl+Shift+PageDown**;
+- switch directly to a numbered tab with **Alt+1** through **Alt+9**;
+- close every clean tab to the left from the palette, keeping dirty tabs;
+- close every clean tab to the right from the palette, keeping dirty tabs.
 
 Tests: `tests/workflow.lua` covers paste, run-above dispatch, save/restart-all
 dispatch, filetree keyboard navigation, and output-fold dispatch; `tests/run.lua`
@@ -111,7 +116,7 @@ create/rename/delete/save helpers, palette/tag/outline/filetree paging, and
 run-next/run-insert/clear-rerun/restart-clear/stop-run-all dispatch, notebook
 name/move/duplicate/title/reveal flows and Markdown inline/block/link,
 task-list/rule/code/table/footnote insertion and cell split/join/edge/code
-navigation; the browser Markdown suite
+navigation and tab move/number/close-side flows; the browser Markdown suite
 covers code-block badges/copy markup, heading anchor uniqueness, permalinks, and
 display math. The filetree overlay QA screenshot and
 `LUANB_SMOKE_WORKFLOW` (including save-all, restart-all, run-above, paste, and
