@@ -452,7 +452,8 @@ remaining gaps.
 `make test` runs the pure model, widget, engine, remote-supervisor,
 process-kernel, sandbox, editor, filetree filtering/sorting/keyboard navigation,
 workflow shortcut dispatch, run-next/run-insert/clear-rerun, run-above, paste,
-notebook naming/move/duplicate/title/reveal, save/restart-all, bulk output
+notebook naming/move/duplicate/title/reveal, text/HTML/Markdown/code export,
+save/restart-all, bulk output
 folding, line/word editing, join, comment/duplicate/indent, Markdown inline/block/link
 formatting, task-list/rule/code/table/footnote insertion,
 filetree folder
@@ -687,8 +688,10 @@ The command palette exposes **Restart current kernel**, **Restart kernel and
 run all cells**, **Clear all cell outputs**, **Run all code cells**, **Copy
 selected cell source**, **Move selected cell up/down**, **Previous/next
 heading**, **Collapse/expand all headings**, **Duplicate selected cell**,
-**Close current notebook tab**, **Export notebook as Markdown**, and **Export
-notebook as HTML**. `Ctrl+Shift+K` restarts the current kernel;
+**Close current notebook tab**, **Export notebook as Markdown**, **Export
+notebook as HTML**, **Copy notebook as Markdown/HTML**, **Copy all code
+cells**, **Export notebook as plain text**, and **Export all code cells as
+Lua**. `Ctrl+Shift+K` restarts the current kernel;
 `Ctrl+Shift+F5` restarts and immediately runs every code cell, so the first
 cell already sees a fresh global state. `Ctrl+W` closes the current tab; when
 the notebook has unsaved changes, the prompt offers **Enter/Y** to discard,
@@ -848,6 +851,14 @@ Notebook paths opened during a session are recorded in `session.json`. On the ne
 ## Recent notebooks
 
 Successfully opened paths are kept in `recent.json` (latest ten). They appear as **Recent:** entries in the command palette; **Clear recent notebooks** removes them.
+
+## Text and code export
+
+The palette can copy the whole notebook as Markdown or standalone HTML, copy
+all code cells as a Lua source, export a plain-text rendering with cell
+boundaries and outputs, or write all code cells to `exports/<name>.lua`. Text
+exports go to `exports/<name>.txt`; HTML and Markdown exports keep their
+existing paths. Clipboard actions report when the clipboard is unavailable.
 
 ## HTML export
 

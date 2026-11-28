@@ -105,7 +105,13 @@
 - move the active tab right with **Ctrl+Shift+PageDown**;
 - switch directly to a numbered tab with **Alt+1** through **Alt+9**;
 - close every clean tab to the left from the palette, keeping dirty tabs;
-- close every clean tab to the right from the palette, keeping dirty tabs.
+- close every clean tab to the right from the palette, keeping dirty tabs;
+- copy the whole notebook as Markdown from the palette;
+- copy the whole notebook as standalone HTML from the palette;
+- copy every code cell as a single Lua source;
+- export a plain-text rendering with cell boundaries and outputs to
+  `exports/<name>.txt`;
+- export every code cell as runnable Lua to `exports/<name>.lua`.
 
 Tests: `tests/workflow.lua` covers paste, run-above dispatch, save/restart-all
 dispatch, filetree keyboard navigation, and output-fold dispatch; `tests/run.lua`
@@ -116,7 +122,8 @@ create/rename/delete/save helpers, palette/tag/outline/filetree paging, and
 run-next/run-insert/clear-rerun/restart-clear/stop-run-all dispatch, notebook
 name/move/duplicate/title/reveal flows and Markdown inline/block/link,
 task-list/rule/code/table/footnote insertion and cell split/join/edge/code
-navigation and tab move/number/close-side flows; the browser Markdown suite
+navigation, tab move/number/close-side flows, and text/Markdown/HTML/code
+copy/export helpers; the browser Markdown suite
 covers code-block badges/copy markup, heading anchor uniqueness, permalinks, and
 display math. The filetree overlay QA screenshot and
 `LUANB_SMOKE_WORKFLOW` (including save-all, restart-all, run-above, paste, and

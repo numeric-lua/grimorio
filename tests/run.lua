@@ -825,6 +825,21 @@ test("exports markdown and code blocks", function()
   assert(text:find("> 1", 1, true))
 end)
 
+test("exports plain text and code-only files", function()
+  local notebook = Notebook.new({ name = "text-test", cells = {
+    { kind = "markdown", source = "# Text title\nbody" },
+    { kind = "code", source = "print(1)", output = "1" },
+  } })
+  local code = Format.code_text(notebook)
+  eq(code, "print(1)\n")
+  local text = Format.to_text(notebook)
+  assert(text:find("Text title", 1, true) == 1)
+  assert(text:find("--- cell 2 (code) ---", 1, true))
+  assert(text:find("Output:\n1", 1, true))
+  notebook.cells[2].kind = "markdown"
+  eq(Format.code_text(notebook), "")
+end)
+
 current = "html export"
 test("exports escaped standalone HTML", function()
   local notebook = Notebook.new({ name = "html-test", cells = {

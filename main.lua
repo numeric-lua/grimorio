@@ -1093,6 +1093,64 @@ function App:export_markdown()
     tostring(err))
 end
 
+local function copy_text(text)
+  local ok = pcall(function() lovr.system.setClipboardText(text) end)
+  return ok
+end
+
+function App:copy_notebook_markdown()
+  local ok = copy_text(require("notebook.format").to_markdown(
+    self:notebook()))
+  self.status = ok and "copied notebook Markdown" or
+    "clipboard is unavailable"
+end
+
+function App:copy_notebook_html()
+  local notebook = self:notebook()
+  local Format = require("notebook.format")
+  local ok = copy_text(Format.to_html(notebook,
+    Format.backlinks(self.notebooks, notebook:title())))
+  self.status = ok and "copied notebook HTML" or "clipboard is unavailable"
+end
+
+function App:copy_notebook_code()
+  local text = require("notebook.format").code_text(self:notebook())
+  if text == "" then
+    self.status = "no code cells to copy"
+    return false
+  end
+  local ok = copy_text(text)
+  self.status = ok and "copied notebook code" or "clipboard is unavailable"
+  return ok
+end
+
+function App:export_text()
+  local notebook = self:notebook()
+  local safe = notebook.name:gsub("[^%w_.-]", "_"):gsub("%.luanb$", "")
+  local path = "exports/" .. safe .. ".txt"
+  pcall(lovr.filesystem.createDirectory, "exports")
+  local ok, err = pcall(lovr.filesystem.write, path,
+    require("notebook.format").to_text(notebook))
+  self.status = ok and ("exported " .. path) or ("export failed: " ..
+    tostring(err))
+end
+
+function App:export_code()
+  local notebook = self:notebook()
+  local safe = notebook.name:gsub("[^%w_.-]", "_"):gsub("%.luanb$", "")
+  local path = "exports/" .. safe .. ".lua"
+  local text = require("notebook.format").code_text(notebook)
+  if text == "" then
+    self.status = "no code cells to export"
+    return false
+  end
+  pcall(lovr.filesystem.createDirectory, "exports")
+  local ok, err = pcall(lovr.filesystem.write, path, text)
+  self.status = ok and ("exported " .. path) or ("export failed: " ..
+    tostring(err))
+  return ok
+end
+
 function App:clear_outputs()
   self._run_all_position = nil
   for _, cell in ipairs(self:notebook().cells) do
@@ -2280,6 +2338,16 @@ function lovr.load()
     if second_path then app:delete_notebook(second_path) end
     print(string.format("SMOKE_TABS=%s:%s:%s:%s", tostring(numbered),
       tostring(moved), tostring(right_ok), tostring(left_ok)))
+    lovr.event.quit()
+  elseif os.getenv("LUANB_SMOKE_EXPORT_TEXT") then
+    local notebook = app:notebook()
+    local safe = notebook.name:gsub("[^%w_.-]", "_"):gsub("%.luanb$", "")
+    app:export_text()
+    local text = lovr.filesystem.read("exports/" .. safe .. ".txt")
+    app:export_code()
+    local code = lovr.filesystem.read("exports/" .. safe .. ".lua")
+    print("SMOKE_EXPORT_TEXT=" .. tostring(text ~= nil) .. ":" ..
+      tostring(code ~= nil))
     lovr.event.quit()
   elseif os.getenv("LUANB_SMOKE_TREE") then
     local before = #Format.list()

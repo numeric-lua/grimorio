@@ -33,6 +33,7 @@ local calls = {
   task_item = 0, rule = 0, code_block = 0, table = 0, footnote = 0,
   move_edge = 0, split = 0, join = 0, code_nav = 0,
   move_tab = 0, activate_tab = 0, close_side = 0,
+  copy_md = 0, copy_html = 0, copy_code = 0, export_text = 0, export_code = 0,
   expand_outputs = 0, comment_line = 0, shift_line = 0, duplicate_line = 0,
   indent_line = 0,
 }
@@ -84,6 +85,11 @@ local app = {
   close_tabs_side = function(self, side)
     calls.close_side = calls.close_side + 1; calls.close_side_name = side
   end,
+  copy_notebook_markdown = function(self) calls.copy_md = calls.copy_md + 1 end,
+  copy_notebook_html = function(self) calls.copy_html = calls.copy_html + 1 end,
+  copy_notebook_code = function(self) calls.copy_code = calls.copy_code + 1 end,
+  export_text = function(self) calls.export_text = calls.export_text + 1 end,
+  export_code = function(self) calls.export_code = calls.export_code + 1 end,
   toggle_markdown_format = function(self, prefix, suffix, label)
     if label == "bold" then calls.bold = calls.bold + 1
     elseif label == "italic" then calls.italic = calls.italic + 1
@@ -289,6 +295,15 @@ assert(notebook.cells[2].source:sub(-6) == "pasted",
 notebook:undo()
 ui:run_palette_command("copy-output")
 assert(calls.copy_output == 2, "palette copy-output command is miswired")
+ui:run_palette_command("copy-md")
+ui:run_palette_command("copy-html")
+ui:run_palette_command("copy-code")
+assert(calls.copy_md == 1 and calls.copy_html == 1 and calls.copy_code == 1,
+  "palette notebook-copy commands are miswired")
+ui:run_palette_command("export-text")
+ui:run_palette_command("export-code")
+assert(calls.export_text == 1 and calls.export_code == 1,
+  "palette text/code export commands are miswired")
 ui:run_palette_command("run-below")
 assert(calls.run_below == 2, "palette run-below command is miswired")
 ui:run_palette_command("run-above")

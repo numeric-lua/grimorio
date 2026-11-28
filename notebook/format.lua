@@ -232,6 +232,35 @@ function Format.to_markdown(notebook)
   return table.concat(lines, "\n")
 end
 
+function Format.code_text(notebook)
+  local blocks = {}
+  for _, cell in ipairs(notebook.cells or {}) do
+    if cell.kind == "code" then blocks[#blocks + 1] = cell.source or "" end
+  end
+  local text = table.concat(blocks, "\n\n")
+  return text ~= "" and (text .. "\n") or ""
+end
+
+function Format.to_text(notebook)
+  local title = notebook:title()
+  local lines = { title, string.rep("=", #title), "" }
+  for index, cell in ipairs(notebook.cells or {}) do
+    lines[#lines + 1] = string.format("--- cell %d (%s) ---", index,
+      cell.kind)
+    lines[#lines + 1] = cell.source or ""
+    if cell.kind == "code" then
+      if cell.error then
+        lines[#lines + 1] = "Error: " .. tostring(cell.error)
+      elseif cell.output and cell.output ~= "" then
+        lines[#lines + 1] = "Output:"
+        lines[#lines + 1] = cell.output
+      end
+    end
+    lines[#lines + 1] = ""
+  end
+  return table.concat(lines, "\n")
+end
+
 local function escape_html(value)
   return tostring(value):gsub("&", "&amp;"):gsub("<", "&lt;")
     :gsub(">", "&gt;"):gsub('"', "&quot;"):gsub("'", "&#39;")

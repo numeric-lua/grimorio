@@ -895,6 +895,11 @@ function UI:palette_commands()
     { id = "copy-output", label = "Copy selected cell output  (Ctrl+Alt+C)" },
     { id = "export-md", label = "Export notebook as Markdown" },
     { id = "export-html", label = "Export notebook as HTML" },
+    { id = "copy-md", label = "Copy notebook as Markdown" },
+    { id = "copy-html", label = "Copy notebook as HTML" },
+    { id = "copy-code", label = "Copy all code cells" },
+    { id = "export-text", label = "Export notebook as plain text" },
+    { id = "export-code", label = "Export all code cells as Lua" },
     { id = "recover-autosave", label = "Recover autosaved notebook" },
     { id = "replace", label = "Replace in notebook  (Ctrl+H)" },
     { id = "find-global", label = "Search all open notebooks  (Ctrl+Shift+F)" },
@@ -1079,6 +1084,11 @@ function UI:run_palette_command(id)
   elseif id == "copy-output" then self.app:copy_cell_output()
   elseif id == "export-md" then self.app:export_markdown()
   elseif id == "export-html" then self.app:export_html()
+  elseif id == "copy-md" then self.app:copy_notebook_markdown()
+  elseif id == "copy-html" then self.app:copy_notebook_html()
+  elseif id == "copy-code" then self.app:copy_notebook_code()
+  elseif id == "export-text" then self.app:export_text()
+  elseif id == "export-code" then self.app:export_code()
   elseif id == "recover-autosave" then self.app:recover_autosave()
   elseif id == "replace" then self:open_replace()
   elseif id == "find-global" then self:open_global_find()
