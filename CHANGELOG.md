@@ -133,6 +133,11 @@
 - delete the current table column when more than one column remains;
 - cycle the current table column's delimiter alignment through left, center,
   right, and default;
+- move the current table row up from the palette;
+- move the current table row down from the palette;
+- duplicate the current table row;
+- sort table body rows ascending by the current column;
+- sort table body rows descending by the current column;
 - copy the current notebook path from the palette;
 - copy the LÖVR save directory path from the palette;
 - copy the `exports/` directory path from the palette;
@@ -159,7 +164,7 @@ task-list/rule/code/table/footnote insertion and cell split/join/edge/code
 navigation, tab move/number/close-side flows, and text/Markdown/HTML/code
 copy/export helpers, output/scene export, word-case/whitespace cleanup, and
 path copy/open/save-as flows, cell-edge/kind/error navigation, and line
-sort/reverse/dedupe/blank cleanup and table row/column/alignment editing; the browser Markdown suite
+sort/reverse/dedupe/blank cleanup and table row/column/alignment editing and row move/duplicate/sort; the browser Markdown suite
 covers code-block badges/copy markup, heading anchor uniqueness, permalinks, and
 display math. The filetree overlay QA screenshot and
 `LUANB_SMOKE_WORKFLOW` (including save-all, restart-all, run-above, paste, and

@@ -34,7 +34,8 @@ local calls = {
   upper = 0, lower = 0, title_case = 0, trim = 0, tabs = 0,
   sort_asc = 0, sort_desc = 0, reverse_lines = 0, dedupe = 0, blank = 0,
   table_insert_row = 0, table_insert_col = 0, table_delete_row = 0,
-  table_delete_col = 0, table_align = 0,
+  table_delete_col = 0, table_align = 0, table_move = 0, table_dup = 0,
+  table_sort_asc = 0, table_sort_desc = 0,
   move_edge = 0, split = 0, join = 0, code_nav = 0,
   move_tab = 0, activate_tab = 0, close_side = 0,
   cell_edge = 0, kind_edge = 0, error_cell = 0,
@@ -103,6 +104,12 @@ local app = {
   delete_table_row = function(self) calls.table_delete_row = calls.table_delete_row + 1 end,
   delete_table_column = function(self) calls.table_delete_col = calls.table_delete_col + 1 end,
   align_table_column = function(self) calls.table_align = calls.table_align + 1 end,
+  move_table_row = function(self, delta) calls.table_move = calls.table_move + delta end,
+  duplicate_table_row = function(self) calls.table_dup = calls.table_dup + 1 end,
+  sort_table_rows = function(self, descending)
+    if descending then calls.table_sort_desc = calls.table_sort_desc + 1
+    else calls.table_sort_asc = calls.table_sort_asc + 1 end
+  end,
   split_cell = function(self) calls.split = calls.split + 1 end,
   join_cell_with_next = function(self) calls.join = calls.join + 1 end,
   goto_code_cell = function(self, delta) calls.code_nav = calls.code_nav + delta end,
@@ -319,7 +326,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "paste-cell", "copy-output
     "last-code-cell", "next-error-cell", "prev-error-cell", "move-tab-left", "move-tab-right", "close-tabs-left",
     "close-tabs-right",
     "code-block", "markdown-table", "table-row-after", "table-column-after",
-    "table-row-delete", "table-column-delete", "table-align", "footnote",
+    "table-row-delete", "table-column-delete", "table-align", "table-row-up",
+    "table-row-down", "table-row-duplicate", "table-sort-asc",
+    "table-sort-desc", "footnote",
     "move-line-up",
     "move-line-down", "duplicate-line", "indent-line", "outdent-line",
     "delete-word-back", "delete-word-forward", "join-line", "cell-start",
@@ -509,6 +518,14 @@ ui:run_palette_command("table-align")
 assert(calls.table_insert_row == 1 and calls.table_insert_col == 1 and
   calls.table_delete_row == 1 and calls.table_delete_col == 1 and
   calls.table_align == 1, "palette table-edit commands are miswired")
+ui:run_palette_command("table-row-up")
+ui:run_palette_command("table-row-down")
+ui:run_palette_command("table-row-duplicate")
+ui:run_palette_command("table-sort-asc")
+ui:run_palette_command("table-sort-desc")
+assert(calls.table_move == 0 and calls.table_dup == 1 and
+  calls.table_sort_asc == 1 and calls.table_sort_desc == 1,
+  "palette table row/move/sort commands are miswired")
 ui:run_palette_command("footnote")
 assert(calls.footnote == 1, "palette footnote is miswired")
 ui:run_palette_command("move-line-up")

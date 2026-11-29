@@ -967,6 +967,11 @@ function UI:palette_commands()
     { id = "table-row-delete", label = "Delete current table row" },
     { id = "table-column-delete", label = "Delete current table column" },
     { id = "table-align", label = "Cycle table column alignment" },
+    { id = "table-row-up", label = "Move table row up" },
+    { id = "table-row-down", label = "Move table row down" },
+    { id = "table-row-duplicate", label = "Duplicate table row" },
+    { id = "table-sort-asc", label = "Sort table rows ascending" },
+    { id = "table-sort-desc", label = "Sort table rows descending" },
     { id = "footnote", label = "Insert footnote" },
     { id = "move-line-up", label = "Move current line up  (Alt+Shift+Up)" },
     { id = "move-line-down", label = "Move current line down  (Alt+Shift+Down)" },
@@ -1214,6 +1219,11 @@ function UI:run_palette_command(id)
   elseif id == "table-row-delete" then self.app:delete_table_row()
   elseif id == "table-column-delete" then self.app:delete_table_column()
   elseif id == "table-align" then self.app:align_table_column()
+  elseif id == "table-row-up" then self.app:move_table_row(-1)
+  elseif id == "table-row-down" then self.app:move_table_row(1)
+  elseif id == "table-row-duplicate" then self.app:duplicate_table_row()
+  elseif id == "table-sort-asc" then self.app:sort_table_rows(false)
+  elseif id == "table-sort-desc" then self.app:sort_table_rows(true)
   elseif id == "footnote" then self.app:insert_footnote()
   elseif id == "move-line-up" then self.app:shift_current_line(-1)
   elseif id == "move-line-down" then self.app:shift_current_line(1)

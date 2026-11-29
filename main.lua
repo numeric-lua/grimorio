@@ -955,6 +955,24 @@ function App:transform_current_word(mode, label)
   self.status = changed and (label .. " applied") or "no word or unchanged"
 end
 
+function App:move_table_row(delta)
+  local changed = self:notebook():move_table_row(delta)
+  self.status = changed and ("moved table row " ..
+    (delta < 0 and "up" or "down")) or "cannot move table row"
+end
+
+function App:duplicate_table_row()
+  local changed = self:notebook():duplicate_table_row()
+  self.status = changed and "duplicated table row" or
+    "cannot duplicate table row"
+end
+
+function App:sort_table_rows(descending)
+  local changed = self:notebook():sort_table_rows(descending)
+  self.status = changed and (descending and "sorted table rows descending" or
+    "sorted table rows ascending") or "no table to sort"
+end
+
 function App:insert_table_row()
   local changed = self:notebook():insert_table_row()
   self.status = changed and "inserted table row" or "no table row to edit"

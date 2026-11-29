@@ -1280,6 +1280,53 @@ function Notebook:align_table_column()
     "cycle table alignment")
 end
 
+function Notebook:move_table_row(delta)
+  if delta ~= 1 and delta ~= -1 then return false end
+  local cell, _, _, _, _, lines, trailing, index, first, last =
+    table_context(self)
+  if cell == nil or index <= first + 1 then return false end
+  local target = index + delta
+  if target <= first + 1 or target > last then return false end
+  lines[index], lines[target] = lines[target], lines[index]
+  return replace_cell_lines(self, cell, lines, trailing, "move table row")
+end
+
+function Notebook:duplicate_table_row()
+  local cell, _, _, _, _, lines, trailing, index, first =
+    table_context(self)
+  if cell == nil or index <= first + 1 then return false end
+  table.insert(lines, index + 1, lines[index])
+  return replace_cell_lines(self, cell, lines, trailing,
+    "duplicate table row")
+end
+
+function Notebook:sort_table_rows(descending)
+  local cell, _, cursor, start, _, lines, trailing, index, first, last =
+    table_context(self)
+  if cell == nil then return false end
+  local column = math.min(#parse_table_row(lines[index]).cells,
+    table_column(lines[index], cursor, start))
+  local function key(line)
+    local row = parse_table_row(line)
+    local value = row and row.cells[column] or ""
+    return value:gsub("^%s+", ""):gsub("%s+$", "")
+  end
+  local rows = {}
+  for row_index = first + 2, last do
+    rows[#rows + 1] = lines[row_index]
+  end
+  table.sort(rows, function(a, b)
+    local left, right = key(a), key(b)
+    if descending then return left > right end
+    return left < right
+  end)
+  for offset, line in ipairs(rows) do
+    lines[first + 1 + offset] = line
+  end
+  return replace_cell_lines(self, cell, lines, trailing,
+    descending and "sort table rows descending" or "sort table rows ascending")
+end
+
 function Notebook:sort_cell_lines(descending)
   local cell = self:selected()
   if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then

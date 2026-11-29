@@ -767,6 +767,46 @@ test("toggles task items and inserts Markdown blocks", function()
   eq(notebook:toggle_task_item(), false)
 end)
 
+test("moves, duplicates, and sorts Markdown table rows", function()
+  local Notebook = require("notebook.model")
+  local source = table.concat({
+    "| A | B |",
+    "| --- | --- |",
+    "| 1 | x |",
+    "| 3 | y |",
+    "| 2 | z |",
+  }, "\n")
+  local function fresh()
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    return notebook, notebook.cells[1]
+  end
+  local notebook, cell = fresh()
+  cell.cursor = source:find("1", 1, true)
+  eq(notebook:move_table_row(1), true)
+  assert(cell.source:find("| 3 | y |\n| 1 | x |", 1, true) ~= nil)
+  notebook, cell = fresh()
+  cell.cursor = source:find("1", 1, true)
+  eq(notebook:duplicate_table_row(), true)
+  assert(cell.source:find("| 1 | x |\n| 1 | x |", 1, true) ~= nil)
+  notebook, cell = fresh()
+  cell.cursor = source:find("A", 1, true)
+  eq(notebook:sort_table_rows(false), true)
+  assert(cell.source:find("| 1 | x |\n| 2 | z |\n| 3 | y |",
+    1, true) ~= nil)
+  notebook, cell = fresh()
+  cell.cursor = source:find("A", 1, true)
+  eq(notebook:sort_table_rows(true), true)
+  assert(cell.source:find("| 3 | y |\n| 2 | z |\n| 1 | x |",
+    1, true) ~= nil)
+  notebook, cell = fresh()
+  cell.cursor = source:find("A", 1, true)
+  eq(notebook:move_table_row(-1), false)
+  cell.cursor = source:find("---", 1, true)
+  eq(notebook:duplicate_table_row(), false)
+end)
+
 test("edits Markdown table rows, columns, and alignment", function()
   local Notebook = require("notebook.model")
   local source = table.concat({

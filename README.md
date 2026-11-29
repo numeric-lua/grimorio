@@ -461,7 +461,7 @@ folding, line/word editing, join, comment/duplicate/indent, word case/whitespace
 cleanup,
 Markdown inline/block/link
 formatting, task-list/rule/code/table/footnote insertion, table row/column/alignment
-editing,
+editing, row move/duplicate/sort,
 filetree folder
 create/rename/delete, tag/heading filtering, Markdown
 nested quotes/callouts/definition lists/tables/nesting/
@@ -795,7 +795,9 @@ table**, and **Insert footnote**. Task-list toggles cycle unchecked, checked,
 and no-marker states. With the caret inside a Markdown table, the palette adds
 **Insert table row below**, **Insert table column right**, **Delete current
 table row**, **Delete current table column**, and **Cycle table column
-alignment** (left, center, right, default). Footnotes use the next available number and append the
+alignment** (left, center, right, default). Table row actions add **Move table
+row up/down**, **Duplicate table row**, and **Sort table rows ascending/descending**
+by the current column; header and delimiter rows stay fixed. Footnotes use the next available number and append the
 matching `[^n]: ` definition to the end of the current Markdown cell.
 
 ## Interactive task lists
