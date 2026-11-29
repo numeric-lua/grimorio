@@ -982,6 +982,11 @@ function UI:palette_commands()
     { id = "table-sort-cols-asc", label = "Sort table columns ascending" },
     { id = "table-sort-cols-desc", label = "Sort table columns descending" },
     { id = "table-normalize", label = "Normalize table column widths" },
+    { id = "table-json-rows", label = "Copy table as JSON rows" },
+    { id = "table-json-objects", label = "Copy table as JSON objects" },
+    { id = "table-html", label = "Copy table as HTML" },
+    { id = "table-lua", label = "Copy table as Lua literal" },
+    { id = "table-list", label = "Copy table as Markdown list" },
     { id = "footnote", label = "Insert footnote" },
     { id = "move-line-up", label = "Move current line up  (Alt+Shift+Up)" },
     { id = "move-line-down", label = "Move current line down  (Alt+Shift+Down)" },
@@ -1244,6 +1249,11 @@ function UI:run_palette_command(id)
   elseif id == "table-sort-cols-asc" then self.app:sort_table_columns(false)
   elseif id == "table-sort-cols-desc" then self.app:sort_table_columns(true)
   elseif id == "table-normalize" then self.app:normalize_table()
+  elseif id == "table-json-rows" then self.app:copy_table_json(false)
+  elseif id == "table-json-objects" then self.app:copy_table_json(true)
+  elseif id == "table-html" then self.app:copy_table_html()
+  elseif id == "table-lua" then self.app:copy_table_lua()
+  elseif id == "table-list" then self.app:copy_table_list()
   elseif id == "footnote" then self.app:insert_footnote()
   elseif id == "move-line-up" then self.app:shift_current_line(-1)
   elseif id == "move-line-down" then self.app:shift_current_line(1)

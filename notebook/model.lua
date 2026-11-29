@@ -1329,6 +1329,95 @@ function Notebook:clear_table_body()
   return replace_cell_lines(self, cell, lines, trailing, "clear table body")
 end
 
+local function trim_table_cell(value)
+  return (value or ""):gsub("^%s+", ""):gsub("%s+$", "")
+end
+
+function Notebook:table_data()
+  local cell, _, _, _, _, _, _, _, first, last, rows = table_context(self)
+  if cell == nil then return nil, nil end
+  local header, body = {}, {}
+  for _, value in ipairs(rows[1].cells) do
+    header[#header + 1] = trim_table_cell(value)
+  end
+  for row_index = first + 2, last do
+    local values = {}
+    for _, value in ipairs(rows[row_index - first + 1].cells) do
+      values[#values + 1] = trim_table_cell(value)
+    end
+    body[#body + 1] = values
+  end
+  return header, body
+end
+
+function Notebook:table_json(objects)
+  local header, body = self:table_data()
+  if header == nil then return nil end
+  local values = {}
+  for _, row in ipairs(body) do
+    if objects then
+      local item = {}
+      for index, key in ipairs(header) do item[key] = row[index] or "" end
+      values[#values + 1] = item
+    else
+      values[#values + 1] = row
+    end
+  end
+  return require("notebook.json").encode(values)
+end
+
+local function escape_table_html(value)
+  return value:gsub("&", "&amp;"):gsub("<", "&lt;")
+    :gsub(">", "&gt;"):gsub('"', "&quot;")
+end
+
+function Notebook:table_html()
+  local header, body = self:table_data()
+  if header == nil then return nil end
+  local lines = { "<table>", "<thead><tr>" }
+  for _, value in ipairs(header) do
+    lines[#lines + 1] = "<th>" .. escape_table_html(value) .. "</th>"
+  end
+  lines[#lines + 1] = "</tr></thead><tbody>"
+  for _, row in ipairs(body) do
+    lines[#lines + 1] = "<tr>"
+    for _, value in ipairs(row) do
+      lines[#lines + 1] = "<td>" .. escape_table_html(value) .. "</td>"
+    end
+    lines[#lines + 1] = "</tr>"
+  end
+  lines[#lines + 1] = "</tbody></table>"
+  return table.concat(lines, "\n")
+end
+
+function Notebook:table_lua()
+  local _, body = self:table_data()
+  if body == nil then return nil end
+  local lines = { "{" }
+  for _, row in ipairs(body) do
+    local values = {}
+    for _, value in ipairs(row) do values[#values + 1] = string.format("%q", value) end
+    lines[#lines + 1] = "  { " .. table.concat(values, ", ") .. " },"
+  end
+  lines[#lines + 1] = "}"
+  return table.concat(lines, "\n")
+end
+
+function Notebook:table_markdown_list()
+  local header, body = self:table_data()
+  if header == nil then return nil end
+  local lines = {}
+  for _, row in ipairs(body) do
+    local parts = {}
+    for index, key in ipairs(header) do
+      local value = row[index] or ""
+      if value ~= "" then parts[#parts + 1] = key .. ": " .. value end
+    end
+    if #parts > 0 then lines[#lines + 1] = "- " .. table.concat(parts, " · ") end
+  end
+  return table.concat(lines, "\n")
+end
+
 function Notebook:table_delimited(separator)
   local cell, _, _, _, _, _, _, _, first, last, rows = table_context(self)
   if cell == nil then return nil end

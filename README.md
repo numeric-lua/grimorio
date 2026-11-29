@@ -462,7 +462,7 @@ cleanup,
 Markdown inline/block/link
 formatting, task-list/rule/code/table/footnote insertion, table row/column/alignment
 editing, row/column move/duplicate/sort, table delete/clear/CSV/TSV/sort/
-normalize,
+normalize/JSON/HTML/Lua/list,
 filetree folder
 create/rename/delete, tag/heading filtering, Markdown
 nested quotes/callouts/definition lists/tables/nesting/
@@ -802,7 +802,9 @@ by the current column; header and delimiter rows stay fixed. Column actions add
 **Move table column left/right**, **Duplicate table column**, **Delete entire
 table**, and **Clear table body rows**. Table utilities add **Copy table as
 CSV/TSV**, **Sort table columns ascending/descending** by header text, and
-**Normalize table column widths**, padding short rows to the widest row. Footnotes use the next available number and append the
+**Normalize table column widths**, padding short rows to the widest row. Table
+copies also emit **JSON rows**, **JSON objects keyed by header**, **HTML**, a
+**Lua literal**, and a **Markdown bullet list**. Footnotes use the next available number and append the
 matching `[^n]: ` definition to the end of the current Markdown cell.
 
 ## Interactive task lists

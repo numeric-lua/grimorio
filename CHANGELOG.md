@@ -148,6 +148,11 @@
 - sort table columns ascending by header text;
 - sort table columns descending by header text;
 - normalize table column widths by padding short rows to the widest row;
+- copy the current table as JSON rows;
+- copy the current table as JSON objects keyed by header;
+- copy the current table as an HTML `<table>`;
+- copy the current table as a Lua table literal;
+- copy the current table as a Markdown bullet list;
 - copy the current notebook path from the palette;
 - copy the LÖVR save directory path from the palette;
 - copy the `exports/` directory path from the palette;

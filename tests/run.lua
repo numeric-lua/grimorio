@@ -767,6 +767,38 @@ test("toggles task items and inserts Markdown blocks", function()
   eq(notebook:toggle_task_item(), false)
 end)
 
+test("exports tables as JSON, HTML, Lua, and Markdown lists", function()
+  local Notebook = require("notebook.model")
+  local json = require("notebook.json")
+  local source = table.concat({
+    "| A | B |",
+    "| --- | --- |",
+    "| 1 | 2 |",
+    "| 3 | 4 |",
+  }, "\n")
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("A", 1, true)
+  local header, body = notebook:table_data()
+  eq(header[1], "A")
+  eq(body[2][2], "4")
+  local rows = json.decode(notebook:table_json(false))
+  eq(rows[1][1], "1")
+  local objects = json.decode(notebook:table_json(true))
+  eq(objects[2].B, "4")
+  local html = notebook:table_html()
+  assert(html:find("<th>A</th>", 1, true))
+  assert(html:find("<td>3</td>", 1, true))
+  local lua = notebook:table_lua()
+  assert(lua:find('{ "1", "2" }', 1, true))
+  eq(notebook:table_markdown_list(), "- A: 1 · B: 2\n- A: 3 · B: 4")
+  cell.source = "plain"
+  eq(notebook:table_json(false), nil)
+  eq(notebook:table_html(), nil)
+end)
+
 test("exports table data, sorts columns, and normalizes widths", function()
   local Notebook = require("notebook.model")
   local source = table.concat({

@@ -1384,6 +1384,52 @@ function App:copy_table(separator, label)
   return ok
 end
 
+function App:copy_table_json(objects)
+  local text = self:notebook():table_json(objects)
+  if text == nil then
+    self.status = "cursor is not inside a Markdown table"
+    return false
+  end
+  local ok = copy_text(text)
+  self.status = ok and (objects and "copied table JSON objects" or
+    "copied table JSON rows") or "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_table_html()
+  local text = self:notebook():table_html()
+  if text == nil then
+    self.status = "cursor is not inside a Markdown table"
+    return false
+  end
+  local ok = copy_text(text)
+  self.status = ok and "copied table HTML" or "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_table_lua()
+  local text = self:notebook():table_lua()
+  if text == nil then
+    self.status = "cursor is not inside a Markdown table"
+    return false
+  end
+  local ok = copy_text(text)
+  self.status = ok and "copied table Lua" or "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_table_list()
+  local text = self:notebook():table_markdown_list()
+  if text == nil then
+    self.status = "cursor is not inside a Markdown table"
+    return false
+  end
+  local ok = copy_text(text)
+  self.status = ok and "copied table Markdown list" or
+    "clipboard is unavailable"
+  return ok
+end
+
 function App:copy_table_csv() return self:copy_table(",", "CSV") end
 function App:copy_table_tsv() return self:copy_table("\t", "TSV") end
 
