@@ -962,6 +962,11 @@ function UI:palette_commands()
     { id = "horizontal-rule", label = "Insert horizontal rule" },
     { id = "code-block", label = "Insert fenced code block…" },
     { id = "markdown-table", label = "Insert Markdown table" },
+    { id = "table-row-after", label = "Insert table row below" },
+    { id = "table-column-after", label = "Insert table column right" },
+    { id = "table-row-delete", label = "Delete current table row" },
+    { id = "table-column-delete", label = "Delete current table column" },
+    { id = "table-align", label = "Cycle table column alignment" },
     { id = "footnote", label = "Insert footnote" },
     { id = "move-line-up", label = "Move current line up  (Alt+Shift+Up)" },
     { id = "move-line-down", label = "Move current line down  (Alt+Shift+Down)" },
@@ -1204,6 +1209,11 @@ function UI:run_palette_command(id)
     self.rename_prompt = { kind = "code-language", value = "lua" }
   elseif id == "markdown-table" then
     self.app:insert_markdown_block("table")
+  elseif id == "table-row-after" then self.app:insert_table_row()
+  elseif id == "table-column-after" then self.app:insert_table_column()
+  elseif id == "table-row-delete" then self.app:delete_table_row()
+  elseif id == "table-column-delete" then self.app:delete_table_column()
+  elseif id == "table-align" then self.app:align_table_column()
   elseif id == "footnote" then self.app:insert_footnote()
   elseif id == "move-line-up" then self.app:shift_current_line(-1)
   elseif id == "move-line-down" then self.app:shift_current_line(1)

@@ -1145,6 +1145,141 @@ local function replace_cell_lines(notebook, cell, lines, trailing, label)
   return true
 end
 
+local function is_table_row(line)
+  return line:match("^%s*|.*|%s*$") ~= nil
+end
+
+local function parse_table_row(line)
+  local leading, trailing = line:match("^(%s*)"), line:match("(%s*)$")
+  local body = line:sub(#leading + 1, #line - #trailing)
+  if body:sub(1, 1) ~= "|" or body:sub(-1) ~= "|" then return nil end
+  local cells = {}
+  for value in (body:sub(2, -2) .. "|"):gmatch("(.-)|") do
+    cells[#cells + 1] = value
+  end
+  return { leading = leading, cells = cells, trailing = trailing }
+end
+
+local function render_table_row(row)
+  return row.leading .. "|" .. table.concat(row.cells, "|") .. "|" ..
+    row.trailing
+end
+
+local function is_table_delimiter(cells)
+  for _, value in ipairs(cells) do
+    if not value:match("^%s*:?%-+:?%s*$") then return false end
+  end
+  return #cells > 0
+end
+
+local function find_table(lines, index)
+  if not is_table_row(lines[index]) then return nil end
+  local first, last = index, index
+  while first > 1 and is_table_row(lines[first - 1]) do first = first - 1 end
+  while last < #lines and is_table_row(lines[last + 1]) do last = last + 1 end
+  if last - first < 1 then return nil end
+  local rows = {}
+  for row_index = first, last do
+    rows[#rows + 1] = parse_table_row(lines[row_index])
+  end
+  if rows[2] == nil or not is_table_delimiter(rows[2].cells) then
+    return nil
+  end
+  return first, last, rows
+end
+
+local function table_column(line, cursor, start)
+  local relative = math.max(1, (cursor or start) - start + 1)
+  local column = 1
+  for position in line:gmatch("()|") do
+    if position < relative then column = column + 1 end
+  end
+  return math.max(1, column - 1)
+end
+
+local function table_context(notebook)
+  local cell = notebook:selected()
+  if cell == nil or cell.kind ~= "markdown" then return nil end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = line_bounds(source, cursor)
+  local lines, trailing = cell_lines(source)
+  local index = line_index(source, start)
+  local first, last, rows = find_table(lines, index)
+  if first == nil then return nil end
+  return cell, source, cursor, start, stop, lines, trailing, index, first,
+    last, rows
+end
+
+function Notebook:insert_table_row()
+  local cell, _, _, _, _, lines, trailing, index, first, last, rows =
+    table_context(self)
+  if cell == nil or index <= first + 1 or index > last then return false end
+  local blanks = {}
+  for _ = 1, #rows[index].cells do blanks[#blanks + 1] = "   " end
+  local row = { leading = rows[index].leading, cells = blanks,
+    trailing = rows[index].trailing }
+  table.insert(lines, index + 1, render_table_row(row))
+  return replace_cell_lines(self, cell, lines, trailing, "insert table row")
+end
+
+function Notebook:insert_table_column()
+  local cell, _, cursor, start, _, lines, trailing, index, first, last, rows =
+    table_context(self)
+  if cell == nil then return false end
+  local column = math.min(#rows[index].cells,
+    table_column(lines[index], cursor, start))
+  for row_index = first, last do
+    local row = rows[row_index - first + 1]
+    local value = row_index == first + 1 and " --- " or "   "
+    table.insert(row.cells, column + 1, value)
+    lines[row_index] = render_table_row(row)
+  end
+  return replace_cell_lines(self, cell, lines, trailing,
+    "insert table column")
+end
+
+function Notebook:delete_table_row()
+  local cell, _, _, _, _, lines, trailing, index, first, last =
+    table_context(self)
+  if cell == nil or index <= first + 1 then return false end
+  table.remove(lines, index)
+  return replace_cell_lines(self, cell, lines, trailing, "delete table row")
+end
+
+function Notebook:delete_table_column()
+  local cell, _, cursor, start, _, lines, trailing, index, first, last, rows =
+    table_context(self)
+  if cell == nil or #rows[index].cells <= 1 then return false end
+  local column = math.min(#rows[index].cells,
+    table_column(lines[index], cursor, start))
+  for row_index = first, last do
+    local row = rows[row_index - first + 1]
+    table.remove(row.cells, column)
+    lines[row_index] = render_table_row(row)
+  end
+  return replace_cell_lines(self, cell, lines, trailing,
+    "delete table column")
+end
+
+function Notebook:align_table_column()
+  local cell, _, cursor, start, _, lines, trailing, index, first, last, rows =
+    table_context(self)
+  if cell == nil then return false end
+  local column = math.min(#rows[index].cells,
+    table_column(lines[index], cursor, start))
+  local value = rows[2].cells[column]:match("^%s*(.-)%s*$")
+  local next_value
+  if value:match("^:%-+:$") then next_value = "---:"
+  elseif value:match("^:%-+$") then next_value = ":---:"
+  elseif value:match("^%-+:$") then next_value = "---"
+  else next_value = ":---" end
+  rows[2].cells[column] = " " .. next_value .. " "
+  lines[first + 1] = render_table_row(rows[2])
+  return replace_cell_lines(self, cell, lines, trailing,
+    "cycle table alignment")
+end
+
 function Notebook:sort_cell_lines(descending)
   local cell = self:selected()
   if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then

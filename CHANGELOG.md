@@ -127,6 +127,12 @@
 - reverse the selected cell's line order;
 - remove duplicate lines from the selected cell, preserving the first occurrence;
 - remove blank lines from the selected cell;
+- insert a Markdown table row below the current row;
+- insert a Markdown table column to the right of the current column;
+- delete the current table row, refusing the header and delimiter rows;
+- delete the current table column when more than one column remains;
+- cycle the current table column's delimiter alignment through left, center,
+  right, and default;
 - copy the current notebook path from the palette;
 - copy the LÖVR save directory path from the palette;
 - copy the `exports/` directory path from the palette;
@@ -153,7 +159,7 @@ task-list/rule/code/table/footnote insertion and cell split/join/edge/code
 navigation, tab move/number/close-side flows, and text/Markdown/HTML/code
 copy/export helpers, output/scene export, word-case/whitespace cleanup, and
 path copy/open/save-as flows, cell-edge/kind/error navigation, and line
-sort/reverse/dedupe/blank cleanup; the browser Markdown suite
+sort/reverse/dedupe/blank cleanup and table row/column/alignment editing; the browser Markdown suite
 covers code-block badges/copy markup, heading anchor uniqueness, permalinks, and
 display math. The filetree overlay QA screenshot and
 `LUANB_SMOKE_WORKFLOW` (including save-all, restart-all, run-above, paste, and

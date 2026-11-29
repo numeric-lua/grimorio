@@ -33,6 +33,8 @@ local calls = {
   task_item = 0, rule = 0, code_block = 0, table = 0, footnote = 0,
   upper = 0, lower = 0, title_case = 0, trim = 0, tabs = 0,
   sort_asc = 0, sort_desc = 0, reverse_lines = 0, dedupe = 0, blank = 0,
+  table_insert_row = 0, table_insert_col = 0, table_delete_row = 0,
+  table_delete_col = 0, table_align = 0,
   move_edge = 0, split = 0, join = 0, code_nav = 0,
   move_tab = 0, activate_tab = 0, close_side = 0,
   cell_edge = 0, kind_edge = 0, error_cell = 0,
@@ -96,6 +98,11 @@ local app = {
   reverse_cell_lines = function(self) calls.reverse_lines = calls.reverse_lines + 1 end,
   dedupe_cell_lines = function(self) calls.dedupe = calls.dedupe + 1 end,
   remove_blank_lines = function(self) calls.blank = calls.blank + 1 end,
+  insert_table_row = function(self) calls.table_insert_row = calls.table_insert_row + 1 end,
+  insert_table_column = function(self) calls.table_insert_col = calls.table_insert_col + 1 end,
+  delete_table_row = function(self) calls.table_delete_row = calls.table_delete_row + 1 end,
+  delete_table_column = function(self) calls.table_delete_col = calls.table_delete_col + 1 end,
+  align_table_column = function(self) calls.table_align = calls.table_align + 1 end,
   split_cell = function(self) calls.split = calls.split + 1 end,
   join_cell_with_next = function(self) calls.join = calls.join + 1 end,
   goto_code_cell = function(self, delta) calls.code_nav = calls.code_nav + delta end,
@@ -311,7 +318,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "paste-cell", "copy-output
     "prev-code", "first-cell", "last-cell", "first-code-cell",
     "last-code-cell", "next-error-cell", "prev-error-cell", "move-tab-left", "move-tab-right", "close-tabs-left",
     "close-tabs-right",
-    "code-block", "markdown-table", "footnote", "move-line-up",
+    "code-block", "markdown-table", "table-row-after", "table-column-after",
+    "table-row-delete", "table-column-delete", "table-align", "footnote",
+    "move-line-up",
     "move-line-down", "duplicate-line", "indent-line", "outdent-line",
     "delete-word-back", "delete-word-forward", "join-line", "cell-start",
     "cell-end", "go-to-line", "tree-sort", "prev-heading", "next-heading",
@@ -492,6 +501,14 @@ assert(calls.code_block == 1 and calls.code_language == "lua",
   "code-block language prompt is miswired")
 ui:run_palette_command("markdown-table")
 assert(calls.table == 1, "palette markdown-table is miswired")
+ui:run_palette_command("table-row-after")
+ui:run_palette_command("table-column-after")
+ui:run_palette_command("table-row-delete")
+ui:run_palette_command("table-column-delete")
+ui:run_palette_command("table-align")
+assert(calls.table_insert_row == 1 and calls.table_insert_col == 1 and
+  calls.table_delete_row == 1 and calls.table_delete_col == 1 and
+  calls.table_align == 1, "palette table-edit commands are miswired")
 ui:run_palette_command("footnote")
 assert(calls.footnote == 1, "palette footnote is miswired")
 ui:run_palette_command("move-line-up")

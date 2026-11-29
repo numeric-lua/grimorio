@@ -460,7 +460,8 @@ save/restart-all, bulk output
 folding, line/word editing, join, comment/duplicate/indent, word case/whitespace/line
 cleanup,
 Markdown inline/block/link
-formatting, task-list/rule/code/table/footnote insertion,
+formatting, task-list/rule/code/table/footnote insertion, table row/column/alignment
+editing,
 filetree folder
 create/rename/delete, tag/heading filtering, Markdown
 nested quotes/callouts/definition lists/tables/nesting/
@@ -791,7 +792,10 @@ palette.
 The palette also adds **Toggle task-list item**, **Insert horizontal rule**,
 **Insert fenced code block…** (with a language prompt), **Insert Markdown
 table**, and **Insert footnote**. Task-list toggles cycle unchecked, checked,
-and no-marker states. Footnotes use the next available number and append the
+and no-marker states. With the caret inside a Markdown table, the palette adds
+**Insert table row below**, **Insert table column right**, **Delete current
+table row**, **Delete current table column**, and **Cycle table column
+alignment** (left, center, right, default). Footnotes use the next available number and append the
 matching `[^n]: ` definition to the end of the current Markdown cell.
 
 ## Interactive task lists

@@ -767,6 +767,46 @@ test("toggles task items and inserts Markdown blocks", function()
   eq(notebook:toggle_task_item(), false)
 end)
 
+test("edits Markdown table rows, columns, and alignment", function()
+  local Notebook = require("notebook.model")
+  local source = table.concat({
+    "| A | B |",
+    "| --- | --- |",
+    "| 1 | 2 |",
+    "| 3 | 4 |",
+  }, "\n")
+  local function fresh()
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    return notebook, notebook.cells[1]
+  end
+  local notebook, cell = fresh()
+  cell.cursor = source:find("B", 1, true)
+  eq(notebook:align_table_column(), true)
+  assert(cell.source:find("| --- | :--- |", 1, true) ~= nil)
+  notebook, cell = fresh()
+  cell.cursor = source:find("1", 1, true)
+  eq(notebook:insert_table_row(), true)
+  assert(cell.source:find("| 1 | 2 |\n|   |   |", 1, true) ~= nil)
+  notebook, cell = fresh()
+  cell.cursor = source:find("1", 1, true)
+  eq(notebook:delete_table_row(), true)
+  assert(cell.source:find("| 1 | 2 |", 1, true) == nil)
+  notebook, cell = fresh()
+  cell.cursor = source:find("A", 1, true)
+  eq(notebook:insert_table_column(), true)
+  eq(select(2, cell.source:gsub("|", "")), 16)
+  notebook, cell = fresh()
+  cell.cursor = source:find("A", 1, true)
+  eq(notebook:delete_table_column(), true)
+  eq(select(2, cell.source:gsub("|", "")), 8)
+  cell.source = "plain text"
+  eq(notebook:insert_table_row(), false)
+  cell.kind = "code"
+  eq(notebook:delete_table_column(), false)
+end)
+
 test("sorts, reverses, dedupes, and strips blank lines in a cell", function()
   local Notebook = require("notebook.model")
   local notebook = Notebook.new({ cells = {

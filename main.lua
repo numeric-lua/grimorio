@@ -955,6 +955,32 @@ function App:transform_current_word(mode, label)
   self.status = changed and (label .. " applied") or "no word or unchanged"
 end
 
+function App:insert_table_row()
+  local changed = self:notebook():insert_table_row()
+  self.status = changed and "inserted table row" or "no table row to edit"
+end
+
+function App:insert_table_column()
+  local changed = self:notebook():insert_table_column()
+  self.status = changed and "inserted table column" or "no table to edit"
+end
+
+function App:delete_table_row()
+  local changed = self:notebook():delete_table_row()
+  self.status = changed and "deleted table row" or "cannot delete this row"
+end
+
+function App:delete_table_column()
+  local changed = self:notebook():delete_table_column()
+  self.status = changed and "deleted table column" or
+    "cannot delete this column"
+end
+
+function App:align_table_column()
+  local changed = self:notebook():align_table_column()
+  self.status = changed and "cycled table alignment" or "no table to align"
+end
+
 function App:sort_cell_lines(descending)
   local changed = self:notebook():sort_cell_lines(descending)
   self.status = changed and (descending and "sorted lines descending" or
