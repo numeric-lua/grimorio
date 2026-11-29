@@ -121,7 +121,14 @@
 - lowercase the word at the caret from the palette;
 - title-case the word at the caret from the palette;
 - trim trailing spaces and tabs from every line of the selected cell;
-- convert tabs to two spaces in the selected cell.
+- convert tabs to two spaces in the selected cell;
+- copy the current notebook path from the palette;
+- copy the LÖVR save directory path from the palette;
+- copy the `exports/` directory path from the palette;
+- open a notebook from an external path with a palette prompt, reusing an
+  already-open tab when possible;
+- save the current notebook to an arbitrary path with **Save notebook as…**,
+  updating its tab and session.
 
 Tests: `tests/workflow.lua` covers paste, run-above dispatch, save/restart-all
 dispatch, filetree keyboard navigation, and output-fold dispatch; `tests/run.lua`
@@ -133,7 +140,8 @@ run-next/run-insert/clear-rerun/restart-clear/stop-run-all dispatch, notebook
 name/move/duplicate/title/reveal flows and Markdown inline/block/link,
 task-list/rule/code/table/footnote insertion and cell split/join/edge/code
 navigation, tab move/number/close-side flows, and text/Markdown/HTML/code
-copy/export helpers, output/scene export, and word-case/whitespace cleanup; the browser Markdown suite
+copy/export helpers, output/scene export, word-case/whitespace cleanup, and
+path copy/open/save-as flows; the browser Markdown suite
 covers code-block badges/copy markup, heading anchor uniqueness, permalinks, and
 display math. The filetree overlay QA screenshot and
 `LUANB_SMOKE_WORKFLOW` (including save-all, restart-all, run-above, paste, and

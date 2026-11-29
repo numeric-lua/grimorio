@@ -33,7 +33,8 @@
   link, task-list, rule, code-fence, table, and footnote actions. Cell editing
   adds split/join, edge moves, and code-cell jumps. Text cleanup covers word
   case, trailing whitespace, and tab conversion. Clipboard/export covers
-  Markdown, HTML, plain text, code-only Lua, outputs, and scene JSON.
+  Markdown, HTML, plain text, code-only Lua, outputs, and scene JSON. Path
+  actions cover copy/open/save-as.
 - GitHub-style Markdown pipe tables, nested lists, italic emphasis, grouped
   blockquotes, highlight, bare-URL autolinks, backslash escapes, and numbered
   footnotes with endnote backlinks across the preview, static export, and

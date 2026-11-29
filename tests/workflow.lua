@@ -35,6 +35,8 @@ local calls = {
   move_edge = 0, split = 0, join = 0, code_nav = 0,
   move_tab = 0, activate_tab = 0, close_side = 0,
   copy_md = 0, copy_html = 0, copy_code = 0, export_text = 0, export_code = 0,
+  copy_nb_path = 0, copy_save_dir = 0, copy_exports_dir = 0,
+  open_path_custom = 0, save_as = 0,
   copy_all_outputs = 0, export_cell_output = 0, export_all_outputs = 0,
   copy_scene = 0, export_scene = 0,
   expand_outputs = 0, comment_line = 0, shift_line = 0, duplicate_line = 0,
@@ -96,6 +98,17 @@ local app = {
     calls.close_side = calls.close_side + 1; calls.close_side_name = side
   end,
   copy_notebook_markdown = function(self) calls.copy_md = calls.copy_md + 1 end,
+  copy_notebook_path = function(self) calls.copy_nb_path = calls.copy_nb_path + 1 end,
+  copy_save_directory = function(self) calls.copy_save_dir = calls.copy_save_dir + 1 end,
+  copy_exports_directory = function(self)
+    calls.copy_exports_dir = calls.copy_exports_dir + 1
+  end,
+  open_notebook_by_path = function(self, path)
+    calls.open_path_custom = calls.open_path_custom + 1; calls.path = path
+  end,
+  save_notebook_as = function(self, path)
+    calls.save_as = calls.save_as + 1; calls.save_path = path
+  end,
   copy_notebook_html = function(self) calls.copy_html = calls.copy_html + 1 end,
   copy_notebook_code = function(self) calls.copy_code = calls.copy_code + 1 end,
   export_text = function(self) calls.export_text = calls.export_text + 1 end,
@@ -316,6 +329,25 @@ ui:run_palette_command("copy-html")
 ui:run_palette_command("copy-code")
 assert(calls.copy_md == 1 and calls.copy_html == 1 and calls.copy_code == 1,
   "palette notebook-copy commands are miswired")
+ui:run_palette_command("copy-nb-path")
+ui:run_palette_command("copy-save-dir")
+ui:run_palette_command("copy-exports-dir")
+assert(calls.copy_nb_path == 1 and calls.copy_save_dir == 1 and
+  calls.copy_exports_dir == 1, "palette path-copy commands are miswired")
+ui:run_palette_command("open-path")
+assert(ui.rename_prompt and ui.rename_prompt.kind == "open-path",
+  "palette open-path did not open the prompt")
+ui.rename_prompt.value = "notebooks/sample.luanb"
+ui:keypressed("return")
+assert(calls.open_path_custom == 1 and calls.path == "notebooks/sample.luanb",
+  "open-path prompt is miswired")
+ui:run_palette_command("save-as")
+assert(ui.rename_prompt and ui.rename_prompt.kind == "save-path",
+  "palette save-as did not open the prompt")
+ui.rename_prompt.value = "notebooks/copy.luanb"
+ui:keypressed("return")
+assert(calls.save_as == 1 and calls.save_path == "notebooks/copy.luanb",
+  "save-as prompt is miswired")
 ui:run_palette_command("export-text")
 ui:run_palette_command("export-code")
 assert(calls.export_text == 1 and calls.export_code == 1,

@@ -1198,6 +1198,74 @@ local function copy_text(text)
   return ok
 end
 
+function App:notebook_path_text()
+  local notebook = self:notebook()
+  return notebook and notebook._path or nil
+end
+
+function App:save_directory_path()
+  return lovr.filesystem.getSaveDirectory()
+end
+
+function App:exports_directory_path()
+  return lovr.filesystem.getSaveDirectory() .. "/exports"
+end
+
+function App:copy_notebook_path()
+  local path = self:notebook_path_text()
+  if path == nil then
+    self.status = "notebook has no saved path"
+    return false
+  end
+  local ok = copy_text(path)
+  self.status = ok and ("copied path " .. path) or "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_save_directory()
+  local path = self:save_directory_path()
+  local ok = copy_text(path)
+  self.status = ok and ("copied " .. path) or "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_exports_directory()
+  local path = self:exports_directory_path()
+  local ok = copy_text(path)
+  self.status = ok and ("copied " .. path) or "clipboard is unavailable"
+  return ok
+end
+
+function App:open_notebook_by_path(path)
+  path = tostring(path or ""):gsub("^%s+", ""):gsub("%s+$", "")
+  if path == "" then
+    self.status = "open path is empty"
+    return false
+  end
+  self:open_path(path)
+  return true
+end
+
+function App:save_notebook_as(path)
+  path = tostring(path or ""):gsub("^%s+", ""):gsub("%s+$", "")
+  if path == "" then
+    self.status = "save path is empty"
+    return false
+  end
+  local notebook = self:notebook()
+  local saved, err = Format.save_path(notebook, path)
+  if saved == nil then
+    self.status = "save failed: " .. tostring(err)
+    return false
+  end
+  notebook.name = saved:match("([^/]+)$") or notebook.name
+  notebook._path = saved
+  self:save_session()
+  self:remember_recent(saved)
+  self.status = "saved to " .. saved
+  return true
+end
+
 function App:copy_notebook_markdown()
   local ok = copy_text(require("notebook.format").to_markdown(
     self:notebook()))
@@ -2465,6 +2533,23 @@ function lovr.load()
       safe, notebook.active))
     print("SMOKE_EXPORT_OUTPUT=" .. tostring(one == "smoke output") .. ":" ..
       tostring(all ~= nil) .. ":" .. tostring(scene ~= nil))
+    lovr.event.quit()
+  elseif os.getenv("LUANB_SMOKE_PATHS") then
+    local save_path = "/tmp/luanb-path-save.luanb"
+    local open_path = "/tmp/luanb-path-open.luanb"
+    local saved = app:save_notebook_as(save_path)
+    local extra = Notebook.new({ name = "path-open.luanb", cells = {
+      { kind = "code", source = "print(1)" },
+    } })
+    Format.save_path(extra, open_path)
+    local before = #app.notebooks
+    app:open_notebook_by_path(open_path)
+    local opened = #app.notebooks == before + 1 and
+      app:notebook()._path == open_path
+    app:close_notebook(app.active, true)
+    os.remove(save_path)
+    os.remove(open_path)
+    print("SMOKE_PATHS=" .. tostring(saved) .. ":" .. tostring(opened))
     lovr.event.quit()
   elseif os.getenv("LUANB_SMOKE_TREE") then
     local before = #Format.list()

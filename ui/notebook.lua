@@ -898,6 +898,11 @@ function UI:palette_commands()
     { id = "copy-md", label = "Copy notebook as Markdown" },
     { id = "copy-html", label = "Copy notebook as HTML" },
     { id = "copy-code", label = "Copy all code cells" },
+    { id = "copy-nb-path", label = "Copy current notebook path" },
+    { id = "copy-save-dir", label = "Copy save directory path" },
+    { id = "copy-exports-dir", label = "Copy exports directory path" },
+    { id = "open-path", label = "Open notebook by path…" },
+    { id = "save-as", label = "Save notebook as…" },
     { id = "export-text", label = "Export notebook as plain text" },
     { id = "export-code", label = "Export all code cells as Lua" },
     { id = "recover-autosave", label = "Recover autosaved notebook" },
@@ -1097,6 +1102,17 @@ function UI:run_palette_command(id)
   elseif id == "copy-md" then self.app:copy_notebook_markdown()
   elseif id == "copy-html" then self.app:copy_notebook_html()
   elseif id == "copy-code" then self.app:copy_notebook_code()
+  elseif id == "copy-nb-path" then self.app:copy_notebook_path()
+  elseif id == "copy-save-dir" then self.app:copy_save_directory()
+  elseif id == "copy-exports-dir" then self.app:copy_exports_directory()
+  elseif id == "open-path" then
+    self.rename_prompt = { kind = "open-path", value = "notebooks/" }
+  elseif id == "save-as" then
+    local notebook = self.app:notebook()
+    self.rename_prompt = {
+      kind = "save-path",
+      value = notebook._path or ("notebooks/" .. notebook.name),
+    }
   elseif id == "export-text" then self.app:export_text()
   elseif id == "export-code" then self.app:export_code()
   elseif id == "recover-autosave" then self.app:recover_autosave()
@@ -2162,6 +2178,8 @@ function UI:draw_rename(pass, width, height)
     ["new-notebook"] = "New notebook name",
     link = "Link URL",
     ["code-language"] = "Code fence language",
+    ["open-path"] = "Open notebook path",
+    ["save-path"] = "Save notebook as",
   }
   text(pass, self.app.font,
     titles[self.rename_prompt.kind] or "Rename notebook", x + 16, y + 12,
@@ -3707,6 +3725,10 @@ function UI:keypressed(key, modifiers)
         self.app:insert_markdown_link(prompt.value)
       elseif prompt.kind == "code-language" then
         self.app:insert_markdown_block("code", prompt.value)
+      elseif prompt.kind == "open-path" then
+        self.app:open_notebook_by_path(prompt.value)
+      elseif prompt.kind == "save-path" then
+        self.app:save_notebook_as(prompt.value)
       else
         self.app:rename_notebook(prompt.old, prompt.value)
       end

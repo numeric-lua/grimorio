@@ -453,7 +453,7 @@ remaining gaps.
 process-kernel, sandbox, editor, filetree filtering/sorting/keyboard navigation,
 workflow shortcut dispatch, run-next/run-insert/clear-rerun, run-above, paste,
 notebook naming/move/duplicate/title/reveal, text/HTML/Markdown/code and
-output/scene export,
+output/scene export, path copy/open/save-as,
 save/restart-all, bulk output
 folding, line/word editing, join, comment/duplicate/indent, word case/whitespace cleanup,
 Markdown inline/block/link
@@ -877,6 +877,15 @@ as text**, **Export all outputs as text**, **Copy selected scene JSON**, and
 `exports/<name>-outputs.txt` or `exports/<name>-cell-N.txt`; scene files go to
 `exports/<name>-cell-N.json`. Copied scene JSON is truncated at the same limit
 used by the preview, while exported scene JSON keeps the full serialization.
+
+## Paths and Save As
+
+The palette adds **Copy current notebook path**, **Copy save directory path**,
+**Copy exports directory path**, **Open notebook by path…**, and **Save notebook
+as…**. The open prompt accepts external `.luanb` paths and reuses an already
+open tab when the path matches. Save As writes through the normal notebook
+format, updates the tab title/path, refreshes the recent list, and saves the
+session.
 
 ## HTML export
 
