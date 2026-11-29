@@ -943,6 +943,11 @@ function UI:palette_commands()
     { id = "word-title", label = "Title-case current word" },
     { id = "trim-cell", label = "Trim trailing whitespace in cell" },
     { id = "tabs-to-spaces", label = "Convert tabs to spaces in cell" },
+    { id = "sort-lines-asc", label = "Sort cell lines ascending" },
+    { id = "sort-lines-desc", label = "Sort cell lines descending" },
+    { id = "reverse-lines", label = "Reverse cell lines" },
+    { id = "dedupe-lines", label = "Remove duplicate cell lines" },
+    { id = "remove-blank-lines", label = "Remove blank cell lines" },
     { id = "bold", label = "Bold  (Ctrl+B)" },
     { id = "italic", label = "Italic  (Ctrl+I)" },
     { id = "inline-code", label = "Inline code  (Ctrl+Shift+M)" },
@@ -1167,6 +1172,11 @@ function UI:run_palette_command(id)
     self.app:transform_current_word("title", "title case")
   elseif id == "trim-cell" then self.app:trim_trailing_whitespace()
   elseif id == "tabs-to-spaces" then self.app:tabs_to_spaces()
+  elseif id == "sort-lines-asc" then self.app:sort_cell_lines(false)
+  elseif id == "sort-lines-desc" then self.app:sort_cell_lines(true)
+  elseif id == "reverse-lines" then self.app:reverse_cell_lines()
+  elseif id == "dedupe-lines" then self.app:dedupe_cell_lines()
+  elseif id == "remove-blank-lines" then self.app:remove_blank_lines()
   elseif id == "bold" then
     self.app:toggle_markdown_format("**", "**", "bold")
   elseif id == "italic" then

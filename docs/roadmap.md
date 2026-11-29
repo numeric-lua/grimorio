@@ -33,7 +33,8 @@
   link, task-list, rule, code-fence, table, and footnote actions. Cell editing
   adds split/join, edge moves, code-cell jumps, cell-edge selection, and error
   navigation. Text cleanup covers word
-  case, trailing whitespace, and tab conversion. Clipboard/export covers
+  case, trailing whitespace, tab conversion, line sorting/reversal, dedupe,
+  and blank-line removal. Clipboard/export covers
   Markdown, HTML, plain text, code-only Lua, outputs, and scene JSON. Path
   actions cover copy/open/save-as.
 - GitHub-style Markdown pipe tables, nested lists, italic emphasis, grouped

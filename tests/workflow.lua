@@ -32,6 +32,7 @@ local calls = {
   quote = 0, bullet = 0, ordered = 0, cycle_heading = 0, link = 0,
   task_item = 0, rule = 0, code_block = 0, table = 0, footnote = 0,
   upper = 0, lower = 0, title_case = 0, trim = 0, tabs = 0,
+  sort_asc = 0, sort_desc = 0, reverse_lines = 0, dedupe = 0, blank = 0,
   move_edge = 0, split = 0, join = 0, code_nav = 0,
   move_tab = 0, activate_tab = 0, close_side = 0,
   cell_edge = 0, kind_edge = 0, error_cell = 0,
@@ -88,6 +89,13 @@ local app = {
   end,
   trim_trailing_whitespace = function(self) calls.trim = calls.trim + 1 end,
   tabs_to_spaces = function(self) calls.tabs = calls.tabs + 1 end,
+  sort_cell_lines = function(self, descending)
+    if descending then calls.sort_desc = calls.sort_desc + 1
+    else calls.sort_asc = calls.sort_asc + 1 end
+  end,
+  reverse_cell_lines = function(self) calls.reverse_lines = calls.reverse_lines + 1 end,
+  dedupe_cell_lines = function(self) calls.dedupe = calls.dedupe + 1 end,
+  remove_blank_lines = function(self) calls.blank = calls.blank + 1 end,
   split_cell = function(self) calls.split = calls.split + 1 end,
   join_cell_with_next = function(self) calls.join = calls.join + 1 end,
   goto_code_cell = function(self, delta) calls.code_nav = calls.code_nav + delta end,
@@ -294,7 +302,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "paste-cell", "copy-output
     "close-others", "duplicate-cell", "tree-expand-all", "tree-collapse-all",
     "move-notebook", "duplicate-notebook", "reveal-notebook", "rename-title",
     "comment-line", "word-upper", "word-lower", "word-title", "trim-cell",
-    "tabs-to-spaces", "bold", "italic", "inline-code", "highlight",
+    "tabs-to-spaces", "sort-lines-asc", "sort-lines-desc", "reverse-lines",
+    "dedupe-lines", "remove-blank-lines", "bold", "italic", "inline-code",
+    "highlight",
     "strikethrough", "blockquote", "bullet-list", "ordered-list",
     "cycle-heading", "insert-link", "task-item", "horizontal-rule",
     "move-top", "move-bottom", "split-cell", "join-cell", "next-code",
@@ -442,6 +452,14 @@ ui:run_palette_command("tabs-to-spaces")
 assert(calls.upper == 1 and calls.lower == 1 and calls.title_case == 1 and
   calls.trim == 1 and calls.tabs == 1,
   "palette text-transform commands are miswired")
+ui:run_palette_command("sort-lines-asc")
+ui:run_palette_command("sort-lines-desc")
+ui:run_palette_command("reverse-lines")
+ui:run_palette_command("dedupe-lines")
+ui:run_palette_command("remove-blank-lines")
+assert(calls.sort_asc == 1 and calls.sort_desc == 1 and
+  calls.reverse_lines == 1 and calls.dedupe == 1 and calls.blank == 1,
+  "palette line-transform commands are miswired")
 ui:run_palette_command("bold")
 ui:run_palette_command("italic")
 ui:run_palette_command("inline-code")

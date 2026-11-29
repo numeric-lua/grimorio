@@ -1125,6 +1125,80 @@ function Notebook:tabs_to_spaces()
   return true
 end
 
+local function cell_lines(source)
+  local trailing = source:sub(-1) == "\n"
+  local lines = {}
+  for line in (source .. "\n"):gmatch("(.-)\n") do
+    lines[#lines + 1] = line
+  end
+  if trailing and #lines > 0 and lines[#lines] == "" then
+    table.remove(lines)
+  end
+  return lines, trailing
+end
+
+local function replace_cell_lines(notebook, cell, lines, trailing, label)
+  notebook:push_undo(label)
+  cell.source = table.concat(lines, "\n") .. (trailing and "\n" or "")
+  cell.cursor = 1
+  notebook.dirty = true
+  return true
+end
+
+function Notebook:sort_cell_lines(descending)
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local lines, trailing = cell_lines(cell.source or "")
+  table.sort(lines, function(a, b)
+    if descending then return a > b end
+    return a < b
+  end)
+  return replace_cell_lines(self, cell, lines, trailing,
+    descending and "sort lines descending" or "sort lines ascending")
+end
+
+function Notebook:reverse_cell_lines()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local lines, trailing = cell_lines(cell.source or "")
+  local reversed = {}
+  for index = #lines, 1, -1 do reversed[#reversed + 1] = lines[index] end
+  return replace_cell_lines(self, cell, reversed, trailing, "reverse lines")
+end
+
+function Notebook:dedupe_cell_lines()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local lines, trailing = cell_lines(cell.source or "")
+  local seen, unique = {}, {}
+  for _, line in ipairs(lines) do
+    if not seen[line] then
+      seen[line] = true
+      unique[#unique + 1] = line
+    end
+  end
+  return replace_cell_lines(self, cell, unique, trailing, "dedupe lines")
+end
+
+function Notebook:remove_blank_lines()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local lines, trailing = cell_lines(cell.source or "")
+  local kept = {}
+  for _, line in ipairs(lines) do
+    if line:match("%S") then kept[#kept + 1] = line end
+  end
+  return replace_cell_lines(self, cell, kept, trailing, "remove blank lines")
+end
+
 function Notebook:move_word(delta)
   if delta ~= 1 and delta ~= -1 then return false end
   local cell = self:selected()

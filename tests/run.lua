@@ -767,6 +767,29 @@ test("toggles task items and inserts Markdown blocks", function()
   eq(notebook:toggle_task_item(), false)
 end)
 
+test("sorts, reverses, dedupes, and strips blank lines in a cell", function()
+  local Notebook = require("notebook.model")
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = "b\na\nc\n" },
+  } })
+  local cell = notebook.cells[1]
+  eq(notebook:sort_cell_lines(false), true)
+  eq(cell.source, "a\nb\nc\n")
+  eq(notebook:sort_cell_lines(true), true)
+  eq(cell.source, "c\nb\na\n")
+  eq(notebook:reverse_cell_lines(), true)
+  eq(cell.source, "a\nb\nc\n")
+  cell.source = "a\nb\na\n"
+  eq(notebook:dedupe_cell_lines(), true)
+  eq(cell.source, "a\nb\n")
+  cell.source = "a\n\n b \n\n c"
+  eq(notebook:remove_blank_lines(), true)
+  eq(cell.source, "a\n b \n c")
+  cell.kind = "code"
+  eq(notebook:remove_blank_lines(), true)
+  eq(notebook:sort_cell_lines(false), true)
+end)
+
 test("transforms words and cleans whitespace in cells", function()
   local Notebook = require("notebook.model")
   local notebook = Notebook.new({ cells = {

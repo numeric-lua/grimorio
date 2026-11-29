@@ -955,6 +955,27 @@ function App:transform_current_word(mode, label)
   self.status = changed and (label .. " applied") or "no word or unchanged"
 end
 
+function App:sort_cell_lines(descending)
+  local changed = self:notebook():sort_cell_lines(descending)
+  self.status = changed and (descending and "sorted lines descending" or
+    "sorted lines ascending") or "cannot sort cell"
+end
+
+function App:reverse_cell_lines()
+  local changed = self:notebook():reverse_cell_lines()
+  self.status = changed and "reversed cell lines" or "cannot reverse cell"
+end
+
+function App:dedupe_cell_lines()
+  local changed = self:notebook():dedupe_cell_lines()
+  self.status = changed and "removed duplicate lines" or "cannot dedupe cell"
+end
+
+function App:remove_blank_lines()
+  local changed = self:notebook():remove_blank_lines()
+  self.status = changed and "removed blank lines" or "cannot clean cell"
+end
+
 function App:trim_trailing_whitespace()
   local changed = self:notebook():trim_trailing_whitespace()
   self.status = changed and "trimmed trailing whitespace" or

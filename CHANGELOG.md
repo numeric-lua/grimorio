@@ -122,6 +122,11 @@
 - title-case the word at the caret from the palette;
 - trim trailing spaces and tabs from every line of the selected cell;
 - convert tabs to two spaces in the selected cell;
+- sort the selected cell's lines ascending from the palette;
+- sort the selected cell's lines descending from the palette;
+- reverse the selected cell's line order;
+- remove duplicate lines from the selected cell, preserving the first occurrence;
+- remove blank lines from the selected cell;
 - copy the current notebook path from the palette;
 - copy the LÖVR save directory path from the palette;
 - copy the `exports/` directory path from the palette;
@@ -147,7 +152,8 @@ name/move/duplicate/title/reveal flows and Markdown inline/block/link,
 task-list/rule/code/table/footnote insertion and cell split/join/edge/code
 navigation, tab move/number/close-side flows, and text/Markdown/HTML/code
 copy/export helpers, output/scene export, word-case/whitespace cleanup, and
-path copy/open/save-as flows and cell-edge/kind/error navigation; the browser Markdown suite
+path copy/open/save-as flows, cell-edge/kind/error navigation, and line
+sort/reverse/dedupe/blank cleanup; the browser Markdown suite
 covers code-block badges/copy markup, heading anchor uniqueness, permalinks, and
 display math. The filetree overlay QA screenshot and
 `LUANB_SMOKE_WORKFLOW` (including save-all, restart-all, run-above, paste, and

@@ -457,7 +457,8 @@ workflow shortcut dispatch, run-next/run-insert/clear-rerun, run-above, paste,
 notebook naming/move/duplicate/title/reveal, text/HTML/Markdown/code and
 output/scene export, path copy/open/save-as,
 save/restart-all, bulk output
-folding, line/word editing, join, comment/duplicate/indent, word case/whitespace cleanup,
+folding, line/word editing, join, comment/duplicate/indent, word case/whitespace/line
+cleanup,
 Markdown inline/block/link
 formatting, task-list/rule/code/table/footnote insertion,
 filetree folder
@@ -765,6 +766,11 @@ tabs to spaces in cell**. Word actions use the same whitespace-delimited token
 as the inline formatting commands and are undoable; cleanup actions replace
 tabs with two spaces and strip trailing spaces/tabs from every line in the
 selected cell.
+
+Line cleanup actions add **Sort cell lines ascending**, **Sort cell lines
+descending**, **Reverse cell lines**, **Remove duplicate cell lines**, and
+**Remove blank cell lines**. They operate on the whole selected cell and are
+undoable; sorting is lexicographic and preserves a final newline.
 
 ## Markdown formatting
 
