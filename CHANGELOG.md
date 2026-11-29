@@ -153,6 +153,11 @@
 - copy the current table as an HTML `<table>`;
 - copy the current table as a Lua table literal;
 - copy the current table as a Markdown bullet list;
+- indent every non-blank line in the selected cell by two spaces;
+- outdent every non-blank line by up to two spaces;
+- remove the minimum common indentation from the selected cell;
+- remove leading blank lines from the selected cell;
+- remove trailing blank lines from the selected cell;
 - copy the current notebook path from the palette;
 - copy the LÖVR save directory path from the palette;
 - copy the `exports/` directory path from the palette;

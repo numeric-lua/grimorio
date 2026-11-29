@@ -1586,6 +1586,87 @@ function Notebook:remove_blank_lines()
   return replace_cell_lines(self, cell, kept, trailing, "remove blank lines")
 end
 
+function Notebook:indent_cell(delta)
+  if delta ~= 1 and delta ~= -1 then return false end
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local lines, trailing = cell_lines(source)
+  local changed = false
+  for index, line in ipairs(lines) do
+    if line:match("%S") then
+      if delta > 0 then
+        lines[index] = "  " .. line
+        changed = true
+      else
+        local stripped = line:gsub("^\t", "", 1):gsub("^  ", "", 1)
+        if stripped == line then stripped = line:gsub("^ ", "", 1) end
+        if stripped ~= line then
+          lines[index] = stripped
+          changed = true
+        end
+      end
+    end
+  end
+  if not changed then return false end
+  return replace_cell_lines(self, cell, lines, trailing,
+    delta > 0 and "indent cell" or "outdent cell")
+end
+
+function Notebook:dedent_cell()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local lines, trailing = cell_lines(cell.source or "")
+  local minimum
+  for _, line in ipairs(lines) do
+    if line:match("%S") then
+      local spaces = #(line:match("^ *"))
+      minimum = minimum == nil and spaces or math.min(minimum, spaces)
+    end
+  end
+  if minimum == nil or minimum == 0 then return false end
+  for index, line in ipairs(lines) do
+    if line:match("%S") then lines[index] = line:sub(minimum + 1) end
+  end
+  return replace_cell_lines(self, cell, lines, trailing, "dedent cell")
+end
+
+function Notebook:trim_leading_blank_lines()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local lines, trailing = cell_lines(cell.source or "")
+  local changed = false
+  while #lines > 0 and not lines[1]:match("%S") do
+    table.remove(lines, 1)
+    changed = true
+  end
+  if not changed then return false end
+  return replace_cell_lines(self, cell, lines, trailing,
+    "trim leading blank lines")
+end
+
+function Notebook:trim_trailing_blank_lines()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local lines, trailing = cell_lines(cell.source or "")
+  local changed = false
+  while #lines > 0 and not lines[#lines]:match("%S") do
+    table.remove(lines)
+    changed = true
+  end
+  if not changed then return false end
+  return replace_cell_lines(self, cell, lines, trailing,
+    "trim trailing blank lines")
+end
+
 function Notebook:move_word(delta)
   if delta ~= 1 and delta ~= -1 then return false end
   local cell = self:selected()

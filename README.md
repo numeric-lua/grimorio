@@ -458,7 +458,7 @@ notebook naming/move/duplicate/title/reveal, text/HTML/Markdown/code and
 output/scene export, path copy/open/save-as,
 save/restart-all, bulk output
 folding, line/word editing, join, comment/duplicate/indent, word case/whitespace/line
-cleanup,
+cleanup, indentation cleanup,
 Markdown inline/block/link
 formatting, task-list/rule/code/table/footnote insertion, table row/column/alignment
 editing, row/column move/duplicate/sort, table delete/clear/CSV/TSV/sort/
@@ -773,6 +773,11 @@ Line cleanup actions add **Sort cell lines ascending**, **Sort cell lines
 descending**, **Reverse cell lines**, **Remove duplicate cell lines**, and
 **Remove blank cell lines**. They operate on the whole selected cell and are
 undoable; sorting is lexicographic and preserves a final newline.
+
+Indentation actions add **Indent entire cell**, **Outdent entire cell**,
+**Remove common cell indentation**, **Remove leading blank lines**, and
+**Remove trailing blank lines**. They operate on every non-blank line and leave
+the final newline state intact.
 
 ## Markdown formatting
 

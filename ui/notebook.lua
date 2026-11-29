@@ -948,6 +948,11 @@ function UI:palette_commands()
     { id = "reverse-lines", label = "Reverse cell lines" },
     { id = "dedupe-lines", label = "Remove duplicate cell lines" },
     { id = "remove-blank-lines", label = "Remove blank cell lines" },
+    { id = "indent-cell", label = "Indent entire cell" },
+    { id = "outdent-cell", label = "Outdent entire cell" },
+    { id = "dedent-cell", label = "Remove common cell indentation" },
+    { id = "trim-leading-blanks", label = "Remove leading blank lines" },
+    { id = "trim-trailing-blanks", label = "Remove trailing blank lines" },
     { id = "bold", label = "Bold  (Ctrl+B)" },
     { id = "italic", label = "Italic  (Ctrl+I)" },
     { id = "inline-code", label = "Inline code  (Ctrl+Shift+M)" },
@@ -1202,6 +1207,11 @@ function UI:run_palette_command(id)
   elseif id == "reverse-lines" then self.app:reverse_cell_lines()
   elseif id == "dedupe-lines" then self.app:dedupe_cell_lines()
   elseif id == "remove-blank-lines" then self.app:remove_blank_lines()
+  elseif id == "indent-cell" then self.app:indent_cell(1)
+  elseif id == "outdent-cell" then self.app:indent_cell(-1)
+  elseif id == "dedent-cell" then self.app:dedent_cell()
+  elseif id == "trim-leading-blanks" then self.app:trim_leading_blank_lines()
+  elseif id == "trim-trailing-blanks" then self.app:trim_trailing_blank_lines()
   elseif id == "bold" then
     self.app:toggle_markdown_format("**", "**", "bold")
   elseif id == "italic" then

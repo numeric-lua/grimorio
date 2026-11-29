@@ -955,6 +955,30 @@ test("edits Markdown table rows, columns, and alignment", function()
   eq(notebook:delete_table_column(), false)
 end)
 
+test("indents, dedents, and trims blank cell boundaries", function()
+  local Notebook = require("notebook.model")
+  local notebook = Notebook.new({ cells = {
+    { kind = "code", source = "a\n\n  b\n" },
+  } })
+  local cell = notebook.cells[1]
+  eq(notebook:indent_cell(1), true)
+  eq(cell.source, "  a\n\n    b\n")
+  eq(notebook:indent_cell(-1), true)
+  eq(cell.source, "a\n\n  b\n")
+  cell.source = "  a\n    b\n"
+  eq(notebook:dedent_cell(), true)
+  eq(cell.source, "a\n  b\n")
+  cell.source = "\n \na\n"
+  eq(notebook:trim_leading_blank_lines(), true)
+  eq(cell.source, "a\n")
+  cell.source = "a\n\n \n"
+  eq(notebook:trim_trailing_blank_lines(), true)
+  eq(cell.source, "a\n")
+  eq(notebook:trim_trailing_blank_lines(), false)
+  cell.source = "a"
+  eq(notebook:dedent_cell(), false)
+end)
+
 test("sorts, reverses, dedupes, and strips blank lines in a cell", function()
   local Notebook = require("notebook.model")
   local notebook = Notebook.new({ cells = {

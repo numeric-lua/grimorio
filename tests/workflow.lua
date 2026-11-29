@@ -33,6 +33,7 @@ local calls = {
   task_item = 0, rule = 0, code_block = 0, table = 0, footnote = 0,
   upper = 0, lower = 0, title_case = 0, trim = 0, tabs = 0,
   sort_asc = 0, sort_desc = 0, reverse_lines = 0, dedupe = 0, blank = 0,
+  indent_cell = 0, dedent = 0, trim_lead = 0, trim_trail = 0,
   table_insert_row = 0, table_insert_col = 0, table_delete_row = 0,
   table_delete_col = 0, table_align = 0, table_move = 0, table_dup = 0,
   table_sort_asc = 0, table_sort_desc = 0, table_move_col = 0,
@@ -104,6 +105,10 @@ local app = {
   reverse_cell_lines = function(self) calls.reverse_lines = calls.reverse_lines + 1 end,
   dedupe_cell_lines = function(self) calls.dedupe = calls.dedupe + 1 end,
   remove_blank_lines = function(self) calls.blank = calls.blank + 1 end,
+  indent_cell = function(self, delta) calls.indent_cell = calls.indent_cell + delta end,
+  dedent_cell = function(self) calls.dedent = calls.dedent + 1 end,
+  trim_leading_blank_lines = function(self) calls.trim_lead = calls.trim_lead + 1 end,
+  trim_trailing_blank_lines = function(self) calls.trim_trail = calls.trim_trail + 1 end,
   insert_table_row = function(self) calls.table_insert_row = calls.table_insert_row + 1 end,
   insert_table_column = function(self) calls.table_insert_col = calls.table_insert_col + 1 end,
   delete_table_row = function(self) calls.table_delete_row = calls.table_delete_row + 1 end,
@@ -340,7 +345,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "paste-cell", "copy-output
     "move-notebook", "duplicate-notebook", "reveal-notebook", "rename-title",
     "comment-line", "word-upper", "word-lower", "word-title", "trim-cell",
     "tabs-to-spaces", "sort-lines-asc", "sort-lines-desc", "reverse-lines",
-    "dedupe-lines", "remove-blank-lines", "bold", "italic", "inline-code",
+    "dedupe-lines", "remove-blank-lines", "indent-cell", "outdent-cell",
+    "dedent-cell", "trim-leading-blanks", "trim-trailing-blanks", "bold",
+    "italic", "inline-code",
     "highlight",
     "strikethrough", "blockquote", "bullet-list", "ordered-list",
     "cycle-heading", "insert-link", "task-item", "horizontal-rule",
@@ -505,6 +512,14 @@ ui:run_palette_command("remove-blank-lines")
 assert(calls.sort_asc == 1 and calls.sort_desc == 1 and
   calls.reverse_lines == 1 and calls.dedupe == 1 and calls.blank == 1,
   "palette line-transform commands are miswired")
+ui:run_palette_command("indent-cell")
+ui:run_palette_command("outdent-cell")
+ui:run_palette_command("dedent-cell")
+ui:run_palette_command("trim-leading-blanks")
+ui:run_palette_command("trim-trailing-blanks")
+assert(calls.indent_cell == 0 and calls.dedent == 1 and
+  calls.trim_lead == 1 and calls.trim_trail == 1,
+  "palette indentation commands are miswired")
 ui:run_palette_command("bold")
 ui:run_palette_command("italic")
 ui:run_palette_command("inline-code")

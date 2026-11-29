@@ -1042,6 +1042,30 @@ function App:remove_blank_lines()
   self.status = changed and "removed blank lines" or "cannot clean cell"
 end
 
+function App:indent_cell(delta)
+  local changed = self:notebook():indent_cell(delta)
+  self.status = changed and (delta > 0 and "indented cell" or
+    "outdented cell") or "cell is already flat"
+end
+
+function App:dedent_cell()
+  local changed = self:notebook():dedent_cell()
+  self.status = changed and "removed common indentation" or
+    "no common indentation"
+end
+
+function App:trim_leading_blank_lines()
+  local changed = self:notebook():trim_leading_blank_lines()
+  self.status = changed and "removed leading blank lines" or
+    "no leading blank lines"
+end
+
+function App:trim_trailing_blank_lines()
+  local changed = self:notebook():trim_trailing_blank_lines()
+  self.status = changed and "removed trailing blank lines" or
+    "no trailing blank lines"
+end
+
 function App:trim_trailing_whitespace()
   local changed = self:notebook():trim_trailing_whitespace()
   self.status = changed and "trimmed trailing whitespace" or
