@@ -32,7 +32,7 @@
   italic, inline code, highlight, strikethrough, blockquote, list, heading,
   link, task-list, rule, code-fence, table, footnote, and table row/column/
   alignment actions, including row/column move/duplicate/sort and table
-  delete/body clearing. Cell editing
+  delete/body clearing, CSV/TSV copy, column sorting, and width normalization. Cell editing
   adds split/join, edge moves, code-cell jumps, cell-edge selection, and error
   navigation. Text cleanup covers word
   case, trailing whitespace, tab conversion, line sorting/reversal, dedupe,

@@ -143,6 +143,11 @@
 - duplicate the current table column;
 - delete the entire current Markdown table;
 - clear all body rows while keeping the table header and delimiter;
+- copy the current Markdown table as CSV;
+- copy the current Markdown table as TSV;
+- sort table columns ascending by header text;
+- sort table columns descending by header text;
+- normalize table column widths by padding short rows to the widest row;
 - copy the current notebook path from the palette;
 - copy the LÖVR save directory path from the palette;
 - copy the `exports/` directory path from the palette;

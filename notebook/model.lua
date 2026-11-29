@@ -1329,6 +1329,73 @@ function Notebook:clear_table_body()
   return replace_cell_lines(self, cell, lines, trailing, "clear table body")
 end
 
+function Notebook:table_delimited(separator)
+  local cell, _, _, _, _, _, _, _, first, last, rows = table_context(self)
+  if cell == nil then return nil end
+  local lines = {}
+  for row_index = first, last do
+    if row_index == first + 1 then
+      -- Delimiter row is not data.
+    else
+      local row = rows[row_index - first + 1]
+      local values = {}
+      for _, value in ipairs(row.cells) do
+        value = value:gsub("^%s+", ""):gsub("%s+$", "")
+        if separator == "," and
+           (value:find(",", 1, true) or value:find('"', 1, true) or
+            value:find("\n", 1, true)) then
+          value = '"' .. value:gsub('"', '""') .. '"'
+        end
+        values[#values + 1] = value
+      end
+      lines[#lines + 1] = table.concat(values, separator)
+    end
+  end
+  return table.concat(lines, "\n")
+end
+
+function Notebook:sort_table_columns(descending)
+  local cell, _, _, _, _, lines, trailing, _, first, last, rows =
+    table_context(self)
+  if cell == nil then return false end
+  local count = #rows[1].cells
+  local order = {}
+  for index = 1, count do order[index] = index end
+  table.sort(order, function(a, b)
+    local left = rows[1].cells[a]:gsub("^%s+", ""):gsub("%s+$", "")
+    local right = rows[1].cells[b]:gsub("^%s+", ""):gsub("%s+$", "")
+    if descending then return left > right end
+    return left < right
+  end)
+  for row_index = first, last do
+    local row = rows[row_index - first + 1]
+    local cells = {}
+    for _, column in ipairs(order) do cells[#cells + 1] = row.cells[column] end
+    row.cells = cells
+    lines[row_index] = render_table_row(row)
+  end
+  return replace_cell_lines(self, cell, lines, trailing,
+    descending and "sort table columns descending" or
+    "sort table columns ascending")
+end
+
+function Notebook:normalize_table()
+  local cell, _, _, _, _, lines, trailing, _, first, last, rows =
+    table_context(self)
+  if cell == nil then return false end
+  local count = 0
+  for _, row in ipairs(rows) do count = math.max(count, #row.cells) end
+  for row_index = first, last do
+    local row = rows[row_index - first + 1]
+    local delimiter = row_index == first + 1
+    while #row.cells < count do
+      row.cells[#row.cells + 1] = delimiter and " --- " or "   "
+    end
+    lines[row_index] = render_table_row(row)
+  end
+  return replace_cell_lines(self, cell, lines, trailing, "normalize table")
+end
+
 function Notebook:move_table_row(delta)
   if delta ~= 1 and delta ~= -1 then return false end
   local cell, _, _, _, _, lines, trailing, index, first, last =

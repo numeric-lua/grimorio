@@ -767,6 +767,47 @@ test("toggles task items and inserts Markdown blocks", function()
   eq(notebook:toggle_task_item(), false)
 end)
 
+test("exports table data, sorts columns, and normalizes widths", function()
+  local Notebook = require("notebook.model")
+  local source = table.concat({
+    "| A | B |",
+    "| --- | --- |",
+    "| 1 | 2 |",
+    "| 3 | 4 |",
+  }, "\n")
+  local function fresh(text)
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = text or source },
+    } })
+    return notebook, notebook.cells[1]
+  end
+  local notebook, cell = fresh()
+  cell.cursor = source:find("A", 1, true)
+  eq(notebook:table_delimited(","), "A,B\n1,2\n3,4")
+  eq(notebook:table_delimited("\t"), "A\tB\n1\t2\n3\t4")
+  notebook, cell = fresh()
+  cell.cursor = source:find("A", 1, true)
+  eq(notebook:sort_table_columns(false), true)
+  assert(cell.source:find("| A | B |", 1, true) == 1)
+  assert(cell.source:find("| 1 | 2 |", 1, true))
+  notebook, cell = fresh()
+  cell.cursor = source:find("A", 1, true)
+  eq(notebook:sort_table_columns(true), true)
+  assert(cell.source:find("| B | A |", 1, true) == 1)
+  assert(cell.source:find("| 2 | 1 |", 1, true))
+  notebook, cell = fresh(table.concat({
+    "| A | B |",
+    "| --- |",
+    "| 1 |",
+  }, "\n"))
+  cell.cursor = 3
+  eq(notebook:normalize_table(), true)
+  eq(select(2, cell.source:gsub("|", "")), 9)
+  cell.source = "plain"
+  eq(notebook:table_delimited(","), nil)
+  eq(notebook:sort_table_columns(false), false)
+end)
+
 test("moves and duplicates table columns and clears/deletes tables", function()
   local Notebook = require("notebook.model")
   local source = table.concat({

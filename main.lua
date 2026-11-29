@@ -1372,6 +1372,33 @@ function App:save_notebook_as(path)
   return true
 end
 
+function App:copy_table(separator, label)
+  local text = self:notebook():table_delimited(separator)
+  if text == nil then
+    self.status = "cursor is not inside a Markdown table"
+    return false
+  end
+  local ok = copy_text(text)
+  self.status = ok and ("copied table as " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_table_csv() return self:copy_table(",", "CSV") end
+function App:copy_table_tsv() return self:copy_table("\t", "TSV") end
+
+function App:sort_table_columns(descending)
+  local changed = self:notebook():sort_table_columns(descending)
+  self.status = changed and (descending and
+    "sorted table columns descending" or "sorted table columns ascending") or
+    "no table to sort"
+end
+
+function App:normalize_table()
+  local changed = self:notebook():normalize_table()
+  self.status = changed and "normalized table columns" or "no table to normalize"
+end
+
 function App:copy_notebook_markdown()
   local ok = copy_text(require("notebook.format").to_markdown(
     self:notebook()))

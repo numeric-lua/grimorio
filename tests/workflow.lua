@@ -37,6 +37,8 @@ local calls = {
   table_delete_col = 0, table_align = 0, table_move = 0, table_dup = 0,
   table_sort_asc = 0, table_sort_desc = 0, table_move_col = 0,
   table_dup_col = 0, table_delete = 0, table_clear = 0,
+  table_csv = 0, table_tsv = 0, table_sort_cols_asc = 0,
+  table_sort_cols_desc = 0, table_normalize = 0,
   move_edge = 0, split = 0, join = 0, code_nav = 0,
   move_tab = 0, activate_tab = 0, close_side = 0,
   cell_edge = 0, kind_edge = 0, error_cell = 0,
@@ -115,6 +117,13 @@ local app = {
   duplicate_table_column = function(self) calls.table_dup_col = calls.table_dup_col + 1 end,
   delete_table = function(self) calls.table_delete = calls.table_delete + 1 end,
   clear_table_body = function(self) calls.table_clear = calls.table_clear + 1 end,
+  copy_table_csv = function(self) calls.table_csv = calls.table_csv + 1 end,
+  copy_table_tsv = function(self) calls.table_tsv = calls.table_tsv + 1 end,
+  sort_table_columns = function(self, descending)
+    if descending then calls.table_sort_cols_desc = calls.table_sort_cols_desc + 1
+    else calls.table_sort_cols_asc = calls.table_sort_cols_asc + 1 end
+  end,
+  normalize_table = function(self) calls.table_normalize = calls.table_normalize + 1 end,
   split_cell = function(self) calls.split = calls.split + 1 end,
   join_cell_with_next = function(self) calls.join = calls.join + 1 end,
   goto_code_cell = function(self, delta) calls.code_nav = calls.code_nav + delta end,
@@ -334,7 +343,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "paste-cell", "copy-output
     "table-row-delete", "table-column-delete", "table-align", "table-row-up",
     "table-row-down", "table-row-duplicate", "table-sort-asc",
     "table-sort-desc", "table-column-left", "table-column-right",
-    "table-column-duplicate", "table-delete", "table-clear-body", "footnote",
+    "table-column-duplicate", "table-delete", "table-clear-body",
+    "table-copy-csv", "table-copy-tsv", "table-sort-cols-asc",
+    "table-sort-cols-desc", "table-normalize", "footnote",
     "move-line-up",
     "move-line-down", "duplicate-line", "indent-line", "outdent-line",
     "delete-word-back", "delete-word-forward", "join-line", "cell-start",
@@ -540,6 +551,14 @@ ui:run_palette_command("table-clear-body")
 assert(calls.table_move_col == 0 and calls.table_dup_col == 1 and
   calls.table_delete == 1 and calls.table_clear == 1,
   "palette table column/delete/clear commands are miswired")
+ui:run_palette_command("table-copy-csv")
+ui:run_palette_command("table-copy-tsv")
+ui:run_palette_command("table-sort-cols-asc")
+ui:run_palette_command("table-sort-cols-desc")
+ui:run_palette_command("table-normalize")
+assert(calls.table_csv == 1 and calls.table_tsv == 1 and
+  calls.table_sort_cols_asc == 1 and calls.table_sort_cols_desc == 1 and
+  calls.table_normalize == 1, "palette table utility commands are miswired")
 ui:run_palette_command("footnote")
 assert(calls.footnote == 1, "palette footnote is miswired")
 ui:run_palette_command("move-line-up")

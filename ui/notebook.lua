@@ -977,6 +977,11 @@ function UI:palette_commands()
     { id = "table-column-duplicate", label = "Duplicate table column" },
     { id = "table-delete", label = "Delete entire table" },
     { id = "table-clear-body", label = "Clear table body rows" },
+    { id = "table-copy-csv", label = "Copy table as CSV" },
+    { id = "table-copy-tsv", label = "Copy table as TSV" },
+    { id = "table-sort-cols-asc", label = "Sort table columns ascending" },
+    { id = "table-sort-cols-desc", label = "Sort table columns descending" },
+    { id = "table-normalize", label = "Normalize table column widths" },
     { id = "footnote", label = "Insert footnote" },
     { id = "move-line-up", label = "Move current line up  (Alt+Shift+Up)" },
     { id = "move-line-down", label = "Move current line down  (Alt+Shift+Down)" },
@@ -1234,6 +1239,11 @@ function UI:run_palette_command(id)
   elseif id == "table-column-duplicate" then self.app:duplicate_table_column()
   elseif id == "table-delete" then self.app:delete_table()
   elseif id == "table-clear-body" then self.app:clear_table_body()
+  elseif id == "table-copy-csv" then self.app:copy_table_csv()
+  elseif id == "table-copy-tsv" then self.app:copy_table_tsv()
+  elseif id == "table-sort-cols-asc" then self.app:sort_table_columns(false)
+  elseif id == "table-sort-cols-desc" then self.app:sort_table_columns(true)
+  elseif id == "table-normalize" then self.app:normalize_table()
   elseif id == "footnote" then self.app:insert_footnote()
   elseif id == "move-line-up" then self.app:shift_current_line(-1)
   elseif id == "move-line-down" then self.app:shift_current_line(1)
