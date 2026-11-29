@@ -336,6 +336,42 @@ function Notebook:join_cell_with_next()
   return true
 end
 
+function Notebook:goto_cell_edge(edge)
+  local target = edge == "first" and 1 or #self.cells
+  if self.cells[target] == nil or self.active == target then return false end
+  self.active = target
+  return true
+end
+
+function Notebook:goto_kind_edge(kind, edge)
+  if kind ~= "code" and kind ~= "markdown" then return false end
+  local index = edge == "first" and 1 or #self.cells
+  local step = edge == "first" and 1 or -1
+  while index >= 1 and index <= #self.cells do
+    if self.cells[index].kind == kind then
+      if self.active == index then return false end
+      self.active = index
+      return true
+    end
+    index = index + step
+  end
+  return false
+end
+
+function Notebook:goto_error_cell(delta)
+  if delta ~= 1 and delta ~= -1 then return false end
+  local index = self.active + delta
+  while index >= 1 and index <= #self.cells do
+    local item = self.cells[index]
+    if item.error ~= nil and item.error ~= "" then
+      self.active = index
+      return true
+    end
+    index = index + delta
+  end
+  return false
+end
+
 function Notebook:goto_code_cell(delta)
   if delta ~= 1 and delta ~= -1 then return false end
   local index = self.active + delta

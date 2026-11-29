@@ -34,6 +34,7 @@ local calls = {
   upper = 0, lower = 0, title_case = 0, trim = 0, tabs = 0,
   move_edge = 0, split = 0, join = 0, code_nav = 0,
   move_tab = 0, activate_tab = 0, close_side = 0,
+  cell_edge = 0, kind_edge = 0, error_cell = 0,
   copy_md = 0, copy_html = 0, copy_code = 0, export_text = 0, export_code = 0,
   copy_nb_path = 0, copy_save_dir = 0, copy_exports_dir = 0,
   open_path_custom = 0, save_as = 0,
@@ -90,6 +91,9 @@ local app = {
   split_cell = function(self) calls.split = calls.split + 1 end,
   join_cell_with_next = function(self) calls.join = calls.join + 1 end,
   goto_code_cell = function(self, delta) calls.code_nav = calls.code_nav + delta end,
+  goto_cell_edge = function(self, edge) calls.cell_edge = calls.cell_edge + 1 end,
+  goto_kind_edge = function(self, kind, edge) calls.kind_edge = calls.kind_edge + 1 end,
+  goto_error_cell = function(self, delta) calls.error_cell = calls.error_cell + delta end,
   move_tab = function(self, delta) calls.move_tab = calls.move_tab + delta end,
   activate_tab_number = function(self, number)
     calls.activate_tab = calls.activate_tab + 1; calls.tab_number = number
@@ -215,6 +219,12 @@ assert(calls.move_edge == 2, "Alt+Shift+Home/End do not move the cell")
 ui:keypressed("j", { alt = true, shift = true })
 ui:keypressed("k", { alt = true, shift = true })
 assert(calls.code_nav == 0, "Alt+Shift+J/K do not navigate code cells")
+ui:keypressed("home", { ctrl = true, alt = true })
+ui:keypressed("end", { ctrl = true, alt = true })
+assert(calls.cell_edge == 2, "Ctrl+Alt+Home/End do not jump to cell edges")
+ui:keypressed("e", { ctrl = true, alt = true })
+ui:keypressed("e", { ctrl = true, alt = true, shift = true })
+assert(calls.error_cell == 0, "Ctrl+Alt+E does not navigate error cells")
 ui:keypressed("d", { ctrl = true, shift = true })
 assert(calls.duplicate_line == 1, "Ctrl+Shift+D does not duplicate the line")
 ui:keypressed("]", { ctrl = true })
@@ -288,7 +298,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "paste-cell", "copy-output
     "strikethrough", "blockquote", "bullet-list", "ordered-list",
     "cycle-heading", "insert-link", "task-item", "horizontal-rule",
     "move-top", "move-bottom", "split-cell", "join-cell", "next-code",
-    "prev-code", "move-tab-left", "move-tab-right", "close-tabs-left",
+    "prev-code", "first-cell", "last-cell", "first-code-cell",
+    "last-code-cell", "next-error-cell", "prev-error-cell", "move-tab-left", "move-tab-right", "close-tabs-left",
     "close-tabs-right",
     "code-block", "markdown-table", "footnote", "move-line-up",
     "move-line-down", "duplicate-line", "indent-line", "outdent-line",
@@ -311,6 +322,15 @@ assert(calls.join == 1, "palette join-cell is miswired")
 ui:run_palette_command("next-code")
 ui:run_palette_command("prev-code")
 assert(calls.code_nav == 0, "palette code-cell navigation is miswired")
+ui:run_palette_command("first-cell")
+ui:run_palette_command("last-cell")
+assert(calls.cell_edge == 4, "palette cell-edge navigation is miswired")
+ui:run_palette_command("first-code-cell")
+ui:run_palette_command("last-code-cell")
+assert(calls.kind_edge == 2, "palette code-edge navigation is miswired")
+ui:run_palette_command("next-error-cell")
+ui:run_palette_command("prev-error-cell")
+assert(calls.error_cell == 0, "palette error-cell navigation is miswired")
 ui:run_palette_command("next-heading")
 ui:run_palette_command("prev-heading")
 assert(calls.heading == 0, "palette heading commands are miswired")

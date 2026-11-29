@@ -233,6 +233,8 @@ Controls:
 | `Alt+Up` / `Alt+Down` | move the selected cell up / down |
 | `Alt+Shift+Home` / `Alt+Shift+End` | move the selected cell to top / bottom |
 | `Alt+Shift+J` / `Alt+Shift+K` | select the next / previous code cell |
+| `Ctrl+Alt+Home` / `Ctrl+Alt+End` | select the first / last cell |
+| `Ctrl+Alt+E` / `Ctrl+Alt+Shift+E` | select the next / previous error cell |
 | `Ctrl+Shift+Up` / `Ctrl+Shift+Down` | jump to the previous / next Markdown heading |
 | `F1` | open/close the command palette |
 | `F2` | open the sortable, keyboard-navigable notebook filetree |
@@ -728,7 +730,10 @@ may still finish.
 **Alt+Up** and **Alt+Down** reorder
 the selected cell in one step; the cell keeps its source, output, and widget
 state. **Alt+Shift+Home** and **Alt+Shift+End** move it to the top or bottom,
-and **Alt+Shift+J**/**Alt+Shift+K** jump between code cells. The command palette
+and **Alt+Shift+J**/**Alt+Shift+K** jump between code cells.
+**Ctrl+Alt+Home**/**Ctrl+Alt+End** jump to the first/last cell, while
+**Ctrl+Alt+E**/**Ctrl+Alt+Shift+E** jump between cells with errors. The palette
+also selects the first or last code cell. The command palette
 adds **Split cell at cursor** and **Join cell with next**; joining requires the
 same cell kind and clears the combined output. **Ctrl+Shift+Up** and **Ctrl+Shift+Down** jump to the nearest Markdown
 heading before or after the selected cell without wrapping. The command palette

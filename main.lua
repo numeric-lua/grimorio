@@ -1005,6 +1005,25 @@ function App:join_cell_with_next()
     "cannot join cells of different kinds"
 end
 
+function App:goto_cell_edge(edge)
+  local changed = self:notebook():goto_cell_edge(edge)
+  self.status = changed and ("selected " .. edge .. " cell") or
+    ("already at the " .. edge .. " cell")
+end
+
+function App:goto_kind_edge(kind, edge)
+  local changed = self:notebook():goto_kind_edge(kind, edge)
+  self.status = changed and ("selected " .. edge .. " " .. kind .. " cell") or
+    ("no " .. kind .. " cell in that direction")
+end
+
+function App:goto_error_cell(delta)
+  local changed = self:notebook():goto_error_cell(delta)
+  self.status = changed and ("selected " ..
+    (delta > 0 and "next" or "previous") .. " error cell") or
+    "no error cell in that direction"
+end
+
 function App:goto_code_cell(delta)
   local changed = self:notebook():goto_code_cell(delta)
   self.status = changed and ("selected " .. (delta > 0 and "next" or "previous") ..

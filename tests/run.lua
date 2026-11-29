@@ -460,6 +460,38 @@ test("moves cells to edges, splits, joins, and seeks code cells", function()
   eq(notebook.active, 1)
 end)
 
+test("jumps to cell edges, kind edges, and error cells", function()
+  local Notebook = require("notebook.model")
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = "intro" },
+    { kind = "code", source = "a" },
+    { kind = "code", source = "b", error = "boom" },
+    { kind = "markdown", source = "middle" },
+    { kind = "code", source = "c" },
+  } })
+  notebook:select(3)
+  eq(notebook:goto_cell_edge("first"), true)
+  eq(notebook.active, 1)
+  eq(notebook:goto_cell_edge("last"), true)
+  eq(notebook.active, 5)
+  eq(notebook:goto_kind_edge("markdown", "first"), true)
+  eq(notebook.active, 1)
+  eq(notebook:goto_kind_edge("markdown", "last"), true)
+  eq(notebook.active, 4)
+  eq(notebook:goto_kind_edge("code", "first"), true)
+  eq(notebook.active, 2)
+  eq(notebook:goto_kind_edge("code", "last"), true)
+  eq(notebook.active, 5)
+  notebook:select(1)
+  eq(notebook:goto_error_cell(1), true)
+  eq(notebook.active, 3)
+  eq(notebook:goto_error_cell(1), false)
+  notebook.cells[1].error = "older"
+  eq(notebook:goto_error_cell(-1), true)
+  eq(notebook.active, 1)
+  eq(notebook:goto_kind_edge("image", "first"), false)
+end)
+
 test("renames the existing title or inserts a heading", function()
   local Notebook = require("notebook.model")
   local notebook = Notebook.new({ cells = {

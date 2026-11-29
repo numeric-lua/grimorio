@@ -926,6 +926,12 @@ function UI:palette_commands()
     { id = "join-cell", label = "Join cell with next" },
     { id = "next-code", label = "Select next code cell  (Alt+Shift+J)" },
     { id = "prev-code", label = "Select previous code cell  (Alt+Shift+K)" },
+    { id = "first-cell", label = "Select first cell  (Ctrl+Alt+Home)" },
+    { id = "last-cell", label = "Select last cell  (Ctrl+Alt+End)" },
+    { id = "first-code-cell", label = "Select first code cell" },
+    { id = "last-code-cell", label = "Select last code cell" },
+    { id = "next-error-cell", label = "Select next error cell  (Ctrl+Alt+E)" },
+    { id = "prev-error-cell", label = "Select previous error cell  (Ctrl+Alt+Shift+E)" },
     { id = "prev-heading", label = "Previous heading  (Ctrl+Shift+Up)" },
     { id = "next-heading", label = "Next heading  (Ctrl+Shift+Down)" },
     { id = "collapse-headings", label = "Collapse all headings" },
@@ -1139,6 +1145,14 @@ function UI:run_palette_command(id)
   elseif id == "join-cell" then self.app:join_cell_with_next()
   elseif id == "next-code" then self.app:goto_code_cell(1)
   elseif id == "prev-code" then self.app:goto_code_cell(-1)
+  elseif id == "first-cell" then self.app:goto_cell_edge("first")
+  elseif id == "last-cell" then self.app:goto_cell_edge("last")
+  elseif id == "first-code-cell" then
+    self.app:goto_kind_edge("code", "first")
+  elseif id == "last-code-cell" then
+    self.app:goto_kind_edge("code", "last")
+  elseif id == "next-error-cell" then self.app:goto_error_cell(1)
+  elseif id == "prev-error-cell" then self.app:goto_error_cell(-1)
   elseif id == "prev-heading" then self.app:goto_heading(-1)
   elseif id == "next-heading" then self.app:goto_heading(1)
   elseif id == "collapse-headings" then self.app:set_headings_collapsed(true)
@@ -1923,6 +1937,8 @@ function UI:draw_help(pass, width, height)
         { "Alt+Up / Down", "move selected cell" },
         { "Alt+Shift+Home / End", "move cell to top / bottom" },
         { "Alt+Shift+J / K", "next / previous code cell" },
+        { "Ctrl+Alt+Home / End", "first / last cell" },
+        { "Ctrl+Alt+E", "next / previous error cell (Shift)" },
         { "Ctrl+Shift+Up / Down", "previous / next heading" },
         { "Ctrl+Tab", "next / previous notebook" },
         { "Alt+1…9", "switch to tab number" },
@@ -3340,11 +3356,11 @@ function UI:keypressed(key, modifiers)
     notebook:delete_word(1)
     return
   end
-  if ctrl_down and key == "home" then
+  if ctrl_down and not alt_down and key == "home" then
     notebook:cursor_cell_start()
     return
   end
-  if ctrl_down and key == "end" then
+  if ctrl_down and not alt_down and key == "end" then
     notebook:cursor_cell_end()
     return
   end
@@ -3398,7 +3414,7 @@ function UI:keypressed(key, modifiers)
   if ctrl_down and key == "t" and not shift_down and not alt_down then
     self:open_tags(); return
   end
-  if ctrl_down and key == "e" and shift_down then
+  if ctrl_down and key == "e" and shift_down and not alt_down then
     self:toggle_timing(); return
   end
   if ctrl_down and key == "i" and shift_down then
@@ -3448,6 +3464,18 @@ function UI:keypressed(key, modifiers)
   end
   if ctrl_down and alt_down and key == "c" then
     self.app:copy_cell_output()
+    return
+  end
+  if ctrl_down and alt_down and key == "home" then
+    self.app:goto_cell_edge("first")
+    return
+  end
+  if ctrl_down and alt_down and key == "end" then
+    self.app:goto_cell_edge("last")
+    return
+  end
+  if ctrl_down and alt_down and key == "e" then
+    self.app:goto_error_cell(shift_down and -1 or 1)
     return
   end
   if ctrl_down and alt_down and key == "q" then

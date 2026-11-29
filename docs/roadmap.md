@@ -31,7 +31,8 @@
   active file through expanded ancestors. Markdown editing includes bold,
   italic, inline code, highlight, strikethrough, blockquote, list, heading,
   link, task-list, rule, code-fence, table, and footnote actions. Cell editing
-  adds split/join, edge moves, and code-cell jumps. Text cleanup covers word
+  adds split/join, edge moves, code-cell jumps, cell-edge selection, and error
+  navigation. Text cleanup covers word
   case, trailing whitespace, and tab conversion. Clipboard/export covers
   Markdown, HTML, plain text, code-only Lua, outputs, and scene JSON. Path
   actions cover copy/open/save-as.

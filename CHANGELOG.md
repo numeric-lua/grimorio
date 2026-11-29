@@ -128,7 +128,13 @@
 - open a notebook from an external path with a palette prompt, reusing an
   already-open tab when possible;
 - save the current notebook to an arbitrary path with **Save notebook as…**,
-  updating its tab and session.
+  updating its tab and session;
+- jump to the first cell with **Ctrl+Alt+Home**;
+- jump to the last cell with **Ctrl+Alt+End**;
+- select the first code cell from the palette;
+- select the last code cell from the palette;
+- jump to the next or previous cell with an error using
+  **Ctrl+Alt+E**/**Ctrl+Alt+Shift+E**.
 
 Tests: `tests/workflow.lua` covers paste, run-above dispatch, save/restart-all
 dispatch, filetree keyboard navigation, and output-fold dispatch; `tests/run.lua`
@@ -141,7 +147,7 @@ name/move/duplicate/title/reveal flows and Markdown inline/block/link,
 task-list/rule/code/table/footnote insertion and cell split/join/edge/code
 navigation, tab move/number/close-side flows, and text/Markdown/HTML/code
 copy/export helpers, output/scene export, word-case/whitespace cleanup, and
-path copy/open/save-as flows; the browser Markdown suite
+path copy/open/save-as flows and cell-edge/kind/error navigation; the browser Markdown suite
 covers code-block badges/copy markup, heading anchor uniqueness, permalinks, and
 display math. The filetree overlay QA screenshot and
 `LUANB_SMOKE_WORKFLOW` (including save-all, restart-all, run-above, paste, and
