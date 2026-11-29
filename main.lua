@@ -950,6 +950,22 @@ function App:insert_footnote()
   self.status = changed and "inserted footnote" or "markdown cells only"
 end
 
+function App:transform_current_word(mode, label)
+  local changed = self:notebook():transform_word(mode)
+  self.status = changed and (label .. " applied") or "no word or unchanged"
+end
+
+function App:trim_trailing_whitespace()
+  local changed = self:notebook():trim_trailing_whitespace()
+  self.status = changed and "trimmed trailing whitespace" or
+    "no trailing whitespace"
+end
+
+function App:tabs_to_spaces()
+  local changed = self:notebook():tabs_to_spaces()
+  self.status = changed and "converted tabs to spaces" or "no tabs in cell"
+end
+
 function App:toggle_line_comment()
   local changed = self:notebook():toggle_comment()
   self.status = changed and "toggled line comment" or

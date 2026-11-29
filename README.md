@@ -455,7 +455,8 @@ workflow shortcut dispatch, run-next/run-insert/clear-rerun, run-above, paste,
 notebook naming/move/duplicate/title/reveal, text/HTML/Markdown/code and
 output/scene export,
 save/restart-all, bulk output
-folding, line/word editing, join, comment/duplicate/indent, Markdown inline/block/link
+folding, line/word editing, join, comment/duplicate/indent, word case/whitespace cleanup,
+Markdown inline/block/link
 formatting, task-list/rule/code/table/footnote insertion,
 filetree folder
 create/rename/delete, tag/heading filtering, Markdown
@@ -750,6 +751,15 @@ case-insensitive substring over heading text, the header shows the visible page
 and filtered count, and Up/Down move the highlight; PageUp/PageDown page and
 Home/End jump to the ends. Enter or a click jumps to that heading and closes
 the outline.
+
+## Text cleanup
+
+The command palette adds **Uppercase current word**, **Lowercase current word**,
+**Title-case current word**, **Trim trailing whitespace in cell**, and **Convert
+tabs to spaces in cell**. Word actions use the same whitespace-delimited token
+as the inline formatting commands and are undoable; cleanup actions replace
+tabs with two spaces and strip trailing spaces/tabs from every line in the
+selected cell.
 
 ## Markdown formatting
 

@@ -735,6 +735,35 @@ test("toggles task items and inserts Markdown blocks", function()
   eq(notebook:toggle_task_item(), false)
 end)
 
+test("transforms words and cleans whitespace in cells", function()
+  local Notebook = require("notebook.model")
+  local notebook = Notebook.new({ cells = {
+    { kind = "code", source = "hello world" },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = 2
+  eq(notebook:transform_word("upper"), true)
+  eq(cell.source, "HELLO world")
+  cell.cursor = 2
+  eq(notebook:transform_word("title"), true)
+  eq(cell.source, "Hello world")
+  cell.cursor = 2
+  eq(notebook:transform_word("lower"), true)
+  eq(cell.source, "hello world")
+  cell.cursor = 1
+  eq(notebook:transform_word("bogus"), false)
+  cell.source = "a  \nb\t\n"
+  eq(notebook:trim_trailing_whitespace(), true)
+  eq(cell.source, "a\nb\n")
+  eq(notebook:trim_trailing_whitespace(), false)
+  cell.source = "a\tb"
+  cell.cursor = 4
+  eq(notebook:tabs_to_spaces(), true)
+  eq(cell.source, "a  b")
+  cell.source = "plain"
+  eq(notebook:tabs_to_spaces(), false)
+end)
+
 current = "vim delimiter objects"
 test("finds quoted and bracketed ranges", function()
   local Notebook = require("notebook.model")

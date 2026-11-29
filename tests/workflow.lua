@@ -31,6 +31,7 @@ local calls = {
   bold = 0, italic = 0, inline_code = 0, highlight = 0, strike = 0,
   quote = 0, bullet = 0, ordered = 0, cycle_heading = 0, link = 0,
   task_item = 0, rule = 0, code_block = 0, table = 0, footnote = 0,
+  upper = 0, lower = 0, title_case = 0, trim = 0, tabs = 0,
   move_edge = 0, split = 0, join = 0, code_nav = 0,
   move_tab = 0, activate_tab = 0, close_side = 0,
   copy_md = 0, copy_html = 0, copy_code = 0, export_text = 0, export_code = 0,
@@ -77,6 +78,13 @@ local app = {
   end,
   insert_footnote = function(self) calls.footnote = calls.footnote + 1 end,
   move_cell_edge = function(self, edge) calls.move_edge = calls.move_edge + 1 end,
+  transform_current_word = function(self, mode)
+    if mode == "upper" then calls.upper = calls.upper + 1
+    elseif mode == "lower" then calls.lower = calls.lower + 1
+    elseif mode == "title" then calls.title_case = calls.title_case + 1 end
+  end,
+  trim_trailing_whitespace = function(self) calls.trim = calls.trim + 1 end,
+  tabs_to_spaces = function(self) calls.tabs = calls.tabs + 1 end,
   split_cell = function(self) calls.split = calls.split + 1 end,
   join_cell_with_next = function(self) calls.join = calls.join + 1 end,
   goto_code_cell = function(self, delta) calls.code_nav = calls.code_nav + delta end,
@@ -262,7 +270,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "paste-cell", "copy-output
     "expand-outputs", "collapse-outputs", "clear-cell-output", "reopen-closed", "go-to-cell",
     "close-others", "duplicate-cell", "tree-expand-all", "tree-collapse-all",
     "move-notebook", "duplicate-notebook", "reveal-notebook", "rename-title",
-    "comment-line", "bold", "italic", "inline-code", "highlight",
+    "comment-line", "word-upper", "word-lower", "word-title", "trim-cell",
+    "tabs-to-spaces", "bold", "italic", "inline-code", "highlight",
     "strikethrough", "blockquote", "bullet-list", "ordered-list",
     "cycle-heading", "insert-link", "task-item", "horizontal-rule",
     "move-top", "move-bottom", "split-cell", "join-cell", "next-code",
@@ -373,6 +382,14 @@ ui:run_palette_command("duplicate-cell")
 assert(calls.duplicate == 2, "palette duplicate-cell is miswired")
 ui:run_palette_command("comment-line")
 assert(calls.comment_line == 2, "palette comment-line is miswired")
+ui:run_palette_command("word-upper")
+ui:run_palette_command("word-lower")
+ui:run_palette_command("word-title")
+ui:run_palette_command("trim-cell")
+ui:run_palette_command("tabs-to-spaces")
+assert(calls.upper == 1 and calls.lower == 1 and calls.title_case == 1 and
+  calls.trim == 1 and calls.tabs == 1,
+  "palette text-transform commands are miswired")
 ui:run_palette_command("bold")
 ui:run_palette_command("italic")
 ui:run_palette_command("inline-code")

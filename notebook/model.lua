@@ -1027,6 +1027,68 @@ function Notebook:insert_footnote()
   return true
 end
 
+function Notebook:transform_word(mode)
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = inline_word_bounds(source, cursor)
+  if start == nil then return false end
+  local text = source:sub(start, stop)
+  local changed
+  if mode == "upper" then
+    changed = text:upper()
+  elseif mode == "lower" then
+    changed = text:lower()
+  elseif mode == "title" then
+    changed = text:gsub("(%a)([%w']*)", function(first, rest)
+      return first:upper() .. rest:lower()
+    end)
+  else
+    return false
+  end
+  if changed == text then return false end
+  self:push_undo("transform word")
+  cell.source = source:sub(1, start - 1) .. changed .. source:sub(stop + 1)
+  local offset = math.min(#changed, math.max(0, cursor - start))
+  cell.cursor = start + offset
+  self.dirty = true
+  return true
+end
+
+function Notebook:trim_trailing_whitespace()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cleaned = source:gsub("[ \t]+\n", "\n"):gsub("[ \t]+$", "")
+  if cleaned == source then return false end
+  self:push_undo("trim trailing whitespace")
+  cell.source = cleaned
+  cell.cursor = math.min(cell.cursor or (#cleaned + 1), #cleaned + 1)
+  self.dirty = true
+  return true
+end
+
+function Notebook:tabs_to_spaces()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  if not source:find("\t", 1, true) then return false end
+  local cursor = cell.cursor or (#source + 1)
+  local before = source:sub(1, cursor - 1):gsub("\t", "  ")
+  self:push_undo("convert tabs to spaces")
+  cell.source = source:gsub("\t", "  ")
+  cell.cursor = #before + 1
+  self.dirty = true
+  return true
+end
+
 function Notebook:move_word(delta)
   if delta ~= 1 and delta ~= -1 then return false end
   local cell = self:selected()

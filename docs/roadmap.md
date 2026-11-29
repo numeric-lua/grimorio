@@ -31,7 +31,8 @@
   active file through expanded ancestors. Markdown editing includes bold,
   italic, inline code, highlight, strikethrough, blockquote, list, heading,
   link, task-list, rule, code-fence, table, and footnote actions. Cell editing
-  adds split/join, edge moves, and code-cell jumps. Clipboard/export covers
+  adds split/join, edge moves, and code-cell jumps. Text cleanup covers word
+  case, trailing whitespace, and tab conversion. Clipboard/export covers
   Markdown, HTML, plain text, code-only Lua, outputs, and scene JSON.
 - GitHub-style Markdown pipe tables, nested lists, italic emphasis, grouped
   blockquotes, highlight, bare-URL autolinks, backslash escapes, and numbered

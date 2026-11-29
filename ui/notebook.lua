@@ -927,6 +927,11 @@ function UI:palette_commands()
     { id = "expand-headings", label = "Expand all headings" },
     { id = "duplicate-cell", label = "Duplicate selected cell  (Alt+D)" },
     { id = "comment-line", label = "Toggle line comment  (Ctrl+/)" },
+    { id = "word-upper", label = "Uppercase current word" },
+    { id = "word-lower", label = "Lowercase current word" },
+    { id = "word-title", label = "Title-case current word" },
+    { id = "trim-cell", label = "Trim trailing whitespace in cell" },
+    { id = "tabs-to-spaces", label = "Convert tabs to spaces in cell" },
     { id = "bold", label = "Bold  (Ctrl+B)" },
     { id = "italic", label = "Italic  (Ctrl+I)" },
     { id = "inline-code", label = "Inline code  (Ctrl+Shift+M)" },
@@ -1124,6 +1129,14 @@ function UI:run_palette_command(id)
   elseif id == "expand-headings" then self.app:set_headings_collapsed(false)
   elseif id == "duplicate-cell" then self.app:duplicate_cell()
   elseif id == "comment-line" then self.app:toggle_line_comment()
+  elseif id == "word-upper" then
+    self.app:transform_current_word("upper", "uppercase")
+  elseif id == "word-lower" then
+    self.app:transform_current_word("lower", "lowercase")
+  elseif id == "word-title" then
+    self.app:transform_current_word("title", "title case")
+  elseif id == "trim-cell" then self.app:trim_trailing_whitespace()
+  elseif id == "tabs-to-spaces" then self.app:tabs_to_spaces()
   elseif id == "bold" then
     self.app:toggle_markdown_format("**", "**", "bold")
   elseif id == "italic" then
