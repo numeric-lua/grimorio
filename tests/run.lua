@@ -767,6 +767,41 @@ test("toggles task items and inserts Markdown blocks", function()
   eq(notebook:toggle_task_item(), false)
 end)
 
+test("moves and duplicates table columns and clears/deletes tables", function()
+  local Notebook = require("notebook.model")
+  local source = table.concat({
+    "| A | B |",
+    "| --- | --- |",
+    "| 1 | 2 |",
+    "| 3 | 4 |",
+  }, "\n")
+  local function fresh()
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    return notebook, notebook.cells[1]
+  end
+  local notebook, cell = fresh()
+  cell.cursor = source:find("B", 1, true)
+  eq(notebook:move_table_column(-1), true)
+  assert(cell.source:find("| B | A |\n| --- | --- |", 1, true) ~= nil)
+  assert(cell.source:find("| 2 | 1 |", 1, true) ~= nil)
+  notebook, cell = fresh()
+  cell.cursor = source:find("A", 1, true)
+  eq(notebook:duplicate_table_column(), true)
+  eq(select(2, cell.source:gsub("|", "")), 16)
+  notebook, cell = fresh()
+  cell.cursor = source:find("A", 1, true)
+  eq(notebook:clear_table_body(), true)
+  eq(cell.source, "| A | B |\n| --- | --- |")
+  notebook, cell = fresh()
+  cell.cursor = source:find("A", 1, true)
+  eq(notebook:delete_table(), true)
+  eq(cell.source, "")
+  cell.source = "plain"
+  eq(notebook:delete_table(), false)
+end)
+
 test("moves, duplicates, and sorts Markdown table rows", function()
   local Notebook = require("notebook.model")
   local source = table.concat({

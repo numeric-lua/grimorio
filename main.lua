@@ -955,6 +955,28 @@ function App:transform_current_word(mode, label)
   self.status = changed and (label .. " applied") or "no word or unchanged"
 end
 
+function App:move_table_column(delta)
+  local changed = self:notebook():move_table_column(delta)
+  self.status = changed and ("moved table column " ..
+    (delta < 0 and "left" or "right")) or "cannot move table column"
+end
+
+function App:duplicate_table_column()
+  local changed = self:notebook():duplicate_table_column()
+  self.status = changed and "duplicated table column" or
+    "cannot duplicate table column"
+end
+
+function App:delete_table()
+  local changed = self:notebook():delete_table()
+  self.status = changed and "deleted table" or "no table to delete"
+end
+
+function App:clear_table_body()
+  local changed = self:notebook():clear_table_body()
+  self.status = changed and "cleared table body" or "table has no body rows"
+end
+
 function App:move_table_row(delta)
   local changed = self:notebook():move_table_row(delta)
   self.status = changed and ("moved table row " ..

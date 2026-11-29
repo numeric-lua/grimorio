@@ -1280,6 +1280,55 @@ function Notebook:align_table_column()
     "cycle table alignment")
 end
 
+function Notebook:move_table_column(delta)
+  if delta ~= 1 and delta ~= -1 then return false end
+  local cell, _, cursor, start, _, lines, trailing, index, first, last, rows =
+    table_context(self)
+  if cell == nil then return false end
+  local column = math.min(#rows[index].cells,
+    table_column(lines[index], cursor, start))
+  local target = column + delta
+  if target < 1 or target > #rows[index].cells then return false end
+  for row_index = first, last do
+    local row = rows[row_index - first + 1]
+    row.cells[column], row.cells[target] =
+      row.cells[target], row.cells[column]
+    lines[row_index] = render_table_row(row)
+  end
+  return replace_cell_lines(self, cell, lines, trailing, "move table column")
+end
+
+function Notebook:duplicate_table_column()
+  local cell, _, cursor, start, _, lines, trailing, index, first, last, rows =
+    table_context(self)
+  if cell == nil then return false end
+  local column = math.min(#rows[index].cells,
+    table_column(lines[index], cursor, start))
+  for row_index = first, last do
+    local row = rows[row_index - first + 1]
+    table.insert(row.cells, column + 1, row.cells[column])
+    lines[row_index] = render_table_row(row)
+  end
+  return replace_cell_lines(self, cell, lines, trailing,
+    "duplicate table column")
+end
+
+function Notebook:delete_table()
+  local cell, _, _, _, _, lines, trailing, _, first, last =
+    table_context(self)
+  if cell == nil then return false end
+  for index = last, first, -1 do table.remove(lines, index) end
+  return replace_cell_lines(self, cell, lines, trailing, "delete table")
+end
+
+function Notebook:clear_table_body()
+  local cell, _, _, _, _, lines, trailing, _, first, last =
+    table_context(self)
+  if cell == nil or last < first + 2 then return false end
+  for index = last, first + 2, -1 do table.remove(lines, index) end
+  return replace_cell_lines(self, cell, lines, trailing, "clear table body")
+end
+
 function Notebook:move_table_row(delta)
   if delta ~= 1 and delta ~= -1 then return false end
   local cell, _, _, _, _, lines, trailing, index, first, last =
