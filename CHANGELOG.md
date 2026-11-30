@@ -163,6 +163,11 @@
 - insert a `[!IMPORTANT]` callout template;
 - insert a `[!WARNING]` callout template;
 - insert a `[!CAUTION]` callout template;
+- check every task item in the selected Markdown cell;
+- uncheck every task item in the selected Markdown cell;
+- toggle every task item in the selected Markdown cell;
+- convert task items to plain bullet items;
+- convert plain bullet items to unchecked task items;
 - copy the current notebook path from the palette;
 - copy the LÖVR save directory path from the palette;
 - copy the `exports/` directory path from the palette;

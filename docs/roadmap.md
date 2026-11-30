@@ -30,7 +30,8 @@
   named creation, folder moves, duplication, title renaming, and revealing the
   active file through expanded ancestors. Markdown editing includes bold,
   italic, inline code, highlight, strikethrough, blockquote, list, heading,
-  link, task-list, rule, code-fence, table, footnote, callout, and table row/column/
+  link, task-list (including bulk state conversion), rule, code-fence, table,
+  footnote, callout, and table row/column/
   alignment actions, including row/column move/duplicate/sort and table
   delete/body clearing, CSV/TSV/JSON/HTML/Lua/list copies, column sorting,
   and width normalization. Cell editing

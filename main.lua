@@ -945,6 +945,33 @@ function App:insert_markdown_block(kind, language)
   self.status = changed and ("inserted " .. kind) or "markdown cells only"
 end
 
+function App:check_all_tasks()
+  local changed = self:notebook():check_all_tasks()
+  self.status = changed and "checked all task items" or "no task items found"
+end
+
+function App:uncheck_all_tasks()
+  local changed = self:notebook():uncheck_all_tasks()
+  self.status = changed and "unchecked all task items" or "no task items found"
+end
+
+function App:toggle_all_tasks()
+  local changed = self:notebook():toggle_all_tasks()
+  self.status = changed and "toggled all task items" or "no task items found"
+end
+
+function App:tasks_to_bullets()
+  local changed = self:notebook():tasks_to_bullets()
+  self.status = changed and "converted tasks to bullets" or
+    "no task items found"
+end
+
+function App:bullets_to_tasks()
+  local changed = self:notebook():bullets_to_tasks()
+  self.status = changed and "converted bullets to tasks" or
+    "no bullet items found"
+end
+
 function App:insert_callout(kind)
   local changed = self:notebook():insert_callout(kind)
   self.status = changed and ("inserted " .. kind .. " callout") or

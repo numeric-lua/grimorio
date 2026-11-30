@@ -39,6 +39,8 @@ local calls = {
   table_sort_asc = 0, table_sort_desc = 0, table_move_col = 0,
   table_dup_col = 0, table_delete = 0, table_clear = 0,
   table_csv = 0, table_tsv = 0, table_sort_cols_asc = 0,
+  check_all = 0, uncheck_all = 0, toggle_all = 0, to_bullets = 0,
+  to_tasks = 0,
   table_sort_cols_desc = 0, table_normalize = 0,
   table_json_rows = 0, table_json_objs = 0, table_html = 0,
   table_lua = 0, table_list = 0, callouts = 0,
@@ -140,6 +142,11 @@ local app = {
   copy_table_lua = function(self) calls.table_lua = calls.table_lua + 1 end,
   copy_table_list = function(self) calls.table_list = calls.table_list + 1 end,
   insert_callout = function(self, kind) calls.callouts = calls.callouts + 1 end,
+  check_all_tasks = function(self) calls.check_all = calls.check_all + 1 end,
+  uncheck_all_tasks = function(self) calls.uncheck_all = calls.uncheck_all + 1 end,
+  toggle_all_tasks = function(self) calls.toggle_all = calls.toggle_all + 1 end,
+  tasks_to_bullets = function(self) calls.to_bullets = calls.to_bullets + 1 end,
+  bullets_to_tasks = function(self) calls.to_tasks = calls.to_tasks + 1 end,
   split_cell = function(self) calls.split = calls.split + 1 end,
   join_cell_with_next = function(self) calls.join = calls.join + 1 end,
   goto_code_cell = function(self, delta) calls.code_nav = calls.code_nav + delta end,
@@ -368,7 +375,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "paste-cell", "copy-output
     "code-block", "markdown-table", "table-row-after", "table-column-after",
     "table-row-delete", "table-column-delete", "table-align", "table-row-up",
     "table-row-down", "table-row-duplicate", "table-sort-asc",
-    "table-sort-desc", "callout-note", "callout-tip", "callout-important",
+    "table-sort-desc", "check-all-tasks", "uncheck-all-tasks",
+    "toggle-all-tasks", "tasks-to-bullets", "bullets-to-tasks",
+    "callout-note", "callout-tip", "callout-important",
     "callout-warning", "callout-caution", "table-column-left", "table-column-right",
     "table-column-duplicate", "table-delete", "table-clear-body",
     "table-copy-csv", "table-copy-tsv", "table-sort-cols-asc",
@@ -560,6 +569,14 @@ assert(ui.rename_prompt and ui.rename_prompt.kind == "link",
 ui:keypressed("escape")
 ui:run_palette_command("task-item")
 assert(calls.task_item == 1, "palette task-item is miswired")
+ui:run_palette_command("check-all-tasks")
+ui:run_palette_command("uncheck-all-tasks")
+ui:run_palette_command("toggle-all-tasks")
+ui:run_palette_command("tasks-to-bullets")
+ui:run_palette_command("bullets-to-tasks")
+assert(calls.check_all == 1 and calls.uncheck_all == 1 and
+  calls.toggle_all == 1 and calls.to_bullets == 1 and calls.to_tasks == 1,
+  "palette bulk-task commands are miswired")
 ui:run_palette_command("horizontal-rule")
 assert(calls.rule == 1, "palette horizontal-rule is miswired")
 ui:run_palette_command("code-block")

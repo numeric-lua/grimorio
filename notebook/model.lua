@@ -1574,6 +1574,71 @@ function Notebook:sort_table_rows(descending)
     descending and "sort table rows descending" or "sort table rows ascending")
 end
 
+local function set_task_state(notebook, mode)
+  local cell = notebook:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local lines, trailing = cell_lines(cell.source or "")
+  local changed = false
+  for index, line in ipairs(lines) do
+    local prefix, check, space, text =
+      line:match("^(%s*%-%s*)%[([ xX])%](%s*)(.*)$")
+    if check ~= nil then
+      local next_check = check
+      if mode == "check" then next_check = "x"
+      elseif mode == "uncheck" then next_check = " "
+      elseif mode == "toggle" then
+        next_check = check == " " and "x" or " "
+      end
+      if next_check ~= check then
+        lines[index] = prefix .. "[" .. next_check .. "]" .. space .. text
+        changed = true
+      end
+    end
+  end
+  if not changed then return false end
+  return replace_cell_lines(notebook, cell, lines, trailing,
+    "set task items " .. mode)
+end
+
+function Notebook:check_all_tasks() return set_task_state(self, "check") end
+function Notebook:uncheck_all_tasks() return set_task_state(self, "uncheck") end
+function Notebook:toggle_all_tasks() return set_task_state(self, "toggle") end
+
+function Notebook:tasks_to_bullets()
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local lines, trailing = cell_lines(cell.source or "")
+  local changed = false
+  for index, line in ipairs(lines) do
+    local prefix, check, space, text =
+      line:match("^(%s*%-%s*)%[([ xX])%](%s*)(.*)$")
+    if check ~= nil then
+      lines[index] = prefix .. text
+      changed = true
+    end
+  end
+  if not changed then return false end
+  return replace_cell_lines(self, cell, lines, trailing,
+    "convert tasks to bullets")
+end
+
+function Notebook:bullets_to_tasks()
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local lines, trailing = cell_lines(cell.source or "")
+  local changed = false
+  for index, line in ipairs(lines) do
+    local prefix, rest = line:match("^(%s*%-%s*)(.*)$")
+    if prefix ~= nil and not rest:match("^%[") then
+      lines[index] = prefix .. "[ ] " .. rest
+      changed = true
+    end
+  end
+  if not changed then return false end
+  return replace_cell_lines(self, cell, lines, trailing,
+    "convert bullets to tasks")
+end
+
 function Notebook:sort_cell_lines(descending)
   local cell = self:selected()
   if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then

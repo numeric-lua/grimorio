@@ -760,6 +760,35 @@ test("toggles Markdown block prefixes and heading levels", function()
   eq(notebook:toggle_block("quote"), false)
 end)
 
+test("sets task states and converts task/bullet lists", function()
+  local Notebook = require("notebook.model")
+  local source = "- [ ] one\n- [x] two\n- bullet\nplain"
+  local function fresh()
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    return notebook, notebook.cells[1]
+  end
+  local notebook, cell = fresh()
+  eq(notebook:check_all_tasks(), true)
+  assert(cell.source:find("- [x] one", 1, true))
+  assert(cell.source:find("- [x] two", 1, true))
+  eq(notebook:uncheck_all_tasks(), true)
+  assert(cell.source:find("- [ ] two", 1, true))
+  eq(notebook:toggle_all_tasks(), true)
+  assert(cell.source:find("- [x] one", 1, true))
+  assert(cell.source:find("- [x] two", 1, true))
+  notebook, cell = fresh()
+  eq(notebook:tasks_to_bullets(), true)
+  assert(cell.source:find("- one", 1, true))
+  assert(cell.source:find("%[", 1, true) == nil)
+  notebook, cell = fresh()
+  eq(notebook:bullets_to_tasks(), true)
+  assert(cell.source:find("- [ ] bullet", 1, true))
+  cell.kind = "code"
+  eq(notebook:check_all_tasks(), false)
+end)
+
 test("inserts Markdown callout templates", function()
   local Notebook = require("notebook.model")
   for _, kind in ipairs({ "note", "tip", "important", "warning",

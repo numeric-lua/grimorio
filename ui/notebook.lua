@@ -970,6 +970,11 @@ function UI:palette_commands()
     { id = "cycle-heading", label = "Cycle heading level  (Ctrl+Alt+H)" },
     { id = "insert-link", label = "Insert link  (Ctrl+K)" },
     { id = "task-item", label = "Toggle task-list item" },
+    { id = "check-all-tasks", label = "Check all task items in cell" },
+    { id = "uncheck-all-tasks", label = "Uncheck all task items in cell" },
+    { id = "toggle-all-tasks", label = "Toggle all task items in cell" },
+    { id = "tasks-to-bullets", label = "Convert task items to bullets" },
+    { id = "bullets-to-tasks", label = "Convert bullets to task items" },
     { id = "horizontal-rule", label = "Insert horizontal rule" },
     { id = "code-block", label = "Insert fenced code block…" },
     { id = "markdown-table", label = "Insert Markdown table" },
@@ -1250,6 +1255,11 @@ function UI:run_palette_command(id)
   elseif id == "insert-link" then
     self.rename_prompt = { kind = "link", value = "https://" }
   elseif id == "task-item" then self.app:toggle_task_item()
+  elseif id == "check-all-tasks" then self.app:check_all_tasks()
+  elseif id == "uncheck-all-tasks" then self.app:uncheck_all_tasks()
+  elseif id == "toggle-all-tasks" then self.app:toggle_all_tasks()
+  elseif id == "tasks-to-bullets" then self.app:tasks_to_bullets()
+  elseif id == "bullets-to-tasks" then self.app:bullets_to_tasks()
   elseif id == "horizontal-rule" then
     self.app:insert_markdown_block("rule")
   elseif id == "code-block" then
