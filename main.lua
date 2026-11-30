@@ -988,6 +988,12 @@ function App:transform_current_word(mode, label)
   self.status = changed and (label .. " applied") or "no word or unchanged"
 end
 
+function App:align_table_all(mode)
+  local changed = self:notebook():align_table_all(mode)
+  self.status = changed and ("aligned table columns " .. mode) or
+    "no table to align"
+end
+
 function App:move_table_column(delta)
   local changed = self:notebook():move_table_column(delta)
   self.status = changed and ("moved table column " ..

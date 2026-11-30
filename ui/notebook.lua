@@ -998,6 +998,11 @@ function UI:palette_commands()
     { id = "table-sort-cols-asc", label = "Sort table columns ascending" },
     { id = "table-sort-cols-desc", label = "Sort table columns descending" },
     { id = "table-normalize", label = "Normalize table column widths" },
+    { id = "table-align-all-left", label = "Align all table columns left" },
+    { id = "table-align-all-center", label = "Align all table columns center" },
+    { id = "table-align-all-right", label = "Align all table columns right" },
+    { id = "table-align-all-default", label = "Reset table column alignment" },
+    { id = "table-align-all-cycle", label = "Cycle all table column alignments" },
     { id = "table-json-rows", label = "Copy table as JSON rows" },
     { id = "table-json-objects", label = "Copy table as JSON objects" },
     { id = "table-html", label = "Copy table as HTML" },
@@ -1286,6 +1291,11 @@ function UI:run_palette_command(id)
   elseif id == "table-sort-cols-asc" then self.app:sort_table_columns(false)
   elseif id == "table-sort-cols-desc" then self.app:sort_table_columns(true)
   elseif id == "table-normalize" then self.app:normalize_table()
+  elseif id == "table-align-all-left" then self.app:align_table_all("left")
+  elseif id == "table-align-all-center" then self.app:align_table_all("center")
+  elseif id == "table-align-all-right" then self.app:align_table_all("right")
+  elseif id == "table-align-all-default" then self.app:align_table_all("default")
+  elseif id == "table-align-all-cycle" then self.app:align_table_all("cycle")
   elseif id == "table-json-rows" then self.app:copy_table_json(false)
   elseif id == "table-json-objects" then self.app:copy_table_json(true)
   elseif id == "table-html" then self.app:copy_table_html()

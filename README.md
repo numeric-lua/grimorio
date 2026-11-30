@@ -463,7 +463,7 @@ Markdown inline/block/link
 formatting, task-list/rule/code/table/footnote/callout insertion and bulk task-state
 conversion, table row/column/alignment
 editing, row/column move/duplicate/sort, table delete/clear/CSV/TSV/sort/
-normalize/JSON/HTML/Lua/list,
+normalize/JSON/HTML/Lua/list/global alignment,
 filetree folder
 create/rename/delete, tag/heading filtering, Markdown
 nested quotes/callouts/definition lists/tables/nesting/
@@ -811,7 +811,9 @@ table**, and **Clear table body rows**. Table utilities add **Copy table as
 CSV/TSV**, **Sort table columns ascending/descending** by header text, and
 **Normalize table column widths**, padding short rows to the widest row. Table
 copies also emit **JSON rows**, **JSON objects keyed by header**, **HTML**, a
-**Lua literal**, and a **Markdown bullet list**. Footnotes use the next available number and append the
+**Lua literal**, and a **Markdown bullet list**. Global alignment actions set every
+column to left, center, right, default, or advance each column through the
+cycle independently. Footnotes use the next available number and append the
 matching `[^n]: ` definition to the end of the current Markdown cell.
 
 Callout insertion actions add **Insert note/tip/important/warning/caution

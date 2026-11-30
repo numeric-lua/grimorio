@@ -1322,6 +1322,30 @@ function Notebook:align_table_column()
     "cycle table alignment")
 end
 
+function Notebook:align_table_all(mode)
+  local cell, _, _, _, _, lines, trailing, _, first, _, rows =
+    table_context(self)
+  if cell == nil then return false end
+  local markers = { left = ":---", center = ":---:", right = "---:",
+    default = "---" }
+  for index, value in ipairs(rows[2].cells) do
+    local marker
+    if mode == "cycle" then
+      value = value:match("^%s*(.-)%s*$")
+      if value:match("^:%-+:$") then marker = "---:"
+      elseif value:match("^:%-+$") then marker = ":---:"
+      elseif value:match("^%-+:$") then marker = "---"
+      else marker = ":---" end
+    else
+      marker = markers[mode]
+    end
+    rows[2].cells[index] = " " .. marker .. " "
+  end
+  lines[first + 1] = render_table_row(rows[2])
+  return replace_cell_lines(self, cell, lines, trailing,
+    "align table columns " .. mode)
+end
+
 function Notebook:move_table_column(delta)
   if delta ~= 1 and delta ~= -1 then return false end
   local cell, _, cursor, start, _, lines, trailing, index, first, last, rows =

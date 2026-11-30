@@ -168,6 +168,11 @@
 - toggle every task item in the selected Markdown cell;
 - convert task items to plain bullet items;
 - convert plain bullet items to unchecked task items;
+- align every table column left;
+- align every table column center;
+- align every table column right;
+- reset every table column to default alignment;
+- advance every table column independently through the alignment cycle;
 - copy the current notebook path from the palette;
 - copy the LÖVR save directory path from the palette;
 - copy the `exports/` directory path from the palette;

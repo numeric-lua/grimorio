@@ -31,10 +31,10 @@
   active file through expanded ancestors. Markdown editing includes bold,
   italic, inline code, highlight, strikethrough, blockquote, list, heading,
   link, task-list (including bulk state conversion), rule, code-fence, table,
-  footnote, callout, and table row/column/
-  alignment actions, including row/column move/duplicate/sort and table
-  delete/body clearing, CSV/TSV/JSON/HTML/Lua/list copies, column sorting,
-  and width normalization. Cell editing
+  footnote, callout, and table row/column/alignment actions, including
+  row/column move/duplicate/sort, table delete/body clearing, CSV/TSV/JSON/
+  HTML/Lua/list copies, column sorting, width normalization, and global
+  left/center/right/default/cycle alignment. Cell editing
   adds split/join, edge moves, code-cell jumps, cell-edge selection, and error
   navigation, plus jumps to cells with output, scenes, or widgets. Text cleanup covers word
   case, trailing whitespace, tab conversion, line sorting/reversal, dedupe,

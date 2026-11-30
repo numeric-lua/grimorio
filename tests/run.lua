@@ -955,6 +955,40 @@ test("moves and duplicates table columns and clears/deletes tables", function()
   eq(notebook:delete_table(), false)
 end)
 
+test("aligns all Markdown table columns", function()
+  local Notebook = require("notebook.model")
+  local source = table.concat({
+    "| A | B | C |",
+    "| --- | :--- | ---: |",
+    "| 1 | 2 | 3 |",
+  }, "\n")
+  local function fresh()
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    return notebook, notebook.cells[1]
+  end
+  local notebook, cell = fresh()
+  cell.cursor = source:find("A", 1, true)
+  for mode, expected in pairs({
+    left = "| :--- | :--- | :--- |",
+    center = "| :---: | :---: | :---: |",
+    right = "| ---: | ---: | ---: |",
+    default = "| --- | --- | --- |",
+  }) do
+    notebook, cell = fresh()
+    cell.cursor = source:find("A", 1, true)
+    eq(notebook:align_table_all(mode), true)
+    assert(cell.source:find(expected, 1, true))
+  end
+  notebook, cell = fresh()
+  cell.cursor = source:find("A", 1, true)
+  eq(notebook:align_table_all("cycle"), true)
+  assert(cell.source:find("| :--- | :---: | --- |", 1, true))
+  cell.source = "plain"
+  eq(notebook:align_table_all("left"), false)
+end)
+
 test("moves, duplicates, and sorts Markdown table rows", function()
   local Notebook = require("notebook.model")
   local source = table.concat({

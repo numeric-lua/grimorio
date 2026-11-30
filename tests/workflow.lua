@@ -40,7 +40,8 @@ local calls = {
   table_dup_col = 0, table_delete = 0, table_clear = 0,
   table_csv = 0, table_tsv = 0, table_sort_cols_asc = 0,
   check_all = 0, uncheck_all = 0, toggle_all = 0, to_bullets = 0,
-  to_tasks = 0,
+  to_tasks = 0, align_all_left = 0, align_all_center = 0,
+  align_all_right = 0, align_all_default = 0, align_all_cycle = 0,
   table_sort_cols_desc = 0, table_normalize = 0,
   table_json_rows = 0, table_json_objs = 0, table_html = 0,
   table_lua = 0, table_list = 0, callouts = 0,
@@ -147,6 +148,13 @@ local app = {
   toggle_all_tasks = function(self) calls.toggle_all = calls.toggle_all + 1 end,
   tasks_to_bullets = function(self) calls.to_bullets = calls.to_bullets + 1 end,
   bullets_to_tasks = function(self) calls.to_tasks = calls.to_tasks + 1 end,
+  align_table_all = function(self, mode)
+    if mode == "left" then calls.align_all_left = calls.align_all_left + 1
+    elseif mode == "center" then calls.align_all_center = calls.align_all_center + 1
+    elseif mode == "right" then calls.align_all_right = calls.align_all_right + 1
+    elseif mode == "default" then calls.align_all_default = calls.align_all_default + 1
+    elseif mode == "cycle" then calls.align_all_cycle = calls.align_all_cycle + 1 end
+  end,
   split_cell = function(self) calls.split = calls.split + 1 end,
   join_cell_with_next = function(self) calls.join = calls.join + 1 end,
   goto_code_cell = function(self, delta) calls.code_nav = calls.code_nav + delta end,
@@ -375,7 +383,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "paste-cell", "copy-output
     "code-block", "markdown-table", "table-row-after", "table-column-after",
     "table-row-delete", "table-column-delete", "table-align", "table-row-up",
     "table-row-down", "table-row-duplicate", "table-sort-asc",
-    "table-sort-desc", "check-all-tasks", "uncheck-all-tasks",
+    "table-sort-desc", "table-align-all-left", "table-align-all-center",
+    "table-align-all-right", "table-align-all-default", "table-align-all-cycle",
+    "check-all-tasks", "uncheck-all-tasks",
     "toggle-all-tasks", "tasks-to-bullets", "bullets-to-tasks",
     "callout-note", "callout-tip", "callout-important",
     "callout-warning", "callout-caution", "table-column-left", "table-column-right",
