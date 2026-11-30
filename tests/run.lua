@@ -460,6 +460,33 @@ test("moves cells to edges, splits, joins, and seeks code cells", function()
   eq(notebook.active, 1)
 end)
 
+test("jumps between cells with outputs, scenes, and widgets", function()
+  local Notebook = require("notebook.model")
+  local notebook = Notebook.new({ cells = {
+    { kind = "code", source = "a", output = "" },
+    { kind = "code", source = "b", output = "text" },
+    { kind = "code", source = "c", output = "" },
+    { kind = "code", source = "d", scene = { type = "cube" } },
+    { kind = "code", source = "e", output = "" },
+    { kind = "code", source = "f", widgets = { { kind = "slider" } } },
+  } })
+  notebook:select(1)
+  eq(notebook:goto_content_cell("output", 1), true)
+  eq(notebook.active, 2)
+  eq(notebook:goto_content_cell("output", 1), false)
+  eq(notebook:goto_content_cell("scene", 1), true)
+  eq(notebook.active, 4)
+  eq(notebook:goto_content_cell("scene", -1), false)
+  notebook:select(1)
+  eq(notebook:goto_content_cell("widgets", 1), true)
+  eq(notebook.active, 6)
+  eq(notebook:goto_content_cell("widgets", -1), false)
+  notebook:select(4)
+  eq(notebook:goto_content_cell("output", -1), true)
+  eq(notebook.active, 2)
+  eq(notebook:goto_content_cell("bogus", 1), false)
+end)
+
 test("jumps to cell edges, kind edges, and error cells", function()
   local Notebook = require("notebook.model")
   local notebook = Notebook.new({ cells = {

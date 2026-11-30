@@ -372,6 +372,29 @@ function Notebook:goto_error_cell(delta)
   return false
 end
 
+function Notebook:goto_content_cell(kind, delta)
+  if delta ~= 1 and delta ~= -1 then return false end
+  local index = self.active + delta
+  while index >= 1 and index <= #self.cells do
+    local item = self.cells[index]
+    local match
+    if kind == "output" then
+      match = item.error ~= nil and item.error ~= "" or
+        item.output ~= nil and item.output ~= ""
+    elseif kind == "scene" then
+      match = item.scene ~= nil
+    elseif kind == "widgets" then
+      match = item.widgets ~= nil and #item.widgets > 0
+    end
+    if match then
+      self.active = index
+      return true
+    end
+    index = index + delta
+  end
+  return false
+end
+
 function Notebook:goto_code_cell(delta)
   if delta ~= 1 and delta ~= -1 then return false end
   local index = self.active + delta

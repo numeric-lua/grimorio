@@ -932,6 +932,12 @@ function UI:palette_commands()
     { id = "last-code-cell", label = "Select last code cell" },
     { id = "next-error-cell", label = "Select next error cell  (Ctrl+Alt+E)" },
     { id = "prev-error-cell", label = "Select previous error cell  (Ctrl+Alt+Shift+E)" },
+    { id = "next-output-cell", label = "Select next cell with output" },
+    { id = "prev-output-cell", label = "Select previous cell with output" },
+    { id = "next-scene-cell", label = "Select next cell with a scene" },
+    { id = "prev-scene-cell", label = "Select previous cell with a scene" },
+    { id = "next-widget-cell", label = "Select next cell with widgets" },
+    { id = "prev-widget-cell", label = "Select previous cell with widgets" },
     { id = "prev-heading", label = "Previous heading  (Ctrl+Shift+Up)" },
     { id = "next-heading", label = "Next heading  (Ctrl+Shift+Down)" },
     { id = "collapse-headings", label = "Collapse all headings" },
@@ -1188,6 +1194,12 @@ function UI:run_palette_command(id)
     self.app:goto_kind_edge("code", "last")
   elseif id == "next-error-cell" then self.app:goto_error_cell(1)
   elseif id == "prev-error-cell" then self.app:goto_error_cell(-1)
+  elseif id == "next-output-cell" then self.app:goto_content_cell("output", 1)
+  elseif id == "prev-output-cell" then self.app:goto_content_cell("output", -1)
+  elseif id == "next-scene-cell" then self.app:goto_content_cell("scene", 1)
+  elseif id == "prev-scene-cell" then self.app:goto_content_cell("scene", -1)
+  elseif id == "next-widget-cell" then self.app:goto_content_cell("widgets", 1)
+  elseif id == "prev-widget-cell" then self.app:goto_content_cell("widgets", -1)
   elseif id == "prev-heading" then self.app:goto_heading(-1)
   elseif id == "next-heading" then self.app:goto_heading(1)
   elseif id == "collapse-headings" then self.app:set_headings_collapsed(true)

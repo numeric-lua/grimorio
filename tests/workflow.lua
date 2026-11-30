@@ -45,6 +45,7 @@ local calls = {
   move_edge = 0, split = 0, join = 0, code_nav = 0,
   move_tab = 0, activate_tab = 0, close_side = 0,
   cell_edge = 0, kind_edge = 0, error_cell = 0,
+  content_output = 0, content_scene = 0, content_widgets = 0,
   copy_md = 0, copy_html = 0, copy_code = 0, export_text = 0, export_code = 0,
   copy_nb_path = 0, copy_save_dir = 0, copy_exports_dir = 0,
   open_path_custom = 0, save_as = 0,
@@ -144,6 +145,11 @@ local app = {
   goto_cell_edge = function(self, edge) calls.cell_edge = calls.cell_edge + 1 end,
   goto_kind_edge = function(self, kind, edge) calls.kind_edge = calls.kind_edge + 1 end,
   goto_error_cell = function(self, delta) calls.error_cell = calls.error_cell + delta end,
+  goto_content_cell = function(self, kind, delta)
+    if kind == "output" then calls.content_output = calls.content_output + delta
+    elseif kind == "scene" then calls.content_scene = calls.content_scene + delta
+    elseif kind == "widgets" then calls.content_widgets = calls.content_widgets + delta end
+  end,
   move_tab = function(self, delta) calls.move_tab = calls.move_tab + delta end,
   activate_tab_number = function(self, number)
     calls.activate_tab = calls.activate_tab + 1; calls.tab_number = number
@@ -353,7 +359,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "paste-cell", "copy-output
     "cycle-heading", "insert-link", "task-item", "horizontal-rule",
     "move-top", "move-bottom", "split-cell", "join-cell", "next-code",
     "prev-code", "first-cell", "last-cell", "first-code-cell",
-    "last-code-cell", "next-error-cell", "prev-error-cell", "move-tab-left", "move-tab-right", "close-tabs-left",
+    "last-code-cell", "next-error-cell", "prev-error-cell",
+    "next-output-cell", "prev-output-cell", "next-scene-cell",
+    "prev-scene-cell", "next-widget-cell", "prev-widget-cell",
+    "move-tab-left", "move-tab-right", "close-tabs-left",
     "close-tabs-right",
     "code-block", "markdown-table", "table-row-after", "table-column-after",
     "table-row-delete", "table-column-delete", "table-align", "table-row-up",
@@ -393,6 +402,14 @@ assert(calls.kind_edge == 2, "palette code-edge navigation is miswired")
 ui:run_palette_command("next-error-cell")
 ui:run_palette_command("prev-error-cell")
 assert(calls.error_cell == 0, "palette error-cell navigation is miswired")
+ui:run_palette_command("next-output-cell")
+ui:run_palette_command("prev-output-cell")
+ui:run_palette_command("next-scene-cell")
+ui:run_palette_command("prev-scene-cell")
+ui:run_palette_command("next-widget-cell")
+ui:run_palette_command("prev-widget-cell")
+assert(calls.content_output == 0 and calls.content_scene == 0 and
+  calls.content_widgets == 0, "palette content-cell navigation is miswired")
 ui:run_palette_command("next-heading")
 ui:run_palette_command("prev-heading")
 assert(calls.heading == 0, "palette heading commands are miswired")

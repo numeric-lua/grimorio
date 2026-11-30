@@ -170,7 +170,12 @@
 - select the first code cell from the palette;
 - select the last code cell from the palette;
 - jump to the next or previous cell with an error using
-  **Ctrl+Alt+E**/**Ctrl+Alt+Shift+E**.
+  **Ctrl+Alt+E**/**Ctrl+Alt+Shift+E**;
+- select the next cell with textual output from the palette;
+- select the previous cell with textual output from the palette;
+- select the next cell with a scene from the palette;
+- select the previous cell with a scene from the palette;
+- select the next/previous cell with widgets from the palette.
 
 Tests: `tests/workflow.lua` covers paste, run-above dispatch, save/restart-all
 dispatch, filetree keyboard navigation, and output-fold dispatch; `tests/run.lua`

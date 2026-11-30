@@ -1128,6 +1128,13 @@ function App:goto_kind_edge(kind, edge)
     ("no " .. kind .. " cell in that direction")
 end
 
+function App:goto_content_cell(kind, delta)
+  local changed = self:notebook():goto_content_cell(kind, delta)
+  self.status = changed and ("selected " ..
+    (delta > 0 and "next" or "previous") .. " " .. kind .. " cell") or
+    ("no " .. kind .. " cell in that direction")
+end
+
 function App:goto_error_cell(delta)
   local changed = self:notebook():goto_error_cell(delta)
   self.status = changed and ("selected " ..
