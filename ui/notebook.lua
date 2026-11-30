@@ -999,6 +999,11 @@ function UI:palette_commands()
     { id = "table-lua", label = "Copy table as Lua literal" },
     { id = "table-list", label = "Copy table as Markdown list" },
     { id = "footnote", label = "Insert footnote" },
+    { id = "callout-note", label = "Insert note callout" },
+    { id = "callout-tip", label = "Insert tip callout" },
+    { id = "callout-important", label = "Insert important callout" },
+    { id = "callout-warning", label = "Insert warning callout" },
+    { id = "callout-caution", label = "Insert caution callout" },
     { id = "move-line-up", label = "Move current line up  (Alt+Shift+Up)" },
     { id = "move-line-down", label = "Move current line down  (Alt+Shift+Down)" },
     { id = "duplicate-line", label = "Duplicate current line  (Ctrl+Shift+D)" },
@@ -1277,6 +1282,11 @@ function UI:run_palette_command(id)
   elseif id == "table-lua" then self.app:copy_table_lua()
   elseif id == "table-list" then self.app:copy_table_list()
   elseif id == "footnote" then self.app:insert_footnote()
+  elseif id == "callout-note" then self.app:insert_callout("note")
+  elseif id == "callout-tip" then self.app:insert_callout("tip")
+  elseif id == "callout-important" then self.app:insert_callout("important")
+  elseif id == "callout-warning" then self.app:insert_callout("warning")
+  elseif id == "callout-caution" then self.app:insert_callout("caution")
   elseif id == "move-line-up" then self.app:shift_current_line(-1)
   elseif id == "move-line-down" then self.app:shift_current_line(1)
   elseif id == "duplicate-line" then self.app:duplicate_current_line()

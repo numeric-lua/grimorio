@@ -760,6 +760,30 @@ test("toggles Markdown block prefixes and heading levels", function()
   eq(notebook:toggle_block("quote"), false)
 end)
 
+test("inserts Markdown callout templates", function()
+  local Notebook = require("notebook.model")
+  for _, kind in ipairs({ "note", "tip", "important", "warning",
+    "caution" }) do
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = "" },
+    } })
+    local cell = notebook.cells[1]
+    eq(notebook:insert_callout(kind), true)
+    local label = kind:upper()
+    eq(cell.source, "> [!" .. label .. "]\n> \n")
+    eq(cell.cursor, #cell.source + 1)
+  end
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = "text" },
+  } })
+  notebook.cells[1].cursor = 5
+  eq(notebook:insert_callout("note"), true)
+  assert(notebook.cells[1].source:find("text\n> [!NOTE]", 1, true))
+  eq(notebook:insert_callout("unknown"), false)
+  notebook.cells[1].kind = "code"
+  eq(notebook:insert_callout("note"), false)
+end)
+
 test("toggles task items and inserts Markdown blocks", function()
   local Notebook = require("notebook.model")
   local notebook = Notebook.new({ cells = {

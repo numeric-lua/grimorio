@@ -945,6 +945,12 @@ function App:insert_markdown_block(kind, language)
   self.status = changed and ("inserted " .. kind) or "markdown cells only"
 end
 
+function App:insert_callout(kind)
+  local changed = self:notebook():insert_callout(kind)
+  self.status = changed and ("inserted " .. kind .. " callout") or
+    "callouts require a Markdown cell"
+end
+
 function App:insert_footnote()
   local changed = self:notebook():insert_footnote()
   self.status = changed and "inserted footnote" or "markdown cells only"

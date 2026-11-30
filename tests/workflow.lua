@@ -41,7 +41,7 @@ local calls = {
   table_csv = 0, table_tsv = 0, table_sort_cols_asc = 0,
   table_sort_cols_desc = 0, table_normalize = 0,
   table_json_rows = 0, table_json_objs = 0, table_html = 0,
-  table_lua = 0, table_list = 0,
+  table_lua = 0, table_list = 0, callouts = 0,
   move_edge = 0, split = 0, join = 0, code_nav = 0,
   move_tab = 0, activate_tab = 0, close_side = 0,
   cell_edge = 0, kind_edge = 0, error_cell = 0,
@@ -139,6 +139,7 @@ local app = {
   copy_table_html = function(self) calls.table_html = calls.table_html + 1 end,
   copy_table_lua = function(self) calls.table_lua = calls.table_lua + 1 end,
   copy_table_list = function(self) calls.table_list = calls.table_list + 1 end,
+  insert_callout = function(self, kind) calls.callouts = calls.callouts + 1 end,
   split_cell = function(self) calls.split = calls.split + 1 end,
   join_cell_with_next = function(self) calls.join = calls.join + 1 end,
   goto_code_cell = function(self, delta) calls.code_nav = calls.code_nav + delta end,
@@ -367,7 +368,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "paste-cell", "copy-output
     "code-block", "markdown-table", "table-row-after", "table-column-after",
     "table-row-delete", "table-column-delete", "table-align", "table-row-up",
     "table-row-down", "table-row-duplicate", "table-sort-asc",
-    "table-sort-desc", "table-column-left", "table-column-right",
+    "table-sort-desc", "callout-note", "callout-tip", "callout-important",
+    "callout-warning", "callout-caution", "table-column-left", "table-column-right",
     "table-column-duplicate", "table-delete", "table-clear-body",
     "table-copy-csv", "table-copy-tsv", "table-sort-cols-asc",
     "table-sort-cols-desc", "table-normalize", "table-json-rows",
@@ -611,6 +613,12 @@ assert(calls.table_json_rows == 1 and calls.table_json_objs == 1 and
   "palette table export commands are miswired")
 ui:run_palette_command("footnote")
 assert(calls.footnote == 1, "palette footnote is miswired")
+ui:run_palette_command("callout-note")
+ui:run_palette_command("callout-tip")
+ui:run_palette_command("callout-important")
+ui:run_palette_command("callout-warning")
+ui:run_palette_command("callout-caution")
+assert(calls.callouts == 5, "palette callout commands are miswired")
 ui:run_palette_command("move-line-up")
 ui:run_palette_command("move-line-down")
 assert(calls.shift_line == 0, "palette line-move commands are miswired")

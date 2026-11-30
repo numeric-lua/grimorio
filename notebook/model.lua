@@ -1061,6 +1061,25 @@ function Notebook:insert_markdown_block(kind, language)
   return true
 end
 
+function Notebook:insert_callout(kind)
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local callouts = { note = "NOTE", tip = "TIP", important = "IMPORTANT",
+    warning = "WARNING", caution = "CAUTION" }
+  local label = callouts[kind]
+  if label == nil then return false end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local prefix = cursor > 1 and source:sub(cursor - 1, cursor - 1) ~= "\n"
+    and "\n" or ""
+  local block = prefix .. "> [!" .. label .. "]\n> \n"
+  self:push_undo("insert " .. kind .. " callout")
+  cell.source = source:sub(1, cursor - 1) .. block .. source:sub(cursor)
+  cell.cursor = cursor + #block
+  self.dirty = true
+  return true
+end
+
 function Notebook:insert_footnote()
   local cell = self:selected()
   if cell == nil or cell.kind ~= "markdown" then return false end

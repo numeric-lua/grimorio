@@ -158,6 +158,11 @@
 - remove the minimum common indentation from the selected cell;
 - remove leading blank lines from the selected cell;
 - remove trailing blank lines from the selected cell;
+- insert a `[!NOTE]` callout template from the palette;
+- insert a `[!TIP]` callout template;
+- insert a `[!IMPORTANT]` callout template;
+- insert a `[!WARNING]` callout template;
+- insert a `[!CAUTION]` callout template;
 - copy the current notebook path from the palette;
 - copy the LÖVR save directory path from the palette;
 - copy the `exports/` directory path from the palette;

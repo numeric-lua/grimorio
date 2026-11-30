@@ -460,7 +460,7 @@ save/restart-all, bulk output
 folding, line/word editing, join, comment/duplicate/indent, word case/whitespace/line
 cleanup, indentation cleanup,
 Markdown inline/block/link
-formatting, task-list/rule/code/table/footnote insertion, table row/column/alignment
+formatting, task-list/rule/code/table/footnote/callout insertion, table row/column/alignment
 editing, row/column move/duplicate/sort, table delete/clear/CSV/TSV/sort/
 normalize/JSON/HTML/Lua/list,
 filetree folder
@@ -812,6 +812,9 @@ CSV/TSV**, **Sort table columns ascending/descending** by header text, and
 copies also emit **JSON rows**, **JSON objects keyed by header**, **HTML**, a
 **Lua literal**, and a **Markdown bullet list**. Footnotes use the next available number and append the
 matching `[^n]: ` definition to the end of the current Markdown cell.
+
+Callout insertion actions add **Insert note/tip/important/warning/caution
+callout**, each creating a `> [!TYPE]` block with an editable body line.
 
 ## Interactive task lists
 
