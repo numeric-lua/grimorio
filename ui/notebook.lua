@@ -1035,6 +1035,11 @@ function UI:palette_commands()
     { id = "insert-exports-dir", label = "Insert exports directory path" },
     { id = "insert-title-text", label = "Insert notebook title text" },
     { id = "insert-cell-kind", label = "Insert current cell kind" },
+    { id = "insert-cell-count", label = "Insert notebook cell count" },
+    { id = "insert-code-count", label = "Insert code-cell count" },
+    { id = "insert-markdown-count", label = "Insert Markdown-cell count" },
+    { id = "insert-line-count", label = "Insert source line count" },
+    { id = "insert-char-count", label = "Insert source character count" },
     { id = "move-line-up", label = "Move current line up  (Alt+Shift+Up)" },
     { id = "move-line-down", label = "Move current line down  (Alt+Shift+Down)" },
     { id = "duplicate-line", label = "Duplicate current line  (Ctrl+Shift+D)" },
@@ -1351,6 +1356,12 @@ function UI:run_palette_command(id)
   elseif id == "insert-exports-dir" then self.app:insert_exports_directory()
   elseif id == "insert-title-text" then self.app:insert_title_text()
   elseif id == "insert-cell-kind" then self.app:insert_cell_kind()
+  elseif id == "insert-cell-count" then self.app:insert_cell_count()
+  elseif id == "insert-code-count" then self.app:insert_code_cell_count()
+  elseif id == "insert-markdown-count" then
+    self.app:insert_markdown_cell_count()
+  elseif id == "insert-line-count" then self.app:insert_source_line_count()
+  elseif id == "insert-char-count" then self.app:insert_source_char_count()
   elseif id == "move-line-up" then self.app:shift_current_line(-1)
   elseif id == "move-line-down" then self.app:shift_current_line(1)
   elseif id == "duplicate-line" then self.app:duplicate_current_line()

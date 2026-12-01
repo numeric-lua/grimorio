@@ -460,7 +460,8 @@ save/restart-all, bulk output
 folding, line/word editing, join, comment/duplicate/indent, word case/whitespace/line
 cleanup, indentation cleanup,
 Markdown inline/block/link
-formatting, task-list/rule/code/table/footnote/callout/context insertion and bulk
+formatting, task-list/rule/code/table/footnote/callout/context/statistics
+insertion and bulk
 task-state conversion, table row/column/alignment
 editing, row/column move/duplicate/sort, table delete/clear/CSV/TSV/sort/
 normalize/JSON/HTML/Lua/list/global alignment,
@@ -824,7 +825,9 @@ Context insertions add **Insert current date**, **Insert current time**,
 notebook title link** (`[[Title]]`). Additional context actions insert the
 **UTC date/time/timestamp**, the **notebook filename**, the **current cell
 number**, the **current notebook path**, the **save/exports directory paths**,
-the **plain notebook title**, and the **current cell kind**.
+the **plain notebook title**, the **current cell kind**, and notebook
+statistics: total cells, code cells, Markdown cells, source lines, and source
+characters.
 
 ## Interactive task lists
 

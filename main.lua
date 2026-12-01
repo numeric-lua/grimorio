@@ -989,6 +989,49 @@ function App:insert_timestamp()
   self:insert_snippet(os.date("%Y-%m-%dT%H:%M:%S"), "timestamp")
 end
 
+function App:notebook_counts()
+  local counts = { cells = 0, code = 0, markdown = 0, lines = 0, chars = 0 }
+  for _, cell in ipairs(self:notebook().cells) do
+    counts.cells = counts.cells + 1
+    if cell.kind == "code" then
+      counts.code = counts.code + 1
+    elseif cell.kind == "markdown" then
+      counts.markdown = counts.markdown + 1
+    end
+    local source = cell.source or ""
+    counts.chars = counts.chars + #source
+    if source ~= "" then
+      counts.lines = counts.lines + select(2, source:gsub("\n", "")) + 1
+    end
+  end
+  return counts
+end
+
+function App:insert_cell_count()
+  self:insert_snippet(tostring(self:notebook_counts().cells) .. " cells",
+    "cell count")
+end
+
+function App:insert_code_cell_count()
+  self:insert_snippet(tostring(self:notebook_counts().code) .. " code cells",
+    "code cell count")
+end
+
+function App:insert_markdown_cell_count()
+  self:insert_snippet(tostring(self:notebook_counts().markdown) ..
+    " markdown cells", "markdown cell count")
+end
+
+function App:insert_source_line_count()
+  self:insert_snippet(tostring(self:notebook_counts().lines) .. " source lines",
+    "source line count")
+end
+
+function App:insert_source_char_count()
+  self:insert_snippet(tostring(self:notebook_counts().chars) ..
+    " source characters", "source character count")
+end
+
 function App:insert_notebook_path()
   local path = self:notebook_path_text()
   if path == nil then

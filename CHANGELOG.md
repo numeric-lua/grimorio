@@ -188,6 +188,11 @@
 - insert the `exports/` directory path;
 - insert the plain notebook title text;
 - insert the current cell kind (`code` or `markdown`);
+- insert the notebook's total cell count;
+- insert the code-cell count;
+- insert the Markdown-cell count;
+- insert the total source line count;
+- insert the total source character count;
 - copy the current notebook path from the palette;
 - copy the LÖVR save directory path from the palette;
 - copy the `exports/` directory path from the palette;
