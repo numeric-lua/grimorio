@@ -36,7 +36,8 @@
   HTML/Lua/list copies, column sorting, width normalization, and global
   left/center/right/default/cycle alignment. Cell editing
   adds split/join, edge moves, code-cell jumps, cell-edge selection, and error
-  navigation, plus jumps to cells with output, scenes, or widgets. Text cleanup covers word
+  navigation, plus jumps to cells with output, scenes, widgets, Markdown,
+  long outputs, or active runs. Text cleanup covers word
   case, trailing whitespace, tab conversion, line sorting/reversal, dedupe,
   blank-line removal, and cell indentation/blank-boundary cleanup. Clipboard/export covers
   Markdown, HTML, plain text, code-only Lua, outputs, and scene JSON. Path

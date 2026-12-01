@@ -190,7 +190,12 @@
 - select the previous cell with textual output from the palette;
 - select the next cell with a scene from the palette;
 - select the previous cell with a scene from the palette;
-- select the next/previous cell with widgets from the palette.
+- select the next/previous cell with widgets from the palette;
+- select the next Markdown cell from the palette;
+- select the previous Markdown cell from the palette;
+- select the next cell with more than six output lines;
+- select the previous cell with more than six output lines;
+- select the next/previous running cell from the palette.
 
 Tests: `tests/workflow.lua` covers paste, run-above dispatch, save/restart-all
 dispatch, filetree keyboard navigation, and output-fold dispatch; `tests/run.lua`

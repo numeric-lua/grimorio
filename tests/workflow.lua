@@ -49,6 +49,7 @@ local calls = {
   move_tab = 0, activate_tab = 0, close_side = 0,
   cell_edge = 0, kind_edge = 0, error_cell = 0,
   content_output = 0, content_scene = 0, content_widgets = 0,
+  content_markdown = 0, content_long = 0, content_running = 0,
   copy_md = 0, copy_html = 0, copy_code = 0, export_text = 0, export_code = 0,
   copy_nb_path = 0, copy_save_dir = 0, copy_exports_dir = 0,
   open_path_custom = 0, save_as = 0,
@@ -164,7 +165,10 @@ local app = {
   goto_content_cell = function(self, kind, delta)
     if kind == "output" then calls.content_output = calls.content_output + delta
     elseif kind == "scene" then calls.content_scene = calls.content_scene + delta
-    elseif kind == "widgets" then calls.content_widgets = calls.content_widgets + delta end
+    elseif kind == "widgets" then calls.content_widgets = calls.content_widgets + delta
+    elseif kind == "markdown" then calls.content_markdown = calls.content_markdown + delta
+    elseif kind == "long-output" then calls.content_long = calls.content_long + delta
+    elseif kind == "running" then calls.content_running = calls.content_running + delta end
   end,
   move_tab = function(self, delta) calls.move_tab = calls.move_tab + delta end,
   activate_tab_number = function(self, number)
@@ -378,6 +382,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "paste-cell", "copy-output
     "last-code-cell", "next-error-cell", "prev-error-cell",
     "next-output-cell", "prev-output-cell", "next-scene-cell",
     "prev-scene-cell", "next-widget-cell", "prev-widget-cell",
+    "next-markdown-cell", "prev-markdown-cell", "next-long-output",
+    "prev-long-output", "next-running-cell", "prev-running-cell",
     "move-tab-left", "move-tab-right", "close-tabs-left",
     "close-tabs-right",
     "code-block", "markdown-table", "table-row-after", "table-column-after",
@@ -431,6 +437,14 @@ ui:run_palette_command("next-widget-cell")
 ui:run_palette_command("prev-widget-cell")
 assert(calls.content_output == 0 and calls.content_scene == 0 and
   calls.content_widgets == 0, "palette content-cell navigation is miswired")
+ui:run_palette_command("next-markdown-cell")
+ui:run_palette_command("prev-markdown-cell")
+ui:run_palette_command("next-long-output")
+ui:run_palette_command("prev-long-output")
+ui:run_palette_command("next-running-cell")
+ui:run_palette_command("prev-running-cell")
+assert(calls.content_markdown == 0 and calls.content_long == 0 and
+  calls.content_running == 0, "palette extra content navigation is miswired")
 ui:run_palette_command("next-heading")
 ui:run_palette_command("prev-heading")
 assert(calls.heading == 0, "palette heading commands are miswired")

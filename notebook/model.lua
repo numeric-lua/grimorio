@@ -385,6 +385,15 @@ function Notebook:goto_content_cell(kind, delta)
       match = item.scene ~= nil
     elseif kind == "widgets" then
       match = item.widgets ~= nil and #item.widgets > 0
+    elseif kind == "markdown" then
+      match = item.kind == "markdown"
+    elseif kind == "long-output" then
+      if item.output ~= nil and item.output ~= "" then
+        local lines = select(2, item.output:gsub("\n", ""))
+        match = lines + 1 > 6
+      end
+    elseif kind == "running" then
+      match = item.running == true
     end
     if match then
       self.active = index

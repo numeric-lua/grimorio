@@ -487,6 +487,27 @@ test("jumps between cells with outputs, scenes, and widgets", function()
   eq(notebook:goto_content_cell("bogus", 1), false)
 end)
 
+test("jumps to markdown, long-output, and running cells", function()
+  local Notebook = require("notebook.model")
+  local long = table.concat({ "a", "b", "c", "d", "e", "f", "g" }, "\n")
+  local notebook = Notebook.new({ cells = {
+    { kind = "code", source = "a" },
+    { kind = "markdown", source = "# title" },
+    { kind = "code", source = "b", output = long },
+    { kind = "code", source = "c", running = true },
+  } })
+  notebook:select(1)
+  eq(notebook:goto_content_cell("markdown", 1), true)
+  eq(notebook.active, 2)
+  eq(notebook:goto_content_cell("markdown", 1), false)
+  eq(notebook:goto_content_cell("long-output", 1), true)
+  eq(notebook.active, 3)
+  eq(notebook:goto_content_cell("long-output", -1), false)
+  eq(notebook:goto_content_cell("running", 1), true)
+  eq(notebook.active, 4)
+  eq(notebook:goto_content_cell("running", -1), false)
+end)
+
 test("jumps to cell edges, kind edges, and error cells", function()
   local Notebook = require("notebook.model")
   local notebook = Notebook.new({ cells = {

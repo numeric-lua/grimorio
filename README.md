@@ -738,7 +738,8 @@ and **Alt+Shift+J**/**Alt+Shift+K** jump between code cells.
 **Ctrl+Alt+Home**/**Ctrl+Alt+End** jump to the first/last cell, while
 **Ctrl+Alt+E**/**Ctrl+Alt+Shift+E** jump between cells with errors. The palette
 also selects the first or last code cell, and can jump to the next/previous
-cell containing output, a scene, or widgets. The command palette
+cell containing output, a scene, widgets, Markdown prose, a long output, or a
+running kernel. Running-cell navigation is useful while a long run is active. The command palette
 adds **Split cell at cursor** and **Join cell with next**; joining requires the
 same cell kind and clears the combined output. **Ctrl+Shift+Up** and **Ctrl+Shift+Down** jump to the nearest Markdown
 heading before or after the selected cell without wrapping. The command palette

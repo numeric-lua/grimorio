@@ -938,6 +938,12 @@ function UI:palette_commands()
     { id = "prev-scene-cell", label = "Select previous cell with a scene" },
     { id = "next-widget-cell", label = "Select next cell with widgets" },
     { id = "prev-widget-cell", label = "Select previous cell with widgets" },
+    { id = "next-markdown-cell", label = "Select next Markdown cell" },
+    { id = "prev-markdown-cell", label = "Select previous Markdown cell" },
+    { id = "next-long-output", label = "Select next cell with long output" },
+    { id = "prev-long-output", label = "Select previous cell with long output" },
+    { id = "next-running-cell", label = "Select next running cell" },
+    { id = "prev-running-cell", label = "Select previous running cell" },
     { id = "prev-heading", label = "Previous heading  (Ctrl+Shift+Up)" },
     { id = "next-heading", label = "Next heading  (Ctrl+Shift+Down)" },
     { id = "collapse-headings", label = "Collapse all headings" },
@@ -1215,6 +1221,14 @@ function UI:run_palette_command(id)
   elseif id == "prev-scene-cell" then self.app:goto_content_cell("scene", -1)
   elseif id == "next-widget-cell" then self.app:goto_content_cell("widgets", 1)
   elseif id == "prev-widget-cell" then self.app:goto_content_cell("widgets", -1)
+  elseif id == "next-markdown-cell" then self.app:goto_content_cell("markdown", 1)
+  elseif id == "prev-markdown-cell" then self.app:goto_content_cell("markdown", -1)
+  elseif id == "next-long-output" then
+    self.app:goto_content_cell("long-output", 1)
+  elseif id == "prev-long-output" then
+    self.app:goto_content_cell("long-output", -1)
+  elseif id == "next-running-cell" then self.app:goto_content_cell("running", 1)
+  elseif id == "prev-running-cell" then self.app:goto_content_cell("running", -1)
   elseif id == "prev-heading" then self.app:goto_heading(-1)
   elseif id == "next-heading" then self.app:goto_heading(1)
   elseif id == "collapse-headings" then self.app:set_headings_collapsed(true)
