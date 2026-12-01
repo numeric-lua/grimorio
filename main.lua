@@ -989,6 +989,32 @@ function App:insert_timestamp()
   self:insert_snippet(os.date("%Y-%m-%dT%H:%M:%S"), "timestamp")
 end
 
+function App:insert_notebook_path()
+  local path = self:notebook_path_text()
+  if path == nil then
+    self.status = "notebook has no saved path"
+    return
+  end
+  self:insert_snippet(path, "notebook path")
+end
+
+function App:insert_save_directory()
+  self:insert_snippet(self:save_directory_path(), "save directory")
+end
+
+function App:insert_exports_directory()
+  self:insert_snippet(self:exports_directory_path(), "exports directory")
+end
+
+function App:insert_title_text()
+  self:insert_snippet(self:notebook():title(), "notebook title")
+end
+
+function App:insert_cell_kind()
+  local kind = self:notebook():selected().kind
+  self:insert_snippet(kind, "cell kind")
+end
+
 function App:insert_date_utc()
   self:insert_snippet(os.date("!%Y-%m-%d"), "UTC date")
 end

@@ -46,6 +46,8 @@ local calls = {
   insert_title_heading = 0, insert_title_link = 0,
   insert_date_utc = 0, insert_time_utc = 0, insert_timestamp_utc = 0,
   insert_filename = 0, insert_cell_number = 0,
+  insert_nb_path = 0, insert_save_dir = 0, insert_exports_dir = 0,
+  insert_title_text = 0, insert_cell_kind = 0,
   table_sort_cols_desc = 0, table_normalize = 0,
   table_json_rows = 0, table_json_objs = 0, table_html = 0,
   table_lua = 0, table_list = 0, callouts = 0,
@@ -163,6 +165,11 @@ local app = {
   insert_timestamp_utc = function(self) calls.insert_timestamp_utc = calls.insert_timestamp_utc + 1 end,
   insert_filename = function(self) calls.insert_filename = calls.insert_filename + 1 end,
   insert_cell_number = function(self) calls.insert_cell_number = calls.insert_cell_number + 1 end,
+  insert_notebook_path = function(self) calls.insert_nb_path = calls.insert_nb_path + 1 end,
+  insert_save_directory = function(self) calls.insert_save_dir = calls.insert_save_dir + 1 end,
+  insert_exports_directory = function(self) calls.insert_exports_dir = calls.insert_exports_dir + 1 end,
+  insert_title_text = function(self) calls.insert_title_text = calls.insert_title_text + 1 end,
+  insert_cell_kind = function(self) calls.insert_cell_kind = calls.insert_cell_kind + 1 end,
   align_table_all = function(self, mode)
     if mode == "left" then calls.align_all_left = calls.align_all_left + 1
     elseif mode == "center" then calls.align_all_center = calls.align_all_center + 1
@@ -411,7 +418,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "paste-cell", "copy-output
     "callout-warning", "callout-caution", "insert-date", "insert-time",
     "insert-timestamp", "insert-title-heading", "insert-title-link",
     "insert-date-utc", "insert-time-utc", "insert-timestamp-utc",
-    "insert-filename", "insert-cell-number",
+    "insert-filename", "insert-cell-number", "insert-notebook-path",
+    "insert-save-dir", "insert-exports-dir", "insert-title-text",
+    "insert-cell-kind",
     "table-column-left", "table-column-right",
     "table-column-duplicate", "table-delete", "table-clear-body",
     "table-copy-csv", "table-copy-tsv", "table-sort-cols-asc",
@@ -694,6 +703,14 @@ ui:run_palette_command("insert-cell-number")
 assert(calls.insert_date_utc == 1 and calls.insert_time_utc == 1 and
   calls.insert_timestamp_utc == 1 and calls.insert_filename == 1 and
   calls.insert_cell_number == 1, "palette UTC/context commands are miswired")
+ui:run_palette_command("insert-notebook-path")
+ui:run_palette_command("insert-save-dir")
+ui:run_palette_command("insert-exports-dir")
+ui:run_palette_command("insert-title-text")
+ui:run_palette_command("insert-cell-kind")
+assert(calls.insert_nb_path == 1 and calls.insert_save_dir == 1 and
+  calls.insert_exports_dir == 1 and calls.insert_title_text == 1 and
+  calls.insert_cell_kind == 1, "palette environment-insert commands are miswired")
 ui:run_palette_command("move-line-up")
 ui:run_palette_command("move-line-down")
 assert(calls.shift_line == 0, "palette line-move commands are miswired")

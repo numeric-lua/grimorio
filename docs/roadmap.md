@@ -31,7 +31,8 @@
   active file through expanded ancestors. Markdown editing includes bold,
   italic, inline code, highlight, strikethrough, blockquote, list, heading,
   link, task-list (including bulk state conversion), rule, code-fence, table,
-  footnote, callout, date/time/title/UTC/filename/cell-number insertion, and
+  footnote, callout, date/time/title/UTC/filename/cell-number/path/kind
+  insertion, and
   table
   row/column/alignment actions, including
   row/column move/duplicate/sort, table delete/body clearing, CSV/TSV/JSON/

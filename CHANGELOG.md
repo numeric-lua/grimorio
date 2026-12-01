@@ -183,6 +183,11 @@
 - insert a UTC ISO timestamp with a trailing `Z`;
 - insert the notebook filename;
 - insert the current cell number as `cell N`;
+- insert the active notebook path from the palette;
+- insert the LÖVR save directory path;
+- insert the `exports/` directory path;
+- insert the plain notebook title text;
+- insert the current cell kind (`code` or `markdown`);
 - copy the current notebook path from the palette;
 - copy the LÖVR save directory path from the palette;
 - copy the `exports/` directory path from the palette;

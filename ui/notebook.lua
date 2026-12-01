@@ -1030,6 +1030,11 @@ function UI:palette_commands()
     { id = "insert-timestamp-utc", label = "Insert UTC timestamp" },
     { id = "insert-filename", label = "Insert notebook filename" },
     { id = "insert-cell-number", label = "Insert current cell number" },
+    { id = "insert-notebook-path", label = "Insert current notebook path" },
+    { id = "insert-save-dir", label = "Insert save directory path" },
+    { id = "insert-exports-dir", label = "Insert exports directory path" },
+    { id = "insert-title-text", label = "Insert notebook title text" },
+    { id = "insert-cell-kind", label = "Insert current cell kind" },
     { id = "move-line-up", label = "Move current line up  (Alt+Shift+Up)" },
     { id = "move-line-down", label = "Move current line down  (Alt+Shift+Down)" },
     { id = "duplicate-line", label = "Duplicate current line  (Ctrl+Shift+D)" },
@@ -1341,6 +1346,11 @@ function UI:run_palette_command(id)
   elseif id == "insert-timestamp-utc" then self.app:insert_timestamp_utc()
   elseif id == "insert-filename" then self.app:insert_filename()
   elseif id == "insert-cell-number" then self.app:insert_cell_number()
+  elseif id == "insert-notebook-path" then self.app:insert_notebook_path()
+  elseif id == "insert-save-dir" then self.app:insert_save_directory()
+  elseif id == "insert-exports-dir" then self.app:insert_exports_directory()
+  elseif id == "insert-title-text" then self.app:insert_title_text()
+  elseif id == "insert-cell-kind" then self.app:insert_cell_kind()
   elseif id == "move-line-up" then self.app:shift_current_line(-1)
   elseif id == "move-line-down" then self.app:shift_current_line(1)
   elseif id == "duplicate-line" then self.app:duplicate_current_line()
