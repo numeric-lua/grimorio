@@ -1025,6 +1025,11 @@ function UI:palette_commands()
     { id = "insert-timestamp", label = "Insert ISO timestamp" },
     { id = "insert-title-heading", label = "Insert notebook title heading" },
     { id = "insert-title-link", label = "Insert notebook title link" },
+    { id = "insert-date-utc", label = "Insert UTC date" },
+    { id = "insert-time-utc", label = "Insert UTC time" },
+    { id = "insert-timestamp-utc", label = "Insert UTC timestamp" },
+    { id = "insert-filename", label = "Insert notebook filename" },
+    { id = "insert-cell-number", label = "Insert current cell number" },
     { id = "move-line-up", label = "Move current line up  (Alt+Shift+Up)" },
     { id = "move-line-down", label = "Move current line down  (Alt+Shift+Down)" },
     { id = "duplicate-line", label = "Duplicate current line  (Ctrl+Shift+D)" },
@@ -1331,6 +1336,11 @@ function UI:run_palette_command(id)
   elseif id == "insert-timestamp" then self.app:insert_timestamp()
   elseif id == "insert-title-heading" then self.app:insert_title_heading()
   elseif id == "insert-title-link" then self.app:insert_title_link()
+  elseif id == "insert-date-utc" then self.app:insert_date_utc()
+  elseif id == "insert-time-utc" then self.app:insert_time_utc()
+  elseif id == "insert-timestamp-utc" then self.app:insert_timestamp_utc()
+  elseif id == "insert-filename" then self.app:insert_filename()
+  elseif id == "insert-cell-number" then self.app:insert_cell_number()
   elseif id == "move-line-up" then self.app:shift_current_line(-1)
   elseif id == "move-line-down" then self.app:shift_current_line(1)
   elseif id == "duplicate-line" then self.app:duplicate_current_line()

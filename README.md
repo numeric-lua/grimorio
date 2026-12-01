@@ -821,7 +821,9 @@ Callout insertion actions add **Insert note/tip/important/warning/caution
 callout**, each creating a `> [!TYPE]` block with an editable body line.
 Context insertions add **Insert current date**, **Insert current time**,
 **Insert ISO timestamp**, **Insert notebook title heading**, and **Insert
-notebook title link** (`[[Title]]`).
+notebook title link** (`[[Title]]`). Additional context actions insert the
+**UTC date/time/timestamp**, the **notebook filename**, and the **current cell
+number**.
 
 ## Interactive task lists
 

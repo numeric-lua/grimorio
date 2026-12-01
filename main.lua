@@ -989,6 +989,32 @@ function App:insert_timestamp()
   self:insert_snippet(os.date("%Y-%m-%dT%H:%M:%S"), "timestamp")
 end
 
+function App:insert_date_utc()
+  self:insert_snippet(os.date("!%Y-%m-%d"), "UTC date")
+end
+
+function App:insert_time_utc()
+  self:insert_snippet(os.date("!%H:%M"), "UTC time")
+end
+
+function App:insert_timestamp_utc()
+  self:insert_snippet(os.date("!%Y-%m-%dT%H:%M:%SZ"), "UTC timestamp")
+end
+
+function App:insert_filename()
+  local name = self:notebook().name
+  if name == nil or name == "" then
+    self.status = "notebook has no filename"
+    return
+  end
+  self:insert_snippet(name, "notebook filename")
+end
+
+function App:insert_cell_number()
+  local number = self:notebook().active
+  self:insert_snippet("cell " .. tostring(number), "cell number")
+end
+
 function App:insert_title_heading()
   local notebook = self:notebook()
   if notebook:selected().kind ~= "markdown" then
