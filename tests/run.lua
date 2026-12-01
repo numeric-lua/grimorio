@@ -810,6 +810,24 @@ test("sets task states and converts task/bullet lists", function()
   eq(notebook:check_all_tasks(), false)
 end)
 
+test("inserts arbitrary snippets at the caret", function()
+  local Notebook = require("notebook.model")
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = "alpha" },
+    { kind = "code", source = "code" },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = 3
+  eq(notebook:insert_snippet("XYZ"), true)
+  eq(cell.source, "alXYZpha")
+  eq(cell.cursor, 6)
+  eq(notebook:insert_snippet(""), false)
+  notebook:select(2)
+  notebook.cells[2].cursor = 5
+  eq(notebook:insert_snippet("-- note"), true)
+  eq(notebook.cells[2].source, "code-- note")
+end)
+
 test("inserts Markdown callout templates", function()
   local Notebook = require("notebook.model")
   for _, kind in ipairs({ "note", "tip", "important", "warning",

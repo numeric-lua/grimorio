@@ -1039,6 +1039,22 @@ function Notebook:toggle_task_item()
   return true
 end
 
+function Notebook:insert_snippet(text)
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  text = tostring(text or "")
+  if text == "" then return false end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  self:push_undo("insert snippet")
+  cell.source = source:sub(1, cursor - 1) .. text .. source:sub(cursor)
+  cell.cursor = cursor + #text
+  self.dirty = true
+  return true
+end
+
 function Notebook:insert_markdown_block(kind, language)
   local cell = self:selected()
   if cell == nil or cell.kind ~= "markdown" then return false end

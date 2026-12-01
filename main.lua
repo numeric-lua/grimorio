@@ -972,6 +972,41 @@ function App:bullets_to_tasks()
     "no bullet items found"
 end
 
+function App:insert_snippet(text, label)
+  local changed = self:notebook():insert_snippet(text)
+  self.status = changed and ("inserted " .. label) or "cannot insert here"
+end
+
+function App:insert_date()
+  self:insert_snippet(os.date("%Y-%m-%d"), "date")
+end
+
+function App:insert_time()
+  self:insert_snippet(os.date("%H:%M"), "time")
+end
+
+function App:insert_timestamp()
+  self:insert_snippet(os.date("%Y-%m-%dT%H:%M:%S"), "timestamp")
+end
+
+function App:insert_title_heading()
+  local notebook = self:notebook()
+  if notebook:selected().kind ~= "markdown" then
+    self.status = "title heading requires a Markdown cell"
+    return
+  end
+  self:insert_snippet("# " .. notebook:title() .. "\n\n", "title heading")
+end
+
+function App:insert_title_link()
+  local notebook = self:notebook()
+  if notebook:selected().kind ~= "markdown" then
+    self.status = "title link requires a Markdown cell"
+    return
+  end
+  self:insert_snippet("[[" .. notebook:title() .. "]]", "title link")
+end
+
 function App:insert_callout(kind)
   local changed = self:notebook():insert_callout(kind)
   self.status = changed and ("inserted " .. kind .. " callout") or

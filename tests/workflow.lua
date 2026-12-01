@@ -42,6 +42,8 @@ local calls = {
   check_all = 0, uncheck_all = 0, toggle_all = 0, to_bullets = 0,
   to_tasks = 0, align_all_left = 0, align_all_center = 0,
   align_all_right = 0, align_all_default = 0, align_all_cycle = 0,
+  insert_date = 0, insert_time = 0, insert_timestamp = 0,
+  insert_title_heading = 0, insert_title_link = 0,
   table_sort_cols_desc = 0, table_normalize = 0,
   table_json_rows = 0, table_json_objs = 0, table_html = 0,
   table_lua = 0, table_list = 0, callouts = 0,
@@ -149,6 +151,11 @@ local app = {
   toggle_all_tasks = function(self) calls.toggle_all = calls.toggle_all + 1 end,
   tasks_to_bullets = function(self) calls.to_bullets = calls.to_bullets + 1 end,
   bullets_to_tasks = function(self) calls.to_tasks = calls.to_tasks + 1 end,
+  insert_date = function(self) calls.insert_date = calls.insert_date + 1 end,
+  insert_time = function(self) calls.insert_time = calls.insert_time + 1 end,
+  insert_timestamp = function(self) calls.insert_timestamp = calls.insert_timestamp + 1 end,
+  insert_title_heading = function(self) calls.insert_title_heading = calls.insert_title_heading + 1 end,
+  insert_title_link = function(self) calls.insert_title_link = calls.insert_title_link + 1 end,
   align_table_all = function(self, mode)
     if mode == "left" then calls.align_all_left = calls.align_all_left + 1
     elseif mode == "center" then calls.align_all_center = calls.align_all_center + 1
@@ -394,7 +401,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "paste-cell", "copy-output
     "check-all-tasks", "uncheck-all-tasks",
     "toggle-all-tasks", "tasks-to-bullets", "bullets-to-tasks",
     "callout-note", "callout-tip", "callout-important",
-    "callout-warning", "callout-caution", "table-column-left", "table-column-right",
+    "callout-warning", "callout-caution", "insert-date", "insert-time",
+    "insert-timestamp", "insert-title-heading", "insert-title-link",
+    "table-column-left", "table-column-right",
     "table-column-duplicate", "table-delete", "table-clear-body",
     "table-copy-csv", "table-copy-tsv", "table-sort-cols-asc",
     "table-sort-cols-desc", "table-normalize", "table-json-rows",
@@ -660,6 +669,14 @@ ui:run_palette_command("callout-important")
 ui:run_palette_command("callout-warning")
 ui:run_palette_command("callout-caution")
 assert(calls.callouts == 5, "palette callout commands are miswired")
+ui:run_palette_command("insert-date")
+ui:run_palette_command("insert-time")
+ui:run_palette_command("insert-timestamp")
+ui:run_palette_command("insert-title-heading")
+ui:run_palette_command("insert-title-link")
+assert(calls.insert_date == 1 and calls.insert_time == 1 and
+  calls.insert_timestamp == 1 and calls.insert_title_heading == 1 and
+  calls.insert_title_link == 1, "palette context-insert commands are miswired")
 ui:run_palette_command("move-line-up")
 ui:run_palette_command("move-line-down")
 assert(calls.shift_line == 0, "palette line-move commands are miswired")

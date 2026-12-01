@@ -1020,6 +1020,11 @@ function UI:palette_commands()
     { id = "callout-important", label = "Insert important callout" },
     { id = "callout-warning", label = "Insert warning callout" },
     { id = "callout-caution", label = "Insert caution callout" },
+    { id = "insert-date", label = "Insert current date" },
+    { id = "insert-time", label = "Insert current time" },
+    { id = "insert-timestamp", label = "Insert ISO timestamp" },
+    { id = "insert-title-heading", label = "Insert notebook title heading" },
+    { id = "insert-title-link", label = "Insert notebook title link" },
     { id = "move-line-up", label = "Move current line up  (Alt+Shift+Up)" },
     { id = "move-line-down", label = "Move current line down  (Alt+Shift+Down)" },
     { id = "duplicate-line", label = "Duplicate current line  (Ctrl+Shift+D)" },
@@ -1321,6 +1326,11 @@ function UI:run_palette_command(id)
   elseif id == "callout-important" then self.app:insert_callout("important")
   elseif id == "callout-warning" then self.app:insert_callout("warning")
   elseif id == "callout-caution" then self.app:insert_callout("caution")
+  elseif id == "insert-date" then self.app:insert_date()
+  elseif id == "insert-time" then self.app:insert_time()
+  elseif id == "insert-timestamp" then self.app:insert_timestamp()
+  elseif id == "insert-title-heading" then self.app:insert_title_heading()
+  elseif id == "insert-title-link" then self.app:insert_title_link()
   elseif id == "move-line-up" then self.app:shift_current_line(-1)
   elseif id == "move-line-down" then self.app:shift_current_line(1)
   elseif id == "duplicate-line" then self.app:duplicate_current_line()

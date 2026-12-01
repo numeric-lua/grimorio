@@ -173,6 +173,11 @@
 - align every table column right;
 - reset every table column to default alignment;
 - advance every table column independently through the alignment cycle;
+- insert the current local date from the palette;
+- insert the current local time from the palette;
+- insert an ISO-style local timestamp from the palette;
+- insert the notebook title as a Markdown heading;
+- insert the notebook title as a `[[wiki link]]`;
 - copy the current notebook path from the palette;
 - copy the LÖVR save directory path from the palette;
 - copy the `exports/` directory path from the palette;
