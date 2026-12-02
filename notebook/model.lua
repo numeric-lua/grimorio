@@ -1421,7 +1421,7 @@ function Notebook:clear_table_body()
 end
 
 local function trim_table_cell(value)
-  return (value or ""):gsub("^%s+", ""):gsub("%s+$", "")
+  return ((value or ""):gsub("^%s+", ""):gsub("%s+$", ""))
 end
 
 function Notebook:table_data()
@@ -1439,6 +1439,33 @@ function Notebook:table_data()
     body[#body + 1] = values
   end
   return header, body
+end
+
+function Notebook:table_shape()
+  local header, body = self:table_data()
+  if header == nil then return nil end
+  return #body, #header
+end
+
+function Notebook:table_numeric_stats()
+  local cell, _, cursor, start, _, lines, _, index, first, last, rows =
+    table_context(self)
+  if cell == nil then return nil end
+  local column = math.min(#rows[1].cells,
+    table_column(lines[index], cursor, start))
+  local count, sum, minimum, maximum = 0, 0, nil, nil
+  for row_index = first + 2, last do
+    local row = rows[row_index - first + 1]
+    local value = tonumber(trim_table_cell(row.cells[column] or ""))
+    if value ~= nil then
+      count = count + 1
+      sum = sum + value
+      minimum = minimum == nil and value or math.min(minimum, value)
+      maximum = maximum == nil and value or math.max(maximum, value)
+    end
+  end
+  if count == 0 then return 0, 0, nil, nil, nil end
+  return count, sum, sum / count, minimum, maximum
 end
 
 function Notebook:table_json(objects)

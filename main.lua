@@ -1172,6 +1172,54 @@ function App:dedupe_table_rows(by_column)
     "no duplicate table rows"
 end
 
+function App:insert_table_row_count()
+  local rows = self:notebook():table_shape()
+  if rows == nil then
+    self.status = "cursor is not inside a Markdown table"
+    return
+  end
+  self:insert_snippet(tostring(rows) .. " table rows", "table row count")
+end
+
+function App:insert_table_column_count()
+  local _, columns = self:notebook():table_shape()
+  if columns == nil then
+    self.status = "cursor is not inside a Markdown table"
+    return
+  end
+  self:insert_snippet(tostring(columns) .. " table columns",
+    "table column count")
+end
+
+function App:insert_table_sum()
+  local count, sum = self:notebook():table_numeric_stats()
+  if count == nil then
+    self.status = "cursor is not inside a Markdown table"
+    return
+  end
+  self:insert_snippet(string.format("sum %g", sum), "table column sum")
+end
+
+function App:insert_table_average()
+  local count, _, average = self:notebook():table_numeric_stats()
+  if count == nil or average == nil then
+    self.status = "current column has no numbers"
+    return
+  end
+  self:insert_snippet(string.format("average %g", average),
+    "table column average")
+end
+
+function App:insert_table_minmax()
+  local count, _, _, minimum, maximum = self:notebook():table_numeric_stats()
+  if count == nil or minimum == nil then
+    self.status = "current column has no numbers"
+    return
+  end
+  self:insert_snippet(string.format("min %g / max %g", minimum, maximum),
+    "table column min/max")
+end
+
 function App:trim_table_cells()
   local changed = self:notebook():trim_table_cells()
   self.status = changed and "trimmed table cells" or "no table to trim"

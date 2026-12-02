@@ -43,6 +43,8 @@ local calls = {
   table_csv = 0, table_tsv = 0, table_sort_cols_asc = 0,
   table_trim = 0, table_fill = 0, table_title = 0,
   table_remove_rows = 0, table_remove_cols = 0,
+  table_row_count = 0, table_col_count = 0, table_sum = 0,
+  table_average = 0, table_minmax = 0,
   check_all = 0, uncheck_all = 0, toggle_all = 0, to_bullets = 0,
   to_tasks = 0, align_all_left = 0, align_all_center = 0,
   align_all_right = 0, align_all_default = 0, align_all_cycle = 0,
@@ -177,6 +179,11 @@ local app = {
   remove_empty_table_columns = function(self)
     calls.table_remove_cols = calls.table_remove_cols + 1
   end,
+  insert_table_row_count = function(self) calls.table_row_count = calls.table_row_count + 1 end,
+  insert_table_column_count = function(self) calls.table_col_count = calls.table_col_count + 1 end,
+  insert_table_sum = function(self) calls.table_sum = calls.table_sum + 1 end,
+  insert_table_average = function(self) calls.table_average = calls.table_average + 1 end,
+  insert_table_minmax = function(self) calls.table_minmax = calls.table_minmax + 1 end,
   insert_callout = function(self, kind) calls.callouts = calls.callouts + 1 end,
   check_all_tasks = function(self) calls.check_all = calls.check_all + 1 end,
   uncheck_all_tasks = function(self) calls.uncheck_all = calls.uncheck_all + 1 end,
@@ -474,7 +481,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "table-reverse-rows", "table-dedupe-rows", "table-dedupe-column",
     "table-trim-cells", "table-fill-headers",
     "table-title-headers", "table-remove-empty-rows",
-    "table-remove-empty-columns", "table-align-all-left",
+    "table-remove-empty-columns", "table-row-count", "table-column-count",
+    "table-sum", "table-average", "table-minmax", "table-align-all-left",
     "table-align-all-center",
     "table-align-all-right", "table-align-all-default", "table-align-all-cycle",
     "check-all-tasks", "uncheck-all-tasks",
@@ -772,6 +780,14 @@ ui:run_palette_command("table-remove-empty-columns")
 assert(calls.table_trim == 1 and calls.table_fill == 1 and
   calls.table_title == 1 and calls.table_remove_rows == 1 and
   calls.table_remove_cols == 1, "palette table cleanup commands are miswired")
+ui:run_palette_command("table-row-count")
+ui:run_palette_command("table-column-count")
+ui:run_palette_command("table-sum")
+ui:run_palette_command("table-average")
+ui:run_palette_command("table-minmax")
+assert(calls.table_row_count == 1 and calls.table_col_count == 1 and
+  calls.table_sum == 1 and calls.table_average == 1 and
+  calls.table_minmax == 1, "palette table statistics commands are miswired")
 ui:run_palette_command("footnote")
 assert(calls.footnote == 1, "palette footnote is miswired")
 ui:run_palette_command("callout-note")

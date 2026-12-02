@@ -1029,6 +1029,11 @@ function UI:palette_commands()
     { id = "table-title-headers", label = "Title-case table headers" },
     { id = "table-remove-empty-rows", label = "Remove empty table rows" },
     { id = "table-remove-empty-columns", label = "Remove empty table columns" },
+    { id = "table-row-count", label = "Insert table row count" },
+    { id = "table-column-count", label = "Insert table column count" },
+    { id = "table-sum", label = "Insert numeric sum of current column" },
+    { id = "table-average", label = "Insert numeric average of current column" },
+    { id = "table-minmax", label = "Insert numeric min/max of current column" },
     { id = "table-json-rows", label = "Copy table as JSON rows" },
     { id = "table-json-objects", label = "Copy table as JSON objects" },
     { id = "table-html", label = "Copy table as HTML" },
@@ -1383,6 +1388,11 @@ function UI:run_palette_command(id)
   elseif id == "table-remove-empty-rows" then self.app:remove_empty_table_rows()
   elseif id == "table-remove-empty-columns" then
     self.app:remove_empty_table_columns()
+  elseif id == "table-row-count" then self.app:insert_table_row_count()
+  elseif id == "table-column-count" then self.app:insert_table_column_count()
+  elseif id == "table-sum" then self.app:insert_table_sum()
+  elseif id == "table-average" then self.app:insert_table_average()
+  elseif id == "table-minmax" then self.app:insert_table_minmax()
   elseif id == "table-json-rows" then self.app:copy_table_json(false)
   elseif id == "table-json-objects" then self.app:copy_table_json(true)
   elseif id == "table-html" then self.app:copy_table_html()

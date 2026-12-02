@@ -464,7 +464,7 @@ formatting, task-list/rule/code/table/footnote/callout/context/statistics
 insertion and bulk
 task-state conversion, table row/column/alignment
 editing, row/column move/duplicate/sort, table delete/clear/CSV/TSV/sort/
-normalize/JSON/HTML/Lua/list/global alignment/cleanup/numeric-sort/reverse/dedupe,
+normalize/JSON/HTML/Lua/list/global alignment/cleanup/numeric-sort/reverse/dedupe/statistics,
 filetree folder
 create/rename/delete, tag/heading filtering, Markdown
 nested quotes/callouts/definition lists/tables/nesting/
@@ -818,7 +818,9 @@ column to left, center, right, default, or advance each column through the
 cycle independently. Cleanup actions trim cell whitespace, fill empty headers
 with `Column N`, title-case headers, remove empty body rows or columns, sort
 rows numerically, reverse body rows, and dedupe rows by all cells or by the
-current column. Footnotes use the next available number and append the
+current column. Statistics insertions add the table row count, column count,
+numeric sum, numeric average, and numeric min/max for the current column.
+Footnotes use the next available number and append the
 matching `[^n]: ` definition to the end of the current Markdown cell.
 
 Callout insertion actions add **Insert note/tip/important/warning/caution

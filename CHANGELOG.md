@@ -183,6 +183,11 @@
 - reverse table body rows;
 - remove duplicate table rows using all cells as the key;
 - dedupe table rows by the current column;
+- insert the table body row count;
+- insert the table column count;
+- insert the numeric sum of the current column;
+- insert the numeric average of the current column;
+- insert the numeric min/max of the current column;
 - insert the current local date from the palette;
 - insert the current local time from the palette;
 - insert an ISO-style local timestamp from the palette;

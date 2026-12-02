@@ -886,6 +886,33 @@ test("toggles task items and inserts Markdown blocks", function()
   eq(notebook:toggle_task_item(), false)
 end)
 
+test("computes table shape and numeric column statistics", function()
+  local Notebook = require("notebook.model")
+  local source = table.concat({
+    "| N | V |",
+    "| --- | --- |",
+    "| 10 | a |",
+    "| 2 | b |",
+    "| 1 | c |",
+  }, "\n")
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("N", 1, true)
+  local rows, columns = notebook:table_shape()
+  eq(rows, 3)
+  eq(columns, 2)
+  local count, sum, average, minimum, maximum = notebook:table_numeric_stats()
+  eq(count, 3)
+  eq(sum, 13)
+  assert(math.abs(average - 13 / 3) < 0.0001)
+  eq(minimum, 1)
+  eq(maximum, 10)
+  cell.cursor = source:find("V", 1, true)
+  eq(notebook:table_numeric_stats(), 0)
+end)
+
 test("sorts numeric, reverses, and dedupes table rows", function()
   local Notebook = require("notebook.model")
   local source = table.concat({
