@@ -63,7 +63,8 @@ local calls = {
   content_markdown = 0, content_long = 0, content_running = 0,
   copy_md = 0, copy_html = 0, copy_code = 0, export_text = 0, export_code = 0,
   cell_fence = 0, cell_quote = 0, cell_comment = 0, cell_bullets = 0,
-  cell_output = 0,
+  cell_output = 0, cell_numbered = 0, cell_json = 0, cell_html = 0,
+  cell_inline = 0, cell_trimmed = 0,
   copy_nb_path = 0, copy_save_dir = 0, copy_exports_dir = 0,
   open_path_custom = 0, save_as = 0,
   copy_all_outputs = 0, export_cell_output = 0, export_all_outputs = 0,
@@ -242,6 +243,11 @@ local app = {
   copy_cell_comment = function(self) calls.cell_comment = calls.cell_comment + 1 end,
   copy_cell_bullets = function(self) calls.cell_bullets = calls.cell_bullets + 1 end,
   copy_cell_with_output = function(self) calls.cell_output = calls.cell_output + 1 end,
+  copy_cell_numbered = function(self) calls.cell_numbered = calls.cell_numbered + 1 end,
+  copy_cell_json = function(self) calls.cell_json = calls.cell_json + 1 end,
+  copy_cell_html_pre = function(self) calls.cell_html = calls.cell_html + 1 end,
+  copy_cell_inline = function(self) calls.cell_inline = calls.cell_inline + 1 end,
+  copy_cell_trimmed = function(self) calls.cell_trimmed = calls.cell_trimmed + 1 end,
   export_text = function(self) calls.export_text = calls.export_text + 1 end,
   export_code = function(self) calls.export_code = calls.export_code + 1 end,
   copy_all_outputs = function(self) calls.copy_all_outputs = calls.copy_all_outputs + 1 end,
@@ -416,7 +422,9 @@ for _, command in ipairs(ui:palette_commands()) do
 end
 for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "copy-cell-quote", "copy-cell-comment", "copy-cell-bullets",
-    "copy-cell-output", "paste-cell", "copy-output",
+    "copy-cell-output", "copy-cell-numbered", "copy-cell-json",
+    "copy-cell-html-pre", "copy-cell-inline", "copy-cell-trimmed",
+    "paste-cell", "copy-output",
     "run-below", "run-above", "run-next", "run-insert", "clear-rerun",
     "restart-clear", "stop-run-all", "save-all", "restart-all-kernels",
     "expand-outputs", "collapse-outputs", "clear-cell-output", "reopen-closed", "go-to-cell",
@@ -521,6 +529,14 @@ ui:run_palette_command("copy-cell-output")
 assert(calls.cell_fence == 1 and calls.cell_quote == 1 and
   calls.cell_comment == 1 and calls.cell_bullets == 1 and
   calls.cell_output == 1, "palette cell-copy formats are miswired")
+ui:run_palette_command("copy-cell-numbered")
+ui:run_palette_command("copy-cell-json")
+ui:run_palette_command("copy-cell-html-pre")
+ui:run_palette_command("copy-cell-inline")
+ui:run_palette_command("copy-cell-trimmed")
+assert(calls.cell_numbered == 1 and calls.cell_json == 1 and
+  calls.cell_html == 1 and calls.cell_inline == 1 and
+  calls.cell_trimmed == 1, "palette extra cell-copy formats are miswired")
 notebook:select(2)
 notebook.cells[2].cursor = #notebook.cells[2].source + 1
 ui:run_palette_command("paste-cell")

@@ -1324,6 +1324,11 @@ test("exports cells as quotes, comments, bullets, fences, and with output", func
   eq(Format.cell_export(notebook, "fence", 1), "```lua\na\nb\n```")
   eq(Format.cell_export(notebook, "fence", 2), "```markdown\n# title\n```")
   eq(Format.cell_export(notebook, "with-output", 1), "a\nb\n\n-- output --\nout")
+  eq(Format.cell_export(notebook, "numbered", 1), "1: a\n2: b")
+  eq(json.decode(Format.cell_export(notebook, "json", 1)), "a\nb")
+  eq(Format.cell_export(notebook, "html-pre", 1), "<pre>a\nb</pre>")
+  eq(Format.cell_export(notebook, "inline", 1), "`a b`")
+  eq(Format.cell_export(notebook, "trimmed", 1), "a\nb")
   eq(Format.cell_export(notebook, "bogus", 1), nil)
 end)
 

@@ -455,7 +455,7 @@ remaining gaps.
 process-kernel, sandbox, editor, filetree filtering/sorting/keyboard navigation,
 workflow shortcut dispatch, run-next/run-insert/clear-rerun, run-above, paste,
 notebook naming/move/duplicate/title/reveal, text/HTML/Markdown/code and
-output/scene export, cell-format copy, path copy/open/save-as,
+output/scene export, cell-format copy including numbered/JSON/HTML/inline/trimmed, path copy/open/save-as,
 save/restart-all, bulk output
 folding, line/word editing, join, comment/duplicate/indent, word case/whitespace/line
 cleanup, indentation cleanup,
@@ -928,7 +928,9 @@ existing paths. Clipboard actions report when the clipboard is unavailable.
 Cell copy formats add **Copy cell as fenced block**, **Copy cell as
 blockquote**, **Copy cell as Lua comment**, **Copy cell as bullet list**, and
 **Copy cell source with output**. Fenced code cells use `lua`; Markdown cells
-use `markdown`.
+use `markdown`. Additional copies produce **numbered lines**, a **JSON
+string**, an **HTML `<pre>` block**, **inline code**, or text with
+leading/trailing blank lines **trimmed**.
 
 The output actions add **Copy all notebook outputs**, **Export selected output
 as text**, **Export all outputs as text**, **Copy selected scene JSON**, and

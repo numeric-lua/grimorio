@@ -896,6 +896,11 @@ function UI:palette_commands()
     { id = "copy-cell-comment", label = "Copy cell as Lua comment" },
     { id = "copy-cell-bullets", label = "Copy cell as bullet list" },
     { id = "copy-cell-output", label = "Copy cell source with output" },
+    { id = "copy-cell-numbered", label = "Copy cell as numbered lines" },
+    { id = "copy-cell-json", label = "Copy cell as JSON string" },
+    { id = "copy-cell-html-pre", label = "Copy cell as HTML <pre>" },
+    { id = "copy-cell-inline", label = "Copy cell as inline code" },
+    { id = "copy-cell-trimmed", label = "Copy cell with blank edges trimmed" },
     { id = "paste-cell", label = "Paste into selected cell  (Ctrl+V)" },
     { id = "copy-output", label = "Copy selected cell output  (Ctrl+Alt+C)" },
     { id = "export-md", label = "Export notebook as Markdown" },
@@ -1198,6 +1203,11 @@ function UI:run_palette_command(id)
   elseif id == "copy-cell-comment" then self.app:copy_cell_comment()
   elseif id == "copy-cell-bullets" then self.app:copy_cell_bullets()
   elseif id == "copy-cell-output" then self.app:copy_cell_with_output()
+  elseif id == "copy-cell-numbered" then self.app:copy_cell_numbered()
+  elseif id == "copy-cell-json" then self.app:copy_cell_json()
+  elseif id == "copy-cell-html-pre" then self.app:copy_cell_html_pre()
+  elseif id == "copy-cell-inline" then self.app:copy_cell_inline()
+  elseif id == "copy-cell-trimmed" then self.app:copy_cell_trimmed()
   elseif id == "paste-cell" then self:paste_clipboard()
   elseif id == "copy-output" then self.app:copy_cell_output()
   elseif id == "copy-all-outputs" then self.app:copy_all_outputs()

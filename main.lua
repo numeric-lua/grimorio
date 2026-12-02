@@ -1639,6 +1639,21 @@ function App:copy_cell_export(mode, label)
 end
 
 function App:copy_cell_fence() return self:copy_cell_export("fence", "fence") end
+function App:copy_cell_numbered()
+  return self:copy_cell_export("numbered", "numbered lines")
+end
+function App:copy_cell_json()
+  return self:copy_cell_export("json", "JSON string")
+end
+function App:copy_cell_html_pre()
+  return self:copy_cell_export("html-pre", "HTML pre")
+end
+function App:copy_cell_inline()
+  return self:copy_cell_export("inline", "inline code")
+end
+function App:copy_cell_trimmed()
+  return self:copy_cell_export("trimmed", "trimmed text")
+end
 function App:copy_cell_quote() return self:copy_cell_export("quote", "quote") end
 function App:copy_cell_comment() return self:copy_cell_export("comment", "comment") end
 function App:copy_cell_bullets() return self:copy_cell_export("bullets", "bullet list") end

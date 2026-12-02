@@ -264,6 +264,27 @@ function Format.cell_export(notebook, mode, index)
       text = text .. "\n\n-- output --\n" .. cell.output
     end
     return text
+  elseif mode == "numbered" then
+    local lines, index = {}, 0
+    for line in ((source or "") .. "\n"):gmatch("(.-)\n") do
+      index = index + 1
+      lines[#lines + 1] = index .. ": " .. line
+    end
+    if #lines > 0 and lines[#lines]:match("^%d+: $") then
+      table.remove(lines)
+    end
+    return table.concat(lines, "\n")
+  elseif mode == "json" then
+    return require("notebook.json").encode(source)
+  elseif mode == "html-pre" then
+    local escaped = source:gsub("&", "&amp;"):gsub("<", "&lt;")
+      :gsub(">", "&gt;")
+    return "<pre>" .. escaped .. "</pre>"
+  elseif mode == "inline" then
+    local inline = source:gsub("\n", " "):gsub("`", "\\`")
+    return "`" .. inline .. "`"
+  elseif mode == "trimmed" then
+    return source:gsub("^%s*\n+", ""):gsub("\n+%s*$", "")
   end
   return nil
 end

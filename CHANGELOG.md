@@ -208,6 +208,11 @@
 - copy the selected cell as Lua comments;
 - copy the selected cell as a bullet list;
 - copy the selected cell source together with its text output or error;
+- copy the selected cell as numbered lines;
+- copy the selected cell source as a JSON string;
+- copy the selected cell as an HTML `<pre>` block;
+- copy the selected cell as inline code;
+- copy the selected cell with leading/trailing blank lines trimmed;
 - copy the current notebook path from the palette;
 - copy the LÖVR save directory path from the palette;
 - copy the `exports/` directory path from the palette;
