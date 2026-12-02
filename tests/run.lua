@@ -886,6 +886,50 @@ test("toggles task items and inserts Markdown blocks", function()
   eq(notebook:toggle_task_item(), false)
 end)
 
+test("trims, fills, titles, and removes empty table parts", function()
+  local Notebook = require("notebook.model")
+  local source = table.concat({
+    "| a header |  | C |",
+    "| --- | --- | --- |",
+    "|  1  |  |  |",
+    "|  |  |  |",
+  }, "\n")
+  local function fresh(text)
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = text or source },
+    } })
+    return notebook, notebook.cells[1]
+  end
+  local notebook, cell = fresh()
+  cell.cursor = 3
+  eq(notebook:trim_table_cells(), true)
+  assert(cell.source:find("|a header||C|", 1, true))
+  assert(cell.source:find("|1|||", 1, true))
+  notebook, cell = fresh()
+  cell.cursor = 3
+  eq(notebook:fill_table_headers(), true)
+  assert(cell.source:find("| a header | Column 2 | C |", 1, true))
+  notebook, cell = fresh()
+  cell.cursor = 3
+  eq(notebook:title_table_headers(), true)
+  assert(cell.source:find("| A Header |  | C |", 1, true))
+  notebook, cell = fresh()
+  cell.cursor = 3
+  eq(notebook:remove_empty_table_rows(), true)
+  assert(cell.source:find("|  |  |  |", 1, true) == nil)
+  notebook, cell = fresh(table.concat({
+    "| A |  | C |",
+    "| --- | --- | --- |",
+    "| 1 |  | 3 |",
+  }, "\n"))
+  cell.cursor = 3
+  eq(notebook:remove_empty_table_columns(), true)
+  assert(cell.source:find("| A | C |", 1, true))
+  assert(cell.source:find("| 1 | 3 |", 1, true))
+  cell.source = "plain"
+  eq(notebook:trim_table_cells(), false)
+end)
+
 test("exports tables as JSON, HTML, Lua, and Markdown lists", function()
   local Notebook = require("notebook.model")
   local json = require("notebook.json")

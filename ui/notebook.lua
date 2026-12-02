@@ -1019,6 +1019,11 @@ function UI:palette_commands()
     { id = "table-align-all-right", label = "Align all table columns right" },
     { id = "table-align-all-default", label = "Reset table column alignment" },
     { id = "table-align-all-cycle", label = "Cycle all table column alignments" },
+    { id = "table-trim-cells", label = "Trim table cell whitespace" },
+    { id = "table-fill-headers", label = "Fill empty table headers" },
+    { id = "table-title-headers", label = "Title-case table headers" },
+    { id = "table-remove-empty-rows", label = "Remove empty table rows" },
+    { id = "table-remove-empty-columns", label = "Remove empty table columns" },
     { id = "table-json-rows", label = "Copy table as JSON rows" },
     { id = "table-json-objects", label = "Copy table as JSON objects" },
     { id = "table-html", label = "Copy table as HTML" },
@@ -1360,6 +1365,12 @@ function UI:run_palette_command(id)
   elseif id == "table-align-all-right" then self.app:align_table_all("right")
   elseif id == "table-align-all-default" then self.app:align_table_all("default")
   elseif id == "table-align-all-cycle" then self.app:align_table_all("cycle")
+  elseif id == "table-trim-cells" then self.app:trim_table_cells()
+  elseif id == "table-fill-headers" then self.app:fill_table_headers()
+  elseif id == "table-title-headers" then self.app:title_table_headers()
+  elseif id == "table-remove-empty-rows" then self.app:remove_empty_table_rows()
+  elseif id == "table-remove-empty-columns" then
+    self.app:remove_empty_table_columns()
   elseif id == "table-json-rows" then self.app:copy_table_json(false)
   elseif id == "table-json-objects" then self.app:copy_table_json(true)
   elseif id == "table-html" then self.app:copy_table_html()

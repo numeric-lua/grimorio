@@ -1509,6 +1509,96 @@ function Notebook:table_markdown_list()
   return table.concat(lines, "\n")
 end
 
+function Notebook:trim_table_cells()
+  local cell, _, _, _, _, lines, trailing, _, first, last, rows =
+    table_context(self)
+  if cell == nil then return false end
+  for row_index = first, last do
+    local row = rows[row_index - first + 1]
+    for index, value in ipairs(row.cells) do
+      row.cells[index] = trim_table_cell(value)
+    end
+    lines[row_index] = render_table_row(row)
+  end
+  return replace_cell_lines(self, cell, lines, trailing, "trim table cells")
+end
+
+function Notebook:fill_table_headers()
+  local cell, _, _, _, _, lines, trailing, _, first, _, rows =
+    table_context(self)
+  if cell == nil then return false end
+  for index, value in ipairs(rows[1].cells) do
+    if trim_table_cell(value) == "" then
+      rows[1].cells[index] = " Column " .. index .. " "
+    end
+  end
+  lines[first] = render_table_row(rows[1])
+  return replace_cell_lines(self, cell, lines, trailing, "fill table headers")
+end
+
+function Notebook:title_table_headers()
+  local cell, _, _, _, _, lines, trailing, _, first, _, rows =
+    table_context(self)
+  if cell == nil then return false end
+  for index, value in ipairs(rows[1].cells) do
+    local indent, text, suffix = value:match("^(%s*)(.-)(%s*)$")
+    text = text:gsub("(%a)([%w']*)", function(first_word, rest)
+      return first_word:upper() .. rest:lower()
+    end)
+    rows[1].cells[index] = indent .. text .. suffix
+  end
+  lines[first] = render_table_row(rows[1])
+  return replace_cell_lines(self, cell, lines, trailing, "title table headers")
+end
+
+function Notebook:remove_empty_table_rows()
+  local cell, _, _, _, _, lines, trailing, _, first, last, rows =
+    table_context(self)
+  if cell == nil then return false end
+  local removed = false
+  for row_index = last, first + 2, -1 do
+    local row = rows[row_index - first + 1]
+    local empty = true
+    for _, value in ipairs(row.cells) do
+      if trim_table_cell(value) ~= "" then empty = false; break end
+    end
+    if empty then table.remove(lines, row_index); removed = true end
+  end
+  if not removed then return false end
+  return replace_cell_lines(self, cell, lines, trailing,
+    "remove empty table rows")
+end
+
+function Notebook:remove_empty_table_columns()
+  local cell, _, _, _, _, lines, trailing, _, first, last, rows =
+    table_context(self)
+  if cell == nil then return false end
+  local count = #rows[1].cells
+  local keep = {}
+  for column = 1, count do
+    local empty = true
+    for row_index = first, last do
+      if row_index ~= first + 1 then
+        local row = rows[row_index - first + 1]
+        if trim_table_cell(row.cells[column] or "") ~= "" then
+          empty = false; break
+        end
+      end
+    end
+    if not empty then keep[#keep + 1] = column end
+  end
+  if #keep == 0 or #keep == count then return false end
+  for row_index = first, last do
+    local row = rows[row_index - first + 1]
+    local cells = {}
+    for _, column in ipairs(keep) do cells[#cells + 1] = row.cells[column] end
+    row.cells = cells
+    lines[row_index] = render_table_row(row)
+  end
+  return replace_cell_lines(self, cell, lines, trailing,
+    "remove empty table columns")
+end
+
 function Notebook:table_delimited(separator)
   local cell, _, _, _, _, _, _, _, first, last, rows = table_context(self)
   if cell == nil then return nil end

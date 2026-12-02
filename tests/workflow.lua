@@ -39,6 +39,8 @@ local calls = {
   table_sort_asc = 0, table_sort_desc = 0, table_move_col = 0,
   table_dup_col = 0, table_delete = 0, table_clear = 0,
   table_csv = 0, table_tsv = 0, table_sort_cols_asc = 0,
+  table_trim = 0, table_fill = 0, table_title = 0,
+  table_remove_rows = 0, table_remove_cols = 0,
   check_all = 0, uncheck_all = 0, toggle_all = 0, to_bullets = 0,
   to_tasks = 0, align_all_left = 0, align_all_center = 0,
   align_all_right = 0, align_all_default = 0, align_all_cycle = 0,
@@ -157,6 +159,13 @@ local app = {
   copy_table_html = function(self) calls.table_html = calls.table_html + 1 end,
   copy_table_lua = function(self) calls.table_lua = calls.table_lua + 1 end,
   copy_table_list = function(self) calls.table_list = calls.table_list + 1 end,
+  trim_table_cells = function(self) calls.table_trim = calls.table_trim + 1 end,
+  fill_table_headers = function(self) calls.table_fill = calls.table_fill + 1 end,
+  title_table_headers = function(self) calls.table_title = calls.table_title + 1 end,
+  remove_empty_table_rows = function(self) calls.table_remove_rows = calls.table_remove_rows + 1 end,
+  remove_empty_table_columns = function(self)
+    calls.table_remove_cols = calls.table_remove_cols + 1
+  end,
   insert_callout = function(self, kind) calls.callouts = calls.callouts + 1 end,
   check_all_tasks = function(self) calls.check_all = calls.check_all + 1 end,
   uncheck_all_tasks = function(self) calls.uncheck_all = calls.uncheck_all + 1 end,
@@ -450,7 +459,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "code-block", "markdown-table", "table-row-after", "table-column-after",
     "table-row-delete", "table-column-delete", "table-align", "table-row-up",
     "table-row-down", "table-row-duplicate", "table-sort-asc",
-    "table-sort-desc", "table-align-all-left", "table-align-all-center",
+    "table-sort-desc", "table-trim-cells", "table-fill-headers",
+    "table-title-headers", "table-remove-empty-rows",
+    "table-remove-empty-columns", "table-align-all-left",
+    "table-align-all-center",
     "table-align-all-right", "table-align-all-default", "table-align-all-cycle",
     "check-all-tasks", "uncheck-all-tasks",
     "toggle-all-tasks", "tasks-to-bullets", "bullets-to-tasks",
@@ -739,6 +751,14 @@ ui:run_palette_command("table-list")
 assert(calls.table_json_rows == 1 and calls.table_json_objs == 1 and
   calls.table_html == 1 and calls.table_lua == 1 and calls.table_list == 1,
   "palette table export commands are miswired")
+ui:run_palette_command("table-trim-cells")
+ui:run_palette_command("table-fill-headers")
+ui:run_palette_command("table-title-headers")
+ui:run_palette_command("table-remove-empty-rows")
+ui:run_palette_command("table-remove-empty-columns")
+assert(calls.table_trim == 1 and calls.table_fill == 1 and
+  calls.table_title == 1 and calls.table_remove_rows == 1 and
+  calls.table_remove_cols == 1, "palette table cleanup commands are miswired")
 ui:run_palette_command("footnote")
 assert(calls.footnote == 1, "palette footnote is miswired")
 ui:run_palette_command("callout-note")

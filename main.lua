@@ -1153,6 +1153,34 @@ function App:transform_current_word(mode, label)
   self.status = changed and (label .. " applied") or "no word or unchanged"
 end
 
+function App:trim_table_cells()
+  local changed = self:notebook():trim_table_cells()
+  self.status = changed and "trimmed table cells" or "no table to trim"
+end
+
+function App:fill_table_headers()
+  local changed = self:notebook():fill_table_headers()
+  self.status = changed and "filled empty table headers" or
+    "no empty headers"
+end
+
+function App:title_table_headers()
+  local changed = self:notebook():title_table_headers()
+  self.status = changed and "title-cased table headers" or "no table headers"
+end
+
+function App:remove_empty_table_rows()
+  local changed = self:notebook():remove_empty_table_rows()
+  self.status = changed and "removed empty table rows" or
+    "no empty table rows"
+end
+
+function App:remove_empty_table_columns()
+  local changed = self:notebook():remove_empty_table_columns()
+  self.status = changed and "removed empty table columns" or
+    "no empty table columns"
+end
+
 function App:align_table_all(mode)
   local changed = self:notebook():align_table_all(mode)
   self.status = changed and ("aligned table columns " .. mode) or

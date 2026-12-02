@@ -173,6 +173,11 @@
 - align every table column right;
 - reset every table column to default alignment;
 - advance every table column independently through the alignment cycle;
+- trim whitespace from every table cell;
+- fill empty table headers with `Column N`;
+- title-case table headers;
+- remove table body rows whose cells are all empty;
+- remove table columns whose cells are all empty;
 - insert the current local date from the palette;
 - insert the current local time from the palette;
 - insert an ISO-style local timestamp from the palette;
