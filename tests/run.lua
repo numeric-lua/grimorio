@@ -1108,6 +1108,29 @@ test("edits Markdown table rows, columns, and alignment", function()
   eq(notebook:delete_table_column(), false)
 end)
 
+test("indents, converts, and renumbers Markdown list items", function()
+  local Notebook = require("notebook.model")
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = "- one\n  1) nested\n3. two\n" },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = 2
+  eq(notebook:indent_list_item(1), true)
+  assert(cell.source:find("  - one", 1, true) == 1)
+  eq(notebook:indent_list_item(-1), true)
+  assert(cell.source:find("- one", 1, true) == 1)
+  eq(notebook:set_list_style("ordered"), true)
+  assert(cell.source:find("1. one", 1, true) == 1)
+  eq(notebook:set_list_style("bullet"), true)
+  assert(cell.source:find("- one", 1, true) == 1)
+  eq(notebook:renumber_ordered_list(), true)
+  eq(cell.source, "- one\n  1) nested\n1. two\n")
+  cell.cursor = 2
+  cell.source = "plain"
+  eq(notebook:indent_list_item(1), false)
+  eq(notebook:renumber_ordered_list(), false)
+end)
+
 test("indents, dedents, and trims blank cell boundaries", function()
   local Notebook = require("notebook.model")
   local notebook = Notebook.new({ cells = {

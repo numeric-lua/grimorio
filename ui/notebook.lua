@@ -1045,6 +1045,11 @@ function UI:palette_commands()
     { id = "insert-scene-count", label = "Insert scene-cell count" },
     { id = "insert-widget-count", label = "Insert widget count" },
     { id = "insert-tag-count", label = "Insert tag count" },
+    { id = "list-indent", label = "Indent list item" },
+    { id = "list-outdent", label = "Outdent list item" },
+    { id = "list-to-ordered", label = "Convert list item to ordered" },
+    { id = "list-to-bullet", label = "Convert list item to bullet" },
+    { id = "list-renumber", label = "Renumber ordered list in cell" },
     { id = "move-line-up", label = "Move current line up  (Alt+Shift+Up)" },
     { id = "move-line-down", label = "Move current line down  (Alt+Shift+Down)" },
     { id = "duplicate-line", label = "Duplicate current line  (Ctrl+Shift+D)" },
@@ -1372,6 +1377,11 @@ function UI:run_palette_command(id)
   elseif id == "insert-scene-count" then self.app:insert_scene_cell_count()
   elseif id == "insert-widget-count" then self.app:insert_widget_count()
   elseif id == "insert-tag-count" then self.app:insert_tag_count()
+  elseif id == "list-indent" then self.app:indent_list_item(1)
+  elseif id == "list-outdent" then self.app:indent_list_item(-1)
+  elseif id == "list-to-ordered" then self.app:set_list_style("ordered")
+  elseif id == "list-to-bullet" then self.app:set_list_style("bullet")
+  elseif id == "list-renumber" then self.app:renumber_ordered_list()
   elseif id == "move-line-up" then self.app:shift_current_line(-1)
   elseif id == "move-line-down" then self.app:shift_current_line(1)
   elseif id == "duplicate-line" then self.app:duplicate_current_line()

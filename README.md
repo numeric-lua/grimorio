@@ -828,6 +828,9 @@ number**, the **current notebook path**, the **save/exports directory paths**,
 the **plain notebook title**, the **current cell kind**, and notebook
 statistics: total cells, code cells, Markdown cells, source lines, source
 characters, output cells, error cells, scene cells, widgets, and tags.
+List editing adds **Indent/outdent list item**, **Convert list item to
+ordered/bullet**, and **Renumber ordered list in cell**; renumbering restarts at
+1 for each indentation level and preserves `.` versus `)` markers.
 
 ## Interactive task lists
 

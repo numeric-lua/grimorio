@@ -1246,6 +1246,24 @@ function App:remove_blank_lines()
   self.status = changed and "removed blank lines" or "cannot clean cell"
 end
 
+function App:indent_list_item(delta)
+  local changed = self:notebook():indent_list_item(delta)
+  self.status = changed and (delta > 0 and "indented list item" or
+    "outdented list item") or "not a list item"
+end
+
+function App:set_list_style(style)
+  local changed = self:notebook():set_list_style(style)
+  self.status = changed and ("changed list to " .. style) or
+    "not a list item"
+end
+
+function App:renumber_ordered_list()
+  local changed = self:notebook():renumber_ordered_list()
+  self.status = changed and "renumbered ordered list" or
+    "no ordered list to renumber"
+end
+
 function App:indent_cell(delta)
   local changed = self:notebook():indent_cell(delta)
   self.status = changed and (delta > 0 and "indented cell" or

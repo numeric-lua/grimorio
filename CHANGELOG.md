@@ -198,6 +198,11 @@
 - insert the number of cells with scenes;
 - insert the total widget count;
 - insert the number of unique notebook tags;
+- indent the current Markdown list item by two spaces;
+- outdent the current Markdown list item by up to two spaces;
+- convert the current list item to an ordered marker;
+- convert the current list item to a bullet marker;
+- renumber ordered-list items in the cell by indentation level;
 - copy the current notebook path from the palette;
 - copy the LÖVR save directory path from the palette;
 - copy the `exports/` directory path from the palette;

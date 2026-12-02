@@ -1742,6 +1742,93 @@ function Notebook:remove_blank_lines()
   return replace_cell_lines(self, cell, kept, trailing, "remove blank lines")
 end
 
+local function list_parts(line)
+  local indent, marker, space, text =
+    line:match("^(%s*)([%-%*%+])(%s+)(.*)$")
+  if marker == nil then
+    indent, marker, space, text =
+      line:match("^(%s*)(%d+[%.%)])(%s+)(.*)$")
+  end
+  if marker == nil then return nil end
+  return indent, marker, space, text
+end
+
+function Notebook:indent_list_item(delta)
+  if delta ~= 1 and delta ~= -1 then return false end
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = line_bounds(source, cursor)
+  local line = source:sub(start, stop)
+  local indent, marker, space, text = list_parts(line)
+  if marker == nil then return false end
+  local replacement
+  if delta > 0 then
+    replacement = "  " .. indent .. marker .. space .. text
+  else
+    local stripped = indent:gsub("^  ", "", 1)
+    if stripped == indent then stripped = indent:gsub("^ ", "", 1) end
+    if stripped == indent then return false end
+    replacement = stripped .. marker .. space .. text
+  end
+  self:push_undo(delta > 0 and "indent list item" or "outdent list item")
+  cell.source = source:sub(1, start - 1) .. replacement ..
+    source:sub(stop + 1)
+  cell.cursor = math.max(start, cursor + #replacement - #line)
+  self.dirty = true
+  return true
+end
+
+function Notebook:set_list_style(style)
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = line_bounds(source, cursor)
+  local line = source:sub(start, stop)
+  local indent, marker, space, text = list_parts(line)
+  if marker == nil then return false end
+  local replacement
+  if style == "bullet" then
+    replacement = indent .. "-" .. space .. text
+  elseif style == "ordered" then
+    replacement = indent .. "1." .. space .. text
+  else
+    return false
+  end
+  self:push_undo("change list style")
+  cell.source = source:sub(1, start - 1) .. replacement ..
+    source:sub(stop + 1)
+  cell.cursor = math.max(start, cursor + #replacement - #line)
+  self.dirty = true
+  return true
+end
+
+function Notebook:renumber_ordered_list()
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local lines, trailing = cell_lines(cell.source or "")
+  local counters = {}
+  local changed = false
+  for index, line in ipairs(lines) do
+    local indent, marker, space, text = list_parts(line)
+    if marker ~= nil and marker:match("^%d+[.)]$") then
+      counters[indent] = (counters[indent] or 0) + 1
+      local punctuation = marker:sub(-1)
+      local replacement = indent .. counters[indent] .. punctuation .. space ..
+        text
+      if replacement ~= line then
+        lines[index] = replacement
+        changed = true
+      end
+    end
+  end
+  if not changed then return false end
+  return replace_cell_lines(self, cell, lines, trailing,
+    "renumber ordered list")
+end
+
 function Notebook:indent_cell(delta)
   if delta ~= 1 and delta ~= -1 then return false end
   local cell = self:selected()
