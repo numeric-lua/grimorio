@@ -62,6 +62,8 @@ local calls = {
   content_output = 0, content_scene = 0, content_widgets = 0,
   content_markdown = 0, content_long = 0, content_running = 0,
   copy_md = 0, copy_html = 0, copy_code = 0, export_text = 0, export_code = 0,
+  cell_fence = 0, cell_quote = 0, cell_comment = 0, cell_bullets = 0,
+  cell_output = 0,
   copy_nb_path = 0, copy_save_dir = 0, copy_exports_dir = 0,
   open_path_custom = 0, save_as = 0,
   copy_all_outputs = 0, export_cell_output = 0, export_all_outputs = 0,
@@ -235,6 +237,11 @@ local app = {
   end,
   copy_notebook_html = function(self) calls.copy_html = calls.copy_html + 1 end,
   copy_notebook_code = function(self) calls.copy_code = calls.copy_code + 1 end,
+  copy_cell_fence = function(self) calls.cell_fence = calls.cell_fence + 1 end,
+  copy_cell_quote = function(self) calls.cell_quote = calls.cell_quote + 1 end,
+  copy_cell_comment = function(self) calls.cell_comment = calls.cell_comment + 1 end,
+  copy_cell_bullets = function(self) calls.cell_bullets = calls.cell_bullets + 1 end,
+  copy_cell_with_output = function(self) calls.cell_output = calls.cell_output + 1 end,
   export_text = function(self) calls.export_text = calls.export_text + 1 end,
   export_code = function(self) calls.export_code = calls.export_code + 1 end,
   copy_all_outputs = function(self) calls.copy_all_outputs = calls.copy_all_outputs + 1 end,
@@ -407,7 +414,9 @@ local commands = {}
 for _, command in ipairs(ui:palette_commands()) do
   commands[command.id] = command.label
 end
-for _, id in ipairs({ "restart-run-all", "copy-cell", "paste-cell", "copy-output",
+for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
+    "copy-cell-quote", "copy-cell-comment", "copy-cell-bullets",
+    "copy-cell-output", "paste-cell", "copy-output",
     "run-below", "run-above", "run-next", "run-insert", "clear-rerun",
     "restart-clear", "stop-run-all", "save-all", "restart-all-kernels",
     "expand-outputs", "collapse-outputs", "clear-cell-output", "reopen-closed", "go-to-cell",
@@ -504,6 +513,14 @@ ui:run_palette_command("prev-heading")
 assert(calls.heading == 0, "palette heading commands are miswired")
 ui:run_palette_command("copy-cell")
 assert(calls.copy == 2, "palette copy command is miswired")
+ui:run_palette_command("copy-cell-fence")
+ui:run_palette_command("copy-cell-quote")
+ui:run_palette_command("copy-cell-comment")
+ui:run_palette_command("copy-cell-bullets")
+ui:run_palette_command("copy-cell-output")
+assert(calls.cell_fence == 1 and calls.cell_quote == 1 and
+  calls.cell_comment == 1 and calls.cell_bullets == 1 and
+  calls.cell_output == 1, "palette cell-copy formats are miswired")
 notebook:select(2)
 notebook.cells[2].cursor = #notebook.cells[2].source + 1
 ui:run_palette_command("paste-cell")

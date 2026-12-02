@@ -1312,6 +1312,21 @@ test("exports plain text and code-only files", function()
   eq(Format.code_text(notebook), "")
 end)
 
+test("exports cells as quotes, comments, bullets, fences, and with output", function()
+  local notebook = Notebook.new({ name = "cell-export", cells = {
+    { kind = "code", source = "a\nb", output = "out" },
+    { kind = "markdown", source = "# title" },
+  } })
+  notebook:select(1)
+  eq(Format.cell_export(notebook, "quote", 1), "> a\n> b")
+  eq(Format.cell_export(notebook, "comment", 1), "-- a\n-- b")
+  eq(Format.cell_export(notebook, "bullets", 1), "- a\n- b")
+  eq(Format.cell_export(notebook, "fence", 1), "```lua\na\nb\n```")
+  eq(Format.cell_export(notebook, "fence", 2), "```markdown\n# title\n```")
+  eq(Format.cell_export(notebook, "with-output", 1), "a\nb\n\n-- output --\nout")
+  eq(Format.cell_export(notebook, "bogus", 1), nil)
+end)
+
 test("collects cell outputs for copy and export", function()
   local notebook = Notebook.new({ name = "outputs-test", cells = {
     { kind = "code", source = "a", output = "one" },

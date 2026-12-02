@@ -891,6 +891,11 @@ function UI:palette_commands()
     { id = "stop-run-all", label = "Stop run-all queue" },
     { id = "run-above", label = "Run selected cell and above  (Ctrl+Alt+Up)" },
     { id = "copy-cell", label = "Copy selected cell source  (Ctrl+Shift+C)" },
+    { id = "copy-cell-fence", label = "Copy cell as fenced block" },
+    { id = "copy-cell-quote", label = "Copy cell as blockquote" },
+    { id = "copy-cell-comment", label = "Copy cell as Lua comment" },
+    { id = "copy-cell-bullets", label = "Copy cell as bullet list" },
+    { id = "copy-cell-output", label = "Copy cell source with output" },
     { id = "paste-cell", label = "Paste into selected cell  (Ctrl+V)" },
     { id = "copy-output", label = "Copy selected cell output  (Ctrl+Alt+C)" },
     { id = "export-md", label = "Export notebook as Markdown" },
@@ -1188,6 +1193,11 @@ function UI:run_palette_command(id)
   elseif id == "run-below" then self.app:run_all_below()
   elseif id == "run-above" then self.app:run_all_above()
   elseif id == "copy-cell" then self.app:copy_cell_source()
+  elseif id == "copy-cell-fence" then self.app:copy_cell_fence()
+  elseif id == "copy-cell-quote" then self.app:copy_cell_quote()
+  elseif id == "copy-cell-comment" then self.app:copy_cell_comment()
+  elseif id == "copy-cell-bullets" then self.app:copy_cell_bullets()
+  elseif id == "copy-cell-output" then self.app:copy_cell_with_output()
   elseif id == "paste-cell" then self:paste_clipboard()
   elseif id == "copy-output" then self.app:copy_cell_output()
   elseif id == "copy-all-outputs" then self.app:copy_all_outputs()

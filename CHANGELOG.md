@@ -203,6 +203,11 @@
 - convert the current list item to an ordered marker;
 - convert the current list item to a bullet marker;
 - renumber ordered-list items in the cell by indentation level;
+- copy the selected cell as a language-tagged fenced block;
+- copy the selected cell as a Markdown blockquote;
+- copy the selected cell as Lua comments;
+- copy the selected cell as a bullet list;
+- copy the selected cell source together with its text output or error;
 - copy the current notebook path from the palette;
 - copy the LÖVR save directory path from the palette;
 - copy the `exports/` directory path from the palette;

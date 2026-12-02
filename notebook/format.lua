@@ -232,6 +232,42 @@ function Format.to_markdown(notebook)
   return table.concat(lines, "\n")
 end
 
+local function prefix_lines(source, prefix)
+  local lines = {}
+  for line in ((source or "") .. "\n"):gmatch("(.-)\n") do
+    lines[#lines + 1] = prefix .. line
+  end
+  if #lines > 0 and lines[#lines] == prefix then table.remove(lines) end
+  return table.concat(lines, "\n")
+end
+
+function Format.cell_export(notebook, mode, index)
+  local cell = notebook.cells[index or notebook.active]
+  if cell == nil then return nil end
+  local source = cell.source or ""
+  if mode == "quote" then
+    return prefix_lines(source, "> ")
+  elseif mode == "comment" then
+    return prefix_lines(source, "-- ")
+  elseif mode == "bullets" then
+    return prefix_lines(source, "- ")
+  elseif mode == "fence" then
+    if cell.kind == "code" then
+      return "```lua\n" .. source .. "\n```"
+    end
+    return "```markdown\n" .. source .. "\n```"
+  elseif mode == "with-output" then
+    local text = source
+    if cell.error ~= nil and cell.error ~= "" then
+      text = text .. "\n\n-- error --\n" .. cell.error
+    elseif cell.output ~= nil and cell.output ~= "" then
+      text = text .. "\n\n-- output --\n" .. cell.output
+    end
+    return text
+  end
+  return nil
+end
+
 function Format.code_text(notebook)
   local blocks = {}
   for _, cell in ipairs(notebook.cells or {}) do

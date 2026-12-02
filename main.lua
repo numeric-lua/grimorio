@@ -1625,6 +1625,27 @@ function App:save_notebook_as(path)
   return true
 end
 
+function App:copy_cell_export(mode, label)
+  local text = require("notebook.format").cell_export(self:notebook(),
+    mode, self:notebook().active)
+  if text == nil then
+    self.status = "no cell to copy"
+    return false
+  end
+  local ok = copy_text(text)
+  self.status = ok and ("copied cell as " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_cell_fence() return self:copy_cell_export("fence", "fence") end
+function App:copy_cell_quote() return self:copy_cell_export("quote", "quote") end
+function App:copy_cell_comment() return self:copy_cell_export("comment", "comment") end
+function App:copy_cell_bullets() return self:copy_cell_export("bullets", "bullet list") end
+function App:copy_cell_with_output()
+  return self:copy_cell_export("with-output", "source and output")
+end
+
 function App:copy_table(separator, label)
   local text = self:notebook():table_delimited(separator)
   if text == nil then
