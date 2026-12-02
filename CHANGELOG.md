@@ -178,6 +178,11 @@
 - title-case table headers;
 - remove table body rows whose cells are all empty;
 - remove table columns whose cells are all empty;
+- sort table body rows numerically ascending;
+- sort table body rows numerically descending;
+- reverse table body rows;
+- remove duplicate table rows using all cells as the key;
+- dedupe table rows by the current column;
 - insert the current local date from the palette;
 - insert the current local time from the palette;
 - insert an ISO-style local timestamp from the palette;

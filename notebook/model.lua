@@ -1686,6 +1686,91 @@ function Notebook:duplicate_table_row()
     "duplicate table row")
 end
 
+function Notebook:sort_table_rows_numeric(descending)
+  local cell, _, cursor, start, _, lines, trailing, index, first, last =
+    table_context(self)
+  if cell == nil then return false end
+  local column = math.min(#parse_table_row(lines[index]).cells,
+    table_column(lines[index], cursor, start))
+  local function value_of(line)
+    local row = parse_table_row(line)
+    return trim_table_cell(row and row.cells[column] or "")
+  end
+  local rows = {}
+  for row_index = first + 2, last do
+    rows[#rows + 1] = lines[row_index]
+  end
+  table.sort(rows, function(a, b)
+    local left, right = value_of(a), value_of(b)
+    local left_number, right_number = tonumber(left), tonumber(right)
+    if left_number ~= nil and right_number ~= nil then
+      if descending then return left_number > right_number end
+      return left_number < right_number
+    end
+    if left_number ~= nil then return true end
+    if right_number ~= nil then return false end
+    if descending then return left > right end
+    return left < right
+  end)
+  for offset, line in ipairs(rows) do
+    lines[first + 1 + offset] = line
+  end
+  return replace_cell_lines(self, cell, lines, trailing,
+    descending and "sort table rows numeric descending" or
+    "sort table rows numeric ascending")
+end
+
+function Notebook:reverse_table_rows()
+  local cell, _, _, _, _, lines, trailing, _, first, last =
+    table_context(self)
+  if cell == nil or last < first + 2 then return false end
+  local rows = {}
+  for row_index = first + 2, last do rows[#rows + 1] = lines[row_index] end
+  for index = 1, #rows do
+    lines[first + 1 + index] = rows[#rows - index + 1]
+  end
+  return replace_cell_lines(self, cell, lines, trailing, "reverse table rows")
+end
+
+function Notebook:dedupe_table_rows(by_column)
+  local cell, _, cursor, start, _, lines, trailing, index, first, last =
+    table_context(self)
+  if cell == nil then return false end
+  local column
+  if by_column then
+    column = math.min(#parse_table_row(lines[index]).cells,
+      table_column(lines[index], cursor, start))
+  end
+  local seen, kept, removed = {}, {}, false
+  for row_index = first + 2, last do
+    local row = parse_table_row(lines[row_index])
+    local key
+    if column ~= nil then
+      key = trim_table_cell(row.cells[column] or "")
+    else
+      local values = {}
+      for _, value in ipairs(row.cells) do
+        values[#values + 1] = trim_table_cell(value)
+      end
+      key = table.concat(values, "\0")
+    end
+    if seen[key] then
+      removed = true
+    else
+      seen[key] = true
+      kept[#kept + 1] = lines[row_index]
+    end
+  end
+  if not removed then return false end
+  local write = first + 2
+  for _, line in ipairs(kept) do lines[write] = line; write = write + 1 end
+  while #lines >= write and write <= last do
+    table.remove(lines, write)
+  end
+  return replace_cell_lines(self, cell, lines, trailing,
+    by_column and "dedupe table rows by column" or "dedupe table rows")
+end
+
 function Notebook:sort_table_rows(descending)
   local cell, _, cursor, start, _, lines, trailing, index, first, last =
     table_context(self)

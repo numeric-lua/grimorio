@@ -1004,6 +1004,11 @@ function UI:palette_commands()
     { id = "table-row-duplicate", label = "Duplicate table row" },
     { id = "table-sort-asc", label = "Sort table rows ascending" },
     { id = "table-sort-desc", label = "Sort table rows descending" },
+    { id = "table-sort-num-asc", label = "Sort table rows numerically ascending" },
+    { id = "table-sort-num-desc", label = "Sort table rows numerically descending" },
+    { id = "table-reverse-rows", label = "Reverse table body rows" },
+    { id = "table-dedupe-rows", label = "Remove duplicate table rows" },
+    { id = "table-dedupe-column", label = "Dedupe table rows by current column" },
     { id = "table-column-left", label = "Move table column left" },
     { id = "table-column-right", label = "Move table column right" },
     { id = "table-column-duplicate", label = "Duplicate table column" },
@@ -1350,6 +1355,13 @@ function UI:run_palette_command(id)
   elseif id == "table-row-duplicate" then self.app:duplicate_table_row()
   elseif id == "table-sort-asc" then self.app:sort_table_rows(false)
   elseif id == "table-sort-desc" then self.app:sort_table_rows(true)
+  elseif id == "table-sort-num-asc" then
+    self.app:sort_table_rows_numeric(false)
+  elseif id == "table-sort-num-desc" then
+    self.app:sort_table_rows_numeric(true)
+  elseif id == "table-reverse-rows" then self.app:reverse_table_rows()
+  elseif id == "table-dedupe-rows" then self.app:dedupe_table_rows(false)
+  elseif id == "table-dedupe-column" then self.app:dedupe_table_rows(true)
   elseif id == "table-column-left" then self.app:move_table_column(-1)
   elseif id == "table-column-right" then self.app:move_table_column(1)
   elseif id == "table-column-duplicate" then self.app:duplicate_table_column()

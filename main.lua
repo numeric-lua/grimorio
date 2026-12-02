@@ -1153,6 +1153,25 @@ function App:transform_current_word(mode, label)
   self.status = changed and (label .. " applied") or "no word or unchanged"
 end
 
+function App:sort_table_rows_numeric(descending)
+  local changed = self:notebook():sort_table_rows_numeric(descending)
+  self.status = changed and (descending and
+    "sorted table rows numerically descending" or
+    "sorted table rows numerically ascending") or "no table to sort"
+end
+
+function App:reverse_table_rows()
+  local changed = self:notebook():reverse_table_rows()
+  self.status = changed and "reversed table rows" or "no table rows to reverse"
+end
+
+function App:dedupe_table_rows(by_column)
+  local changed = self:notebook():dedupe_table_rows(by_column)
+  self.status = changed and (by_column and
+    "deduped table rows by current column" or "deduped table rows") or
+    "no duplicate table rows"
+end
+
 function App:trim_table_cells()
   local changed = self:notebook():trim_table_cells()
   self.status = changed and "trimmed table cells" or "no table to trim"

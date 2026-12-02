@@ -37,6 +37,8 @@ local calls = {
   table_insert_row = 0, table_insert_col = 0, table_delete_row = 0,
   table_delete_col = 0, table_align = 0, table_move = 0, table_dup = 0,
   table_sort_asc = 0, table_sort_desc = 0, table_move_col = 0,
+  table_num_asc = 0, table_num_desc = 0, table_reverse_rows = 0,
+  table_dedupe_rows = 0, table_dedupe_col = 0,
   table_dup_col = 0, table_delete = 0, table_clear = 0,
   table_csv = 0, table_tsv = 0, table_sort_cols_asc = 0,
   table_trim = 0, table_fill = 0, table_title = 0,
@@ -140,6 +142,15 @@ local app = {
   sort_table_rows = function(self, descending)
     if descending then calls.table_sort_desc = calls.table_sort_desc + 1
     else calls.table_sort_asc = calls.table_sort_asc + 1 end
+  end,
+  sort_table_rows_numeric = function(self, descending)
+    if descending then calls.table_num_desc = calls.table_num_desc + 1
+    else calls.table_num_asc = calls.table_num_asc + 1 end
+  end,
+  reverse_table_rows = function(self) calls.table_reverse_rows = calls.table_reverse_rows + 1 end,
+  dedupe_table_rows = function(self, by_column)
+    if by_column then calls.table_dedupe_col = calls.table_dedupe_col + 1
+    else calls.table_dedupe_rows = calls.table_dedupe_rows + 1 end
   end,
   move_table_column = function(self, delta) calls.table_move_col = calls.table_move_col + delta end,
   duplicate_table_column = function(self) calls.table_dup_col = calls.table_dup_col + 1 end,
@@ -459,7 +470,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "code-block", "markdown-table", "table-row-after", "table-column-after",
     "table-row-delete", "table-column-delete", "table-align", "table-row-up",
     "table-row-down", "table-row-duplicate", "table-sort-asc",
-    "table-sort-desc", "table-trim-cells", "table-fill-headers",
+    "table-sort-desc", "table-sort-num-asc", "table-sort-num-desc",
+    "table-reverse-rows", "table-dedupe-rows", "table-dedupe-column",
+    "table-trim-cells", "table-fill-headers",
     "table-title-headers", "table-remove-empty-rows",
     "table-remove-empty-columns", "table-align-all-left",
     "table-align-all-center",

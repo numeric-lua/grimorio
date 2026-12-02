@@ -886,6 +886,48 @@ test("toggles task items and inserts Markdown blocks", function()
   eq(notebook:toggle_task_item(), false)
 end)
 
+test("sorts numeric, reverses, and dedupes table rows", function()
+  local Notebook = require("notebook.model")
+  local source = table.concat({
+    "| N | V |",
+    "| --- | --- |",
+    "| 10 | a |",
+    "| 2 | b |",
+    "| 1 | c |",
+  }, "\n")
+  local function fresh(text)
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = text or source },
+    } })
+    return notebook, notebook.cells[1]
+  end
+  local notebook, cell = fresh()
+  cell.cursor = source:find("N", 1, true)
+  eq(notebook:sort_table_rows_numeric(false), true)
+  assert(cell.source:find("| 1 | c |\n| 2 | b |\n| 10 | a |", 1, true))
+  notebook, cell = fresh()
+  cell.cursor = source:find("N", 1, true)
+  eq(notebook:sort_table_rows_numeric(true), true)
+  assert(cell.source:find("| 10 | a |\n| 2 | b |\n| 1 | c |", 1, true))
+  notebook, cell = fresh()
+  cell.cursor = source:find("N", 1, true)
+  eq(notebook:reverse_table_rows(), true)
+  assert(cell.source:find("| 1 | c |\n| 2 | b |\n| 10 | a |", 1, true))
+  local dup = table.concat({
+    "| N | V |", "| --- | --- |", "| 1 | a |", "| 1 | a |",
+    "| 1 | b |",
+  }, "\n")
+  notebook, cell = fresh(dup)
+  cell.cursor = dup:find("N", 1, true)
+  eq(notebook:dedupe_table_rows(false), true)
+  assert(cell.source:find("| 1 | a |\n| 1 | b |", 1, true))
+  notebook, cell = fresh(dup)
+  cell.cursor = dup:find("N", 1, true)
+  eq(notebook:dedupe_table_rows(true), true)
+  assert(cell.source:find("| 1 | a |", 1, true))
+  assert(cell.source:find("| 1 | b |", 1, true) == nil)
+end)
+
 test("trims, fills, titles, and removes empty table parts", function()
   local Notebook = require("notebook.model")
   local source = table.concat({
