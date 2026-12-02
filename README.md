@@ -826,8 +826,8 @@ notebook title link** (`[[Title]]`). Additional context actions insert the
 **UTC date/time/timestamp**, the **notebook filename**, the **current cell
 number**, the **current notebook path**, the **save/exports directory paths**,
 the **plain notebook title**, the **current cell kind**, and notebook
-statistics: total cells, code cells, Markdown cells, source lines, and source
-characters.
+statistics: total cells, code cells, Markdown cells, source lines, source
+characters, output cells, error cells, scene cells, widgets, and tags.
 
 ## Interactive task lists
 

@@ -193,6 +193,11 @@
 - insert the Markdown-cell count;
 - insert the total source line count;
 - insert the total source character count;
+- insert the number of cells with text output;
+- insert the number of cells with errors;
+- insert the number of cells with scenes;
+- insert the total widget count;
+- insert the number of unique notebook tags;
 - copy the current notebook path from the palette;
 - copy the LÖVR save directory path from the palette;
 - copy the `exports/` directory path from the palette;

@@ -50,6 +50,8 @@ local calls = {
   insert_title_text = 0, insert_cell_kind = 0,
   insert_cell_count = 0, insert_code_count = 0, insert_markdown_count = 0,
   insert_line_count = 0, insert_char_count = 0,
+  insert_output_count = 0, insert_error_count = 0, insert_scene_count = 0,
+  insert_widget_count = 0, insert_tag_count = 0,
   table_sort_cols_desc = 0, table_normalize = 0,
   table_json_rows = 0, table_json_objs = 0, table_html = 0,
   table_lua = 0, table_list = 0, callouts = 0,
@@ -179,6 +181,11 @@ local app = {
   end,
   insert_source_line_count = function(self) calls.insert_line_count = calls.insert_line_count + 1 end,
   insert_source_char_count = function(self) calls.insert_char_count = calls.insert_char_count + 1 end,
+  insert_output_cell_count = function(self) calls.insert_output_count = calls.insert_output_count + 1 end,
+  insert_error_cell_count = function(self) calls.insert_error_count = calls.insert_error_count + 1 end,
+  insert_scene_cell_count = function(self) calls.insert_scene_count = calls.insert_scene_count + 1 end,
+  insert_widget_count = function(self) calls.insert_widget_count = calls.insert_widget_count + 1 end,
+  insert_tag_count = function(self) calls.insert_tag_count = calls.insert_tag_count + 1 end,
   align_table_all = function(self, mode)
     if mode == "left" then calls.align_all_left = calls.align_all_left + 1
     elseif mode == "center" then calls.align_all_center = calls.align_all_center + 1
@@ -431,6 +438,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "paste-cell", "copy-output
     "insert-save-dir", "insert-exports-dir", "insert-title-text",
     "insert-cell-kind", "insert-cell-count", "insert-code-count",
     "insert-markdown-count", "insert-line-count", "insert-char-count",
+    "insert-output-count", "insert-error-count", "insert-scene-count",
+    "insert-widget-count", "insert-tag-count",
     "table-column-left", "table-column-right",
     "table-column-duplicate", "table-delete", "table-clear-body",
     "table-copy-csv", "table-copy-tsv", "table-sort-cols-asc",
@@ -729,6 +738,15 @@ ui:run_palette_command("insert-char-count")
 assert(calls.insert_cell_count == 1 and calls.insert_code_count == 1 and
   calls.insert_markdown_count == 1 and calls.insert_line_count == 1 and
   calls.insert_char_count == 1, "palette statistics-insert commands are miswired")
+ui:run_palette_command("insert-output-count")
+ui:run_palette_command("insert-error-count")
+ui:run_palette_command("insert-scene-count")
+ui:run_palette_command("insert-widget-count")
+ui:run_palette_command("insert-tag-count")
+assert(calls.insert_output_count == 1 and calls.insert_error_count == 1 and
+  calls.insert_scene_count == 1 and calls.insert_widget_count == 1 and
+  calls.insert_tag_count == 1,
+  "palette content-statistics commands are miswired")
 ui:run_palette_command("move-line-up")
 ui:run_palette_command("move-line-down")
 assert(calls.shift_line == 0, "palette line-move commands are miswired")

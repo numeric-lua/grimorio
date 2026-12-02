@@ -990,7 +990,8 @@ function App:insert_timestamp()
 end
 
 function App:notebook_counts()
-  local counts = { cells = 0, code = 0, markdown = 0, lines = 0, chars = 0 }
+  local counts = { cells = 0, code = 0, markdown = 0, lines = 0, chars = 0,
+    outputs = 0, errors = 0, scenes = 0, widgets = 0, tags = 0 }
   for _, cell in ipairs(self:notebook().cells) do
     counts.cells = counts.cells + 1
     if cell.kind == "code" then
@@ -1003,7 +1004,16 @@ function App:notebook_counts()
     if source ~= "" then
       counts.lines = counts.lines + select(2, source:gsub("\n", "")) + 1
     end
+    if cell.output ~= nil and cell.output ~= "" then
+      counts.outputs = counts.outputs + 1
+    end
+    if cell.error ~= nil and cell.error ~= "" then
+      counts.errors = counts.errors + 1
+    end
+    if cell.scene ~= nil then counts.scenes = counts.scenes + 1 end
+    counts.widgets = counts.widgets + #(cell.widgets or {})
   end
+  counts.tags = #require("notebook.format").tag_index({ self:notebook() })
   return counts
 end
 
@@ -1030,6 +1040,31 @@ end
 function App:insert_source_char_count()
   self:insert_snippet(tostring(self:notebook_counts().chars) ..
     " source characters", "source character count")
+end
+
+function App:insert_output_cell_count()
+  self:insert_snippet(tostring(self:notebook_counts().outputs) ..
+    " output cells", "output cell count")
+end
+
+function App:insert_error_cell_count()
+  self:insert_snippet(tostring(self:notebook_counts().errors) ..
+    " error cells", "error cell count")
+end
+
+function App:insert_scene_cell_count()
+  self:insert_snippet(tostring(self:notebook_counts().scenes) ..
+    " scene cells", "scene cell count")
+end
+
+function App:insert_widget_count()
+  self:insert_snippet(tostring(self:notebook_counts().widgets) ..
+    " widgets", "widget count")
+end
+
+function App:insert_tag_count()
+  self:insert_snippet(tostring(self:notebook_counts().tags) .. " tags",
+    "tag count")
 end
 
 function App:insert_notebook_path()

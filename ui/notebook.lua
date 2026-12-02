@@ -1040,6 +1040,11 @@ function UI:palette_commands()
     { id = "insert-markdown-count", label = "Insert Markdown-cell count" },
     { id = "insert-line-count", label = "Insert source line count" },
     { id = "insert-char-count", label = "Insert source character count" },
+    { id = "insert-output-count", label = "Insert output-cell count" },
+    { id = "insert-error-count", label = "Insert error-cell count" },
+    { id = "insert-scene-count", label = "Insert scene-cell count" },
+    { id = "insert-widget-count", label = "Insert widget count" },
+    { id = "insert-tag-count", label = "Insert tag count" },
     { id = "move-line-up", label = "Move current line up  (Alt+Shift+Up)" },
     { id = "move-line-down", label = "Move current line down  (Alt+Shift+Down)" },
     { id = "duplicate-line", label = "Duplicate current line  (Ctrl+Shift+D)" },
@@ -1362,6 +1367,11 @@ function UI:run_palette_command(id)
     self.app:insert_markdown_cell_count()
   elseif id == "insert-line-count" then self.app:insert_source_line_count()
   elseif id == "insert-char-count" then self.app:insert_source_char_count()
+  elseif id == "insert-output-count" then self.app:insert_output_cell_count()
+  elseif id == "insert-error-count" then self.app:insert_error_cell_count()
+  elseif id == "insert-scene-count" then self.app:insert_scene_cell_count()
+  elseif id == "insert-widget-count" then self.app:insert_widget_count()
+  elseif id == "insert-tag-count" then self.app:insert_tag_count()
   elseif id == "move-line-up" then self.app:shift_current_line(-1)
   elseif id == "move-line-down" then self.app:shift_current_line(1)
   elseif id == "duplicate-line" then self.app:duplicate_current_line()
