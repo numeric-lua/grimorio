@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- molecule scenes draw `surface` representations: flat triangle lists become
+  a double-sided mesh with per-face normals and a translucent colour, and the
+  demo and smoke scenes exercise the path;
+
 - cartoon ribbons are drawn as double-sided triangle meshes (one strip per
   secondary-structure segment) instead of cylinder rails, with the old
   cylinders kept as a fallback when the Mesh API is unavailable;

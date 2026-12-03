@@ -62,6 +62,44 @@ local function ribbon_mesh(segment)
   return lovr.graphics.newMesh(vertices)
 end
 
+-- Builds a double-sided mesh from flat nine-number triangles.
+local function surface_mesh(representation)
+  if not (lovr and lovr.graphics and lovr.graphics.newMesh) then
+    return nil
+  end
+  local vertices = {}
+  local triangles = representation.triangles or {}
+  local function push(triangle, offset, nx, ny, nz)
+    vertices[#vertices + 1] = {
+      triangle[offset], triangle[offset + 1], triangle[offset + 2],
+      nx, ny, nz, 0, 0,
+    }
+  end
+  for index = 1, #triangles do
+    local triangle = triangles[index]
+    local ax = triangle[4] - triangle[1]
+    local ay = triangle[5] - triangle[2]
+    local az = triangle[6] - triangle[3]
+    local bx = triangle[7] - triangle[1]
+    local by = triangle[8] - triangle[2]
+    local bz = triangle[9] - triangle[3]
+    local nx = ay * bz - az * by
+    local ny = az * bx - ax * bz
+    local nz = ax * by - ay * bx
+    local length = math.sqrt(nx * nx + ny * ny + nz * nz)
+    if length == 0 then nx, ny, nz, length = 0, 1, 0, 1 end
+    nx, ny, nz = nx / length, ny / length, nz / length
+    push(triangle, 1, nx, ny, nz)
+    push(triangle, 4, nx, ny, nz)
+    push(triangle, 7, nx, ny, nz)
+    push(triangle, 1, -nx, -ny, -nz)
+    push(triangle, 7, -nx, -ny, -nz)
+    push(triangle, 4, -nx, -ny, -nz)
+  end
+  if #vertices == 0 then return nil end
+  return lovr.graphics.newMesh(vertices)
+end
+
 function Molecule.render(pass, time, width, height, state)
   state = state or {}
   local scene = state.scene
@@ -127,6 +165,15 @@ function Molecule.render(pass, time, width, height, state)
           -- latitudes); the numeric form avoids a quaternion.
           pass:sphere(atom.x, atom.y, atom.z, radius, 0, 0, 1, 0, 12, 8)
         end
+      end
+    end
+
+    -- Isosurface meshes from chem.surface.
+    if representation.triangles then
+      local mesh = surface_mesh(representation)
+      if mesh then
+        set_color(pass, representation.color or { 0.72, 0.75, 0.80 }, 0.92)
+        pass:draw(mesh)
       end
     end
 

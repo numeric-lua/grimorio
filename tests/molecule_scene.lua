@@ -180,4 +180,35 @@ eq(#mesh.vertices, 24, "two quads, front and back triangles")
 eq(#mesh.vertices[1], 8, "position, normal and uv per vertex")
 lovr.graphics.newMesh = nil
 
+-- Surface path ------------------------------------------------------------
+local surface_scene = {
+  type = "molecule", version = 1, frame = 1, n_frames = 1,
+  atoms = {
+    { index = 1, x = 0, y = 0, z = 0, element = "C",
+      radius = 1.7, color = { 0.5, 0.5, 0.5 } },
+  },
+  bonds = {},
+  representations = {
+    { kind = "surface", radius = 0, bond_radius = 0, atoms = {},
+      color = { 0.72, 0.75, 0.80 },
+      triangles = {
+        { 0, 0, 0, 1, 0, 0, 0, 1, 0 },
+        { 0, 0, 0, 0, 1, 0, 0, 0, 1 },
+      } },
+  },
+  center = { 0, 0, 0 }, radius = 2,
+}
+lovr.graphics.newMesh = function(vertices, options)
+  return { vertices = vertices, options = options }
+end
+local surface_pass, surface_calls = recorder()
+Molecule.render(surface_pass, 0, 800, 600, { scene = surface_scene })
+eq(count(surface_calls, "draw"), 1, "one surface mesh draw")
+local surface_mesh
+for _, call in ipairs(surface_calls) do
+  if call.name == "draw" then surface_mesh = call[1] end
+end
+eq(#surface_mesh.vertices, 12, "two triangles, both faces")
+lovr.graphics.newMesh = nil
+
 print("molecule scene tests ok")
