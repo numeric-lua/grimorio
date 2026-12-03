@@ -3004,6 +3004,16 @@ return { scene = {
   representations = {
     { kind = "ball-and-stick", radius = 0.3, bond_radius = 0.12,
       atoms = { 1, 2, 3 } },
+    { kind = "cartoon", radius = 0, bond_radius = 0, atoms = {},
+      segments = {
+        { structure = "H", color = { 0.86, 0.34, 0.34 }, quads = 3,
+          points = {
+            { 0, 0, 0 }, { 0.8, 0, 0 },
+            { 0, 0.8, 0.4 }, { 0.8, 0.8, 0.4 },
+            { 0, 1.6, 0.8 }, { 0.8, 1.6, 0.8 },
+            { 0, 2.4, 1.2 }, { 0.8, 2.4, 1.2 },
+          } },
+      } },
   },
   center = { 0.2, 0.33, 0 }, radius = 1.8,
 } }]]),

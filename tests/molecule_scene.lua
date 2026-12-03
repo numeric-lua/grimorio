@@ -133,4 +133,34 @@ assert(state.distance > before, "wheel zooms out")
 Molecule.key(state, { key = "r", pressed = true })
 eq(state.distance, nil, "r resets distance")
 
+-- Cartoon -----------------------------------------------------------------
+
+local cartoon_scene = {
+  type = "molecule", version = 1, frame = 1, n_frames = 1,
+  atoms = {
+    { index = 1, x = 0, y = 0, z = 0, element = "C",
+      radius = 1.7, color = { 0.5, 0.5, 0.5 } },
+    { index = 2, x = 3, y = 0, z = 0, element = "C",
+      radius = 1.7, color = { 0.5, 0.5, 0.5 } },
+  },
+  bonds = {},
+  representations = {
+    { kind = "cartoon", radius = 0, bond_radius = 0, atoms = {},
+      segments = {
+        { structure = "H", color = { 0.9, 0.3, 0.3 }, quads = 2,
+          points = {
+            { 0, 0, 0 }, { 1, 0, 0 },
+            { 0, 0, 1 }, { 1, 0, 1 },
+            { 0, 0, 2 }, { 1, 0, 2 },
+          } },
+      } },
+  },
+  center = { 0, 0, 0 }, radius = 3,
+}
+
+local cartoon_pass, cartoon_calls = recorder()
+Molecule.render(cartoon_pass, 0, 800, 600, { scene = cartoon_scene })
+eq(count(cartoon_calls, "cylinder"), 6, "two quads with three rails each")
+eq(count(cartoon_calls, "sphere"), 0, "cartoon draws no spheres")
+
 print("molecule scene tests ok")

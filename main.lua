@@ -3835,6 +3835,15 @@ return { scene = {
   representations = {
     { kind = "ball-and-stick", radius = 0.3, bond_radius = 0.12,
       atoms = { 1, 2 } },
+    { kind = "cartoon", radius = 0, bond_radius = 0, atoms = {},
+      segments = {
+        { structure = "E", color = { 0.93, 0.76, 0.24 }, quads = 2,
+          points = {
+            { 0, 0, 0 }, { 1, 0, 0 },
+            { 0, 0, 1 }, { 1, 0, 1 },
+            { 0, 0, 2 }, { 1, 0, 2 },
+          } },
+      } },
   },
   center = { 0.7, 0, 0 }, radius = 1.5,
 } }]==]

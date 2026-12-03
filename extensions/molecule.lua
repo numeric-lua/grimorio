@@ -86,6 +86,29 @@ function Molecule.render(pass, time, width, height, state)
         end
       end
     end
+
+    -- Cartoon ribbons: two rails plus a rung per cross-section.  Cylinders
+    -- keep the renderer inside the primitives the extension already uses.
+    if representation.segments then
+      for _, segment in ipairs(representation.segments) do
+        set_color(pass, segment.color or { 0.62, 0.65, 0.70 })
+        local points = segment.points
+        for quad = 1, segment.quads or 0 do
+          local left1, right1 = points[2 * quad - 1], points[2 * quad]
+          local left2, right2 = points[2 * quad + 1], points[2 * quad + 2]
+          if left1 and right1 and left2 and right2 then
+            local rail = 0.16
+            pass:cylinder(vec3(left1[1], left1[2], left1[3]),
+              vec3(left2[1], left2[2], left2[3]), rail, false, nil, nil, 6)
+            pass:cylinder(vec3(right1[1], right1[2], right1[3]),
+              vec3(right2[1], right2[2], right2[3]), rail, false, nil, nil, 6)
+            pass:cylinder(vec3(left2[1], left2[2], left2[3]),
+              vec3(right2[1], right2[2], right2[3]), rail * 0.6, false,
+              nil, nil, 6)
+          end
+        end
+      end
+    end
   end
 
   pass:setDepthTest()

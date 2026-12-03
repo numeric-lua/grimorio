@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- molecule scenes now draw `cartoon` representations: each secondary-structure
+  segment becomes a ribbon strip of two cylinder rails plus a rung per
+  cross-section, coloured by class.  The demo scene and
+  `LUANB_SMOKE_MOLECULE=1` exercise the ribbon path;
+
 - a scene table with `type = "molecule"` now routes to the built-in molecule
   renderer: atoms become spheres and bonds cylinders, with per-representation
   radii that reproduce ball-and-stick, licorice, spacefill and line styles;
