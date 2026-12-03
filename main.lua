@@ -1437,6 +1437,12 @@ function App:trim_trailing_blank_lines()
     "no trailing blank lines"
 end
 
+function App:normalize_typography(mode, label)
+  local changed = self:notebook():normalize_typography(mode)
+  self.status = changed and ("normalized " .. label) or
+    ("no " .. label .. " found")
+end
+
 function App:normalize_line_endings()
   local changed = self:notebook():normalize_line_endings()
   self.status = changed and "normalized line endings" or

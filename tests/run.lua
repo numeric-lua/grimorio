@@ -1317,6 +1317,35 @@ test("sorts, reverses, dedupes, and strips blank lines in a cell", function()
   eq(notebook:sort_cell_lines(false), true)
 end)
 
+test("normalizes smart quotes, dashes, ellipsis, NBSP, and zero-width chars", function()
+  local Notebook = require("notebook.model")
+  local function fresh(source)
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    return notebook, notebook.cells[1]
+  end
+  local notebook, cell = fresh(
+    "\226\128\156Hello\226\128\157 \226\128\152x\226\128\153")
+  eq(notebook:normalize_typography("quotes"), true)
+  eq(cell.source, "\"Hello\" 'x'")
+  notebook, cell = fresh("a\226\128\147b\226\128\148c")
+  eq(notebook:normalize_typography("dashes"), true)
+  eq(cell.source, "a-b-c")
+  notebook, cell = fresh("wait\226\128\166")
+  eq(notebook:normalize_typography("ellipsis"), true)
+  eq(cell.source, "wait...")
+  notebook, cell = fresh("a\194\160b")
+  eq(notebook:normalize_typography("nbsp"), true)
+  eq(cell.source, "a b")
+  notebook, cell = fresh(
+    "a\226\128\139b\226\128\140c\226\128\141d\239\187\191e")
+  eq(notebook:normalize_typography("zero-width"), true)
+  eq(cell.source, "abcde")
+  eq(notebook:normalize_typography("zero-width"), false)
+  eq(notebook:normalize_typography("bogus"), false)
+end)
+
 test("normalizes line endings, BOM, final newline, and blank runs", function()
   local Notebook = require("notebook.model")
   local notebook = Notebook.new({ cells = {

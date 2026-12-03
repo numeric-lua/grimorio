@@ -37,7 +37,8 @@ local calls = {
   sort_asc = 0, sort_desc = 0, reverse_lines = 0, dedupe = 0, blank = 0,
   indent_cell = 0, dedent = 0, trim_lead = 0, trim_trail = 0,
   normalize_eol = 0, strip_bom = 0, ensure_eof = 0, remove_eof = 0,
-  collapse_blanks = 0,
+  collapse_blanks = 0, typo_quotes = 0, typo_dashes = 0, typo_ellipsis = 0,
+  typo_nbsp = 0, typo_zero = 0,
   table_insert_row = 0, table_insert_col = 0, table_delete_row = 0,
   table_delete_col = 0, table_align = 0, table_move = 0, table_dup = 0,
   table_sort_asc = 0, table_sort_desc = 0, table_move_col = 0,
@@ -147,6 +148,13 @@ local app = {
   trim_leading_blank_lines = function(self) calls.trim_lead = calls.trim_lead + 1 end,
   trim_trailing_blank_lines = function(self) calls.trim_trail = calls.trim_trail + 1 end,
   normalize_line_endings = function(self) calls.normalize_eol = calls.normalize_eol + 1 end,
+  normalize_typography = function(self, mode)
+    if mode == "quotes" then calls.typo_quotes = calls.typo_quotes + 1
+    elseif mode == "dashes" then calls.typo_dashes = calls.typo_dashes + 1
+    elseif mode == "ellipsis" then calls.typo_ellipsis = calls.typo_ellipsis + 1
+    elseif mode == "nbsp" then calls.typo_nbsp = calls.typo_nbsp + 1
+    elseif mode == "zero-width" then calls.typo_zero = calls.typo_zero + 1 end
+  end,
   strip_utf8_bom = function(self) calls.strip_bom = calls.strip_bom + 1 end,
   ensure_final_newline = function(self) calls.ensure_eof = calls.ensure_eof + 1 end,
   remove_final_newline = function(self) calls.remove_eof = calls.remove_eof + 1 end,
@@ -485,7 +493,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "reverse-lines",
     "dedupe-lines", "remove-blank-lines", "indent-cell", "outdent-cell",
     "dedent-cell", "trim-leading-blanks", "trim-trailing-blanks",
-    "normalize-eol", "strip-bom", "ensure-eof-newline", "remove-eof-newline",
+    "normalize-eol", "typography-quotes", "typography-dashes",
+    "typography-ellipsis", "typography-nbsp", "typography-zero-width",
+    "strip-bom", "ensure-eof-newline", "remove-eof-newline",
     "collapse-blanks", "bold",
     "italic", "inline-code",
     "highlight",
@@ -736,6 +746,14 @@ ui:run_palette_command("collapse-blanks")
 assert(calls.normalize_eol == 1 and calls.strip_bom == 1 and
   calls.ensure_eof == 1 and calls.remove_eof == 1 and
   calls.collapse_blanks == 1, "palette normalization commands are miswired")
+ui:run_palette_command("typography-quotes")
+ui:run_palette_command("typography-dashes")
+ui:run_palette_command("typography-ellipsis")
+ui:run_palette_command("typography-nbsp")
+ui:run_palette_command("typography-zero-width")
+assert(calls.typo_quotes == 1 and calls.typo_dashes == 1 and
+  calls.typo_ellipsis == 1 and calls.typo_nbsp == 1 and
+  calls.typo_zero == 1, "palette typography commands are miswired")
 ui:run_palette_command("bold")
 ui:run_palette_command("italic")
 ui:run_palette_command("inline-code")

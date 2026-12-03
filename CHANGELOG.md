@@ -132,6 +132,11 @@
 - ensure a single final newline;
 - remove all final newlines;
 - collapse runs of three or more newlines to a single blank line;
+- normalize smart quotes to ASCII quotes;
+- normalize en/em dashes to `-`;
+- normalize ellipsis characters to `...`;
+- replace non-breaking spaces with regular spaces;
+- remove zero-width space/joiner characters;
 - sort the selected cell's lines ascending from the palette;
 - sort the selected cell's lines descending from the palette;
 - reverse the selected cell's line order;

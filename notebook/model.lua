@@ -1201,6 +1201,36 @@ function Notebook:transform_cell_case(mode)
   return true
 end
 
+function Notebook:normalize_typography(mode)
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local changed
+  if mode == "quotes" then
+    changed = source:gsub("\226\128\156", '"'):gsub("\226\128\157", '"')
+      :gsub("\226\128\152", "'"):gsub("\226\128\153", "'")
+  elseif mode == "dashes" then
+    changed = source:gsub("\226\128\147", "-"):gsub("\226\128\148", "-")
+  elseif mode == "ellipsis" then
+    changed = source:gsub("\226\128\166", "...")
+  elseif mode == "nbsp" then
+    changed = source:gsub("\194\160", " ")
+  elseif mode == "zero-width" then
+    changed = source:gsub("\226\128\139", ""):gsub("\226\128\140", "")
+      :gsub("\226\128\141", ""):gsub("\239\187\191", "")
+  else
+    return false
+  end
+  if changed == source then return false end
+  self:push_undo("normalize typography")
+  cell.source = changed
+  cell.cursor = math.min(cell.cursor or (#changed + 1), #changed + 1)
+  self.dirty = true
+  return true
+end
+
 function Notebook:normalize_line_endings()
   local cell = self:selected()
   if cell == nil then return false end

@@ -458,7 +458,7 @@ notebook naming/move/duplicate/title/reveal, text/HTML/Markdown/code and
 output/scene export, cell-format copy including numbered/JSON/HTML/inline/trimmed, path copy/open/save-as,
 save/restart-all, bulk output
 folding, line/word editing, join, comment/duplicate/indent, word case/whitespace/line
-cleanup, cell case, indentation cleanup,
+cleanup, cell case, typography normalization, indentation cleanup,
 Markdown inline/block/link
 formatting, task-list/rule/code/table/footnote/callout/context/statistics
 insertion and bulk
@@ -784,7 +784,9 @@ undoable; sorting is lexicographic and preserves a final newline.
 
 Normalization actions add **Normalize line endings**, **Strip UTF-8 BOM**,
 **Ensure final newline**, **Remove final newline**, and **Collapse runs of blank
-lines** (three or more newlines become two).
+lines** (three or more newlines become two). Typography actions normalize smart
+quotes to ASCII, en/em dashes to `-`, ellipsis to `...`, non-breaking spaces to
+regular spaces, and remove zero-width characters.
 
 Indentation actions add **Indent entire cell**, **Outdent entire cell**,
 **Remove common cell indentation**, **Remove leading blank lines**, and

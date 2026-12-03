@@ -981,6 +981,11 @@ function UI:palette_commands()
     { id = "trim-leading-blanks", label = "Remove leading blank lines" },
     { id = "trim-trailing-blanks", label = "Remove trailing blank lines" },
     { id = "normalize-eol", label = "Normalize line endings" },
+    { id = "typography-quotes", label = "Normalize smart quotes" },
+    { id = "typography-dashes", label = "Normalize en/em dashes" },
+    { id = "typography-ellipsis", label = "Normalize ellipsis" },
+    { id = "typography-nbsp", label = "Replace non-breaking spaces" },
+    { id = "typography-zero-width", label = "Remove zero-width characters" },
     { id = "strip-bom", label = "Strip UTF-8 BOM" },
     { id = "ensure-eof-newline", label = "Ensure final newline" },
     { id = "remove-eof-newline", label = "Remove final newline" },
@@ -1344,6 +1349,16 @@ function UI:run_palette_command(id)
   elseif id == "trim-leading-blanks" then self.app:trim_leading_blank_lines()
   elseif id == "trim-trailing-blanks" then self.app:trim_trailing_blank_lines()
   elseif id == "normalize-eol" then self.app:normalize_line_endings()
+  elseif id == "typography-quotes" then
+    self.app:normalize_typography("quotes", "smart quotes")
+  elseif id == "typography-dashes" then
+    self.app:normalize_typography("dashes", "dashes")
+  elseif id == "typography-ellipsis" then
+    self.app:normalize_typography("ellipsis", "ellipsis")
+  elseif id == "typography-nbsp" then
+    self.app:normalize_typography("nbsp", "non-breaking spaces")
+  elseif id == "typography-zero-width" then
+    self.app:normalize_typography("zero-width", "zero-width characters")
   elseif id == "strip-bom" then self.app:strip_utf8_bom()
   elseif id == "ensure-eof-newline" then self.app:ensure_final_newline()
   elseif id == "remove-eof-newline" then self.app:remove_final_newline()
