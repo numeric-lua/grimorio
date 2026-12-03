@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- cartoon ribbons are drawn as double-sided triangle meshes (one strip per
+  secondary-structure segment) instead of cylinder rails, with the old
+  cylinders kept as a fallback when the Mesh API is unavailable;
+
 - molecule scenes now draw `cartoon` representations: each secondary-structure
   segment becomes a ribbon strip of two cylinder rails plus a rung per
   cross-section, coloured by class.  The demo scene and

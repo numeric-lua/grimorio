@@ -163,4 +163,21 @@ Molecule.render(cartoon_pass, 0, 800, 600, { scene = cartoon_scene })
 eq(count(cartoon_calls, "cylinder"), 6, "two quads with three rails each")
 eq(count(cartoon_calls, "sphere"), 0, "cartoon draws no spheres")
 
+-- Mesh path ---------------------------------------------------------------
+lovr.graphics.newMesh = function(vertices, options)
+  return { vertices = vertices, options = options }
+end
+local mesh_pass, mesh_calls = recorder()
+Molecule.render(mesh_pass, 0, 800, 600, { scene = cartoon_scene })
+eq(count(mesh_calls, "draw"), 1, "one ribbon mesh draw")
+eq(count(mesh_calls, "cylinder"), 0, "mesh path replaces cylinders")
+local mesh
+for _, call in ipairs(mesh_calls) do
+  if call.name == "draw" then mesh = call[1] end
+end
+assert(mesh ~= nil, "mesh was passed to draw")
+eq(#mesh.vertices, 24, "two quads, front and back triangles")
+eq(#mesh.vertices[1], 8, "position, normal and uv per vertex")
+lovr.graphics.newMesh = nil
+
 print("molecule scene tests ok")
