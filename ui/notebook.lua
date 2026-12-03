@@ -935,7 +935,12 @@ function UI:palette_commands()
     { id = "move-top", label = "Move selected cell to top  (Alt+Shift+Home)" },
     { id = "move-bottom", label = "Move selected cell to bottom  (Alt+Shift+End)" },
     { id = "split-cell", label = "Split cell at cursor" },
+    { id = "split-blank-lines", label = "Split Markdown cell at blank lines" },
+    { id = "split-headings", label = "Split Markdown cell at headings" },
+    { id = "split-rules", label = "Split Markdown cell at horizontal rules" },
     { id = "join-cell", label = "Join cell with next" },
+    { id = "join-cell-previous", label = "Join cell with previous" },
+    { id = "join-adjacent-cells", label = "Join adjacent cells of same kind" },
     { id = "next-code", label = "Select next code cell  (Alt+Shift+J)" },
     { id = "prev-code", label = "Select previous code cell  (Alt+Shift+K)" },
     { id = "first-cell", label = "Select first cell  (Ctrl+Alt+Home)" },
@@ -1296,7 +1301,12 @@ function UI:run_palette_command(id)
   elseif id == "move-top" then self.app:move_cell_edge("top")
   elseif id == "move-bottom" then self.app:move_cell_edge("bottom")
   elseif id == "split-cell" then self.app:split_cell()
+  elseif id == "split-blank-lines" then self.app:split_markdown_blank_lines()
+  elseif id == "split-headings" then self.app:split_markdown_headings()
+  elseif id == "split-rules" then self.app:split_markdown_rules()
   elseif id == "join-cell" then self.app:join_cell_with_next()
+  elseif id == "join-cell-previous" then self.app:join_cell_with_previous()
+  elseif id == "join-adjacent-cells" then self.app:join_adjacent_cells()
   elseif id == "next-code" then self.app:goto_code_cell(1)
   elseif id == "prev-code" then self.app:goto_code_cell(-1)
   elseif id == "first-cell" then self.app:goto_cell_edge("first")

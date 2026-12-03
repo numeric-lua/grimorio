@@ -35,6 +35,8 @@ local calls = {
   cell_upper = 0, cell_lower = 0, cell_title = 0, cell_sentence = 0,
   cell_toggle = 0, sort_nocase = 0, sort_len_asc = 0, sort_len_desc = 0,
   sort_num_asc = 0, sort_num_desc = 0,
+  join_previous = 0, join_adjacent = 0, split_blank = 0,
+  split_headings = 0, split_rules = 0,
   sort_asc = 0, sort_desc = 0, reverse_lines = 0, dedupe = 0, blank = 0,
   indent_cell = 0, dedent = 0, trim_lead = 0, trim_trail = 0,
   normalize_eol = 0, strip_bom = 0, ensure_eof = 0, remove_eof = 0,
@@ -270,6 +272,21 @@ local app = {
   end,
   split_cell = function(self) calls.split = calls.split + 1 end,
   join_cell_with_next = function(self) calls.join = calls.join + 1 end,
+  join_cell_with_previous = function(self)
+    calls.join_previous = calls.join_previous + 1
+  end,
+  join_adjacent_cells = function(self)
+    calls.join_adjacent = calls.join_adjacent + 1
+  end,
+  split_markdown_blank_lines = function(self)
+    calls.split_blank = calls.split_blank + 1
+  end,
+  split_markdown_headings = function(self)
+    calls.split_headings = calls.split_headings + 1
+  end,
+  split_markdown_rules = function(self)
+    calls.split_rules = calls.split_rules + 1
+  end,
   goto_code_cell = function(self, delta) calls.code_nav = calls.code_nav + delta end,
   goto_cell_edge = function(self, edge) calls.cell_edge = calls.cell_edge + 1 end,
   goto_kind_edge = function(self, kind, edge) calls.kind_edge = calls.kind_edge + 1 end,
@@ -511,7 +528,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "highlight",
     "strikethrough", "blockquote", "bullet-list", "ordered-list",
     "cycle-heading", "insert-link", "task-item", "horizontal-rule",
-    "move-top", "move-bottom", "split-cell", "join-cell", "next-code",
+    "move-top", "move-bottom", "split-cell", "split-blank-lines",
+    "split-headings", "split-rules", "join-cell", "join-cell-previous",
+    "join-adjacent-cells", "next-code",
     "prev-code", "first-cell", "last-cell", "first-code-cell",
     "last-code-cell", "next-error-cell", "prev-error-cell",
     "next-output-cell", "prev-output-cell", "next-scene-cell",
@@ -569,6 +588,14 @@ ui:run_palette_command("split-cell")
 assert(calls.split == 1, "palette split-cell is miswired")
 ui:run_palette_command("join-cell")
 assert(calls.join == 1, "palette join-cell is miswired")
+ui:run_palette_command("join-cell-previous")
+ui:run_palette_command("join-adjacent-cells")
+ui:run_palette_command("split-blank-lines")
+ui:run_palette_command("split-headings")
+ui:run_palette_command("split-rules")
+assert(calls.join_previous == 1 and calls.join_adjacent == 1 and
+  calls.split_blank == 1 and calls.split_headings == 1 and
+  calls.split_rules == 1, "palette cell-structure commands are miswired")
 ui:run_palette_command("next-code")
 ui:run_palette_command("prev-code")
 assert(calls.code_nav == 0, "palette code-cell navigation is miswired")

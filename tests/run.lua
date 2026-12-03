@@ -417,6 +417,51 @@ test("derives the title from the first level-one markdown heading", function()
   eq(notebook:title(), "Second title")
 end)
 
+test("joins previous/adjacent cells and splits Markdown sections", function()
+  local Notebook = require("notebook.model")
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = "a" },
+    { kind = "markdown", source = "b" },
+    { kind = "code", source = "c" },
+  } })
+  notebook:select(2)
+  eq(notebook:join_cell_with_previous(), true)
+  eq(notebook.cells[1].source, "a\nb")
+  eq(notebook.active, 1)
+  notebook:select(2)
+  eq(notebook:join_cell_with_previous(), false)
+  local adjacent = Notebook.new({ cells = {
+    { kind = "markdown", source = "a" },
+    { kind = "markdown", source = "b" },
+    { kind = "markdown", source = "c" },
+    { kind = "code", source = "d" },
+  } })
+  adjacent:select(2)
+  eq(adjacent:join_adjacent_cells(), true)
+  eq(#adjacent.cells, 2)
+  eq(adjacent.cells[1].source, "a\nb\nc")
+  local blank = Notebook.new({ cells = {
+    { kind = "markdown", source = "a\nb\n\nc" },
+  } })
+  eq(blank:split_markdown_blank_lines(), true)
+  eq(#blank.cells, 2)
+  eq(blank.cells[1].source, "a\nb")
+  eq(blank.cells[2].source, "c")
+  local headings = Notebook.new({ cells = {
+    { kind = "markdown", source = "# A\na\n## B\nb" },
+  } })
+  eq(headings:split_markdown_headings(), true)
+  eq(#headings.cells, 2)
+  eq(headings.cells[2].source, "## B\nb")
+  local rules = Notebook.new({ cells = {
+    { kind = "markdown", source = "a\n\n---\n\nb" },
+  } })
+  eq(rules:split_markdown_rules(), true)
+  eq(#rules.cells, 2)
+  eq(rules.cells[1].source, "a")
+  eq(rules.cells[2].source, "b")
+end)
+
 test("moves cells to edges, splits, joins, and seeks code cells", function()
   local Notebook = require("notebook.model")
   local notebook = Notebook.new({ cells = {

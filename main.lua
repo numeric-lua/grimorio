@@ -1518,6 +1518,35 @@ function App:split_cell()
   self.status = changed and "split cell at cursor" or "cannot split cell"
 end
 
+function App:join_cell_with_previous()
+  local changed = self:notebook():join_cell_with_previous()
+  self.status = changed and "joined cell with previous" or
+    "cannot join with previous cell"
+end
+
+function App:join_adjacent_cells()
+  local changed = self:notebook():join_adjacent_cells()
+  self.status = changed and "joined adjacent cells" or
+    "no adjacent cells to join"
+end
+
+function App:split_markdown_blank_lines()
+  local changed = self:notebook():split_markdown_blank_lines()
+  self.status = changed and "split cell at blank lines" or
+    "no blank-line sections"
+end
+
+function App:split_markdown_headings()
+  local changed = self:notebook():split_markdown_headings()
+  self.status = changed and "split cell at headings" or "no heading sections"
+end
+
+function App:split_markdown_rules()
+  local changed = self:notebook():split_markdown_rules()
+  self.status = changed and "split cell at horizontal rules" or
+    "no horizontal-rule sections"
+end
+
 function App:join_cell_with_next()
   local changed = self:notebook():join_cell_with_next()
   self.status = changed and "joined cell with next" or

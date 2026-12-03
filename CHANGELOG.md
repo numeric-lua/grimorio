@@ -156,6 +156,11 @@
 - sort cell lines by length descending;
 - sort cell lines numerically ascending;
 - sort cell lines numerically descending;
+- join the selected cell with the previous cell of the same kind;
+- join all adjacent cells of the same kind into one;
+- split a Markdown cell into one cell per blank-line-separated section;
+- split a Markdown cell before each heading;
+- split a Markdown cell at horizontal rules;
 - sort the selected cell's lines ascending from the palette;
 - sort the selected cell's lines descending from the palette;
 - reverse the selected cell's line order;

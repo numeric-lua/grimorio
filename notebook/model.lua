@@ -336,6 +336,142 @@ function Notebook:join_cell_with_next()
   return true
 end
 
+local function split_markdown_sections(notebook, sections, label)
+  local item = notebook:selected()
+  if item == nil or item.kind ~= "markdown" then return false end
+  local cleaned = {}
+  for _, section in ipairs(sections) do
+    section = section:gsub("^%s*\n+", ""):gsub("\n+%s*$", "")
+    if section ~= "" then cleaned[#cleaned + 1] = section end
+  end
+  sections = cleaned
+  if #sections < 2 then return false end
+  notebook:push_undo(label)
+  item.source = sections[1]
+  item.cursor = #item.source + 1
+  item.output = ""
+  item.scene = nil
+  item.widgets = {}
+  item.error = nil
+  local index = notebook.active
+  for offset = 2, #sections do
+    local next_item = cell("markdown", sections[offset])
+    next_item.cursor = #next_item.source + 1
+    table.insert(notebook.cells, index + offset - 1, next_item)
+  end
+  notebook.dirty = true
+  return true
+end
+
+function Notebook:join_cell_with_previous()
+  local index = self.active
+  local item = self.cells[index]
+  local previous = self.cells[index - 1]
+  if item == nil or previous == nil or item.kind ~= previous.kind then
+    return false
+  end
+  self:push_undo("join cell with previous")
+  local separator = previous.source ~= "" and item.source ~= "" and "\n" or ""
+  previous.source = (previous.source or "") .. separator .. (item.source or "")
+  previous.cursor = #previous.source + 1
+  previous.output = ""
+  previous.scene = nil
+  previous.widgets = {}
+  previous.error = nil
+  table.remove(self.cells, index)
+  self.active = index - 1
+  self.dirty = true
+  return true
+end
+
+function Notebook:join_adjacent_cells()
+  local index = self.active
+  local item = self.cells[index]
+  if item == nil then return false end
+  local first, last = index, index
+  while self.cells[first - 1] ~= nil and
+    self.cells[first - 1].kind == item.kind do first = first - 1 end
+  while self.cells[last + 1] ~= nil and
+    self.cells[last + 1].kind == item.kind do last = last + 1 end
+  if first == last then return false end
+  self:push_undo("join adjacent cells")
+  local parts = {}
+  for position = first, last do
+    local source = self.cells[position].source or ""
+    if source ~= "" then parts[#parts + 1] = source end
+  end
+  item = self.cells[first]
+  item.source = table.concat(parts, "\n")
+  item.cursor = #item.source + 1
+  item.output = ""
+  item.scene = nil
+  item.widgets = {}
+  item.error = nil
+  for position = last, first + 1, -1 do table.remove(self.cells, position) end
+  self.active = first
+  self.dirty = true
+  return true
+end
+
+function Notebook:split_markdown_blank_lines()
+  local item = self:selected()
+  if item == nil or item.kind ~= "markdown" then return false end
+  local sections, current = {}, {}
+  for line in ((item.source or "") .. "\n"):gmatch("(.-)\n") do
+    if line:match("^%s*$") then
+      if #current > 0 then
+        sections[#sections + 1] = table.concat(current, "\n")
+        current = {}
+      end
+    else
+      current[#current + 1] = line
+    end
+  end
+  if #current > 0 then
+    sections[#sections + 1] = table.concat(current, "\n")
+  end
+  return split_markdown_sections(self, sections, "split at blank lines")
+end
+
+function Notebook:split_markdown_headings()
+  local item = self:selected()
+  if item == nil or item.kind ~= "markdown" then return false end
+  local sections, current = {}, {}
+  for line in ((item.source or "") .. "\n"):gmatch("(.-)\n") do
+    if line:match("^%s*#+%s+") and #current > 0 then
+      sections[#sections + 1] = table.concat(current, "\n")
+      current = {}
+    end
+    current[#current + 1] = line
+  end
+  if #current > 0 then
+    sections[#sections + 1] = table.concat(current, "\n")
+  end
+  return split_markdown_sections(self, sections, "split at headings")
+end
+
+function Notebook:split_markdown_rules()
+  local item = self:selected()
+  if item == nil or item.kind ~= "markdown" then return false end
+  local sections, current = {}, {}
+  for line in ((item.source or "") .. "\n"):gmatch("(.-)\n") do
+    local rule = line:match("^%s*%-%-%-+%s*$") or
+      line:match("^%s*%*%*%*+%s*$") or line:match("^%s*___+%s*$")
+    if rule then
+      if #current > 0 then
+        sections[#sections + 1] = table.concat(current, "\n")
+        current = {}
+      end
+    else
+      current[#current + 1] = line
+    end
+  end
+  if #current > 0 then
+    sections[#sections + 1] = table.concat(current, "\n")
+  end
+  return split_markdown_sections(self, sections, "split at rules")
+end
+
 function Notebook:goto_cell_edge(edge)
   local target = edge == "first" and 1 or #self.cells
   if self.cells[target] == nil or self.active == target then return false end
