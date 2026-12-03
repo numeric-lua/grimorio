@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- a scene table with `type = "molecule"` now routes to the built-in molecule
+  renderer: atoms become spheres and bonds cylinders, with per-representation
+  radii that reproduce ball-and-stick, licorice, spacefill and line styles;
+  drag orbits, the wheel zooms around the scene radius, and `r` resets the
+  camera;
+- the demo notebook carries a molecular scene cell, and
+  `LUANB_SMOKE_MOLECULE=1` checks the renderer end to end without needing a
+  saved notebook;
+
 - paste clipboard text into the selected code or Markdown cell with **Ctrl+V**
   or the **Paste into selected cell** palette action; pastes use the normal
   undo history and report the inserted character count;

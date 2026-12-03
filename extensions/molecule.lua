@@ -1,0 +1,127 @@
+--
+-- Built-in molecular viewer: draws a chem.scene scene (atoms as spheres,
+-- bonds as cylinders) into the shared extension Pass.
+--
+-- The scene arrives through the surface state, put there by the notebook
+-- renderer when `cell.scene` is a table with `type = "molecule"`.
+--
+local Geometry = require("extensions.support.molecule_geometry")
+local Shading = require("ui.shading")
+
+local Molecule = {
+  id = "molecule",
+  version = 1,
+  title = "Molecular viewer",
+  permissions = { "graphics" },
+}
+
+local function set_color(pass, color, alpha)
+  pass:setColor(color[1], color[2], color[3], alpha or 1)
+end
+
+function Molecule.render(pass, time, width, height, state)
+  state = state or {}
+  local scene = state.scene
+  if type(scene) ~= "table" or scene.type ~= "molecule" then
+    return
+  end
+
+  if state.prepared_for ~= scene then
+    state.prepared = Geometry.prepare(scene)
+    state.prepared_for = scene
+    state.distance = Geometry.camera_distance(scene)
+    state.yaw = state.yaw or 0.6
+    state.pitch = state.pitch or 0.25
+  end
+
+  local prepared = state.prepared
+  local distance = state.distance or Geometry.camera_distance(scene)
+  local yaw, pitch = state.yaw or 0.6, state.pitch or 0.25
+  local cos_pitch = math.cos(pitch)
+  local eye = vec3(
+    distance * cos_pitch * math.sin(yaw),
+    distance * math.sin(pitch),
+    distance * cos_pitch * math.cos(yaw))
+
+  pass:setProjection(1, mat4():perspective(math.rad(45),
+    math.max(0.01, width / height), 0.1, 100000))
+  pass:setViewPose(1, mat4():lookAt(eye, vec3(0, 0, 0)), true)
+  pass:setDepthTest("gequal")
+  pass:setShader(Shading.lit())
+
+  for _, representation in ipairs(scene.representations or {}) do
+    local bond_radius = representation.bond_radius or 0
+    if bond_radius > 0 then
+      for _, bond in ipairs(Geometry.bond_segments(prepared, representation)) do
+        local first = prepared.atoms[bond.i]
+        local second = prepared.atoms[bond.j]
+        local color = Geometry.bond_color(first, second)
+        set_color(pass, color)
+        local _, normal, length = Geometry.bond_frame(first, second)
+        if length > 0 then
+          local offset = bond_radius * 2.2
+          local count = (bond.order or 1) >= 2 and 2 or 1
+          for line = 1, count do
+            local shift = count == 1 and 0 or ((line == 1) and -offset or offset)
+            local ox, oy, oz = normal[1] * shift, normal[2] * shift,
+              normal[3] * shift
+            pass:cylinder(
+              vec3(first.x + ox, first.y + oy, first.z + oz),
+              vec3(second.x + ox, second.y + oy, second.z + oz),
+              bond_radius, false, nil, nil, 8)
+          end
+        end
+      end
+    end
+
+    for _, index in ipairs(representation.atoms or {}) do
+      local atom = prepared.atoms[index]
+      if atom then
+        local radius = Geometry.atom_radius(atom, representation)
+        if radius > 0 then
+          set_color(pass, atom.color)
+          -- Pass:sphere(x, y, z, radius, angle, ax, ay, az, longitudes,
+          -- latitudes); the numeric form avoids a quaternion.
+          pass:sphere(atom.x, atom.y, atom.z, radius, 0, 0, 1, 0, 12, 8)
+        end
+      end
+    end
+  end
+
+  pass:setDepthTest()
+  pass:setShader()
+end
+
+function Molecule.pointer(state, event)
+  state = state or {}
+  if event.type == "down" then
+    state.dragging = true
+  elseif event.type == "up" then
+    state.dragging = false
+  elseif event.type == "move" and state.dragging then
+    state.yaw = (state.yaw or 0.6) + (event.dx or 0) * 0.01
+    state.pitch = math.max(-1.4, math.min(1.4,
+      (state.pitch or 0.25) + (event.dy or 0) * 0.01))
+  elseif event.type == "wheel" then
+    local scene = state.scene
+    local base = scene and Geometry.camera_distance(scene) or 5
+    state.distance = math.max(base * 0.5, math.min(base * 4,
+      (state.distance or base) + (event.dy or 0) * base * 0.05))
+  end
+end
+
+function Molecule.key(state, event)
+  state = state or {}
+  if event.key == "r" and event.pressed then
+    state.distance = nil
+    state.yaw, state.pitch = 0.6, 0.25
+  end
+end
+
+function Molecule.resize(state, width, height)
+  state = state or {}
+  state.width = width
+  state.height = height
+end
+
+return Molecule

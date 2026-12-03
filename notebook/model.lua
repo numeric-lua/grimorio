@@ -2953,6 +2953,28 @@ Markdown footnotes use `[^label]` for the reference and a `[^label]: text` line 
 - **Ctrl+Left/Right**, **Ctrl+Backspace/Delete**, **Ctrl+Home/End**, and **Ctrl+J** handle word movement/deletion, cell bounds, and line joining.
 - **Ctrl+Shift+Up / Ctrl+Shift+Down** jumps between headings, and the command palette can collapse or expand every heading at once.
 - **F11** opens the heading outline; type to filter it and press Enter to jump.]]),
+      cell("code", [[
+-- A molecular scene: atoms become spheres, bonds become cylinders.
+return { scene = {
+  type = "molecule", version = 1, frame = 1, n_frames = 1,
+  atoms = {
+    { index = 1, x = 0, y = 0, z = 0, element = "C", radius = 1.7,
+      color = { 0.56, 0.56, 0.56 } },
+    { index = 2, x = 1.4, y = 0, z = 0, element = "O", radius = 1.52,
+      color = { 1.0, 0.05, 0.05 } },
+    { index = 3, x = -1.0, y = 1.0, z = 0, element = "H", radius = 1.2,
+      color = { 1.0, 1.0, 1.0 } },
+  },
+  bonds = {
+    { i = 1, j = 2, order = 1 },
+    { i = 1, j = 3, order = 1 },
+  },
+  representations = {
+    { kind = "ball-and-stick", radius = 0.3, bond_radius = 0.12,
+      atoms = { 1, 2, 3 } },
+  },
+  center = { 0.2, 0.33, 0 }, radius = 1.8,
+} }]]),
     },
   })
   local second = Notebook.new({

@@ -1,0 +1,136 @@
+local root = (arg and arg[0] or "tests/molecule_scene.lua"):match("^(.*)/tests/") or "."
+package.path = root .. "/?.lua;" .. root .. "/?/init.lua;" .. package.path
+
+local Geometry = require("extensions.support.molecule_geometry")
+local Molecule = require("extensions.molecule")
+
+local function eq(actual, expected, label)
+  if actual ~= expected then
+    error((label or "value") .. ": expected " .. tostring(expected) ..
+      ", got " .. tostring(actual), 2)
+  end
+end
+
+local function near(actual, expected, tolerance, label)
+  if math.abs(actual - expected) > tolerance then
+    error((label or "value") .. ": expected " .. tostring(expected) ..
+      ", got " .. tostring(actual), 2)
+  end
+end
+
+local function scene()
+  return {
+    type = "molecule",
+    version = 1,
+    frame = 1,
+    n_frames = 2,
+    atoms = {
+      { index = 1, x = 0, y = 0, z = 0, element = "C",
+        radius = 1.7, color = { 0.5, 0.5, 0.5 } },
+      { index = 2, x = 1.5, y = 0, z = 0, element = "O",
+        radius = 1.52, color = { 1, 0, 0 } },
+    },
+    bonds = { { i = 1, j = 2, order = 1 } },
+    representations = {
+      { kind = "ball-and-stick", radius = 0.28, bond_radius = 0.1,
+        atoms = { 1, 2 } },
+    },
+    center = { 0.75, 0, 0 },
+    radius = 1.5,
+  }
+end
+
+-- Geometry ------------------------------------------------------------------
+
+local prepared = Geometry.prepare(scene())
+eq(prepared.atoms[1].x, -0.75, "atom 1 centred")
+eq(prepared.atoms[2].x, 0.75, "atom 2 centred")
+eq(#prepared.bonds, 1, "bond count")
+near(prepared.radius, 1.5, 1e-12, "radius")
+near(Geometry.camera_distance(scene()), 3.9, 1e-12, "camera distance")
+near(Geometry.atom_radius(prepared.atoms[1], scene().representations[1]),
+  0.476, 1e-12, "atom radius")
+
+local only_oxygen = Geometry.bond_segments(prepared,
+  { atoms = { 2 }, radius = 0.28, bond_radius = 0.1 })
+eq(#only_oxygen, 0, "bonds need both atoms in the representation")
+
+local color = Geometry.bond_color(prepared.atoms[1], prepared.atoms[2])
+near(color[1], 0.75, 1e-12, "bond colour red")
+near(color[3], 0.25, 1e-12, "bond colour blue")
+
+local direction, normal, length = Geometry.bond_frame(prepared.atoms[1],
+  prepared.atoms[2])
+eq(direction[1], 1, "bond direction x")
+near(normal[1] * direction[1] + normal[2] * direction[2] +
+  normal[3] * direction[3], 0, 1e-12, "normal is perpendicular")
+near(length, 1.5, 1e-12, "bond length")
+
+local fine, message = Geometry.validate({ type = "plot" })
+eq(fine, false, "invalid scene rejected")
+assert(message:find("molecule", 1, true))
+
+-- Renderer (headless LÖVR stubs) --------------------------------------------
+
+vec3 = function(x, y, z) return { x = x or 0, y = y or 0, z = z or 0 } end
+local matrix = setmetatable({}, { __index = function(self)
+  return function() return self end
+end })
+mat4 = function() return matrix end
+lovr = {
+  graphics = {
+    newShader = function() return { kind = "shader" } end,
+  },
+}
+
+local function recorder()
+  local calls = {}
+  local pass = setmetatable({}, {
+    __index = function(_, name)
+      return function(_, ...) calls[#calls + 1] = { name = name, ... } end
+    end,
+  })
+  return pass, calls
+end
+
+local function count(calls, name)
+  local total = 0
+  for _, call in ipairs(calls) do
+    if call.name == name then total = total + 1 end
+  end
+  return total
+end
+
+local pass, calls = recorder()
+Molecule.render(pass, 0, 800, 600, { scene = scene() })
+eq(count(calls, "setProjection"), 1, "projection")
+eq(count(calls, "setViewPose"), 1, "view pose")
+eq(count(calls, "setDepthTest"), 2, "depth test on and off")
+eq(count(calls, "setShader"), 2, "shader on and off")
+eq(count(calls, "sphere"), 2, "two atoms")
+eq(count(calls, "cylinder"), 1, "one bond")
+
+local double = scene()
+double.bonds[1].order = 2
+local double_pass, double_calls = recorder()
+Molecule.render(double_pass, 0, 800, 600, { scene = double })
+eq(count(double_calls, "cylinder"), 2, "double bond draws two lines")
+
+local empty_pass, empty_calls = recorder()
+Molecule.render(empty_pass, 0, 800, 600, {})
+eq(#empty_calls, 0, "no scene draws nothing")
+
+-- Interaction ---------------------------------------------------------------
+
+local state = { scene = scene(), distance = Geometry.camera_distance(scene()) }
+Molecule.pointer(state, { type = "down" })
+Molecule.pointer(state, { type = "move", dx = 30, dy = 10 })
+assert(state.yaw > 0.6 and state.pitch > 0.25)
+Molecule.pointer(state, { type = "up" })
+local before = state.distance
+Molecule.pointer(state, { type = "wheel", dy = 1 })
+assert(state.distance > before, "wheel zooms out")
+Molecule.key(state, { key = "r", pressed = true })
+eq(state.distance, nil, "r resets distance")
+
+print("molecule scene tests ok")

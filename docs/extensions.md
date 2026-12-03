@@ -48,6 +48,13 @@ usable.
 
 - `extensions/cube.lua`: orbit/zoom demo.
 - `extensions/grid.lua`: grid demo; Space toggles density.
+- `extensions/molecule.lua`: molecular viewer for `chem.scene` tables.  A cell
+  returns `{ scene = chem.scene.build(system) }`; the notebook sees a scene
+  table, routes it to the extension named by `scene.type`, and stores the table
+  in the surface state.  Spheres are atoms, cylinders are bonds, drag orbits,
+  the wheel zooms and `r` resets the camera.  Geometry helpers live in
+  `extensions/support/molecule_geometry.lua` and are covered by
+  `tests/molecule_scene.lua` without LÖVR.
 
 ## Not yet
 

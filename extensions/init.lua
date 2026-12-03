@@ -255,5 +255,6 @@ end
 
 -- Built-ins are available even before filesystem discovery.
 register(require("extensions.cube"))
+register(require("extensions.molecule"))
 
 return Extensions

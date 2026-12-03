@@ -446,6 +446,8 @@ function UI:draw(pass, logical_width, logical_height)
       -- A polar frame is circular and needs the extra vertical room that a
       -- wide Cartesian plot does not.
       scene_height = cell.scene.orientation == "polar" and 300 or 230
+    elseif type(cell.scene) == "table" and cell.scene.type == "molecule" then
+      scene_height = 320
     elseif cell.scene then
       scene_height = 170
     end
@@ -2763,14 +2765,21 @@ function UI:draw_scene(pass, x, y, w, h, cell)
     surface = Surface.new()
     self.surfaces[index] = surface
   end
-  local renderer = Extensions.get(cell.scene)
+  -- A scene is either an extension id ("cube") or a table whose `type` names
+  -- the extension ("molecule"), in which case the table is the render state.
+  local scene = cell.scene
+  local extension_id = type(scene) == "table" and scene.type or scene
+  local renderer = Extensions.get(extension_id)
   if renderer == nil then
     box(pass, x, y, w, h, { 0.03, 0.03, 0.04, 1 })
-    text(pass, self.app.font, "unknown extension: " .. tostring(cell.scene),
+    text(pass, self.app.font, "unknown extension: " .. tostring(extension_id),
       x + 10, y + 10, { 1, 0.55, 0.55, 1 }, 0.75)
     return
   end
   surface:ensure(renderer, w, h)
+  if type(scene) == "table" then
+    surface.state.scene = scene
+  end
   if renderer.display then
     surface:render_display(renderer, lovr.timer.getTime())
   else

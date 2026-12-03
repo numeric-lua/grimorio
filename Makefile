@@ -21,6 +21,7 @@ test:
 	$(LUA) tests/sandbox.lua
 	$(LUA) tests/platform.lua
 	$(LUA) tests/display_list.lua
+	$(LUA) tests/molecule_scene.lua
 	$(LUA) tests/polar.lua
 	$(LUA) tests/visual_baseline.lua
 	$(LUA) tests/math_engine.lua
@@ -67,6 +68,7 @@ test-lua51:
 	$(LUA) tests/sandbox.lua
 	$(LUA) tests/platform.lua
 	$(LUA) tests/display_list.lua
+	$(LUA) tests/molecule_scene.lua
 	$(LUA) tests/polar.lua
 	$(LUA) tests/visual_baseline.lua
 	$(LUA) tests/math_engine.lua

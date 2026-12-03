@@ -3793,6 +3793,7 @@ function lovr.load()
     notebook:selected().source = "os.exit(1)"
     app:run()
   elseif os.getenv("LUANB_SMOKE") or os.getenv("LUANB_SMOKE_SCENE") or
+     os.getenv("LUANB_SMOKE_MOLECULE") or
      os.getenv("LUANB_SMOKE_PLOT") or os.getenv("LUANB_SMOKE_POLAR") or
      os.getenv("LUANB_SMOKE_GRID") or
      os.getenv("LUANB_SMOKE_WIDGET") or
@@ -3812,6 +3813,31 @@ function lovr.load()
       target = find_cell('title = "sin(x)"')
     elseif os.getenv("LUANB_SMOKE_POLAR") then
       target = find_cell('title = "polar rose"')
+    elseif os.getenv("LUANB_SMOKE_MOLECULE") then
+      target = find_cell('type = "molecule"')
+      if target == nil then
+        -- A saved welcome notebook may predate the molecule demo cell.
+        app:notebook().cells[1].source = [==[
+return { scene = {
+  type = "molecule", version = 1, frame = 1, n_frames = 1,
+  atoms = {
+    { index = 1, x = 0, y = 0, z = 0, element = "C", radius = 1.7,
+      color = { 0.56, 0.56, 0.56 } },
+    { index = 2, x = 1.4, y = 0, z = 0, element = "O", radius = 1.52,
+      color = { 1.0, 0.05, 0.05 } },
+  },
+  bonds = { { i = 1, j = 2, order = 1 } },
+  representations = {
+    { kind = "ball-and-stick", radius = 0.3, bond_radius = 0.12,
+      atoms = { 1, 2 } },
+  },
+  center = { 0.7, 0, 0 }, radius = 1.5,
+} }]==]
+        app:notebook().cells[1].output = ""
+        app:notebook().cells[1].scene = nil
+        app:notebook().cells[1].error = nil
+        target = 1
+      end
     elseif os.getenv("LUANB_SMOKE_GRID") then
       target = find_cell('return { scene = "grid" }')
     elseif os.getenv("LUANB_SMOKE_WIDGET") or
@@ -4071,6 +4097,21 @@ function lovr.update(dt)
         print("SMOKE_OUTPUT=" .. cell.output)
         print("SMOKE_WIDGETS=" .. tostring(#cell.widgets))
         print("SMOKE_STATUS=" .. app.status)
+        app.smoke = false
+        lovr.event.quit()
+      end
+    elseif os.getenv("LUANB_SMOKE_MOLECULE") then
+      if not cell.running and type(cell.scene) == "table" and
+         cell.scene.type == "molecule" and
+         lovr.timer.getTime() - app.smoke_start > 2 then
+        local surfaces = 0
+        for _, rect in pairs(app.ui.scene_rects) do
+          if rect.renderer and rect.renderer.id == "molecule" then
+            surfaces = surfaces + 1
+          end
+        end
+        print("SMOKE_MOLECULE=" .. tostring(cell.error == nil) .. ":" ..
+          tostring(#cell.scene.atoms) .. ":" .. tostring(surfaces))
         app.smoke = false
         lovr.event.quit()
       end
