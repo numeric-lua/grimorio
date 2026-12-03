@@ -44,7 +44,8 @@
   navigation, plus jumps to cells with output, scenes, widgets, Markdown,
   long outputs, or active runs. Text cleanup covers word
   cell/word case, trailing whitespace, tab conversion, line-ending/BOM/final-
-  newline/blank-run/typography normalization, line sorting/reversal, dedupe,
+  newline/blank-run/typography normalization, line sorting (case/length/
+  numeric)/reversal, dedupe,
   blank-line removal, and cell indentation/blank-boundary cleanup. Clipboard/export covers
   Markdown, HTML, plain text, code-only Lua, outputs, and scene JSON. Path
   actions cover copy/open/save-as.

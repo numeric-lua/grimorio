@@ -146,6 +146,11 @@
 - normalize ellipsis characters to `...`;
 - replace non-breaking spaces with regular spaces;
 - remove zero-width space/joiner characters;
+- sort cell lines case-insensitively;
+- sort cell lines by length ascending;
+- sort cell lines by length descending;
+- sort cell lines numerically ascending;
+- sort cell lines numerically descending;
 - sort the selected cell's lines ascending from the palette;
 - sort the selected cell's lines descending from the palette;
 - reverse the selected cell's line order;

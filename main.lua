@@ -1374,6 +1374,11 @@ function App:align_table_column()
   self.status = changed and "cycled table alignment" or "no table to align"
 end
 
+function App:sort_cell_lines_by(mode, label)
+  local changed = self:notebook():sort_cell_lines_by(mode)
+  self.status = changed and label or "cannot sort cell lines"
+end
+
 function App:sort_cell_lines(descending)
   local changed = self:notebook():sort_cell_lines(descending)
   self.status = changed and (descending and "sorted lines descending" or

@@ -2073,6 +2073,38 @@ function Notebook:sort_cell_lines(descending)
     descending and "sort lines descending" or "sort lines ascending")
 end
 
+function Notebook:sort_cell_lines_by(mode)
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local lines, trailing = cell_lines(cell.source or "")
+  table.sort(lines, function(a, b)
+    if mode == "nocase" then
+      local left, right = a:lower(), b:lower()
+      if left == right then return a < b end
+      return left < right
+    elseif mode == "length-asc" or mode == "length-desc" then
+      if #a == #b then return a < b end
+      if mode == "length-desc" then return #a > #b end
+      return #a < #b
+    elseif mode == "numeric-asc" or mode == "numeric-desc" then
+      local left, right = tonumber(a), tonumber(b)
+      if left ~= nil and right ~= nil then
+        if left == right then return a < b end
+        if mode == "numeric-desc" then return left > right end
+        return left < right
+      end
+      if left ~= nil then return true end
+      if right ~= nil then return false end
+      return a < b
+    end
+    return a < b
+  end)
+  return replace_cell_lines(self, cell, lines, trailing,
+    "sort lines " .. mode)
+end
+
 function Notebook:reverse_cell_lines()
   local cell = self:selected()
   if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then

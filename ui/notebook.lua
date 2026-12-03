@@ -974,6 +974,11 @@ function UI:palette_commands()
     { id = "tabs-to-spaces", label = "Convert tabs to spaces in cell" },
     { id = "sort-lines-asc", label = "Sort cell lines ascending" },
     { id = "sort-lines-desc", label = "Sort cell lines descending" },
+    { id = "sort-lines-nocase", label = "Sort cell lines case-insensitively" },
+    { id = "sort-lines-length-asc", label = "Sort cell lines by length" },
+    { id = "sort-lines-length-desc", label = "Sort cell lines by length descending" },
+    { id = "sort-lines-numeric-asc", label = "Sort cell lines numerically" },
+    { id = "sort-lines-numeric-desc", label = "Sort cell lines numerically descending" },
     { id = "reverse-lines", label = "Reverse cell lines" },
     { id = "dedupe-lines", label = "Remove duplicate cell lines" },
     { id = "remove-blank-lines", label = "Remove blank cell lines" },
@@ -1342,6 +1347,16 @@ function UI:run_palette_command(id)
   elseif id == "tabs-to-spaces" then self.app:tabs_to_spaces()
   elseif id == "sort-lines-asc" then self.app:sort_cell_lines(false)
   elseif id == "sort-lines-desc" then self.app:sort_cell_lines(true)
+  elseif id == "sort-lines-nocase" then
+    self.app:sort_cell_lines_by("nocase", "sorted lines case-insensitively")
+  elseif id == "sort-lines-length-asc" then
+    self.app:sort_cell_lines_by("length-asc", "sorted lines by length")
+  elseif id == "sort-lines-length-desc" then
+    self.app:sort_cell_lines_by("length-desc", "sorted lines by length descending")
+  elseif id == "sort-lines-numeric-asc" then
+    self.app:sort_cell_lines_by("numeric-asc", "sorted lines numerically")
+  elseif id == "sort-lines-numeric-desc" then
+    self.app:sort_cell_lines_by("numeric-desc", "sorted lines numerically descending")
   elseif id == "reverse-lines" then self.app:reverse_cell_lines()
   elseif id == "dedupe-lines" then self.app:dedupe_cell_lines()
   elseif id == "remove-blank-lines" then self.app:remove_blank_lines()

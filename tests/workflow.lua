@@ -33,7 +33,8 @@ local calls = {
   task_item = 0, rule = 0, code_block = 0, table = 0, footnote = 0,
   upper = 0, lower = 0, title_case = 0, trim = 0, tabs = 0,
   cell_upper = 0, cell_lower = 0, cell_title = 0, cell_sentence = 0,
-  cell_toggle = 0,
+  cell_toggle = 0, sort_nocase = 0, sort_len_asc = 0, sort_len_desc = 0,
+  sort_num_asc = 0, sort_num_desc = 0,
   sort_asc = 0, sort_desc = 0, reverse_lines = 0, dedupe = 0, blank = 0,
   indent_cell = 0, dedent = 0, trim_lead = 0, trim_trail = 0,
   normalize_eol = 0, strip_bom = 0, ensure_eof = 0, remove_eof = 0,
@@ -136,6 +137,13 @@ local app = {
   end,
   trim_trailing_whitespace = function(self) calls.trim = calls.trim + 1 end,
   tabs_to_spaces = function(self) calls.tabs = calls.tabs + 1 end,
+  sort_cell_lines_by = function(self, mode)
+    if mode == "nocase" then calls.sort_nocase = calls.sort_nocase + 1
+    elseif mode == "length-asc" then calls.sort_len_asc = calls.sort_len_asc + 1
+    elseif mode == "length-desc" then calls.sort_len_desc = calls.sort_len_desc + 1
+    elseif mode == "numeric-asc" then calls.sort_num_asc = calls.sort_num_asc + 1
+    elseif mode == "numeric-desc" then calls.sort_num_desc = calls.sort_num_desc + 1 end
+  end,
   sort_cell_lines = function(self, descending)
     if descending then calls.sort_desc = calls.sort_desc + 1
     else calls.sort_asc = calls.sort_asc + 1 end
@@ -490,6 +498,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "comment-line", "word-upper", "word-lower", "word-title", "trim-cell",
     "tabs-to-spaces", "cell-upper", "cell-lower", "cell-title",
     "cell-sentence", "cell-toggle", "sort-lines-asc", "sort-lines-desc",
+    "sort-lines-nocase", "sort-lines-length-asc", "sort-lines-length-desc",
+    "sort-lines-numeric-asc", "sort-lines-numeric-desc",
     "reverse-lines",
     "dedupe-lines", "remove-blank-lines", "indent-cell", "outdent-cell",
     "dedent-cell", "trim-leading-blanks", "trim-trailing-blanks",

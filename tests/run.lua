@@ -1317,6 +1317,33 @@ test("sorts, reverses, dedupes, and strips blank lines in a cell", function()
   eq(notebook:sort_cell_lines(false), true)
 end)
 
+test("sorts cell lines case-insensitively, by length, and numerically", function()
+  local Notebook = require("notebook.model")
+  local source = "10\n2\nb\nA\na\nccc\n"
+  local function fresh()
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    return notebook, notebook.cells[1]
+  end
+  local notebook, cell = fresh()
+  eq(notebook:sort_cell_lines_by("nocase"), true)
+  eq(cell.source, "10\n2\nA\na\nb\nccc\n")
+  notebook, cell = fresh()
+  eq(notebook:sort_cell_lines_by("length-asc"), true)
+  eq(cell.source, "2\nA\na\nb\n10\nccc\n")
+  notebook, cell = fresh()
+  eq(notebook:sort_cell_lines_by("length-desc"), true)
+  eq(cell.source, "ccc\n10\n2\nA\na\nb\n")
+  notebook, cell = fresh()
+  eq(notebook:sort_cell_lines_by("numeric-asc"), true)
+  eq(cell.source, "2\n10\nA\na\nb\nccc\n")
+  notebook, cell = fresh()
+  eq(notebook:sort_cell_lines_by("numeric-desc"), true)
+  eq(cell.source, "10\n2\nA\na\nb\nccc\n")
+  eq(notebook:sort_cell_lines_by("bogus"), true)
+end)
+
 test("normalizes smart quotes, dashes, ellipsis, NBSP, and zero-width chars", function()
   local Notebook = require("notebook.model")
   local function fresh(source)
