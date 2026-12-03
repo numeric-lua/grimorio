@@ -1201,6 +1201,68 @@ function Notebook:transform_cell_case(mode)
   return true
 end
 
+function Notebook:normalize_line_endings()
+  local cell = self:selected()
+  if cell == nil then return false end
+  local source = cell.source or ""
+  local changed = source:gsub("\r\n", "\n"):gsub("\r", "\n")
+  if changed == source then return false end
+  self:push_undo("normalize line endings")
+  cell.source = changed
+  cell.cursor = math.min(cell.cursor or (#changed + 1), #changed + 1)
+  self.dirty = true
+  return true
+end
+
+function Notebook:strip_utf8_bom()
+  local cell = self:selected()
+  if cell == nil then return false end
+  local source = cell.source or ""
+  if source:sub(1, 3) ~= "\239\187\191" then return false end
+  self:push_undo("strip UTF-8 BOM")
+  cell.source = source:sub(4)
+  cell.cursor = math.max(1, (cell.cursor or 1) - 3)
+  self.dirty = true
+  return true
+end
+
+function Notebook:ensure_final_newline()
+  local cell = self:selected()
+  if cell == nil then return false end
+  local source = cell.source or ""
+  if source == "" or source:sub(-1) == "\n" then return false end
+  self:push_undo("ensure final newline")
+  cell.source = source .. "\n"
+  self.dirty = true
+  return true
+end
+
+function Notebook:remove_final_newline()
+  local cell = self:selected()
+  if cell == nil then return false end
+  local source = cell.source or ""
+  local changed = source:gsub("\n+$", "")
+  if changed == source then return false end
+  self:push_undo("remove final newline")
+  cell.source = changed
+  cell.cursor = math.min(cell.cursor or (#changed + 1), #changed + 1)
+  self.dirty = true
+  return true
+end
+
+function Notebook:collapse_blank_lines()
+  local cell = self:selected()
+  if cell == nil then return false end
+  local source = cell.source or ""
+  local changed = source:gsub("\n\n\n+", "\n\n")
+  if changed == source then return false end
+  self:push_undo("collapse blank lines")
+  cell.source = changed
+  cell.cursor = math.min(cell.cursor or (#changed + 1), #changed + 1)
+  self.dirty = true
+  return true
+end
+
 function Notebook:trim_trailing_whitespace()
   local cell = self:selected()
   if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then

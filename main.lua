@@ -1437,6 +1437,32 @@ function App:trim_trailing_blank_lines()
     "no trailing blank lines"
 end
 
+function App:normalize_line_endings()
+  local changed = self:notebook():normalize_line_endings()
+  self.status = changed and "normalized line endings" or
+    "line endings already normalized"
+end
+
+function App:strip_utf8_bom()
+  local changed = self:notebook():strip_utf8_bom()
+  self.status = changed and "removed UTF-8 BOM" or "no UTF-8 BOM"
+end
+
+function App:ensure_final_newline()
+  local changed = self:notebook():ensure_final_newline()
+  self.status = changed and "ensured final newline" or "final newline present"
+end
+
+function App:remove_final_newline()
+  local changed = self:notebook():remove_final_newline()
+  self.status = changed and "removed final newline" or "no final newline"
+end
+
+function App:collapse_blank_lines()
+  local changed = self:notebook():collapse_blank_lines()
+  self.status = changed and "collapsed blank lines" or "no blank-line runs"
+end
+
 function App:trim_trailing_whitespace()
   local changed = self:notebook():trim_trailing_whitespace()
   self.status = changed and "trimmed trailing whitespace" or

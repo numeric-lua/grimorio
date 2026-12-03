@@ -782,6 +782,10 @@ descending**, **Reverse cell lines**, **Remove duplicate cell lines**, and
 **Remove blank cell lines**. They operate on the whole selected cell and are
 undoable; sorting is lexicographic and preserves a final newline.
 
+Normalization actions add **Normalize line endings**, **Strip UTF-8 BOM**,
+**Ensure final newline**, **Remove final newline**, and **Collapse runs of blank
+lines** (three or more newlines become two).
+
 Indentation actions add **Indent entire cell**, **Outdent entire cell**,
 **Remove common cell indentation**, **Remove leading blank lines**, and
 **Remove trailing blank lines**. They operate on every non-blank line and leave

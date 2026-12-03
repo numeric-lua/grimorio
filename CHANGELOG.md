@@ -127,6 +127,11 @@
 - title-case the entire selected cell;
 - sentence-case the entire selected cell;
 - toggle the case of every letter in the selected cell;
+- normalize CRLF/CR line endings to LF;
+- strip a leading UTF-8 BOM;
+- ensure a single final newline;
+- remove all final newlines;
+- collapse runs of three or more newlines to a single blank line;
 - sort the selected cell's lines ascending from the palette;
 - sort the selected cell's lines descending from the palette;
 - reverse the selected cell's line order;

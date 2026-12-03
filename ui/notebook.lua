@@ -980,6 +980,11 @@ function UI:palette_commands()
     { id = "dedent-cell", label = "Remove common cell indentation" },
     { id = "trim-leading-blanks", label = "Remove leading blank lines" },
     { id = "trim-trailing-blanks", label = "Remove trailing blank lines" },
+    { id = "normalize-eol", label = "Normalize line endings" },
+    { id = "strip-bom", label = "Strip UTF-8 BOM" },
+    { id = "ensure-eof-newline", label = "Ensure final newline" },
+    { id = "remove-eof-newline", label = "Remove final newline" },
+    { id = "collapse-blanks", label = "Collapse runs of blank lines" },
     { id = "bold", label = "Bold  (Ctrl+B)" },
     { id = "italic", label = "Italic  (Ctrl+I)" },
     { id = "inline-code", label = "Inline code  (Ctrl+Shift+M)" },
@@ -1338,6 +1343,11 @@ function UI:run_palette_command(id)
   elseif id == "dedent-cell" then self.app:dedent_cell()
   elseif id == "trim-leading-blanks" then self.app:trim_leading_blank_lines()
   elseif id == "trim-trailing-blanks" then self.app:trim_trailing_blank_lines()
+  elseif id == "normalize-eol" then self.app:normalize_line_endings()
+  elseif id == "strip-bom" then self.app:strip_utf8_bom()
+  elseif id == "ensure-eof-newline" then self.app:ensure_final_newline()
+  elseif id == "remove-eof-newline" then self.app:remove_final_newline()
+  elseif id == "collapse-blanks" then self.app:collapse_blank_lines()
   elseif id == "bold" then
     self.app:toggle_markdown_format("**", "**", "bold")
   elseif id == "italic" then

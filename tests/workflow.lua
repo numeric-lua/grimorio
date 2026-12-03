@@ -36,6 +36,8 @@ local calls = {
   cell_toggle = 0,
   sort_asc = 0, sort_desc = 0, reverse_lines = 0, dedupe = 0, blank = 0,
   indent_cell = 0, dedent = 0, trim_lead = 0, trim_trail = 0,
+  normalize_eol = 0, strip_bom = 0, ensure_eof = 0, remove_eof = 0,
+  collapse_blanks = 0,
   table_insert_row = 0, table_insert_col = 0, table_delete_row = 0,
   table_delete_col = 0, table_align = 0, table_move = 0, table_dup = 0,
   table_sort_asc = 0, table_sort_desc = 0, table_move_col = 0,
@@ -144,6 +146,11 @@ local app = {
   dedent_cell = function(self) calls.dedent = calls.dedent + 1 end,
   trim_leading_blank_lines = function(self) calls.trim_lead = calls.trim_lead + 1 end,
   trim_trailing_blank_lines = function(self) calls.trim_trail = calls.trim_trail + 1 end,
+  normalize_line_endings = function(self) calls.normalize_eol = calls.normalize_eol + 1 end,
+  strip_utf8_bom = function(self) calls.strip_bom = calls.strip_bom + 1 end,
+  ensure_final_newline = function(self) calls.ensure_eof = calls.ensure_eof + 1 end,
+  remove_final_newline = function(self) calls.remove_eof = calls.remove_eof + 1 end,
+  collapse_blank_lines = function(self) calls.collapse_blanks = calls.collapse_blanks + 1 end,
   insert_table_row = function(self) calls.table_insert_row = calls.table_insert_row + 1 end,
   insert_table_column = function(self) calls.table_insert_col = calls.table_insert_col + 1 end,
   delete_table_row = function(self) calls.table_delete_row = calls.table_delete_row + 1 end,
@@ -477,7 +484,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "cell-sentence", "cell-toggle", "sort-lines-asc", "sort-lines-desc",
     "reverse-lines",
     "dedupe-lines", "remove-blank-lines", "indent-cell", "outdent-cell",
-    "dedent-cell", "trim-leading-blanks", "trim-trailing-blanks", "bold",
+    "dedent-cell", "trim-leading-blanks", "trim-trailing-blanks",
+    "normalize-eol", "strip-bom", "ensure-eof-newline", "remove-eof-newline",
+    "collapse-blanks", "bold",
     "italic", "inline-code",
     "highlight",
     "strikethrough", "blockquote", "bullet-list", "ordered-list",
@@ -719,6 +728,14 @@ ui:run_palette_command("trim-trailing-blanks")
 assert(calls.indent_cell == 0 and calls.dedent == 1 and
   calls.trim_lead == 1 and calls.trim_trail == 1,
   "palette indentation commands are miswired")
+ui:run_palette_command("normalize-eol")
+ui:run_palette_command("strip-bom")
+ui:run_palette_command("ensure-eof-newline")
+ui:run_palette_command("remove-eof-newline")
+ui:run_palette_command("collapse-blanks")
+assert(calls.normalize_eol == 1 and calls.strip_bom == 1 and
+  calls.ensure_eof == 1 and calls.remove_eof == 1 and
+  calls.collapse_blanks == 1, "palette normalization commands are miswired")
 ui:run_palette_command("bold")
 ui:run_palette_command("italic")
 ui:run_palette_command("inline-code")

@@ -1317,6 +1317,31 @@ test("sorts, reverses, dedupes, and strips blank lines in a cell", function()
   eq(notebook:sort_cell_lines(false), true)
 end)
 
+test("normalizes line endings, BOM, final newline, and blank runs", function()
+  local Notebook = require("notebook.model")
+  local notebook = Notebook.new({ cells = {
+    { kind = "code", source = "a\r\nb\rc" },
+  } })
+  local cell = notebook.cells[1]
+  eq(notebook:normalize_line_endings(), true)
+  eq(cell.source, "a\nb\nc")
+  eq(notebook:normalize_line_endings(), false)
+  cell.source = "\239\187\191hello"
+  cell.cursor = 8
+  eq(notebook:strip_utf8_bom(), true)
+  eq(cell.source, "hello")
+  eq(cell.cursor, 5)
+  cell.source = "a"
+  eq(notebook:ensure_final_newline(), true)
+  eq(cell.source, "a\n")
+  eq(notebook:ensure_final_newline(), false)
+  eq(notebook:remove_final_newline(), true)
+  eq(cell.source, "a")
+  cell.source = "a\n\n\n\nb"
+  eq(notebook:collapse_blank_lines(), true)
+  eq(cell.source, "a\n\nb")
+end)
+
 test("transforms the case of an entire cell", function()
   local Notebook = require("notebook.model")
   local source = "hello WORLD.\nsecond line!"
