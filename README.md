@@ -458,7 +458,7 @@ notebook naming/move/duplicate/title/reveal, text/HTML/Markdown/code and
 output/scene export, cell-format copy including numbered/JSON/HTML/inline/trimmed, path copy/open/save-as,
 save/restart-all, bulk output
 folding, line/word editing, join, comment/duplicate/indent, word case/whitespace/line
-cleanup, indentation cleanup,
+cleanup, cell case, indentation cleanup,
 Markdown inline/block/link
 formatting, task-list/rule/code/table/footnote/callout/context/statistics
 insertion and bulk
@@ -772,6 +772,10 @@ tabs to spaces in cell**. Word actions use the same whitespace-delimited token
 as the inline formatting commands and are undoable; cleanup actions replace
 tabs with two spaces and strip trailing spaces/tabs from every line in the
 selected cell.
+
+Cell-wide case actions add **Uppercase entire cell**, **Lowercase entire
+cell**, **Title-case entire cell**, **Sentence-case entire cell**, and **Toggle
+case of entire cell**. They preserve line breaks and are undoable.
 
 Line cleanup actions add **Sort cell lines ascending**, **Sort cell lines
 descending**, **Reverse cell lines**, **Remove duplicate cell lines**, and

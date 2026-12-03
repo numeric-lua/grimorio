@@ -122,6 +122,11 @@
 - title-case the word at the caret from the palette;
 - trim trailing spaces and tabs from every line of the selected cell;
 - convert tabs to two spaces in the selected cell;
+- uppercase the entire selected cell;
+- lowercase the entire selected cell;
+- title-case the entire selected cell;
+- sentence-case the entire selected cell;
+- toggle the case of every letter in the selected cell;
 - sort the selected cell's lines ascending from the palette;
 - sort the selected cell's lines descending from the palette;
 - reverse the selected cell's line order;

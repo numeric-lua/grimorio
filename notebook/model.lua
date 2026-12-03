@@ -1161,6 +1161,46 @@ function Notebook:transform_word(mode)
   return true
 end
 
+function Notebook:transform_cell_case(mode)
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local changed
+  if mode == "upper" then
+    changed = source:upper()
+  elseif mode == "lower" then
+    changed = source:lower()
+  elseif mode == "title" then
+    changed = source:gsub("(%a)([%w']*)", function(first, rest)
+      return first:upper() .. rest:lower()
+    end)
+  elseif mode == "sentence" then
+    changed = source:lower()
+    changed = changed:gsub("^%s*%a", function(value) return value:upper() end)
+    changed = changed:gsub("([%.%!%?]%s*%a)", function(value)
+      return value:upper()
+    end)
+    changed = changed:gsub("(\n%s*%a)", function(value)
+      return value:upper()
+    end)
+  elseif mode == "toggle" then
+    changed = source:gsub("%a", function(value)
+      if value == value:upper() then return value:lower() end
+      return value:upper()
+    end)
+  else
+    return false
+  end
+  if changed == source then return false end
+  self:push_undo("transform cell case")
+  cell.source = changed
+  cell.cursor = math.min(cell.cursor or (#changed + 1), #changed + 1)
+  self.dirty = true
+  return true
+end
+
 function Notebook:trim_trailing_whitespace()
   local cell = self:selected()
   if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then

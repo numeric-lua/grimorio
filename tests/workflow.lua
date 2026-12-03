@@ -32,6 +32,8 @@ local calls = {
   quote = 0, bullet = 0, ordered = 0, cycle_heading = 0, link = 0,
   task_item = 0, rule = 0, code_block = 0, table = 0, footnote = 0,
   upper = 0, lower = 0, title_case = 0, trim = 0, tabs = 0,
+  cell_upper = 0, cell_lower = 0, cell_title = 0, cell_sentence = 0,
+  cell_toggle = 0,
   sort_asc = 0, sort_desc = 0, reverse_lines = 0, dedupe = 0, blank = 0,
   indent_cell = 0, dedent = 0, trim_lead = 0, trim_trail = 0,
   table_insert_row = 0, table_insert_col = 0, table_delete_row = 0,
@@ -117,6 +119,13 @@ local app = {
   end,
   insert_footnote = function(self) calls.footnote = calls.footnote + 1 end,
   move_cell_edge = function(self, edge) calls.move_edge = calls.move_edge + 1 end,
+  transform_cell_case = function(self, mode)
+    if mode == "upper" then calls.cell_upper = calls.cell_upper + 1
+    elseif mode == "lower" then calls.cell_lower = calls.cell_lower + 1
+    elseif mode == "title" then calls.cell_title = calls.cell_title + 1
+    elseif mode == "sentence" then calls.cell_sentence = calls.cell_sentence + 1
+    elseif mode == "toggle" then calls.cell_toggle = calls.cell_toggle + 1 end
+  end,
   transform_current_word = function(self, mode)
     if mode == "upper" then calls.upper = calls.upper + 1
     elseif mode == "lower" then calls.lower = calls.lower + 1
@@ -464,7 +473,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "close-others", "duplicate-cell", "tree-expand-all", "tree-collapse-all",
     "move-notebook", "duplicate-notebook", "reveal-notebook", "rename-title",
     "comment-line", "word-upper", "word-lower", "word-title", "trim-cell",
-    "tabs-to-spaces", "sort-lines-asc", "sort-lines-desc", "reverse-lines",
+    "tabs-to-spaces", "cell-upper", "cell-lower", "cell-title",
+    "cell-sentence", "cell-toggle", "sort-lines-asc", "sort-lines-desc",
+    "reverse-lines",
     "dedupe-lines", "remove-blank-lines", "indent-cell", "outdent-cell",
     "dedent-cell", "trim-leading-blanks", "trim-trailing-blanks", "bold",
     "italic", "inline-code",
@@ -684,6 +695,14 @@ ui:run_palette_command("tabs-to-spaces")
 assert(calls.upper == 1 and calls.lower == 1 and calls.title_case == 1 and
   calls.trim == 1 and calls.tabs == 1,
   "palette text-transform commands are miswired")
+ui:run_palette_command("cell-upper")
+ui:run_palette_command("cell-lower")
+ui:run_palette_command("cell-title")
+ui:run_palette_command("cell-sentence")
+ui:run_palette_command("cell-toggle")
+assert(calls.cell_upper == 1 and calls.cell_lower == 1 and
+  calls.cell_title == 1 and calls.cell_sentence == 1 and
+  calls.cell_toggle == 1, "palette cell-case commands are miswired")
 ui:run_palette_command("sort-lines-asc")
 ui:run_palette_command("sort-lines-desc")
 ui:run_palette_command("reverse-lines")

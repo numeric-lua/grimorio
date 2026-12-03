@@ -43,7 +43,7 @@
   adds split/join, edge moves, code-cell jumps, cell-edge selection, and error
   navigation, plus jumps to cells with output, scenes, widgets, Markdown,
   long outputs, or active runs. Text cleanup covers word
-  case, trailing whitespace, tab conversion, line sorting/reversal, dedupe,
+  cell/word case, trailing whitespace, tab conversion, line sorting/reversal, dedupe,
   blank-line removal, and cell indentation/blank-boundary cleanup. Clipboard/export covers
   Markdown, HTML, plain text, code-only Lua, outputs, and scene JSON. Path
   actions cover copy/open/save-as.

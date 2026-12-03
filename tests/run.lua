@@ -1317,6 +1317,35 @@ test("sorts, reverses, dedupes, and strips blank lines in a cell", function()
   eq(notebook:sort_cell_lines(false), true)
 end)
 
+test("transforms the case of an entire cell", function()
+  local Notebook = require("notebook.model")
+  local source = "hello WORLD.\nsecond line!"
+  local function fresh()
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    return notebook, notebook.cells[1]
+  end
+  local notebook, cell = fresh()
+  eq(notebook:transform_cell_case("upper"), true)
+  eq(cell.source, "HELLO WORLD.\nSECOND LINE!")
+  notebook, cell = fresh()
+  eq(notebook:transform_cell_case("lower"), true)
+  eq(cell.source, "hello world.\nsecond line!")
+  notebook, cell = fresh()
+  eq(notebook:transform_cell_case("title"), true)
+  eq(cell.source, "Hello World.\nSecond Line!")
+  notebook, cell = fresh()
+  eq(notebook:transform_cell_case("sentence"), true)
+  eq(cell.source, "Hello world.\nSecond line!")
+  notebook, cell = fresh()
+  eq(notebook:transform_cell_case("toggle"), true)
+  eq(cell.source, "HELLO world.\nSECOND LINE!")
+  eq(notebook:transform_cell_case("bogus"), false)
+  eq(notebook:transform_cell_case("lower"), true)
+  eq(notebook:transform_cell_case("lower"), false)
+end)
+
 test("transforms words and cleans whitespace in cells", function()
   local Notebook = require("notebook.model")
   local notebook = Notebook.new({ cells = {

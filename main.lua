@@ -1148,6 +1148,12 @@ function App:insert_footnote()
   self.status = changed and "inserted footnote" or "markdown cells only"
 end
 
+function App:transform_cell_case(mode, label)
+  local changed = self:notebook():transform_cell_case(mode)
+  self.status = changed and (label .. " applied to cell") or
+    "cell unchanged"
+end
+
 function App:transform_current_word(mode, label)
   local changed = self:notebook():transform_word(mode)
   self.status = changed and (label .. " applied") or "no word or unchanged"
