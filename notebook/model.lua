@@ -1468,6 +1468,43 @@ function Notebook:table_numeric_stats()
   return count, sum, sum / count, minimum, maximum
 end
 
+function Notebook:table_column_stats()
+  local cell, _, cursor, start, _, lines, _, index, first, last, rows =
+    table_context(self)
+  if cell == nil then return nil end
+  local column = math.min(#rows[1].cells,
+    table_column(lines[index], cursor, start))
+  local values, unique, numbers, frequencies = {}, {}, {}, {}
+  local mode, mode_count = nil, 0
+  for row_index = first + 2, last do
+    local row = rows[row_index - first + 1]
+    local value = trim_table_cell(row.cells[column] or "")
+    if value ~= "" then
+      values[#values + 1] = value
+      unique[value] = true
+      frequencies[value] = (frequencies[value] or 0) + 1
+      if frequencies[value] > mode_count then
+        mode, mode_count = value, frequencies[value]
+      end
+      local number = tonumber(value)
+      if number ~= nil then numbers[#numbers + 1] = number end
+    end
+  end
+  local unique_count = 0
+  for _ in pairs(unique) do unique_count = unique_count + 1 end
+  table.sort(numbers)
+  local median
+  if #numbers > 0 then
+    local middle = math.floor((#numbers + 1) / 2)
+    if #numbers % 2 == 1 then
+      median = numbers[middle]
+    else
+      median = (numbers[middle] + numbers[middle + 1]) / 2
+    end
+  end
+  return #values, unique_count, #numbers, median, mode
+end
+
 function Notebook:table_json(objects)
   local header, body = self:table_data()
   if header == nil then return nil end

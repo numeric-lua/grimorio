@@ -34,7 +34,7 @@
   footnote, callout, date/time/title/UTC/filename/cell-number/path/kind/
   statistics/content-statistics insertion, list indent/style/renumbering,
   cell-format copying (numbered/JSON/HTML/inline/trimmed), table
-  cleanup/numeric-sort/reverse/dedupe/statistics, and
+  cleanup/numeric-sort/reverse/dedupe/statistics/median/mode, and
   table
   row/column/alignment actions, including
   row/column move/duplicate/sort, table delete/body clearing, CSV/TSV/JSON/

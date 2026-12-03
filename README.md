@@ -819,7 +819,8 @@ cycle independently. Cleanup actions trim cell whitespace, fill empty headers
 with `Column N`, title-case headers, remove empty body rows or columns, sort
 rows numerically, reverse body rows, and dedupe rows by all cells or by the
 current column. Statistics insertions add the table row count, column count,
-numeric sum, numeric average, and numeric min/max for the current column.
+numeric sum, numeric average, numeric min/max, non-empty count, unique count,
+numeric count, median, and mode for the current column.
 Footnotes use the next available number and append the
 matching `[^n]: ` definition to the end of the current Markdown cell.
 

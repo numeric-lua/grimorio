@@ -1034,6 +1034,11 @@ function UI:palette_commands()
     { id = "table-sum", label = "Insert numeric sum of current column" },
     { id = "table-average", label = "Insert numeric average of current column" },
     { id = "table-minmax", label = "Insert numeric min/max of current column" },
+    { id = "table-nonempty-count", label = "Insert non-empty value count" },
+    { id = "table-unique-count", label = "Insert unique value count" },
+    { id = "table-numeric-count", label = "Insert numeric value count" },
+    { id = "table-median", label = "Insert numeric median of current column" },
+    { id = "table-mode", label = "Insert mode of current column" },
     { id = "table-json-rows", label = "Copy table as JSON rows" },
     { id = "table-json-objects", label = "Copy table as JSON objects" },
     { id = "table-html", label = "Copy table as HTML" },
@@ -1393,6 +1398,11 @@ function UI:run_palette_command(id)
   elseif id == "table-sum" then self.app:insert_table_sum()
   elseif id == "table-average" then self.app:insert_table_average()
   elseif id == "table-minmax" then self.app:insert_table_minmax()
+  elseif id == "table-nonempty-count" then self.app:insert_table_nonempty_count()
+  elseif id == "table-unique-count" then self.app:insert_table_unique_count()
+  elseif id == "table-numeric-count" then self.app:insert_table_numeric_count()
+  elseif id == "table-median" then self.app:insert_table_median()
+  elseif id == "table-mode" then self.app:insert_table_mode()
   elseif id == "table-json-rows" then self.app:copy_table_json(false)
   elseif id == "table-json-objects" then self.app:copy_table_json(true)
   elseif id == "table-html" then self.app:copy_table_html()

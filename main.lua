@@ -1172,6 +1172,54 @@ function App:dedupe_table_rows(by_column)
     "no duplicate table rows"
 end
 
+function App:insert_table_nonempty_count()
+  local count = self:notebook():table_column_stats()
+  if count == nil then
+    self.status = "cursor is not inside a Markdown table"
+    return
+  end
+  self:insert_snippet(tostring(count) .. " non-empty values",
+    "table non-empty count")
+end
+
+function App:insert_table_unique_count()
+  local _, unique = self:notebook():table_column_stats()
+  if unique == nil then
+    self.status = "cursor is not inside a Markdown table"
+    return
+  end
+  self:insert_snippet(tostring(unique) .. " unique values",
+    "table unique count")
+end
+
+function App:insert_table_numeric_count()
+  local _, _, numbers = self:notebook():table_column_stats()
+  if numbers == nil then
+    self.status = "cursor is not inside a Markdown table"
+    return
+  end
+  self:insert_snippet(tostring(numbers) .. " numeric values",
+    "table numeric count")
+end
+
+function App:insert_table_median()
+  local _, _, _, median = self:notebook():table_column_stats()
+  if median == nil then
+    self.status = "current column has no numeric median"
+    return
+  end
+  self:insert_snippet(string.format("median %g", median), "table median")
+end
+
+function App:insert_table_mode()
+  local _, _, _, _, mode = self:notebook():table_column_stats()
+  if mode == nil then
+    self.status = "current column has no mode"
+    return
+  end
+  self:insert_snippet("mode " .. mode, "table mode")
+end
+
 function App:insert_table_row_count()
   local rows = self:notebook():table_shape()
   if rows == nil then

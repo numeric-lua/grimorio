@@ -913,6 +913,32 @@ test("computes table shape and numeric column statistics", function()
   eq(notebook:table_numeric_stats(), 0)
 end)
 
+test("computes column counts, median, and mode", function()
+  local Notebook = require("notebook.model")
+  local source = table.concat({
+    "| N | V |", "| --- | --- |", "| 10 | a |", "| 2 | b |",
+    "| 2 | c |", "| 4 | d |", "| text | e |",
+  }, "\n")
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("N", 1, true)
+  local count, unique, numbers, median, mode = notebook:table_column_stats()
+  eq(count, 5)
+  eq(unique, 4)
+  eq(numbers, 4)
+  eq(median, 3)
+  eq(mode, "2")
+  cell.cursor = source:find("V", 1, true)
+  local empty_count, empty_unique, empty_numbers, empty_median, empty_mode =
+    notebook:table_column_stats()
+  eq(empty_count, 5)
+  eq(empty_numbers, 0)
+  eq(empty_median, nil)
+  eq(empty_mode, "a")
+end)
+
 test("sorts numeric, reverses, and dedupes table rows", function()
   local Notebook = require("notebook.model")
   local source = table.concat({

@@ -44,7 +44,8 @@ local calls = {
   table_trim = 0, table_fill = 0, table_title = 0,
   table_remove_rows = 0, table_remove_cols = 0,
   table_row_count = 0, table_col_count = 0, table_sum = 0,
-  table_average = 0, table_minmax = 0,
+  table_average = 0, table_minmax = 0, table_nonempty = 0,
+  table_unique = 0, table_numeric = 0, table_median = 0, table_mode = 0,
   check_all = 0, uncheck_all = 0, toggle_all = 0, to_bullets = 0,
   to_tasks = 0, align_all_left = 0, align_all_center = 0,
   align_all_right = 0, align_all_default = 0, align_all_cycle = 0,
@@ -184,6 +185,11 @@ local app = {
   insert_table_sum = function(self) calls.table_sum = calls.table_sum + 1 end,
   insert_table_average = function(self) calls.table_average = calls.table_average + 1 end,
   insert_table_minmax = function(self) calls.table_minmax = calls.table_minmax + 1 end,
+  insert_table_nonempty_count = function(self) calls.table_nonempty = calls.table_nonempty + 1 end,
+  insert_table_unique_count = function(self) calls.table_unique = calls.table_unique + 1 end,
+  insert_table_numeric_count = function(self) calls.table_numeric = calls.table_numeric + 1 end,
+  insert_table_median = function(self) calls.table_median = calls.table_median + 1 end,
+  insert_table_mode = function(self) calls.table_mode = calls.table_mode + 1 end,
   insert_callout = function(self, kind) calls.callouts = calls.callouts + 1 end,
   check_all_tasks = function(self) calls.check_all = calls.check_all + 1 end,
   uncheck_all_tasks = function(self) calls.uncheck_all = calls.uncheck_all + 1 end,
@@ -482,7 +488,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "table-trim-cells", "table-fill-headers",
     "table-title-headers", "table-remove-empty-rows",
     "table-remove-empty-columns", "table-row-count", "table-column-count",
-    "table-sum", "table-average", "table-minmax", "table-align-all-left",
+    "table-sum", "table-average", "table-minmax", "table-nonempty-count",
+    "table-unique-count", "table-numeric-count", "table-median",
+    "table-mode", "table-align-all-left",
     "table-align-all-center",
     "table-align-all-right", "table-align-all-default", "table-align-all-cycle",
     "check-all-tasks", "uncheck-all-tasks",
@@ -788,6 +796,14 @@ ui:run_palette_command("table-minmax")
 assert(calls.table_row_count == 1 and calls.table_col_count == 1 and
   calls.table_sum == 1 and calls.table_average == 1 and
   calls.table_minmax == 1, "palette table statistics commands are miswired")
+ui:run_palette_command("table-nonempty-count")
+ui:run_palette_command("table-unique-count")
+ui:run_palette_command("table-numeric-count")
+ui:run_palette_command("table-median")
+ui:run_palette_command("table-mode")
+assert(calls.table_nonempty == 1 and calls.table_unique == 1 and
+  calls.table_numeric == 1 and calls.table_median == 1 and
+  calls.table_mode == 1, "palette column-statistics commands are miswired")
 ui:run_palette_command("footnote")
 assert(calls.footnote == 1, "palette footnote is miswired")
 ui:run_palette_command("callout-note")

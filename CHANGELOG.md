@@ -188,6 +188,11 @@
 - insert the numeric sum of the current column;
 - insert the numeric average of the current column;
 - insert the numeric min/max of the current column;
+- insert the non-empty value count of the current column;
+- insert the unique value count of the current column;
+- insert the numeric value count of the current column;
+- insert the numeric median of the current column;
+- insert the mode of the current column;
 - insert the current local date from the palette;
 - insert the current local time from the palette;
 - insert an ISO-style local timestamp from the palette;
