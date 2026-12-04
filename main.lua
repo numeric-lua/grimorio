@@ -1067,6 +1067,51 @@ function App:insert_tag_count()
     "tag count")
 end
 
+function App:insert_heading_toc()
+  local text = require("notebook.format").heading_summary(
+    self:notebook().cells, "toc")
+  if text == nil or text == "" then
+    self.status = "notebook has no headings"
+    return
+  end
+  self:insert_snippet(text, "heading table of contents")
+end
+
+function App:insert_heading_outline()
+  local text = require("notebook.format").heading_summary(
+    self:notebook().cells, "outline")
+  if text == nil or text == "" then
+    self.status = "notebook has no headings"
+    return
+  end
+  self:insert_snippet(text, "heading outline")
+end
+
+function App:insert_heading_count()
+  self:insert_snippet(tostring(require("notebook.format").heading_summary(
+    self:notebook().cells, "count")) .. " headings", "heading count")
+end
+
+function App:insert_first_heading()
+  local text = require("notebook.format").heading_summary(
+    self:notebook().cells, "first")
+  if text == nil then
+    self.status = "notebook has no headings"
+    return
+  end
+  self:insert_snippet(text, "first heading")
+end
+
+function App:insert_last_heading()
+  local text = require("notebook.format").heading_summary(
+    self:notebook().cells, "last")
+  if text == nil then
+    self.status = "notebook has no headings"
+    return
+  end
+  self:insert_snippet(text, "last heading")
+end
+
 function App:insert_cursor_line()
   local line = self:notebook():cursor_position()
   if line == nil then

@@ -56,7 +56,8 @@ local calls = {
   table_average = 0, table_minmax = 0, table_nonempty = 0,
   table_unique = 0, table_numeric = 0, table_median = 0, table_mode = 0,
   cursor_line = 0, cursor_col = 0, line_text = 0, cell_words = 0,
-  cell_lines = 0,
+  cell_lines = 0, insert_toc = 0, insert_outline = 0, heading_count = 0,
+  first_heading = 0, last_heading = 0,
   check_all = 0, uncheck_all = 0, toggle_all = 0, to_bullets = 0,
   to_tasks = 0, align_all_left = 0, align_all_center = 0,
   align_all_right = 0, align_all_default = 0, align_all_cycle = 0,
@@ -232,6 +233,11 @@ local app = {
   insert_current_line_text = function(self) calls.line_text = calls.line_text + 1 end,
   insert_cell_word_count = function(self) calls.cell_words = calls.cell_words + 1 end,
   insert_cell_line_count = function(self) calls.cell_lines = calls.cell_lines + 1 end,
+  insert_heading_toc = function(self) calls.insert_toc = calls.insert_toc + 1 end,
+  insert_heading_outline = function(self) calls.insert_outline = calls.insert_outline + 1 end,
+  insert_heading_count = function(self) calls.heading_count = calls.heading_count + 1 end,
+  insert_first_heading = function(self) calls.first_heading = calls.first_heading + 1 end,
+  insert_last_heading = function(self) calls.last_heading = calls.last_heading + 1 end,
   insert_callout = function(self, kind) calls.callouts = calls.callouts + 1 end,
   check_all_tasks = function(self) calls.check_all = calls.check_all + 1 end,
   uncheck_all_tasks = function(self) calls.uncheck_all = calls.uncheck_all + 1 end,
@@ -585,7 +591,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "insert-date-utc", "insert-time-utc", "insert-timestamp-utc",
     "insert-filename", "insert-cell-number", "insert-cursor-line",
     "insert-cursor-column", "insert-line-text", "insert-cell-words",
-    "insert-cell-lines", "insert-notebook-path",
+    "insert-cell-lines", "insert-toc", "insert-outline", "insert-heading-count",
+    "insert-first-heading", "insert-last-heading", "insert-notebook-path",
     "insert-save-dir", "insert-exports-dir", "insert-title-text",
     "insert-cell-kind", "insert-cell-count", "insert-code-count",
     "insert-markdown-count", "insert-line-count", "insert-char-count",
@@ -964,6 +971,14 @@ ui:run_palette_command("insert-cursor-column")
 ui:run_palette_command("insert-line-text")
 ui:run_palette_command("insert-cell-words")
 ui:run_palette_command("insert-cell-lines")
+ui:run_palette_command("insert-toc")
+ui:run_palette_command("insert-outline")
+ui:run_palette_command("insert-heading-count")
+ui:run_palette_command("insert-first-heading")
+ui:run_palette_command("insert-last-heading")
+assert(calls.insert_toc == 1 and calls.insert_outline == 1 and
+  calls.heading_count == 1 and calls.first_heading == 1 and
+  calls.last_heading == 1, "palette heading insertion is miswired")
 assert(calls.cursor_line == 1 and calls.cursor_col == 1 and
   calls.line_text == 1 and calls.cell_words == 1 and
   calls.cell_lines == 1, "palette cursor metrics are miswired")

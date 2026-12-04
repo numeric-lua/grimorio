@@ -2549,6 +2549,29 @@ end
 
 -- Case-insensitive substring filter over outline heading text.  An empty query
 -- returns the original list unchanged.
+function Format.heading_summary(cells, mode)
+  local headings = Format.headings(cells)
+  if mode == "count" then return #headings end
+  if mode == "first" then
+    return headings[1] and headings[1].text or nil
+  elseif mode == "last" then
+    return headings[#headings] and headings[#headings].text or nil
+  end
+  local lines = {}
+  for _, heading in ipairs(headings) do
+    local indent = string.rep("  ", heading.level - 1)
+    if mode == "toc" then
+      lines[#lines + 1] = indent .. "- " .. heading.text
+    elseif mode == "outline" then
+      lines[#lines + 1] = indent .. "L" .. heading.level .. ": " ..
+        heading.text
+    else
+      return nil
+    end
+  end
+  return table.concat(lines, "\n")
+end
+
 function Format.filter_headings(headings, query)
   if type(query) ~= "string" or query == "" then return headings end
   local needle = query:lower()

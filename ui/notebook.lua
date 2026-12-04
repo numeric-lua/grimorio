@@ -1112,6 +1112,11 @@ function UI:palette_commands()
     { id = "insert-line-text", label = "Insert current line text" },
     { id = "insert-cell-words", label = "Insert selected cell word count" },
     { id = "insert-cell-lines", label = "Insert selected cell line count" },
+    { id = "insert-toc", label = "Insert Markdown table of contents" },
+    { id = "insert-outline", label = "Insert heading outline" },
+    { id = "insert-heading-count", label = "Insert heading count" },
+    { id = "insert-first-heading", label = "Insert first heading text" },
+    { id = "insert-last-heading", label = "Insert last heading text" },
     { id = "list-indent", label = "Indent list item" },
     { id = "list-outdent", label = "Outdent list item" },
     { id = "list-to-ordered", label = "Convert list item to ordered" },
@@ -1527,6 +1532,11 @@ function UI:run_palette_command(id)
   elseif id == "insert-line-text" then self.app:insert_current_line_text()
   elseif id == "insert-cell-words" then self.app:insert_cell_word_count()
   elseif id == "insert-cell-lines" then self.app:insert_cell_line_count()
+  elseif id == "insert-toc" then self.app:insert_heading_toc()
+  elseif id == "insert-outline" then self.app:insert_heading_outline()
+  elseif id == "insert-heading-count" then self.app:insert_heading_count()
+  elseif id == "insert-first-heading" then self.app:insert_first_heading()
+  elseif id == "insert-last-heading" then self.app:insert_last_heading()
   elseif id == "list-indent" then self.app:indent_list_item(1)
   elseif id == "list-outdent" then self.app:indent_list_item(-1)
   elseif id == "list-to-ordered" then self.app:set_list_style("ordered")

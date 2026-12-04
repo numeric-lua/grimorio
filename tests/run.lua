@@ -417,6 +417,22 @@ test("derives the title from the first level-one markdown heading", function()
   eq(notebook:title(), "Second title")
 end)
 
+test("summarizes headings as TOC, outline, count, first, and last", function()
+  local cells = {
+    { kind = "markdown", source = "# A\ntext\n### B\n## C" },
+    { kind = "code", source = "print(1)" },
+  }
+  eq(Format.heading_summary(cells, "toc"), "- A\n    - B\n  - C")
+  eq(Format.heading_summary(cells, "outline"),
+    "L1: A\n    L3: B\n  L2: C")
+  eq(Format.heading_summary(cells, "count"), 3)
+  eq(Format.heading_summary(cells, "first"), "A")
+  eq(Format.heading_summary(cells, "last"), "C")
+  eq(Format.heading_summary({}, "count"), 0)
+  eq(Format.heading_summary({}, "first"), nil)
+  eq(Format.heading_summary(cells, "bogus"), nil)
+end)
+
 test("reports cursor line/column and cell word/line counts", function()
   local Notebook = require("notebook.model")
   local notebook = Notebook.new({ cells = {

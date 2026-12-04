@@ -179,6 +179,11 @@
 - insert the text of the current line;
 - insert the selected cell's word count;
 - insert the selected cell's line count;
+- insert a Markdown table of contents generated from headings;
+- insert a level-prefixed heading outline;
+- insert the notebook heading count;
+- insert the first heading text;
+- insert the last heading text;
 - sort the selected cell's lines ascending from the palette;
 - sort the selected cell's lines descending from the palette;
 - reverse the selected cell's line order;
