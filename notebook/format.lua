@@ -1040,6 +1040,33 @@ function Format.wiki_links(cells)
   return links
 end
 
+function Format.tag_summary(cells, mode)
+  local counts, order = Format.tags(cells)
+  local function link(tag) return "#" .. tag end
+  if mode == "first" then
+    return order[1] and link(order[1]) or nil
+  elseif mode == "last" then
+    return order[#order] and link(order[#order]) or nil
+  end
+  local parts = {}
+  for _, tag in ipairs(order) do
+    if mode == "frequency" then
+      parts[#parts + 1] = "- " .. link(tag) .. " (" .. counts[tag] .. ")"
+    else
+      parts[#parts + 1] = link(tag)
+    end
+  end
+  if mode == "inline" then return table.concat(parts, ", ") end
+  if mode == "list" then
+    local lines = {}
+    for _, part in ipairs(parts) do lines[#lines + 1] = "- " .. part end
+    return table.concat(lines, "\n")
+  elseif mode == "frequency" then
+    return table.concat(parts, "\n")
+  end
+  return nil
+end
+
 function Format.wiki_link_summary(cells, mode)
   local links = Format.wiki_links(cells)
   if mode == "count" then return #links end

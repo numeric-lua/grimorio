@@ -1067,6 +1067,56 @@ function App:insert_tag_count()
     "tag count")
 end
 
+function App:insert_tag_list()
+  local text = require("notebook.format").tag_summary(
+    self:notebook().cells, "list")
+  if text == nil or text == "" then
+    self.status = "notebook has no tags"
+    return
+  end
+  self:insert_snippet(text, "tag list")
+end
+
+function App:insert_tag_inline()
+  local text = require("notebook.format").tag_summary(
+    self:notebook().cells, "inline")
+  if text == nil or text == "" then
+    self.status = "notebook has no tags"
+    return
+  end
+  self:insert_snippet(text, "inline tags")
+end
+
+function App:insert_tag_frequency()
+  local text = require("notebook.format").tag_summary(
+    self:notebook().cells, "frequency")
+  if text == nil or text == "" then
+    self.status = "notebook has no tags"
+    return
+  end
+  self:insert_snippet(text, "tag frequency list")
+end
+
+function App:insert_first_tag()
+  local text = require("notebook.format").tag_summary(
+    self:notebook().cells, "first")
+  if text == nil then
+    self.status = "notebook has no tags"
+    return
+  end
+  self:insert_snippet(text, "first tag")
+end
+
+function App:insert_last_tag()
+  local text = require("notebook.format").tag_summary(
+    self:notebook().cells, "last")
+  if text == nil then
+    self.status = "notebook has no tags"
+    return
+  end
+  self:insert_snippet(text, "last tag")
+end
+
 function App:insert_wiki_link_list()
   local text = require("notebook.format").wiki_link_summary(
     self:notebook().cells, "list")

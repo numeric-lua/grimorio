@@ -58,7 +58,8 @@ local calls = {
   cursor_line = 0, cursor_col = 0, line_text = 0, cell_words = 0,
   cell_lines = 0, insert_toc = 0, insert_outline = 0, heading_count = 0,
   first_heading = 0, last_heading = 0, wiki_list = 0, wiki_inline = 0,
-  wiki_count = 0, first_wiki = 0, last_wiki = 0,
+  wiki_count = 0, first_wiki = 0, last_wiki = 0, tag_list = 0,
+  tag_inline = 0, tag_frequency = 0, first_tag = 0, last_tag = 0,
   check_all = 0, uncheck_all = 0, toggle_all = 0, to_bullets = 0,
   to_tasks = 0, align_all_left = 0, align_all_center = 0,
   align_all_right = 0, align_all_default = 0, align_all_cycle = 0,
@@ -244,6 +245,11 @@ local app = {
   insert_wiki_link_count = function(self) calls.wiki_count = calls.wiki_count + 1 end,
   insert_first_wiki_link = function(self) calls.first_wiki = calls.first_wiki + 1 end,
   insert_last_wiki_link = function(self) calls.last_wiki = calls.last_wiki + 1 end,
+  insert_tag_list = function(self) calls.tag_list = calls.tag_list + 1 end,
+  insert_tag_inline = function(self) calls.tag_inline = calls.tag_inline + 1 end,
+  insert_tag_frequency = function(self) calls.tag_frequency = calls.tag_frequency + 1 end,
+  insert_first_tag = function(self) calls.first_tag = calls.first_tag + 1 end,
+  insert_last_tag = function(self) calls.last_tag = calls.last_tag + 1 end,
   insert_callout = function(self, kind) calls.callouts = calls.callouts + 1 end,
   check_all_tasks = function(self) calls.check_all = calls.check_all + 1 end,
   uncheck_all_tasks = function(self) calls.uncheck_all = calls.uncheck_all + 1 end,
@@ -600,7 +606,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "insert-cell-lines", "insert-toc", "insert-outline", "insert-heading-count",
     "insert-first-heading", "insert-last-heading", "insert-wiki-list",
     "insert-wiki-inline", "insert-wiki-count", "insert-first-wiki",
-    "insert-last-wiki", "insert-notebook-path",
+    "insert-last-wiki", "insert-tag-list", "insert-tag-inline",
+    "insert-tag-frequency", "insert-first-tag", "insert-last-tag",
+    "insert-notebook-path",
     "insert-save-dir", "insert-exports-dir", "insert-title-text",
     "insert-cell-kind", "insert-cell-count", "insert-code-count",
     "insert-markdown-count", "insert-line-count", "insert-char-count",
@@ -989,6 +997,14 @@ ui:run_palette_command("insert-wiki-inline")
 ui:run_palette_command("insert-wiki-count")
 ui:run_palette_command("insert-first-wiki")
 ui:run_palette_command("insert-last-wiki")
+ui:run_palette_command("insert-tag-list")
+ui:run_palette_command("insert-tag-inline")
+ui:run_palette_command("insert-tag-frequency")
+ui:run_palette_command("insert-first-tag")
+ui:run_palette_command("insert-last-tag")
+assert(calls.tag_list == 1 and calls.tag_inline == 1 and
+  calls.tag_frequency == 1 and calls.first_tag == 1 and
+  calls.last_tag == 1, "palette tag insertion is miswired")
 assert(calls.wiki_list == 1 and calls.wiki_inline == 1 and
   calls.wiki_count == 1 and calls.first_wiki == 1 and
   calls.last_wiki == 1, "palette wiki-link insertion is miswired")

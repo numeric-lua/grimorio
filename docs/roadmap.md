@@ -46,7 +46,7 @@
   cell/word case, trailing whitespace, tab conversion, line-ending/BOM/final-
   newline/blank-run/typography normalization, line sorting (case/length/
   numeric)/reversal, dedupe, cell split/join by cursor/heading/rule/block,
-  cursor-position/word/line metrics, heading TOC/outline and wiki-link
+  cursor-position/word/line metrics, heading TOC/outline and wiki-link/tag
   summaries,
   blank-line removal, and cell indentation/blank-boundary cleanup. Clipboard/export covers
   Markdown, HTML, plain text, code-only Lua, outputs, and scene JSON. Path

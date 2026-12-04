@@ -189,6 +189,11 @@
 - insert the unique wiki-link count;
 - insert the first wiki link;
 - insert the last wiki link;
+- insert unique tags as a Markdown bullet list;
+- insert unique tags inline, comma-separated;
+- insert a tag frequency list with occurrence counts;
+- insert the first tag;
+- insert the last tag;
 - sort the selected cell's lines ascending from the palette;
 - sort the selected cell's lines descending from the palette;
 - reverse the selected cell's line order;

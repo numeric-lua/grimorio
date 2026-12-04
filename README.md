@@ -462,7 +462,7 @@ cleanup, cell case, typography normalization, special line sorts,
 indentation cleanup,
 Markdown inline/block/link
 formatting, task-list/rule/code/table/footnote/callout/context/statistics/
-cursor-metrics/heading-summaries/wiki-link-summaries
+cursor-metrics/heading-summaries/wiki-link/tag-summaries
 insertion and bulk
 task-state conversion, table row/column/alignment
 editing, row/column move/duplicate/sort, table delete/clear/CSV/TSV/sort/
@@ -860,7 +860,8 @@ Cursor insertions add the current line number, column, current line text, and
 the selected cell's word/line counts. Heading insertions add a Markdown table
 of contents, a level-prefixed outline, the heading count, and the first/last
 heading text. Wiki-link insertions add unique links as a bullet list, inline,
-the link count, and the first/last link.
+the link count, and the first/last link. Tag insertions add tags as a bullet
+list, inline, a frequency list with counts, and the first/last tag.
 List editing adds **Indent/outdent list item**, **Convert list item to
 ordered/bullet**, and **Renumber ordered list in cell**; renumbering restarts at
 1 for each indentation level and preserves `.` versus `)` markers.

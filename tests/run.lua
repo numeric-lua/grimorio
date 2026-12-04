@@ -417,6 +417,21 @@ test("derives the title from the first level-one markdown heading", function()
   eq(notebook:title(), "Second title")
 end)
 
+test("summarizes unique tags as list, inline, frequency, first, last", function()
+  local cells = {
+    { kind = "markdown", source = "#alpha and #beta" },
+    { kind = "markdown", source = "#alpha #123456" },
+  }
+  eq(Format.tag_summary(cells, "list"), "- #alpha\n- #beta")
+  eq(Format.tag_summary(cells, "inline"), "#alpha, #beta")
+  eq(Format.tag_summary(cells, "frequency"), "- #alpha (2)\n- #beta (1)")
+  eq(Format.tag_summary(cells, "first"), "#alpha")
+  eq(Format.tag_summary(cells, "last"), "#beta")
+  eq(Format.tag_summary({}, "first"), nil)
+  eq(Format.tag_summary({}, "frequency"), "")
+  eq(Format.tag_summary(cells, "bogus"), nil)
+end)
+
 test("summarizes unique wiki links as list, inline, count, first, last", function()
   local cells = {
     { kind = "markdown", source = "[[Alpha]] and [[Beta]]" },
