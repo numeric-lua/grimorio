@@ -1706,6 +1706,34 @@ function App:shift_current_line(delta)
     or "cannot move this line"
 end
 
+function App:duplicate_line_above()
+  local changed = self:notebook():duplicate_line_above()
+  self.status = changed and "duplicated line above" or "cannot duplicate line"
+end
+
+function App:delete_current_line()
+  local changed = self:notebook():delete_current_line()
+  self.status = changed and "deleted current line" or "cannot delete line"
+end
+
+function App:join_line_with_previous()
+  local changed = self:notebook():join_line_with_previous()
+  self.status = changed and "joined line with previous" or
+    "no previous line to join"
+end
+
+function App:insert_blank_line_above()
+  local changed = self:notebook():insert_blank_line_above()
+  self.status = changed and "inserted blank line above" or
+    "cannot insert blank line"
+end
+
+function App:insert_blank_line_below()
+  local changed = self:notebook():insert_blank_line_below()
+  self.status = changed and "inserted blank line below" or
+    "cannot insert blank line"
+end
+
 function App:duplicate_current_line()
   local changed = self:notebook():duplicate_line()
   self.status = changed and "duplicated line" or "cannot duplicate this line"

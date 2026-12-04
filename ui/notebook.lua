@@ -1151,6 +1151,11 @@ function UI:palette_commands()
     { id = "move-line-up", label = "Move current line up  (Alt+Shift+Up)" },
     { id = "move-line-down", label = "Move current line down  (Alt+Shift+Down)" },
     { id = "duplicate-line", label = "Duplicate current line  (Ctrl+Shift+D)" },
+    { id = "duplicate-line-above", label = "Duplicate current line above" },
+    { id = "delete-line", label = "Delete current line" },
+    { id = "join-line-previous", label = "Join current line with previous" },
+    { id = "blank-line-above", label = "Insert blank line above" },
+    { id = "blank-line-below", label = "Insert blank line below" },
     { id = "indent-line", label = "Indent current line  (Ctrl+])" },
     { id = "outdent-line", label = "Outdent current line  (Ctrl+[)" },
     { id = "delete-word-back", label = "Delete previous word  (Ctrl+Backspace)" },
@@ -1597,6 +1602,11 @@ function UI:run_palette_command(id)
   elseif id == "move-line-up" then self.app:shift_current_line(-1)
   elseif id == "move-line-down" then self.app:shift_current_line(1)
   elseif id == "duplicate-line" then self.app:duplicate_current_line()
+  elseif id == "duplicate-line-above" then self.app:duplicate_line_above()
+  elseif id == "delete-line" then self.app:delete_current_line()
+  elseif id == "join-line-previous" then self.app:join_line_with_previous()
+  elseif id == "blank-line-above" then self.app:insert_blank_line_above()
+  elseif id == "blank-line-below" then self.app:insert_blank_line_below()
   elseif id == "indent-line" then self.app:indent_current_line(1)
   elseif id == "outdent-line" then self.app:indent_current_line(-1)
   elseif id == "delete-word-back" then

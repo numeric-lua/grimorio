@@ -459,7 +459,7 @@ output/scene export, cell split/join by cursor/heading/rule/block, cell-format c
 save/restart-all, bulk output
 folding, line/word editing, join, comment/duplicate/indent, word case/whitespace/line
 cleanup, cell case, typography normalization, special line sorts,
-indentation cleanup,
+line structure/indentation cleanup,
 Markdown inline/block/link
 formatting, task-list/line-task/rule/code/table/footnote/callout/context/statistics/
 cursor-metrics/heading-summaries/wiki-link/tag/task-summaries
@@ -790,6 +790,10 @@ Case-insensitive and length/numeric line sorts add **Sort cell lines
 case-insensitively**, **Sort cell lines by length**, **Sort cell lines by length
 descending**, **Sort cell lines numerically**, and **Sort cell lines numerically
 descending**.
+
+Line structure actions add **Duplicate current line above**, **Delete current
+line**, **Join current line with previous**, and insert **blank lines above or
+below**.
 
 Line cleanup actions add **Sort cell lines ascending**, **Sort cell lines
 descending**, **Reverse cell lines**, **Remove duplicate cell lines**, and

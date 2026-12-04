@@ -209,6 +209,11 @@
 - remove the checkbox from the current task line;
 - insert an open task line below the current line;
 - insert a completed task line below the current line;
+- duplicate the current line above;
+- delete the current line;
+- join the current line with the previous line;
+- insert a blank line above the current line;
+- insert a blank line below the current line;
 - sort the selected cell's lines ascending from the palette;
 - sort the selected cell's lines descending from the palette;
 - reverse the selected cell's line order;

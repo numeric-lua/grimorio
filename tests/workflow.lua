@@ -64,6 +64,8 @@ local calls = {
   task_summary = 0, open_next = 0, open_prev = 0, done_next = 0,
   done_prev = 0, any_next = 0, any_prev = 0, line_open = 0,
   line_done = 0, line_clear = 0, insert_open = 0, insert_done = 0,
+  dup_above = 0, delete_line = 0, join_previous_line = 0,
+  blank_above = 0, blank_below = 0,
   check_all = 0, uncheck_all = 0, toggle_all = 0, to_bullets = 0,
   to_tasks = 0, align_all_left = 0, align_all_center = 0,
   align_all_right = 0, align_all_default = 0, align_all_cycle = 0,
@@ -270,6 +272,11 @@ local app = {
   remove_line_task = function(self) calls.line_clear = calls.line_clear + 1 end,
   insert_open_task_below = function(self) calls.insert_open = calls.insert_open + 1 end,
   insert_done_task_below = function(self) calls.insert_done = calls.insert_done + 1 end,
+  duplicate_line_above = function(self) calls.dup_above = calls.dup_above + 1 end,
+  delete_current_line = function(self) calls.delete_line = calls.delete_line + 1 end,
+  join_line_with_previous = function(self) calls.join_previous_line = calls.join_previous_line + 1 end,
+  insert_blank_line_above = function(self) calls.blank_above = calls.blank_above + 1 end,
+  insert_blank_line_below = function(self) calls.blank_below = calls.blank_below + 1 end,
   insert_callout = function(self, kind) calls.callouts = calls.callouts + 1 end,
   check_all_tasks = function(self) calls.check_all = calls.check_all + 1 end,
   uncheck_all_tasks = function(self) calls.uncheck_all = calls.uncheck_all + 1 end,
@@ -645,7 +652,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "table-sort-cols-desc", "table-normalize", "table-json-rows",
     "table-json-objects", "table-html", "table-lua", "table-list", "footnote",
     "move-line-up",
-    "move-line-down", "duplicate-line", "indent-line", "outdent-line",
+    "move-line-down", "duplicate-line", "duplicate-line-above", "delete-line",
+    "join-line-previous", "blank-line-above", "blank-line-below",
+    "indent-line", "outdent-line",
     "delete-word-back", "delete-word-forward", "join-line", "cell-start",
     "cell-end", "go-to-line", "tree-sort", "prev-heading", "next-heading",
     "collapse-headings", "expand-headings" }) do
@@ -1095,6 +1104,14 @@ assert(calls.list_indent == 0 and calls.list_ordered == 1 and
 ui:run_palette_command("move-line-up")
 ui:run_palette_command("move-line-down")
 assert(calls.shift_line == 0, "palette line-move commands are miswired")
+ui:run_palette_command("duplicate-line-above")
+ui:run_palette_command("delete-line")
+ui:run_palette_command("join-line-previous")
+ui:run_palette_command("blank-line-above")
+ui:run_palette_command("blank-line-below")
+assert(calls.dup_above == 1 and calls.delete_line == 1 and
+  calls.join_previous_line == 1 and calls.blank_above == 1 and
+  calls.blank_below == 1, "palette line-edit commands are miswired")
 ui:run_palette_command("duplicate-line")
 assert(calls.duplicate_line == 2, "palette duplicate-line is miswired")
 ui:run_palette_command("indent-line")

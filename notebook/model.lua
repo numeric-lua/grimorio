@@ -1067,6 +1067,101 @@ function Notebook:duplicate_line()
   return true
 end
 
+function Notebook:duplicate_line_above()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = line_bounds(source, cursor)
+  local text = source:sub(start, stop)
+  self:push_undo("duplicate line above")
+  cell.source = source:sub(1, start - 1) .. text .. "\n" .. source:sub(start)
+  cell.cursor = math.min(#cell.source + 1, cursor + #text + 1)
+  self.dirty = true
+  return true
+end
+
+function Notebook:delete_current_line()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = line_bounds(source, cursor)
+  self:push_undo("delete line")
+  if stop < #source then
+    cell.source = source:sub(1, start - 1) .. source:sub(stop + 2)
+    cell.cursor = math.min(#cell.source + 1, start)
+  elseif start > 1 then
+    cell.source = source:sub(1, start - 2)
+    cell.cursor = math.min(#cell.source + 1, start - 1)
+  else
+    cell.source = ""
+    cell.cursor = 1
+  end
+  self.dirty = true
+  return true
+end
+
+function Notebook:join_line_with_previous()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = line_bounds(source, cursor)
+  if start <= 1 then return false end
+  local previous_end = start - 2
+  local previous_start = 1
+  local found = source:sub(1, previous_end):match(".*()\n")
+  if found ~= nil then previous_start = found + 1 end
+  local previous = source:sub(previous_start, previous_end)
+  local current = source:sub(start, stop)
+  local separator = previous ~= "" and current ~= "" and " " or ""
+  local join_at = #previous
+  self:push_undo("join line with previous")
+  cell.source = source:sub(1, previous_start - 1) .. previous .. separator ..
+    current .. source:sub(stop + 1)
+  cell.cursor = math.min(#cell.source + 1,
+    previous_start + join_at + #separator + 1)
+  self.dirty = true
+  return true
+end
+
+function Notebook:insert_blank_line_above()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start = line_bounds(source, cursor)
+  self:push_undo("insert blank line above")
+  cell.source = source:sub(1, start - 1) .. "\n" .. source:sub(start)
+  cell.cursor = math.min(#cell.source + 1, cursor + 1)
+  self.dirty = true
+  return true
+end
+
+function Notebook:insert_blank_line_below()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local _, stop = line_bounds(source, cursor)
+  self:push_undo("insert blank line below")
+  cell.source = source:sub(1, stop) .. "\n" .. source:sub(stop + 1)
+  cell.cursor = math.min(#cell.source + 1, stop + 2)
+  self.dirty = true
+  return true
+end
+
 function Notebook:toggle_comment()
   local cell = self:selected()
   if cell == nil or cell.kind ~= "code" then return false end

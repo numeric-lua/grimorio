@@ -483,6 +483,36 @@ test("summarizes headings as TOC, outline, count, first, and last", function()
   eq(Format.heading_summary(cells, "bogus"), nil)
 end)
 
+test("duplicates, deletes, joins, and blanks lines around the cursor", function()
+  local Notebook = require("notebook.model")
+  local source = "one\ntwo\nthree"
+  local function fresh()
+    local notebook = Notebook.new({ cells = {
+      { kind = "code", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = source:find("two", 1, true)
+    return notebook, cell
+  end
+  local notebook, cell = fresh()
+  eq(notebook:duplicate_line_above(), true)
+  eq(cell.source, "one\ntwo\ntwo\nthree")
+  notebook, cell = fresh()
+  eq(notebook:delete_current_line(), true)
+  eq(cell.source, "one\nthree")
+  notebook, cell = fresh()
+  eq(notebook:join_line_with_previous(), true)
+  eq(cell.source, "one two\nthree")
+  notebook, cell = fresh()
+  eq(notebook:insert_blank_line_above(), true)
+  eq(cell.source, "one\n\ntwo\nthree")
+  notebook, cell = fresh()
+  eq(notebook:insert_blank_line_below(), true)
+  eq(cell.source, "one\ntwo\n\nthree")
+  cell.cursor = 1
+  eq(notebook:join_line_with_previous(), false)
+end)
+
 test("converts current lines to tasks and inserts task lines", function()
   local Notebook = require("notebook.model")
   local notebook = Notebook.new({ cells = {
