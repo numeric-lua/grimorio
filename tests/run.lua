@@ -417,6 +417,23 @@ test("derives the title from the first level-one markdown heading", function()
   eq(notebook:title(), "Second title")
 end)
 
+test("summarizes unique wiki links as list, inline, count, first, last", function()
+  local cells = {
+    { kind = "markdown", source = "[[Alpha]] and [[Beta]]" },
+    { kind = "markdown", source = "[[Beta]] then [[Gamma]]" },
+  }
+  eq(Format.wiki_link_summary(cells, "list"),
+    "- [[Alpha]]\n- [[Beta]]\n- [[Gamma]]")
+  eq(Format.wiki_link_summary(cells, "inline"),
+    "[[Alpha]], [[Beta]], [[Gamma]]")
+  eq(Format.wiki_link_summary(cells, "count"), 3)
+  eq(Format.wiki_link_summary(cells, "first"), "[[Alpha]]")
+  eq(Format.wiki_link_summary(cells, "last"), "[[Gamma]]")
+  eq(Format.wiki_link_summary({}, "count"), 0)
+  eq(Format.wiki_link_summary({}, "first"), nil)
+  eq(Format.wiki_link_summary(cells, "bogus"), nil)
+end)
+
 test("summarizes headings as TOC, outline, count, first, and last", function()
   local cells = {
     { kind = "markdown", source = "# A\ntext\n### B\n## C" },

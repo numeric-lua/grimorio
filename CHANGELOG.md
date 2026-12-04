@@ -184,6 +184,11 @@
 - insert the notebook heading count;
 - insert the first heading text;
 - insert the last heading text;
+- insert unique wiki links as a Markdown bullet list;
+- insert unique wiki links inline, comma-separated;
+- insert the unique wiki-link count;
+- insert the first wiki link;
+- insert the last wiki link;
 - sort the selected cell's lines ascending from the palette;
 - sort the selected cell's lines descending from the palette;
 - reverse the selected cell's line order;

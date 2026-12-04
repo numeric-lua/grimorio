@@ -1067,6 +1067,51 @@ function App:insert_tag_count()
     "tag count")
 end
 
+function App:insert_wiki_link_list()
+  local text = require("notebook.format").wiki_link_summary(
+    self:notebook().cells, "list")
+  if text == nil or text == "" then
+    self.status = "notebook has no wiki links"
+    return
+  end
+  self:insert_snippet(text, "wiki link list")
+end
+
+function App:insert_wiki_link_inline()
+  local text = require("notebook.format").wiki_link_summary(
+    self:notebook().cells, "inline")
+  if text == nil or text == "" then
+    self.status = "notebook has no wiki links"
+    return
+  end
+  self:insert_snippet(text, "inline wiki links")
+end
+
+function App:insert_wiki_link_count()
+  self:insert_snippet(tostring(require("notebook.format").wiki_link_summary(
+    self:notebook().cells, "count")) .. " wiki links", "wiki link count")
+end
+
+function App:insert_first_wiki_link()
+  local text = require("notebook.format").wiki_link_summary(
+    self:notebook().cells, "first")
+  if text == nil then
+    self.status = "notebook has no wiki links"
+    return
+  end
+  self:insert_snippet(text, "first wiki link")
+end
+
+function App:insert_last_wiki_link()
+  local text = require("notebook.format").wiki_link_summary(
+    self:notebook().cells, "last")
+  if text == nil then
+    self.status = "notebook has no wiki links"
+    return
+  end
+  self:insert_snippet(text, "last wiki link")
+end
+
 function App:insert_heading_toc()
   local text = require("notebook.format").heading_summary(
     self:notebook().cells, "toc")

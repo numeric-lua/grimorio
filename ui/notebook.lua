@@ -1117,6 +1117,11 @@ function UI:palette_commands()
     { id = "insert-heading-count", label = "Insert heading count" },
     { id = "insert-first-heading", label = "Insert first heading text" },
     { id = "insert-last-heading", label = "Insert last heading text" },
+    { id = "insert-wiki-list", label = "Insert wiki links as bullet list" },
+    { id = "insert-wiki-inline", label = "Insert wiki links inline" },
+    { id = "insert-wiki-count", label = "Insert wiki link count" },
+    { id = "insert-first-wiki", label = "Insert first wiki link" },
+    { id = "insert-last-wiki", label = "Insert last wiki link" },
     { id = "list-indent", label = "Indent list item" },
     { id = "list-outdent", label = "Outdent list item" },
     { id = "list-to-ordered", label = "Convert list item to ordered" },
@@ -1537,6 +1542,11 @@ function UI:run_palette_command(id)
   elseif id == "insert-heading-count" then self.app:insert_heading_count()
   elseif id == "insert-first-heading" then self.app:insert_first_heading()
   elseif id == "insert-last-heading" then self.app:insert_last_heading()
+  elseif id == "insert-wiki-list" then self.app:insert_wiki_link_list()
+  elseif id == "insert-wiki-inline" then self.app:insert_wiki_link_inline()
+  elseif id == "insert-wiki-count" then self.app:insert_wiki_link_count()
+  elseif id == "insert-first-wiki" then self.app:insert_first_wiki_link()
+  elseif id == "insert-last-wiki" then self.app:insert_last_wiki_link()
   elseif id == "list-indent" then self.app:indent_list_item(1)
   elseif id == "list-outdent" then self.app:indent_list_item(-1)
   elseif id == "list-to-ordered" then self.app:set_list_style("ordered")

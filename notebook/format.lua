@@ -1040,6 +1040,25 @@ function Format.wiki_links(cells)
   return links
 end
 
+function Format.wiki_link_summary(cells, mode)
+  local links = Format.wiki_links(cells)
+  if mode == "count" then return #links end
+  if mode == "first" then
+    return links[1] and ("[[" .. links[1] .. "]]") or nil
+  elseif mode == "last" then
+    return links[#links] and ("[[" .. links[#links] .. "]]") or nil
+  end
+  local parts = {}
+  for _, title in ipairs(links) do parts[#parts + 1] = "[[" .. title .. "]]" end
+  if mode == "inline" then return table.concat(parts, ", ") end
+  if mode == "list" then
+    local lines = {}
+    for _, part in ipairs(parts) do lines[#lines + 1] = "- " .. part end
+    return table.concat(lines, "\n")
+  end
+  return nil
+end
+
 function Format.backlinks(notebooks, title)
   local result = {}
   for _, notebook in ipairs(notebooks or {}) do
