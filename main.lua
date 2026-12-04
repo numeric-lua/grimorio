@@ -1518,6 +1518,33 @@ function App:split_cell()
   self.status = changed and "split cell at cursor" or "cannot split cell"
 end
 
+function App:split_markdown_blockquotes()
+  local changed = self:notebook():split_markdown_blockquotes()
+  self.status = changed and "split cell at blockquotes" or
+    "no blockquote sections"
+end
+
+function App:split_markdown_lists()
+  local changed = self:notebook():split_markdown_lists()
+  self.status = changed and "split cell at lists" or "no list sections"
+end
+
+function App:split_markdown_tables()
+  local changed = self:notebook():split_markdown_tables()
+  self.status = changed and "split cell at tables" or "no table sections"
+end
+
+function App:split_markdown_fences()
+  local changed = self:notebook():split_markdown_fences()
+  self.status = changed and "split cell at code fences" or
+    "no fenced sections"
+end
+
+function App:split_markdown_callouts()
+  local changed = self:notebook():split_markdown_callouts()
+  self.status = changed and "split cell at callouts" or "no callout sections"
+end
+
 function App:join_cell_with_previous()
   local changed = self:notebook():join_cell_with_previous()
   self.status = changed and "joined cell with previous" or

@@ -455,7 +455,7 @@ remaining gaps.
 process-kernel, sandbox, editor, filetree filtering/sorting/keyboard navigation,
 workflow shortcut dispatch, run-next/run-insert/clear-rerun, run-above, paste,
 notebook naming/move/duplicate/title/reveal, text/HTML/Markdown/code and
-output/scene export, cell split/join, cell-format copy including numbered/JSON/HTML/inline/trimmed, path copy/open/save-as,
+output/scene export, cell split/join by cursor/heading/rule/block, cell-format copy including numbered/JSON/HTML/inline/trimmed, path copy/open/save-as,
 save/restart-all, bulk output
 folding, line/word editing, join, comment/duplicate/indent, word case/whitespace/line
 cleanup, cell case, typography normalization, special line sorts,
@@ -743,7 +743,10 @@ also selects the first or last code cell, and can jump to the next/previous
 cell containing output, a scene, widgets, Markdown prose, a long output, or a
 running kernel. Running-cell navigation is useful while a long run is active. The command palette
 adds **Split cell at cursor**, **Split Markdown cell at blank lines**, **Split
-Markdown cell at headings**, **Split Markdown cell at horizontal rules**, **Join
+Markdown cell at headings**, **Split Markdown cell at horizontal rules**,
+**Split Markdown cell at blockquotes**, **Split Markdown cell at lists**,
+**Split Markdown cell at tables**, **Split Markdown cell at code fences**,
+**Split Markdown cell at callouts**, **Join
 cell with next**, **Join cell with previous**, and **Join adjacent cells of same
 kind**; joining requires the same cell kind and clears the combined output. **Ctrl+Shift+Up** and **Ctrl+Shift+Down** jump to the nearest Markdown
 heading before or after the selected cell without wrapping. The command palette

@@ -472,6 +472,74 @@ function Notebook:split_markdown_rules()
   return split_markdown_sections(self, sections, "split at rules")
 end
 
+local function markdown_block_kind(line, kind, active)
+  if kind == "blockquote" then
+    return line:match("^%s*>") ~= nil
+  elseif kind == "list" then
+    return line:match("^%s*[-*+]%s+") ~= nil or
+      line:match("^%s*%d+[%.%)]%s+") ~= nil
+  elseif kind == "table" then
+    return line:match("^%s*|") ~= nil
+  elseif kind == "callout" then
+    if active then return line:match("^%s*>") ~= nil end
+    return line:match("^%s*>%s*%[!") ~= nil
+  end
+  return false
+end
+
+function Notebook:split_markdown_block(kind)
+  local item = self:selected()
+  if item == nil or item.kind ~= "markdown" then return false end
+  local sections, current = {}, {}
+  local was_block, in_fence, active = false, false, false
+  for line in ((item.source or "") .. "\n"):gmatch("(.-)\n") do
+    local inside
+    if kind == "fence" then
+      if line:match("^%s*```") or line:match("^%s*~~~") then
+        inside = true
+        in_fence = not in_fence
+      else
+        inside = in_fence
+      end
+    else
+      inside = markdown_block_kind(line, kind, active)
+      active = inside
+    end
+    if inside ~= was_block then
+      if #current > 0 then
+        sections[#sections + 1] = table.concat(current, "\n")
+        current = {}
+      end
+      was_block = inside
+    end
+    current[#current + 1] = line
+  end
+  if #current > 0 then
+    sections[#sections + 1] = table.concat(current, "\n")
+  end
+  return split_markdown_sections(self, sections, "split at " .. kind)
+end
+
+function Notebook:split_markdown_blockquotes()
+  return self:split_markdown_block("blockquote")
+end
+
+function Notebook:split_markdown_lists()
+  return self:split_markdown_block("list")
+end
+
+function Notebook:split_markdown_tables()
+  return self:split_markdown_block("table")
+end
+
+function Notebook:split_markdown_fences()
+  return self:split_markdown_block("fence")
+end
+
+function Notebook:split_markdown_callouts()
+  return self:split_markdown_block("callout")
+end
+
 function Notebook:goto_cell_edge(edge)
   local target = edge == "first" and 1 or #self.cells
   if self.cells[target] == nil or self.active == target then return false end

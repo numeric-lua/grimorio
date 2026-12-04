@@ -938,6 +938,11 @@ function UI:palette_commands()
     { id = "split-blank-lines", label = "Split Markdown cell at blank lines" },
     { id = "split-headings", label = "Split Markdown cell at headings" },
     { id = "split-rules", label = "Split Markdown cell at horizontal rules" },
+    { id = "split-blockquotes", label = "Split Markdown cell at blockquotes" },
+    { id = "split-lists", label = "Split Markdown cell at lists" },
+    { id = "split-tables", label = "Split Markdown cell at tables" },
+    { id = "split-fences", label = "Split Markdown cell at code fences" },
+    { id = "split-callouts", label = "Split Markdown cell at callouts" },
     { id = "join-cell", label = "Join cell with next" },
     { id = "join-cell-previous", label = "Join cell with previous" },
     { id = "join-adjacent-cells", label = "Join adjacent cells of same kind" },
@@ -1304,6 +1309,11 @@ function UI:run_palette_command(id)
   elseif id == "split-blank-lines" then self.app:split_markdown_blank_lines()
   elseif id == "split-headings" then self.app:split_markdown_headings()
   elseif id == "split-rules" then self.app:split_markdown_rules()
+  elseif id == "split-blockquotes" then self.app:split_markdown_blockquotes()
+  elseif id == "split-lists" then self.app:split_markdown_lists()
+  elseif id == "split-tables" then self.app:split_markdown_tables()
+  elseif id == "split-fences" then self.app:split_markdown_fences()
+  elseif id == "split-callouts" then self.app:split_markdown_callouts()
   elseif id == "join-cell" then self.app:join_cell_with_next()
   elseif id == "join-cell-previous" then self.app:join_cell_with_previous()
   elseif id == "join-adjacent-cells" then self.app:join_adjacent_cells()

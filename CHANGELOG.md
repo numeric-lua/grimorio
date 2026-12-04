@@ -169,6 +169,11 @@
 - split a Markdown cell into one cell per blank-line-separated section;
 - split a Markdown cell before each heading;
 - split a Markdown cell at horizontal rules;
+- split a Markdown cell at blockquotes;
+- split a Markdown cell at list blocks;
+- split a Markdown cell at tables;
+- split a Markdown cell at fenced code blocks;
+- split a Markdown cell at callouts;
 - sort the selected cell's lines ascending from the palette;
 - sort the selected cell's lines descending from the palette;
 - reverse the selected cell's line order;

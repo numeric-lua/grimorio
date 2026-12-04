@@ -462,6 +462,39 @@ test("joins previous/adjacent cells and splits Markdown sections", function()
   eq(rules.cells[2].source, "b")
 end)
 
+test("splits Markdown cells at quotes, lists, tables, fences, and callouts", function()
+  local Notebook = require("notebook.model")
+  local function split(source, method)
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    return notebook, notebook[method](notebook)
+  end
+  local notebook, ok = split("intro\n\n> q\n\noutro", "split_markdown_blockquotes")
+  eq(ok, true)
+  eq(#notebook.cells, 3)
+  eq(notebook.cells[2].source, "> q")
+  notebook, ok = split("intro\n\n- a\n- b\n\noutro", "split_markdown_lists")
+  eq(ok, true)
+  eq(#notebook.cells, 3)
+  eq(notebook.cells[2].source, "- a\n- b")
+  notebook, ok = split("intro\n\n| A |\n| --- |\n| 1 |\n\noutro",
+    "split_markdown_tables")
+  eq(ok, true)
+  eq(#notebook.cells, 3)
+  eq(notebook.cells[2].source, "| A |\n| --- |\n| 1 |")
+  notebook, ok = split("intro\n\n```lua\nx\n```\n\noutro",
+    "split_markdown_fences")
+  eq(ok, true)
+  eq(#notebook.cells, 3)
+  eq(notebook.cells[2].source, "```lua\nx\n```")
+  notebook, ok = split("intro\n\n> [!NOTE]\n> body\n\noutro",
+    "split_markdown_callouts")
+  eq(ok, true)
+  eq(#notebook.cells, 3)
+  eq(notebook.cells[2].source, "> [!NOTE]\n> body")
+end)
+
 test("moves cells to edges, splits, joins, and seeks code cells", function()
   local Notebook = require("notebook.model")
   local notebook = Notebook.new({ cells = {
