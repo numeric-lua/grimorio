@@ -1067,6 +1067,43 @@ function App:insert_tag_count()
     "tag count")
 end
 
+function App:insert_cursor_line()
+  local line = self:notebook():cursor_position()
+  if line == nil then
+    self.status = "no active cell"
+    return
+  end
+  self:insert_snippet(tostring(line), "cursor line")
+end
+
+function App:insert_cursor_column()
+  local _, column = self:notebook():cursor_position()
+  if column == nil then
+    self.status = "no active cell"
+    return
+  end
+  self:insert_snippet(tostring(column), "cursor column")
+end
+
+function App:insert_current_line_text()
+  local _, _, text = self:notebook():cursor_position()
+  if text == nil or text == "" then
+    self.status = "current line is empty"
+    return
+  end
+  self:insert_snippet(text, "current line text")
+end
+
+function App:insert_cell_word_count()
+  self:insert_snippet(tostring(self:notebook():cell_word_count()) ..
+    " words", "cell word count")
+end
+
+function App:insert_cell_line_count()
+  self:insert_snippet(tostring(self:notebook():cell_line_count()) ..
+    " lines", "cell line count")
+end
+
 function App:insert_notebook_path()
   local path = self:notebook_path_text()
   if path == nil then

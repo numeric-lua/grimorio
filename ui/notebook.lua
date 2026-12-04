@@ -1107,6 +1107,11 @@ function UI:palette_commands()
     { id = "insert-scene-count", label = "Insert scene-cell count" },
     { id = "insert-widget-count", label = "Insert widget count" },
     { id = "insert-tag-count", label = "Insert tag count" },
+    { id = "insert-cursor-line", label = "Insert cursor line number" },
+    { id = "insert-cursor-column", label = "Insert cursor column number" },
+    { id = "insert-line-text", label = "Insert current line text" },
+    { id = "insert-cell-words", label = "Insert selected cell word count" },
+    { id = "insert-cell-lines", label = "Insert selected cell line count" },
     { id = "list-indent", label = "Indent list item" },
     { id = "list-outdent", label = "Outdent list item" },
     { id = "list-to-ordered", label = "Convert list item to ordered" },
@@ -1517,6 +1522,11 @@ function UI:run_palette_command(id)
   elseif id == "insert-scene-count" then self.app:insert_scene_cell_count()
   elseif id == "insert-widget-count" then self.app:insert_widget_count()
   elseif id == "insert-tag-count" then self.app:insert_tag_count()
+  elseif id == "insert-cursor-line" then self.app:insert_cursor_line()
+  elseif id == "insert-cursor-column" then self.app:insert_cursor_column()
+  elseif id == "insert-line-text" then self.app:insert_current_line_text()
+  elseif id == "insert-cell-words" then self.app:insert_cell_word_count()
+  elseif id == "insert-cell-lines" then self.app:insert_cell_line_count()
   elseif id == "list-indent" then self.app:indent_list_item(1)
   elseif id == "list-outdent" then self.app:indent_list_item(-1)
   elseif id == "list-to-ordered" then self.app:set_list_style("ordered")

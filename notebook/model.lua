@@ -576,6 +576,34 @@ function Notebook:goto_error_cell(delta)
   return false
 end
 
+function Notebook:cursor_position()
+  local cell = self:selected()
+  if cell == nil then return nil end
+  local source = cell.source or ""
+  local cursor = math.max(1, math.min(#source + 1, cell.cursor or 1))
+  local before = source:sub(1, cursor - 1)
+  local line = select(2, before:gsub("\n", "")) + 1
+  local last_newline = before:match(".*()\n") or 0
+  local line_start = last_newline + 1
+  local line_end = source:find("\n", line_start, true)
+  local text = source:sub(line_start, (line_end or (#source + 1)) - 1)
+  return line, cursor - last_newline, text
+end
+
+function Notebook:cell_word_count()
+  local cell = self:selected()
+  if cell == nil then return 0 end
+  return select(2, (cell.source or ""):gsub("%S+", ""))
+end
+
+function Notebook:cell_line_count()
+  local cell = self:selected()
+  if cell == nil then return 0 end
+  local source = cell.source or ""
+  if source == "" then return 0 end
+  return select(2, source:gsub("\n", "")) + 1
+end
+
 function Notebook:goto_content_cell(kind, delta)
   if delta ~= 1 and delta ~= -1 then return false end
   local index = self.active + delta

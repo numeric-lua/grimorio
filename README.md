@@ -461,7 +461,8 @@ folding, line/word editing, join, comment/duplicate/indent, word case/whitespace
 cleanup, cell case, typography normalization, special line sorts,
 indentation cleanup,
 Markdown inline/block/link
-formatting, task-list/rule/code/table/footnote/callout/context/statistics
+formatting, task-list/rule/code/table/footnote/callout/context/statistics/
+cursor-metrics
 insertion and bulk
 task-state conversion, table row/column/alignment
 editing, row/column move/duplicate/sort, table delete/clear/CSV/TSV/sort/
@@ -855,6 +856,8 @@ number**, the **current notebook path**, the **save/exports directory paths**,
 the **plain notebook title**, the **current cell kind**, and notebook
 statistics: total cells, code cells, Markdown cells, source lines, source
 characters, output cells, error cells, scene cells, widgets, and tags.
+Cursor insertions add the current line number, column, current line text, and
+the selected cell's word/line counts.
 List editing adds **Indent/outdent list item**, **Convert list item to
 ordered/bullet**, and **Renumber ordered list in cell**; renumbering restarts at
 1 for each indentation level and preserves `.` versus `)` markers.

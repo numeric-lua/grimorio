@@ -174,6 +174,11 @@
 - split a Markdown cell at tables;
 - split a Markdown cell at fenced code blocks;
 - split a Markdown cell at callouts;
+- insert the cursor's current line number;
+- insert the cursor's current column;
+- insert the text of the current line;
+- insert the selected cell's word count;
+- insert the selected cell's line count;
 - sort the selected cell's lines ascending from the palette;
 - sort the selected cell's lines descending from the palette;
 - reverse the selected cell's line order;

@@ -417,6 +417,29 @@ test("derives the title from the first level-one markdown heading", function()
   eq(notebook:title(), "Second title")
 end)
 
+test("reports cursor line/column and cell word/line counts", function()
+  local Notebook = require("notebook.model")
+  local notebook = Notebook.new({ cells = {
+    { kind = "code", source = "alpha beta\nsecond line\n" },
+    { kind = "markdown", source = "" },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = 12
+  local line, column, text = notebook:cursor_position()
+  eq(line, 2)
+  eq(column, 1)
+  eq(text, "second line")
+  eq(notebook:cell_word_count(), 4)
+  eq(notebook:cell_line_count(), 3)
+  notebook:select(2)
+  line, column, text = notebook:cursor_position()
+  eq(line, 1)
+  eq(column, 1)
+  eq(text, "")
+  eq(notebook:cell_word_count(), 0)
+  eq(notebook:cell_line_count(), 0)
+end)
+
 test("joins previous/adjacent cells and splits Markdown sections", function()
   local Notebook = require("notebook.model")
   local notebook = Notebook.new({ cells = {

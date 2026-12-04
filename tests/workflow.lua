@@ -55,6 +55,8 @@ local calls = {
   table_row_count = 0, table_col_count = 0, table_sum = 0,
   table_average = 0, table_minmax = 0, table_nonempty = 0,
   table_unique = 0, table_numeric = 0, table_median = 0, table_mode = 0,
+  cursor_line = 0, cursor_col = 0, line_text = 0, cell_words = 0,
+  cell_lines = 0,
   check_all = 0, uncheck_all = 0, toggle_all = 0, to_bullets = 0,
   to_tasks = 0, align_all_left = 0, align_all_center = 0,
   align_all_right = 0, align_all_default = 0, align_all_cycle = 0,
@@ -225,6 +227,11 @@ local app = {
   insert_table_numeric_count = function(self) calls.table_numeric = calls.table_numeric + 1 end,
   insert_table_median = function(self) calls.table_median = calls.table_median + 1 end,
   insert_table_mode = function(self) calls.table_mode = calls.table_mode + 1 end,
+  insert_cursor_line = function(self) calls.cursor_line = calls.cursor_line + 1 end,
+  insert_cursor_column = function(self) calls.cursor_col = calls.cursor_col + 1 end,
+  insert_current_line_text = function(self) calls.line_text = calls.line_text + 1 end,
+  insert_cell_word_count = function(self) calls.cell_words = calls.cell_words + 1 end,
+  insert_cell_line_count = function(self) calls.cell_lines = calls.cell_lines + 1 end,
   insert_callout = function(self, kind) calls.callouts = calls.callouts + 1 end,
   check_all_tasks = function(self) calls.check_all = calls.check_all + 1 end,
   uncheck_all_tasks = function(self) calls.uncheck_all = calls.uncheck_all + 1 end,
@@ -576,7 +583,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "callout-warning", "callout-caution", "insert-date", "insert-time",
     "insert-timestamp", "insert-title-heading", "insert-title-link",
     "insert-date-utc", "insert-time-utc", "insert-timestamp-utc",
-    "insert-filename", "insert-cell-number", "insert-notebook-path",
+    "insert-filename", "insert-cell-number", "insert-cursor-line",
+    "insert-cursor-column", "insert-line-text", "insert-cell-words",
+    "insert-cell-lines", "insert-notebook-path",
     "insert-save-dir", "insert-exports-dir", "insert-title-text",
     "insert-cell-kind", "insert-cell-count", "insert-code-count",
     "insert-markdown-count", "insert-line-count", "insert-char-count",
@@ -950,6 +959,14 @@ ui:run_palette_command("insert-save-dir")
 ui:run_palette_command("insert-exports-dir")
 ui:run_palette_command("insert-title-text")
 ui:run_palette_command("insert-cell-kind")
+ui:run_palette_command("insert-cursor-line")
+ui:run_palette_command("insert-cursor-column")
+ui:run_palette_command("insert-line-text")
+ui:run_palette_command("insert-cell-words")
+ui:run_palette_command("insert-cell-lines")
+assert(calls.cursor_line == 1 and calls.cursor_col == 1 and
+  calls.line_text == 1 and calls.cell_words == 1 and
+  calls.cell_lines == 1, "palette cursor metrics are miswired")
 assert(calls.insert_nb_path == 1 and calls.insert_save_dir == 1 and
   calls.insert_exports_dir == 1 and calls.insert_title_text == 1 and
   calls.insert_cell_kind == 1, "palette environment-insert commands are miswired")
