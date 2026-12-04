@@ -1801,6 +1801,37 @@ function App:goto_kind_edge(kind, edge)
     ("no " .. kind .. " cell in that direction")
 end
 
+function App:convert_line_to_task(done, label)
+  local changed = self:notebook():set_current_line_task(done)
+  self.status = changed and ("converted line to " .. label) or
+    "line unchanged"
+end
+
+function App:convert_line_to_open_task()
+  self:convert_line_to_task(false, "open task")
+end
+
+function App:convert_line_to_done_task()
+  self:convert_line_to_task(true, "completed task")
+end
+
+function App:remove_line_task()
+  local changed = self:notebook():clear_current_line_task()
+  self.status = changed and "removed task checkbox" or "line is not a task"
+end
+
+function App:insert_open_task_below()
+  local changed = self:notebook():insert_task_line_below(false)
+  self.status = changed and "inserted open task line" or
+    "cannot insert task here"
+end
+
+function App:insert_done_task_below()
+  local changed = self:notebook():insert_task_line_below(true)
+  self.status = changed and "inserted completed task line" or
+    "cannot insert task here"
+end
+
 function App:goto_task_item(done, delta, label)
   local changed = self:notebook():goto_task_item(done, delta)
   local direction = delta > 0 and "next" or "previous"

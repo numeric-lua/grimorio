@@ -204,6 +204,11 @@
 - select the next completed task item;
 - select the previous completed task item;
 - select the next/previous task item of any state;
+- convert the current line to an open task item;
+- convert the current line to a completed task item;
+- remove the checkbox from the current task line;
+- insert an open task line below the current line;
+- insert a completed task line below the current line;
 - sort the selected cell's lines ascending from the palette;
 - sort the selected cell's lines descending from the palette;
 - reverse the selected cell's line order;

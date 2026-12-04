@@ -483,6 +483,30 @@ test("summarizes headings as TOC, outline, count, first, and last", function()
   eq(Format.heading_summary(cells, "bogus"), nil)
 end)
 
+test("converts current lines to tasks and inserts task lines", function()
+  local Notebook = require("notebook.model")
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = "text\n  - item\n- [x] done\n" },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = 2
+  eq(notebook:set_current_line_task(false), true)
+  eq(cell.source:find("- [ ] text", 1, true), 1)
+  eq(notebook:set_current_line_task(true), true)
+  eq(cell.source:find("- [x] text", 1, true), 1)
+  eq(notebook:set_current_line_task(true), false)
+  eq(notebook:clear_current_line_task(), true)
+  eq(cell.source:find("- text", 1, true), 1)
+  cell.cursor = 1
+  eq(notebook:insert_task_line_below(false), true)
+  assert(cell.source:find("\n- [ ] ", 1, true))
+  cell.cursor = cell.source:find("  - item", 1, true)
+  eq(notebook:set_current_line_task(true), true)
+  assert(cell.source:find("  - [x] item", 1, true))
+  cell.kind = "code"
+  eq(notebook:set_current_line_task(false), false)
+end)
+
 test("navigates between open, completed, and any task items", function()
   local Notebook = require("notebook.model")
   local source = "# T\n- [ ] open1\n- [x] done1\n- [ ] open2\n- [x] done2"

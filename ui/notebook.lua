@@ -1024,6 +1024,11 @@ function UI:palette_commands()
     { id = "cycle-heading", label = "Cycle heading level  (Ctrl+Alt+H)" },
     { id = "insert-link", label = "Insert link  (Ctrl+K)" },
     { id = "task-item", label = "Toggle task-list item" },
+    { id = "line-to-open-task", label = "Convert current line to open task" },
+    { id = "line-to-done-task", label = "Convert current line to completed task" },
+    { id = "line-clear-task", label = "Remove checkbox from current line" },
+    { id = "insert-open-task", label = "Insert open task line below" },
+    { id = "insert-done-task", label = "Insert completed task line below" },
     { id = "check-all-tasks", label = "Check all task items in cell" },
     { id = "uncheck-all-tasks", label = "Uncheck all task items in cell" },
     { id = "toggle-all-tasks", label = "Toggle all task items in cell" },
@@ -1458,6 +1463,11 @@ function UI:run_palette_command(id)
   elseif id == "insert-link" then
     self.rename_prompt = { kind = "link", value = "https://" }
   elseif id == "task-item" then self.app:toggle_task_item()
+  elseif id == "line-to-open-task" then self.app:convert_line_to_open_task()
+  elseif id == "line-to-done-task" then self.app:convert_line_to_done_task()
+  elseif id == "line-clear-task" then self.app:remove_line_task()
+  elseif id == "insert-open-task" then self.app:insert_open_task_below()
+  elseif id == "insert-done-task" then self.app:insert_done_task_below()
   elseif id == "check-all-tasks" then self.app:check_all_tasks()
   elseif id == "uncheck-all-tasks" then self.app:uncheck_all_tasks()
   elseif id == "toggle-all-tasks" then self.app:toggle_all_tasks()

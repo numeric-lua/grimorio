@@ -62,7 +62,8 @@ local calls = {
   tag_inline = 0, tag_frequency = 0, first_tag = 0, last_tag = 0,
   task_total = 0, task_done = 0, task_open = 0, task_percent = 0,
   task_summary = 0, open_next = 0, open_prev = 0, done_next = 0,
-  done_prev = 0, any_next = 0, any_prev = 0,
+  done_prev = 0, any_next = 0, any_prev = 0, line_open = 0,
+  line_done = 0, line_clear = 0, insert_open = 0, insert_done = 0,
   check_all = 0, uncheck_all = 0, toggle_all = 0, to_bullets = 0,
   to_tasks = 0, align_all_left = 0, align_all_center = 0,
   align_all_right = 0, align_all_default = 0, align_all_cycle = 0,
@@ -264,6 +265,11 @@ local app = {
   previous_done_task = function(self) calls.done_prev = calls.done_prev + 1 end,
   next_task_item = function(self) calls.any_next = calls.any_next + 1 end,
   previous_task_item = function(self) calls.any_prev = calls.any_prev + 1 end,
+  convert_line_to_open_task = function(self) calls.line_open = calls.line_open + 1 end,
+  convert_line_to_done_task = function(self) calls.line_done = calls.line_done + 1 end,
+  remove_line_task = function(self) calls.line_clear = calls.line_clear + 1 end,
+  insert_open_task_below = function(self) calls.insert_open = calls.insert_open + 1 end,
+  insert_done_task_below = function(self) calls.insert_done = calls.insert_done + 1 end,
   insert_callout = function(self, kind) calls.callouts = calls.callouts + 1 end,
   check_all_tasks = function(self) calls.check_all = calls.check_all + 1 end,
   uncheck_all_tasks = function(self) calls.uncheck_all = calls.uncheck_all + 1 end,
@@ -582,7 +588,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "italic", "inline-code",
     "highlight",
     "strikethrough", "blockquote", "bullet-list", "ordered-list",
-    "cycle-heading", "insert-link", "task-item", "horizontal-rule",
+    "cycle-heading", "insert-link", "task-item", "line-to-open-task",
+    "line-to-done-task", "line-clear-task", "insert-open-task",
+    "insert-done-task", "horizontal-rule",
     "move-top", "move-bottom", "split-cell", "split-blank-lines",
     "split-headings", "split-rules", "split-blockquotes", "split-lists",
     "split-tables", "split-fences", "split-callouts", "join-cell",
@@ -894,6 +902,14 @@ ui:run_palette_command("insert-link")
 assert(ui.rename_prompt and ui.rename_prompt.kind == "link",
   "palette insert-link did not open the URL prompt")
 ui:keypressed("escape")
+ui:run_palette_command("line-to-open-task")
+ui:run_palette_command("line-to-done-task")
+ui:run_palette_command("line-clear-task")
+ui:run_palette_command("insert-open-task")
+ui:run_palette_command("insert-done-task")
+assert(calls.line_open == 1 and calls.line_done == 1 and
+  calls.line_clear == 1 and calls.insert_open == 1 and
+  calls.insert_done == 1, "palette line-task editing is miswired")
 ui:run_palette_command("task-item")
 assert(calls.task_item == 1, "palette task-item is miswired")
 ui:run_palette_command("check-all-tasks")

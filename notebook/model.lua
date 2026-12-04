@@ -1323,6 +1323,73 @@ function Notebook:toggle_task_item()
   return true
 end
 
+function Notebook:set_current_line_task(done)
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = line_bounds(source, cursor)
+  local line = source:sub(start, stop)
+  local indent = line:match("^(%s*)")
+  local rest = line:sub(#indent + 1)
+  local check = done and "x" or " "
+  local replacement
+  local bullet, text = rest:match("^([-*+]%s+)(.*)$")
+  if bullet ~= nil then
+    text = text:gsub("^%[[ xX]%]%s*", "")
+    replacement = indent .. bullet .. "[" .. check .. "] " .. text
+  else
+    replacement = indent .. "- [" .. check .. "] " .. rest
+  end
+  if replacement == line then return false end
+  self:push_undo("set line task")
+  local delta = #replacement - #line
+  cell.source = source:sub(1, start - 1) .. replacement ..
+    source:sub(stop + 1)
+  cell.cursor = math.max(start, math.min(#cell.source + 1, cursor + delta))
+  self.dirty = true
+  return true
+end
+
+function Notebook:clear_current_line_task()
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = line_bounds(source, cursor)
+  local line = source:sub(start, stop)
+  local indent, marker, text =
+    line:match("^(%s*)([-*+]%s+)%[[ xX]%]%s*(.*)$")
+  if marker == nil then return false end
+  local replacement = indent .. marker .. text
+  self:push_undo("clear line task")
+  local delta = #replacement - #line
+  cell.source = source:sub(1, start - 1) .. replacement ..
+    source:sub(stop + 1)
+  cell.cursor = math.max(start, math.min(#cell.source + 1, cursor + delta))
+  self.dirty = true
+  return true
+end
+
+function Notebook:insert_task_line_below(done)
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = line_bounds(source, cursor)
+  local line = source:sub(start, stop)
+  local indent = line:match("^(%s*)")
+  local check = done and "x" or " "
+  local task = indent .. "- [" .. check .. "] "
+  self:push_undo("insert task line")
+  local at = stop + 1
+  local insertion = "\n" .. task
+  cell.source = source:sub(1, at - 1) .. insertion .. source:sub(at)
+  cell.cursor = at + #insertion
+  self.dirty = true
+  return true
+end
+
 function Notebook:insert_snippet(text)
   local cell = self:selected()
   if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then

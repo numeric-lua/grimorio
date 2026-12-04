@@ -461,7 +461,7 @@ folding, line/word editing, join, comment/duplicate/indent, word case/whitespace
 cleanup, cell case, typography normalization, special line sorts,
 indentation cleanup,
 Markdown inline/block/link
-formatting, task-list/rule/code/table/footnote/callout/context/statistics/
+formatting, task-list/line-task/rule/code/table/footnote/callout/context/statistics/
 cursor-metrics/heading-summaries/wiki-link/tag/task-summaries
 insertion and bulk
 task-state conversion, table row/column/alignment
@@ -877,6 +877,9 @@ item toggles that item in the cell source as one undoable edit. The rest of the
 line, indentation, and list marker are preserved. The browser front-end also
 renders those task checkboxes as live controls and saves the toggled source;
 the static HTML export remains read-only with disabled checkboxes.
+
+Line-level actions convert the current line to an **open/completed task**,
+remove its checkbox, or insert an **open/completed task line below**.
 
 The palette also exposes cell-level actions **Check all task items**, **Uncheck
 all task items**, **Toggle all task items**, **Convert task items to bullets**,
