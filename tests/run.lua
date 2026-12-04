@@ -483,6 +483,33 @@ test("summarizes headings as TOC, outline, count, first, and last", function()
   eq(Format.heading_summary(cells, "bogus"), nil)
 end)
 
+test("navigates between open, completed, and any task items", function()
+  local Notebook = require("notebook.model")
+  local source = "# T\n- [ ] open1\n- [x] done1\n- [ ] open2\n- [x] done2"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+    { kind = "markdown", source = "- [ ] open3" },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = 1
+  eq(notebook:goto_task_item(false, 1), true)
+  eq(cell.cursor, source:find("- [ ] open1", 1, true))
+  eq(notebook:goto_task_item(false, 1), true)
+  eq(cell.cursor, source:find("- [ ] open2", 1, true))
+  eq(notebook:goto_task_item(false, 1), true)
+  eq(notebook.active, 2)
+  eq(notebook.cells[2].cursor, 1)
+  eq(notebook:goto_task_item(false, 1), false)
+  notebook:select(1)
+  cell.cursor = source:find("- [ ] open2", 1, true)
+  eq(notebook:goto_task_item(true, -1), true)
+  eq(cell.cursor, source:find("- [x] done1", 1, true))
+  eq(notebook:goto_task_item(nil, 1), true)
+  eq(cell.cursor, source:find("- [ ] open2", 1, true))
+  eq(notebook:goto_task_item(nil, -1), true)
+  eq(cell.cursor, source:find("- [x] done1", 1, true))
+end)
+
 test("reports cursor line/column and cell word/line counts", function()
   local Notebook = require("notebook.model")
   local notebook = Notebook.new({ cells = {

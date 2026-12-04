@@ -61,7 +61,8 @@ local calls = {
   wiki_count = 0, first_wiki = 0, last_wiki = 0, tag_list = 0,
   tag_inline = 0, tag_frequency = 0, first_tag = 0, last_tag = 0,
   task_total = 0, task_done = 0, task_open = 0, task_percent = 0,
-  task_summary = 0,
+  task_summary = 0, open_next = 0, open_prev = 0, done_next = 0,
+  done_prev = 0, any_next = 0, any_prev = 0,
   check_all = 0, uncheck_all = 0, toggle_all = 0, to_bullets = 0,
   to_tasks = 0, align_all_left = 0, align_all_center = 0,
   align_all_right = 0, align_all_default = 0, align_all_cycle = 0,
@@ -257,6 +258,12 @@ local app = {
   insert_task_open = function(self) calls.task_open = calls.task_open + 1 end,
   insert_task_percent = function(self) calls.task_percent = calls.task_percent + 1 end,
   insert_task_summary = function(self) calls.task_summary = calls.task_summary + 1 end,
+  next_open_task = function(self) calls.open_next = calls.open_next + 1 end,
+  previous_open_task = function(self) calls.open_prev = calls.open_prev + 1 end,
+  next_done_task = function(self) calls.done_next = calls.done_next + 1 end,
+  previous_done_task = function(self) calls.done_prev = calls.done_prev + 1 end,
+  next_task_item = function(self) calls.any_next = calls.any_next + 1 end,
+  previous_task_item = function(self) calls.any_prev = calls.any_prev + 1 end,
   insert_callout = function(self, kind) calls.callouts = calls.callouts + 1 end,
   check_all_tasks = function(self) calls.check_all = calls.check_all + 1 end,
   uncheck_all_tasks = function(self) calls.uncheck_all = calls.uncheck_all + 1 end,
@@ -587,7 +594,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "prev-scene-cell", "next-widget-cell", "prev-widget-cell",
     "next-markdown-cell", "prev-markdown-cell", "next-long-output",
     "prev-long-output", "next-running-cell", "prev-running-cell",
-    "move-tab-left", "move-tab-right", "close-tabs-left",
+    "next-open-task", "prev-open-task", "next-done-task", "prev-done-task",
+    "next-task-item", "prev-task-item", "move-tab-left", "move-tab-right", "close-tabs-left",
     "close-tabs-right",
     "code-block", "markdown-table", "table-row-after", "table-column-after",
     "table-row-delete", "table-column-delete", "table-align", "table-row-up",
@@ -690,6 +698,16 @@ ui:run_palette_command("next-running-cell")
 ui:run_palette_command("prev-running-cell")
 assert(calls.content_markdown == 0 and calls.content_long == 0 and
   calls.content_running == 0, "palette extra content navigation is miswired")
+ui:run_palette_command("next-open-task")
+ui:run_palette_command("prev-open-task")
+ui:run_palette_command("next-done-task")
+ui:run_palette_command("prev-done-task")
+ui:run_palette_command("next-task-item")
+ui:run_palette_command("prev-task-item")
+assert(calls.open_next == 1 and calls.open_prev == 1 and
+  calls.done_next == 1 and calls.done_prev == 1 and
+  calls.any_next == 1 and calls.any_prev == 1,
+  "palette task-item navigation is miswired")
 ui:run_palette_command("next-heading")
 ui:run_palette_command("prev-heading")
 assert(calls.heading == 0, "palette heading commands are miswired")

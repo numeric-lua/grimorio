@@ -1801,6 +1801,26 @@ function App:goto_kind_edge(kind, edge)
     ("no " .. kind .. " cell in that direction")
 end
 
+function App:goto_task_item(done, delta, label)
+  local changed = self:notebook():goto_task_item(done, delta)
+  local direction = delta > 0 and "next" or "previous"
+  self.status = changed and ("selected " .. direction .. " " .. label) or
+    ("no " .. label .. " in that direction")
+end
+
+function App:next_open_task() self:goto_task_item(false, 1, "open task") end
+function App:previous_open_task()
+  self:goto_task_item(false, -1, "open task")
+end
+function App:next_done_task() self:goto_task_item(true, 1, "completed task") end
+function App:previous_done_task()
+  self:goto_task_item(true, -1, "completed task")
+end
+function App:next_task_item() self:goto_task_item(nil, 1, "task item") end
+function App:previous_task_item()
+  self:goto_task_item(nil, -1, "task item")
+end
+
 function App:goto_content_cell(kind, delta)
   local changed = self:notebook():goto_content_cell(kind, delta)
   self.status = changed and ("selected " ..

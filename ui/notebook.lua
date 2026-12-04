@@ -966,6 +966,12 @@ function UI:palette_commands()
     { id = "prev-long-output", label = "Select previous cell with long output" },
     { id = "next-running-cell", label = "Select next running cell" },
     { id = "prev-running-cell", label = "Select previous running cell" },
+    { id = "next-open-task", label = "Select next open task item" },
+    { id = "prev-open-task", label = "Select previous open task item" },
+    { id = "next-done-task", label = "Select next completed task item" },
+    { id = "prev-done-task", label = "Select previous completed task item" },
+    { id = "next-task-item", label = "Select next task item" },
+    { id = "prev-task-item", label = "Select previous task item" },
     { id = "prev-heading", label = "Previous heading  (Ctrl+Shift+Up)" },
     { id = "next-heading", label = "Next heading  (Ctrl+Shift+Down)" },
     { id = "collapse-headings", label = "Collapse all headings" },
@@ -1366,6 +1372,12 @@ function UI:run_palette_command(id)
     self.app:goto_content_cell("long-output", -1)
   elseif id == "next-running-cell" then self.app:goto_content_cell("running", 1)
   elseif id == "prev-running-cell" then self.app:goto_content_cell("running", -1)
+  elseif id == "next-open-task" then self.app:next_open_task()
+  elseif id == "prev-open-task" then self.app:previous_open_task()
+  elseif id == "next-done-task" then self.app:next_done_task()
+  elseif id == "prev-done-task" then self.app:previous_done_task()
+  elseif id == "next-task-item" then self.app:next_task_item()
+  elseif id == "prev-task-item" then self.app:previous_task_item()
   elseif id == "prev-heading" then self.app:goto_heading(-1)
   elseif id == "next-heading" then self.app:goto_heading(1)
   elseif id == "collapse-headings" then self.app:set_headings_collapsed(true)

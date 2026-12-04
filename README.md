@@ -742,7 +742,9 @@ and **Alt+Shift+J**/**Alt+Shift+K** jump between code cells.
 **Ctrl+Alt+E**/**Ctrl+Alt+Shift+E** jump between cells with errors. The palette
 also selects the first or last code cell, and can jump to the next/previous
 cell containing output, a scene, widgets, Markdown prose, a long output, or a
-running kernel. Running-cell navigation is useful while a long run is active. The command palette
+running kernel. Running-cell navigation is useful while a long run is active.
+Task navigation selects the next/previous open task, completed task, or any task
+item across cells and places the cursor on the task line. The command palette
 adds **Split cell at cursor**, **Split Markdown cell at blank lines**, **Split
 Markdown cell at headings**, **Split Markdown cell at horizontal rules**,
 **Split Markdown cell at blockquotes**, **Split Markdown cell at lists**,

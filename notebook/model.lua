@@ -576,6 +576,58 @@ function Notebook:goto_error_cell(delta)
   return false
 end
 
+local function line_offsets(source)
+  local offsets = { 1 }
+  for position = 1, #source do
+    if source:sub(position, position) == "\n" then
+      offsets[#offsets + 1] = position + 1
+    end
+  end
+  return offsets
+end
+
+local function task_line_done(line)
+  local check = line:match("^%s*[-*+]%s+%[([ xX])%]%s+")
+  if check == nil then return nil end
+  return check ~= " "
+end
+
+function Notebook:goto_task_item(done, delta)
+  if delta ~= 1 and delta ~= -1 then return false end
+  local index = self.active
+  local cell = self.cells[index]
+  if cell == nil then return false end
+  local source = cell.source or ""
+  local cursor = math.max(1, math.min(#source + 1, cell.cursor or 1))
+  local current_line = select(2, source:sub(1, cursor - 1):gsub("\n", "")) + 1
+  local last = delta > 0 and #self.cells or 1
+  for cell_index = index, last, delta do
+    local item = self.cells[cell_index]
+    if item ~= nil then
+      local text = item.source or ""
+      local offsets = line_offsets(text)
+      local first_line = cell_index == index and
+        (delta > 0 and current_line + 1 or current_line - 1) or
+        (delta > 0 and 1 or #offsets)
+      local final_line = delta > 0 and #offsets or 1
+      for line_index = first_line, final_line, delta do
+        local start = offsets[line_index]
+        if start ~= nil then
+          local stop = offsets[line_index + 1]
+          local line = text:sub(start, (stop or (#text + 1)) - 1)
+          local state = task_line_done(line)
+          if state ~= nil and (done == nil or state == done) then
+            self.active = cell_index
+            item.cursor = start
+            return true
+          end
+        end
+      end
+    end
+  end
+  return false
+end
+
 function Notebook:cursor_position()
   local cell = self:selected()
   if cell == nil then return nil end

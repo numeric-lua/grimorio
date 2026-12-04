@@ -199,6 +199,11 @@
 - insert the open task count;
 - insert the task completion percentage;
 - insert a `done/total (percent)` task summary;
+- select the next open task item;
+- select the previous open task item;
+- select the next completed task item;
+- select the previous completed task item;
+- select the next/previous task item of any state;
 - sort the selected cell's lines ascending from the palette;
 - sort the selected cell's lines descending from the palette;
 - reverse the selected cell's line order;
