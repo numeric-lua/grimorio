@@ -60,6 +60,8 @@ local calls = {
   first_heading = 0, last_heading = 0, wiki_list = 0, wiki_inline = 0,
   wiki_count = 0, first_wiki = 0, last_wiki = 0, tag_list = 0,
   tag_inline = 0, tag_frequency = 0, first_tag = 0, last_tag = 0,
+  task_total = 0, task_done = 0, task_open = 0, task_percent = 0,
+  task_summary = 0,
   check_all = 0, uncheck_all = 0, toggle_all = 0, to_bullets = 0,
   to_tasks = 0, align_all_left = 0, align_all_center = 0,
   align_all_right = 0, align_all_default = 0, align_all_cycle = 0,
@@ -250,6 +252,11 @@ local app = {
   insert_tag_frequency = function(self) calls.tag_frequency = calls.tag_frequency + 1 end,
   insert_first_tag = function(self) calls.first_tag = calls.first_tag + 1 end,
   insert_last_tag = function(self) calls.last_tag = calls.last_tag + 1 end,
+  insert_task_total = function(self) calls.task_total = calls.task_total + 1 end,
+  insert_task_done = function(self) calls.task_done = calls.task_done + 1 end,
+  insert_task_open = function(self) calls.task_open = calls.task_open + 1 end,
+  insert_task_percent = function(self) calls.task_percent = calls.task_percent + 1 end,
+  insert_task_summary = function(self) calls.task_summary = calls.task_summary + 1 end,
   insert_callout = function(self, kind) calls.callouts = calls.callouts + 1 end,
   check_all_tasks = function(self) calls.check_all = calls.check_all + 1 end,
   uncheck_all_tasks = function(self) calls.uncheck_all = calls.uncheck_all + 1 end,
@@ -608,7 +615,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "insert-wiki-inline", "insert-wiki-count", "insert-first-wiki",
     "insert-last-wiki", "insert-tag-list", "insert-tag-inline",
     "insert-tag-frequency", "insert-first-tag", "insert-last-tag",
-    "insert-notebook-path",
+    "insert-task-total", "insert-task-done", "insert-task-open",
+    "insert-task-percent", "insert-task-summary", "insert-notebook-path",
     "insert-save-dir", "insert-exports-dir", "insert-title-text",
     "insert-cell-kind", "insert-cell-count", "insert-code-count",
     "insert-markdown-count", "insert-line-count", "insert-char-count",
@@ -1002,6 +1010,14 @@ ui:run_palette_command("insert-tag-inline")
 ui:run_palette_command("insert-tag-frequency")
 ui:run_palette_command("insert-first-tag")
 ui:run_palette_command("insert-last-tag")
+ui:run_palette_command("insert-task-total")
+ui:run_palette_command("insert-task-done")
+ui:run_palette_command("insert-task-open")
+ui:run_palette_command("insert-task-percent")
+ui:run_palette_command("insert-task-summary")
+assert(calls.task_total == 1 and calls.task_done == 1 and
+  calls.task_open == 1 and calls.task_percent == 1 and
+  calls.task_summary == 1, "palette task-statistics insertion is miswired")
 assert(calls.tag_list == 1 and calls.tag_inline == 1 and
   calls.tag_frequency == 1 and calls.first_tag == 1 and
   calls.last_tag == 1, "palette tag insertion is miswired")

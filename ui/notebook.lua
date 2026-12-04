@@ -1127,6 +1127,11 @@ function UI:palette_commands()
     { id = "insert-tag-frequency", label = "Insert tag frequency list" },
     { id = "insert-first-tag", label = "Insert first tag" },
     { id = "insert-last-tag", label = "Insert last tag" },
+    { id = "insert-task-total", label = "Insert total task-item count" },
+    { id = "insert-task-done", label = "Insert completed task count" },
+    { id = "insert-task-open", label = "Insert open task count" },
+    { id = "insert-task-percent", label = "Insert task completion percentage" },
+    { id = "insert-task-summary", label = "Insert task completion summary" },
     { id = "list-indent", label = "Indent list item" },
     { id = "list-outdent", label = "Outdent list item" },
     { id = "list-to-ordered", label = "Convert list item to ordered" },
@@ -1557,6 +1562,11 @@ function UI:run_palette_command(id)
   elseif id == "insert-tag-frequency" then self.app:insert_tag_frequency()
   elseif id == "insert-first-tag" then self.app:insert_first_tag()
   elseif id == "insert-last-tag" then self.app:insert_last_tag()
+  elseif id == "insert-task-total" then self.app:insert_task_total()
+  elseif id == "insert-task-done" then self.app:insert_task_done()
+  elseif id == "insert-task-open" then self.app:insert_task_open()
+  elseif id == "insert-task-percent" then self.app:insert_task_percent()
+  elseif id == "insert-task-summary" then self.app:insert_task_summary()
   elseif id == "list-indent" then self.app:indent_list_item(1)
   elseif id == "list-outdent" then self.app:indent_list_item(-1)
   elseif id == "list-to-ordered" then self.app:set_list_style("ordered")

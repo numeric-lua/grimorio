@@ -1040,6 +1040,25 @@ function Format.wiki_links(cells)
   return links
 end
 
+function Format.task_stats(cells)
+  local total, done = 0, 0
+  for _, cell in ipairs(cells or {}) do
+    if cell.kind == "markdown" then
+      for _, entry in ipairs(prose_lines(cell.source)) do
+        if not entry.fenced then
+          local check = entry.text:match("^%s*[-*+]%s+%[([ xX])%]%s+")
+          if check ~= nil then
+            total = total + 1
+            if check ~= " " then done = done + 1 end
+          end
+        end
+      end
+    end
+  end
+  local percent = total > 0 and math.floor(done * 100 / total + 0.5) or 0
+  return total, done, total - done, percent
+end
+
 function Format.tag_summary(cells, mode)
   local counts, order = Format.tags(cells)
   local function link(tag) return "#" .. tag end

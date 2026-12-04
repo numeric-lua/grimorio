@@ -417,6 +417,24 @@ test("derives the title from the first level-one markdown heading", function()
   eq(notebook:title(), "Second title")
 end)
 
+test("counts total, done, open, and percent of task items", function()
+  local cells = {
+    { kind = "markdown", source = "- [ ] a\n- [x] b\n- [X] c" },
+    { kind = "markdown", source = "```\n- [ ] fenced\n```" },
+    { kind = "code", source = "-- [ ] code" },
+  }
+  local total, done, open, percent = Format.task_stats(cells)
+  eq(total, 3)
+  eq(done, 2)
+  eq(open, 1)
+  eq(percent, 67)
+  total, done, open, percent = Format.task_stats({})
+  eq(total, 0)
+  eq(done, 0)
+  eq(open, 0)
+  eq(percent, 0)
+end)
+
 test("summarizes unique tags as list, inline, frequency, first, last", function()
   local cells = {
     { kind = "markdown", source = "#alpha and #beta" },

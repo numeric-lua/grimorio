@@ -194,6 +194,11 @@
 - insert a tag frequency list with occurrence counts;
 - insert the first tag;
 - insert the last tag;
+- insert the total task-item count;
+- insert the completed task count;
+- insert the open task count;
+- insert the task completion percentage;
+- insert a `done/total (percent)` task summary;
 - sort the selected cell's lines ascending from the palette;
 - sort the selected cell's lines descending from the palette;
 - reverse the selected cell's line order;

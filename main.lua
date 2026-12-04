@@ -1067,6 +1067,38 @@ function App:insert_tag_count()
     "tag count")
 end
 
+function App:task_stats()
+  return require("notebook.format").task_stats(self:notebook().cells)
+end
+
+function App:insert_task_total()
+  local total = self:task_stats()
+  self:insert_snippet(tostring(total) .. " task items", "task item count")
+end
+
+function App:insert_task_done()
+  local _, done = self:task_stats()
+  self:insert_snippet(tostring(done) .. " completed tasks",
+    "completed task count")
+end
+
+function App:insert_task_open()
+  local _, _, open = self:task_stats()
+  self:insert_snippet(tostring(open) .. " open tasks", "open task count")
+end
+
+function App:insert_task_percent()
+  local _, _, _, percent = self:task_stats()
+  self:insert_snippet(tostring(percent) .. "% tasks complete",
+    "task completion percent")
+end
+
+function App:insert_task_summary()
+  local total, done, _, percent = self:task_stats()
+  self:insert_snippet(string.format("%d/%d tasks done (%d%%)", done, total,
+    percent), "task summary")
+end
+
 function App:insert_tag_list()
   local text = require("notebook.format").tag_summary(
     self:notebook().cells, "list")
