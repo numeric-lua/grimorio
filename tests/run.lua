@@ -1809,6 +1809,15 @@ test("exports plain text and code-only files", function()
   eq(Format.code_text(notebook), "")
 end)
 
+test("exports one line as plain, numbered, quote, and comment", function()
+  eq(Format.line_export("text", 4, "plain"), "text")
+  eq(Format.line_export("text", 4, "numbered"), "4: text")
+  eq(Format.line_export("text", 4, "quote"), "> text")
+  eq(Format.line_export("text", 4, "comment"), "-- text")
+  eq(Format.line_export("", 1, "plain"), "")
+  eq(Format.line_export("text", 1, "bogus"), nil)
+end)
+
 test("exports cells as quotes, comments, bullets, fences, and with output", function()
   local notebook = Notebook.new({ name = "cell-export", cells = {
     { kind = "code", source = "a\nb", output = "out" },

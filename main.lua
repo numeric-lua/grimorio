@@ -2155,6 +2155,54 @@ function App:save_notebook_as(path)
   return true
 end
 
+function App:copy_current_line(mode, label)
+  local line, _, text = self:notebook():cursor_position()
+  if line == nil then
+    self.status = "no active cell"
+    return false
+  end
+  text = require("notebook.format").line_export(text, line, mode)
+  if text == nil then
+    self.status = "unsupported line format"
+    return false
+  end
+  local ok = copy_text(text)
+  self.status = ok and ("copied line as " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_line_plain()
+  return self:copy_current_line("plain", "plain text")
+end
+
+function App:copy_line_numbered()
+  return self:copy_current_line("numbered", "numbered text")
+end
+
+function App:copy_line_quote()
+  return self:copy_current_line("quote", "blockquote")
+end
+
+function App:copy_line_comment()
+  return self:copy_current_line("comment", "Lua comment")
+end
+
+function App:cut_current_line()
+  local line, _, text = self:notebook():cursor_position()
+  if line == nil then
+    self.status = "no active cell"
+    return false
+  end
+  if not copy_text(text or "") then
+    self.status = "clipboard is unavailable"
+    return false
+  end
+  self:notebook():delete_current_line()
+  self.status = "cut current line"
+  return true
+end
+
 function App:copy_cell_export(mode, label)
   local text = require("notebook.format").cell_export(self:notebook(),
     mode, self:notebook().active)

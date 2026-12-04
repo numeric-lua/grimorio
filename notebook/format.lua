@@ -241,6 +241,15 @@ local function prefix_lines(source, prefix)
   return table.concat(lines, "\n")
 end
 
+function Format.line_export(text, line, mode)
+  text = text or ""
+  if mode == "plain" then return text end
+  if mode == "numbered" then return tostring(line or 1) .. ": " .. text end
+  if mode == "quote" then return "> " .. text end
+  if mode == "comment" then return "-- " .. text end
+  return nil
+end
+
 function Format.cell_export(notebook, mode, index)
   local cell = notebook.cells[index or notebook.active]
   if cell == nil then return nil end

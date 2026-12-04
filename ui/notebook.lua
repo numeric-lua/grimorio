@@ -903,6 +903,11 @@ function UI:palette_commands()
     { id = "copy-cell-html-pre", label = "Copy cell as HTML <pre>" },
     { id = "copy-cell-inline", label = "Copy cell as inline code" },
     { id = "copy-cell-trimmed", label = "Copy cell with blank edges trimmed" },
+    { id = "copy-line", label = "Copy current line" },
+    { id = "cut-line", label = "Cut current line" },
+    { id = "copy-line-numbered", label = "Copy current line with number" },
+    { id = "copy-line-quote", label = "Copy current line as blockquote" },
+    { id = "copy-line-comment", label = "Copy current line as Lua comment" },
     { id = "paste-cell", label = "Paste into selected cell  (Ctrl+V)" },
     { id = "copy-output", label = "Copy selected cell output  (Ctrl+Alt+C)" },
     { id = "export-md", label = "Export notebook as Markdown" },
@@ -1301,6 +1306,11 @@ function UI:run_palette_command(id)
   elseif id == "copy-cell-html-pre" then self.app:copy_cell_html_pre()
   elseif id == "copy-cell-inline" then self.app:copy_cell_inline()
   elseif id == "copy-cell-trimmed" then self.app:copy_cell_trimmed()
+  elseif id == "copy-line" then self.app:copy_line_plain()
+  elseif id == "cut-line" then self.app:cut_current_line()
+  elseif id == "copy-line-numbered" then self.app:copy_line_numbered()
+  elseif id == "copy-line-quote" then self.app:copy_line_quote()
+  elseif id == "copy-line-comment" then self.app:copy_line_comment()
   elseif id == "paste-cell" then self:paste_clipboard()
   elseif id == "copy-output" then self.app:copy_cell_output()
   elseif id == "copy-all-outputs" then self.app:copy_all_outputs()

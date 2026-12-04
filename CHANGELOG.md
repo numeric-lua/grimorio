@@ -214,6 +214,11 @@
 - join the current line with the previous line;
 - insert a blank line above the current line;
 - insert a blank line below the current line;
+- copy the current line as plain text;
+- cut the current line to the clipboard;
+- copy the current line prefixed with its line number;
+- copy the current line as a blockquote;
+- copy the current line as a Lua comment;
 - sort the selected cell's lines ascending from the palette;
 - sort the selected cell's lines descending from the palette;
 - reverse the selected cell's line order;

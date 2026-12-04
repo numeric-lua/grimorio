@@ -65,7 +65,8 @@ local calls = {
   done_prev = 0, any_next = 0, any_prev = 0, line_open = 0,
   line_done = 0, line_clear = 0, insert_open = 0, insert_done = 0,
   dup_above = 0, delete_line = 0, join_previous_line = 0,
-  blank_above = 0, blank_below = 0,
+  blank_above = 0, blank_below = 0, copy_line = 0, cut_line = 0,
+  copy_line_numbered = 0, copy_line_quote = 0, copy_line_comment = 0,
   check_all = 0, uncheck_all = 0, toggle_all = 0, to_bullets = 0,
   to_tasks = 0, align_all_left = 0, align_all_center = 0,
   align_all_right = 0, align_all_default = 0, align_all_cycle = 0,
@@ -277,6 +278,11 @@ local app = {
   join_line_with_previous = function(self) calls.join_previous_line = calls.join_previous_line + 1 end,
   insert_blank_line_above = function(self) calls.blank_above = calls.blank_above + 1 end,
   insert_blank_line_below = function(self) calls.blank_below = calls.blank_below + 1 end,
+  copy_line_plain = function(self) calls.copy_line = calls.copy_line + 1 end,
+  cut_current_line = function(self) calls.cut_line = calls.cut_line + 1 end,
+  copy_line_numbered = function(self) calls.copy_line_numbered = calls.copy_line_numbered + 1 end,
+  copy_line_quote = function(self) calls.copy_line_quote = calls.copy_line_quote + 1 end,
+  copy_line_comment = function(self) calls.copy_line_comment = calls.copy_line_comment + 1 end,
   insert_callout = function(self, kind) calls.callouts = calls.callouts + 1 end,
   check_all_tasks = function(self) calls.check_all = calls.check_all + 1 end,
   uncheck_all_tasks = function(self) calls.uncheck_all = calls.uncheck_all + 1 end,
@@ -574,6 +580,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "copy-cell-quote", "copy-cell-comment", "copy-cell-bullets",
     "copy-cell-output", "copy-cell-numbered", "copy-cell-json",
     "copy-cell-html-pre", "copy-cell-inline", "copy-cell-trimmed",
+    "copy-line", "cut-line", "copy-line-numbered", "copy-line-quote",
+    "copy-line-comment",
     "paste-cell", "copy-output",
     "run-below", "run-above", "run-next", "run-insert", "clear-rerun",
     "restart-clear", "stop-run-all", "save-all", "restart-all-kernels",
@@ -743,6 +751,14 @@ ui:run_palette_command("copy-cell-json")
 ui:run_palette_command("copy-cell-html-pre")
 ui:run_palette_command("copy-cell-inline")
 ui:run_palette_command("copy-cell-trimmed")
+ui:run_palette_command("copy-line")
+ui:run_palette_command("cut-line")
+ui:run_palette_command("copy-line-numbered")
+ui:run_palette_command("copy-line-quote")
+ui:run_palette_command("copy-line-comment")
+assert(calls.copy_line == 1 and calls.cut_line == 1 and
+  calls.copy_line_numbered == 1 and calls.copy_line_quote == 1 and
+  calls.copy_line_comment == 1, "palette line-copy commands are miswired")
 assert(calls.cell_numbered == 1 and calls.cell_json == 1 and
   calls.cell_html == 1 and calls.cell_inline == 1 and
   calls.cell_trimmed == 1, "palette extra cell-copy formats are miswired")

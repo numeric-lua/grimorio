@@ -47,8 +47,8 @@
   newline/blank-run/typography normalization, line sorting (case/length/
   numeric)/reversal, dedupe, cell split/join by cursor/heading/rule/block,
   cursor-position/word/line metrics, heading TOC/outline, wiki-link/tag/task
-  summaries, task-item navigation, line-level task editing, and structural
-  line editing,
+  summaries, task-item navigation, line-level task editing, structural line
+  editing, and line copy/cut formats,
   blank-line removal, and cell indentation/blank-boundary cleanup. Clipboard/export covers
   Markdown, HTML, plain text, code-only Lua, outputs, and scene JSON. Path
   actions cover copy/open/save-as.
