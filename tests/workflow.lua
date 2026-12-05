@@ -62,7 +62,9 @@ local calls = {
   cursor_prev = 0, cursor_cell_start = 0, cursor_cell_end = 0,
   cursor_next_line = 0, cursor_prev_line = 0, cursor_next_para = 0,
   cursor_prev_para = 0, cursor_word_start = 0, cursor_word_end = 0,
-  cursor_next_sentence = 0, cursor_prev_sentence = 0, insert_outline = 0, heading_count = 0,
+  cursor_next_sentence = 0, cursor_prev_sentence = 0,
+  inline_next = 0, inline_prev = 0, wiki_next = 0, wiki_prev = 0,
+  link_any_next = 0, link_any_prev = 0, insert_outline = 0, heading_count = 0,
   first_heading = 0, last_heading = 0, wiki_list = 0, wiki_inline = 0,
   wiki_count = 0, first_wiki = 0, last_wiki = 0, tag_list = 0,
   tag_inline = 0, tag_frequency = 0, first_tag = 0, last_tag = 0,
@@ -274,6 +276,12 @@ local app = {
   cursor_word_end = function(self) calls.cursor_word_end = calls.cursor_word_end + 1 end,
   cursor_next_sentence = function(self) calls.cursor_next_sentence = calls.cursor_next_sentence + 1 end,
   cursor_previous_sentence = function(self) calls.cursor_prev_sentence = calls.cursor_prev_sentence + 1 end,
+  next_inline_link = function(self) calls.inline_next = calls.inline_next + 1 end,
+  previous_inline_link = function(self) calls.inline_prev = calls.inline_prev + 1 end,
+  next_wiki_link = function(self) calls.wiki_next = calls.wiki_next + 1 end,
+  previous_wiki_link = function(self) calls.wiki_prev = calls.wiki_prev + 1 end,
+  next_any_link = function(self) calls.link_any_next = calls.link_any_next + 1 end,
+  previous_any_link = function(self) calls.link_any_prev = calls.link_any_prev + 1 end,
   insert_heading_toc = function(self) calls.insert_toc = calls.insert_toc + 1 end,
   insert_heading_outline = function(self) calls.insert_outline = calls.insert_outline + 1 end,
   insert_heading_count = function(self) calls.heading_count = calls.heading_count + 1 end,
@@ -715,6 +723,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "cursor-cell-end", "cursor-next-line", "cursor-prev-line",
     "cursor-next-paragraph", "cursor-prev-paragraph", "cursor-word-start",
     "cursor-word-end", "cursor-next-sentence", "cursor-prev-sentence",
+    "next-inline-link", "prev-inline-link", "next-wiki-link",
+    "prev-wiki-link", "next-any-link", "prev-any-link",
     "insert-toc", "insert-outline", "insert-heading-count",
     "insert-first-heading", "insert-last-heading", "insert-wiki-list",
     "insert-wiki-inline", "insert-wiki-count", "insert-first-wiki",
@@ -1188,6 +1198,16 @@ ui:run_palette_command("cursor-word-start")
 ui:run_palette_command("cursor-word-end")
 ui:run_palette_command("cursor-next-sentence")
 ui:run_palette_command("cursor-prev-sentence")
+ui:run_palette_command("next-inline-link")
+ui:run_palette_command("prev-inline-link")
+ui:run_palette_command("next-wiki-link")
+ui:run_palette_command("prev-wiki-link")
+ui:run_palette_command("next-any-link")
+ui:run_palette_command("prev-any-link")
+assert(calls.inline_next == 1 and calls.inline_prev == 1 and
+  calls.wiki_next == 1 and calls.wiki_prev == 1 and
+  calls.link_any_next == 1 and calls.link_any_prev == 1,
+  "palette link-motion commands are miswired")
 assert(calls.cursor_prev_para == 1 and calls.cursor_word_start == 1 and
   calls.cursor_word_end == 1 and calls.cursor_next_sentence == 1 and
   calls.cursor_prev_sentence == 1, "palette sentence/paragraph motion is miswired")

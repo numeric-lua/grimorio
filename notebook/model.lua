@@ -3259,6 +3259,63 @@ function Notebook:move_cursor_previous_sentence()
   return true
 end
 
+local function link_positions(source, kind)
+  local positions = {}
+  if kind == "wiki" or kind == "any" then
+    local position = 1
+    while true do
+      local start = source:find("[[", position, true)
+      if start == nil then break end
+      local closing = source:find("]]", start + 2, true)
+      if closing == nil then break end
+      positions[#positions + 1] = start
+      position = closing + 2
+    end
+  end
+  if kind == "inline" or kind == "any" then
+    local position = 1
+    while true do
+      local start = source:find("[", position, true)
+      if start == nil then break end
+      local previous = start > 1 and source:sub(start - 1, start - 1) or ""
+      if previous ~= "[" then
+        local rest = source:sub(start)
+        local label, target = rest:match("^%[([^%]]-)%]%(([^%)]-)%)")
+        if label ~= nil then
+          positions[#positions + 1] = start
+          position = start + #label + #target + 4
+        else
+          position = start + 1
+        end
+      else
+        position = start + 1
+      end
+    end
+  end
+  table.sort(positions)
+  return positions
+end
+
+function Notebook:goto_markdown_link(kind, delta)
+  if delta ~= 1 and delta ~= -1 then return false end
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local cursor = math.max(1, math.min(#source + 1, cell.cursor or 1))
+  local positions = link_positions(source, kind)
+  if delta > 0 then
+    for _, position in ipairs(positions) do
+      if position > cursor then cell.cursor = position; return true end
+    end
+  else
+    for index = #positions, 1, -1 do
+      local position = positions[index]
+      if position < cursor then cell.cursor = position; return true end
+    end
+  end
+  return false
+end
+
 function Notebook:move_cursor(delta)
   local current = self:selected()
   if current.kind ~= "code" and current.kind ~= "markdown" then return end

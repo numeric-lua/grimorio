@@ -992,6 +992,12 @@ function UI:palette_commands()
     { id = "cursor-word-end", label = "Move cursor to word end" },
     { id = "cursor-next-sentence", label = "Move cursor to next sentence" },
     { id = "cursor-prev-sentence", label = "Move cursor to previous sentence" },
+    { id = "next-inline-link", label = "Move cursor to next inline link" },
+    { id = "prev-inline-link", label = "Move cursor to previous inline link" },
+    { id = "next-wiki-link", label = "Move cursor to next wiki link" },
+    { id = "prev-wiki-link", label = "Move cursor to previous wiki link" },
+    { id = "next-any-link", label = "Move cursor to next link" },
+    { id = "prev-any-link", label = "Move cursor to previous link" },
     { id = "prev-heading", label = "Previous heading  (Ctrl+Shift+Up)" },
     { id = "next-heading", label = "Next heading  (Ctrl+Shift+Down)" },
     { id = "collapse-headings", label = "Collapse all headings" },
@@ -1458,6 +1464,12 @@ function UI:run_palette_command(id)
   elseif id == "cursor-word-end" then self.app:cursor_word_end()
   elseif id == "cursor-next-sentence" then self.app:cursor_next_sentence()
   elseif id == "cursor-prev-sentence" then self.app:cursor_previous_sentence()
+  elseif id == "next-inline-link" then self.app:next_inline_link()
+  elseif id == "prev-inline-link" then self.app:previous_inline_link()
+  elseif id == "next-wiki-link" then self.app:next_wiki_link()
+  elseif id == "prev-wiki-link" then self.app:previous_wiki_link()
+  elseif id == "next-any-link" then self.app:next_any_link()
+  elseif id == "prev-any-link" then self.app:previous_any_link()
   elseif id == "prev-heading" then self.app:goto_heading(-1)
   elseif id == "next-heading" then self.app:goto_heading(1)
   elseif id == "collapse-headings" then self.app:set_headings_collapsed(true)

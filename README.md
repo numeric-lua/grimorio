@@ -745,7 +745,8 @@ cell containing output, a scene, widgets, Markdown prose, a long output, or a
 running kernel. Running-cell navigation is useful while a long run is active.
 Cursor-motion actions move to cell start/end, line start/end, adjacent line
 starts, first non-blank, next/previous word, word start/end, next/previous
-paragraph, and next/previous sentence. Task navigation selects the next/previous open task, completed task, or any task
+paragraph, next/previous sentence, and next/previous inline, wiki, or any
+Markdown link. Task navigation selects the next/previous open task, completed task, or any task
 item across cells and places the cursor on the task line. The command palette
 adds **Split cell at cursor**, **Split Markdown cell at blank lines**, **Split
 Markdown cell at headings**, **Split Markdown cell at horizontal rules**,

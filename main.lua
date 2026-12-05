@@ -1284,6 +1284,26 @@ function App:insert_line_nonspace_count()
     "line non-space count")
 end
 
+function App:goto_markdown_link(kind, delta, label)
+  local changed = self:notebook():goto_markdown_link(kind, delta)
+  local direction = delta > 0 and "next" or "previous"
+  self.status = changed and ("selected " .. direction .. " " .. label) or
+    ("no " .. label .. " in that direction")
+end
+
+function App:next_inline_link() self:goto_markdown_link("inline", 1, "inline link") end
+function App:previous_inline_link()
+  self:goto_markdown_link("inline", -1, "inline link")
+end
+function App:next_wiki_link() self:goto_markdown_link("wiki", 1, "wiki link") end
+function App:previous_wiki_link()
+  self:goto_markdown_link("wiki", -1, "wiki link")
+end
+function App:next_any_link() self:goto_markdown_link("any", 1, "link") end
+function App:previous_any_link()
+  self:goto_markdown_link("any", -1, "link")
+end
+
 function App:cursor_previous_paragraph()
   local changed = self:notebook():move_cursor_previous_paragraph()
   self.status = changed and "moved to previous paragraph" or

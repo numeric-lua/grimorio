@@ -712,6 +712,34 @@ test("navigates between open, completed, and any task items", function()
   eq(cell.cursor, source:find("- [x] done1", 1, true))
 end)
 
+test("moves the cursor between inline, wiki, and any Markdown links", function()
+  local Notebook = require("notebook.model")
+  local source = "text [A](u) [[B]] [C](v)"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = 1
+  eq(notebook:goto_markdown_link("inline", 1), true)
+  eq(cell.cursor, source:find("[A]", 1, true))
+  eq(notebook:goto_markdown_link("inline", 1), true)
+  eq(cell.cursor, source:find("[C]", 1, true))
+  eq(notebook:goto_markdown_link("inline", 1), false)
+  cell.cursor = #source + 1
+  eq(notebook:goto_markdown_link("inline", -1), true)
+  eq(cell.cursor, source:find("[C]", 1, true))
+  cell.cursor = 1
+  eq(notebook:goto_markdown_link("wiki", 1), true)
+  eq(cell.cursor, source:find("[[B]]", 1, true))
+  cell.cursor = 1
+  eq(notebook:goto_markdown_link("any", 1), true)
+  eq(cell.cursor, source:find("[A]", 1, true))
+  eq(notebook:goto_markdown_link("any", 1), true)
+  eq(cell.cursor, source:find("[[B]]", 1, true))
+  eq(notebook:goto_markdown_link("any", 1), true)
+  eq(cell.cursor, source:find("[C]", 1, true))
+end)
+
 test("moves the cursor by paragraph, word start/end, and sentence", function()
   local Notebook = require("notebook.model")
   local source = "One. Two! Three?\nfour five.\n\nSix."

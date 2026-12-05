@@ -204,6 +204,11 @@
 - move the cursor to the end of the current/next word;
 - move the cursor to the next sentence;
 - move the cursor to the previous sentence;
+- move the cursor to the next inline link;
+- move the cursor to the previous inline link;
+- move the cursor to the next wiki link;
+- move the cursor to the previous wiki link;
+- move the cursor to the next/previous Markdown link of any kind;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;
