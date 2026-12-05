@@ -1392,6 +1392,16 @@ end
 function App:line_to_h1() self:set_current_line_prefix("h1", "H1 heading") end
 function App:line_to_h2() self:set_current_line_prefix("h2", "H2 heading") end
 function App:line_to_h3() self:set_current_line_prefix("h3", "H3 heading") end
+function App:line_to_h4() self:set_current_line_prefix("h4", "H4 heading") end
+function App:line_to_h5() self:set_current_line_prefix("h5", "H5 heading") end
+function App:line_to_h6() self:set_current_line_prefix("h6", "H6 heading") end
+function App:line_to_rule()
+  self:set_current_line_prefix("rule", "horizontal rule")
+end
+function App:line_to_plain()
+  self:set_current_line_prefix("plain", "plain text")
+end
+
 function App:line_to_quote()
   self:set_current_line_prefix("quote", "blockquote")
 end

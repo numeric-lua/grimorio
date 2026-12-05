@@ -1476,8 +1476,13 @@ function Notebook:set_current_line_prefix(mode)
   if mode == "h1" then prefix = "# "
   elseif mode == "h2" then prefix = "## "
   elseif mode == "h3" then prefix = "### "
+  elseif mode == "h4" then prefix = "#### "
+  elseif mode == "h5" then prefix = "##### "
+  elseif mode == "h6" then prefix = "###### "
   elseif mode == "quote" then prefix = "> "
   elseif mode == "bullet" then prefix = "- "
+  elseif mode == "rule" then prefix = "---"; rest = ""
+  elseif mode == "plain" then prefix = ""
   else return false end
   local replacement = indent .. prefix .. rest
   if replacement == line then return false end

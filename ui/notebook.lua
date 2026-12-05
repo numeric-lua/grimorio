@@ -1006,6 +1006,11 @@ function UI:palette_commands()
     { id = "line-h3", label = "Convert current line to H3" },
     { id = "line-quote", label = "Convert current line to blockquote" },
     { id = "line-bullet", label = "Convert current line to bullet" },
+    { id = "line-h4", label = "Convert current line to H4" },
+    { id = "line-h5", label = "Convert current line to H5" },
+    { id = "line-h6", label = "Convert current line to H6" },
+    { id = "line-rule", label = "Convert current line to horizontal rule" },
+    { id = "line-plain", label = "Remove Markdown markers from line" },
     { id = "line-ordered", label = "Convert current line to ordered list" },
     { id = "line-code", label = "Toggle inline code on current line" },
     { id = "line-bold", label = "Toggle bold on current line" },
@@ -1461,6 +1466,11 @@ function UI:run_palette_command(id)
   elseif id == "line-h3" then self.app:line_to_h3()
   elseif id == "line-quote" then self.app:line_to_quote()
   elseif id == "line-bullet" then self.app:line_to_bullet()
+  elseif id == "line-h4" then self.app:line_to_h4()
+  elseif id == "line-h5" then self.app:line_to_h5()
+  elseif id == "line-h6" then self.app:line_to_h6()
+  elseif id == "line-rule" then self.app:line_to_rule()
+  elseif id == "line-plain" then self.app:line_to_plain()
   elseif id == "line-ordered" then self.app:line_to_ordered()
   elseif id == "line-code" then self.app:line_to_code()
   elseif id == "line-bold" then self.app:line_to_bold()

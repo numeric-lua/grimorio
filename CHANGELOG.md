@@ -239,6 +239,11 @@
 - toggle bold on the current line;
 - toggle italic on the current line;
 - toggle strikethrough on the current line;
+- convert the current line to an H4 heading;
+- convert the current line to an H5 heading;
+- convert the current line to an H6 heading;
+- convert the current line to a horizontal rule;
+- strip Markdown markers from the current line;
 - sort the selected cell's lines ascending from the palette;
 - sort the selected cell's lines descending from the palette;
 - reverse the selected cell's line order;

@@ -520,7 +520,7 @@ end)
 
 test("converts current lines to headings, quotes, and bullets", function()
   local Notebook = require("notebook.model")
-  local source = "# Old\n- item\n  - bullet\n> quote\n1. one\n"
+  local source = "# Old\n- item\n  - bullet\n> quote\n1. one\ntext\n"
   local function fresh(line_text)
     local notebook = Notebook.new({ cells = {
       { kind = "markdown", source = source },
@@ -544,6 +544,22 @@ test("converts current lines to headings, quotes, and bullets", function()
   notebook, cell = fresh("1. one")
   eq(notebook:set_current_line_prefix("bullet"), true)
   assert(cell.source:find("- one", 1, true))
+  notebook, cell = fresh("text")
+  eq(notebook:set_current_line_prefix("h4"), true)
+  assert(cell.source:find("#### text", 1, true))
+  notebook, cell = fresh("text")
+  eq(notebook:set_current_line_prefix("h5"), true)
+  assert(cell.source:find("##### text", 1, true))
+  notebook, cell = fresh("text")
+  eq(notebook:set_current_line_prefix("h6"), true)
+  assert(cell.source:find("###### text", 1, true))
+  notebook, cell = fresh("- item")
+  eq(notebook:set_current_line_prefix("rule"), true)
+  assert(cell.source:find("---", 1, true))
+  notebook, cell = fresh("# Old")
+  eq(notebook:set_current_line_prefix("plain"), true)
+  assert(cell.source:find("Old", 1, true))
+  eq(cell.source:find("# Old", 1, true), nil)
   eq(notebook:set_current_line_prefix("bogus"), false)
   cell.source = "   "
   cell.cursor = 1

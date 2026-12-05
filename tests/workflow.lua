@@ -71,6 +71,7 @@ local calls = {
   line_sentence = 0, line_toggle = 0, line_reverse = 0, line_sort = 0,
   line_sort_length = 0, line_dedupe = 0, line_h1 = 0, line_h2 = 0,
   line_h3 = 0, line_quote = 0, line_bullet = 0, line_ordered = 0,
+  line_h4 = 0, line_h5 = 0, line_h6 = 0, line_rule = 0, line_plain = 0,
   line_code = 0, line_bold = 0, line_italic = 0, line_strike = 0,
   check_all = 0, uncheck_all = 0, toggle_all = 0, to_bullets = 0,
   to_tasks = 0, align_all_left = 0, align_all_center = 0,
@@ -308,6 +309,11 @@ local app = {
   line_to_quote = function(self) calls.line_quote = calls.line_quote + 1 end,
   line_to_bullet = function(self) calls.line_bullet = calls.line_bullet + 1 end,
   line_to_ordered = function(self) calls.line_ordered = calls.line_ordered + 1 end,
+  line_to_h4 = function(self) calls.line_h4 = calls.line_h4 + 1 end,
+  line_to_h5 = function(self) calls.line_h5 = calls.line_h5 + 1 end,
+  line_to_h6 = function(self) calls.line_h6 = calls.line_h6 + 1 end,
+  line_to_rule = function(self) calls.line_rule = calls.line_rule + 1 end,
+  line_to_plain = function(self) calls.line_plain = calls.line_plain + 1 end,
   line_to_code = function(self) calls.line_code = calls.line_code + 1 end,
   line_to_bold = function(self) calls.line_bold = calls.line_bold + 1 end,
   line_to_italic = function(self) calls.line_italic = calls.line_italic + 1 end,
@@ -622,7 +628,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "cell-sentence", "cell-toggle", "trim-line", "line-upper", "line-lower",
     "line-title", "line-sentence", "line-toggle", "line-reverse",
     "line-sort-words", "line-sort-words-length", "line-dedupe-words",
-    "line-h1", "line-h2", "line-h3", "line-quote", "line-bullet",
+    "line-h1", "line-h2", "line-h3", "line-h4", "line-h5", "line-h6",
+    "line-quote", "line-bullet", "line-rule", "line-plain",
     "line-ordered", "line-code", "line-bold", "line-italic", "line-strike",
     "sort-lines-asc", "sort-lines-desc",
     "sort-lines-nocase", "sort-lines-length-asc", "sort-lines-length-desc",
@@ -925,6 +932,14 @@ ui:run_palette_command("line-bullet")
 assert(calls.line_h1 == 1 and calls.line_h2 == 1 and calls.line_h3 == 1 and
   calls.line_quote == 1 and calls.line_bullet == 1,
   "palette line-prefix commands are miswired")
+ui:run_palette_command("line-h4")
+ui:run_palette_command("line-h5")
+ui:run_palette_command("line-h6")
+ui:run_palette_command("line-rule")
+ui:run_palette_command("line-plain")
+assert(calls.line_h4 == 1 and calls.line_h5 == 1 and calls.line_h6 == 1 and
+  calls.line_rule == 1 and calls.line_plain == 1,
+  "palette extra line-prefix commands are miswired")
 ui:run_palette_command("line-ordered")
 ui:run_palette_command("line-code")
 ui:run_palette_command("line-bold")
