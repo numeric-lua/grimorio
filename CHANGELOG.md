@@ -234,6 +234,11 @@
 - convert the current line to an H3 heading;
 - convert the current line to a blockquote;
 - convert the current line to a bullet item;
+- convert the current line to an ordered-list item;
+- toggle inline code on the current line;
+- toggle bold on the current line;
+- toggle italic on the current line;
+- toggle strikethrough on the current line;
 - sort the selected cell's lines ascending from the palette;
 - sort the selected cell's lines descending from the palette;
 - reverse the selected cell's line order;

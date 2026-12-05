@@ -1418,6 +1418,49 @@ function Notebook:toggle_task_item()
   return true
 end
 
+function Notebook:set_current_line_style(style)
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = line_bounds(source, cursor)
+  local line = source:sub(start, stop)
+  if line:match("^%s*$") then return false end
+  local indent, rest = line:match("^(%s*)(.*)$")
+  local replacement
+  if style == "ordered" then
+    rest = rest:gsub("^#+%s+", ""):gsub("^>%s?", "")
+      :gsub("^[-*+]%s+", ""):gsub("^%d+[%.%)]%s+", "")
+    replacement = indent .. "1. " .. rest
+  elseif style == "code" then
+    if rest:match("^`.*`$") then rest = rest:sub(2, -2)
+    else rest = "`" .. rest .. "`" end
+    replacement = indent .. rest
+  elseif style == "bold" then
+    if rest:match("^%*%*.*%*%*$") then rest = rest:sub(3, -3)
+    else rest = "**" .. rest .. "**" end
+    replacement = indent .. rest
+  elseif style == "italic" then
+    if rest:match("^%*.*%*$") then rest = rest:sub(2, -2)
+    else rest = "*" .. rest .. "*" end
+    replacement = indent .. rest
+  elseif style == "strike" then
+    if rest:match("^~~.*~~$") then rest = rest:sub(3, -3)
+    else rest = "~~" .. rest .. "~~" end
+    replacement = indent .. rest
+  else
+    return false
+  end
+  if replacement == line then return false end
+  self:push_undo("set line style")
+  local delta = #replacement - #line
+  cell.source = source:sub(1, start - 1) .. replacement ..
+    source:sub(stop + 1)
+  cell.cursor = math.max(start, math.min(#cell.source + 1, cursor + delta))
+  self.dirty = true
+  return true
+end
+
 function Notebook:set_current_line_prefix(mode)
   local cell = self:selected()
   if cell == nil or cell.kind ~= "markdown" then return false end

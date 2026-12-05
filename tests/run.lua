@@ -483,6 +483,41 @@ test("summarizes headings as TOC, outline, count, first, and last", function()
   eq(Format.heading_summary(cells, "bogus"), nil)
 end)
 
+test("applies ordered, code, bold, italic, and strike line styles", function()
+  local Notebook = require("notebook.model")
+  local source = "text\n- item\n**bold**\n`code`\n*italic*\n~~strike~~\n"
+  local function fresh(line_text)
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = source:find(line_text, 1, true)
+    return notebook, cell
+  end
+  local notebook, cell = fresh("- item")
+  eq(notebook:set_current_line_style("ordered"), true)
+  assert(cell.source:find("1. item", 1, true))
+  notebook, cell = fresh("text")
+  eq(notebook:set_current_line_style("code"), true)
+  assert(cell.source:find("`text`", 1, true))
+  eq(notebook:set_current_line_style("code"), true)
+  eq(cell.source:find("`text`", 1, true), nil)
+  notebook, cell = fresh("**bold**")
+  eq(notebook:set_current_line_style("bold"), true)
+  assert(cell.source:find("bold", 1, true))
+  eq(cell.source:find("**bold**", 1, true), nil)
+  notebook, cell = fresh("text")
+  eq(notebook:set_current_line_style("italic"), true)
+  assert(cell.source:find("*text*", 1, true))
+  notebook, cell = fresh("~~strike~~")
+  eq(notebook:set_current_line_style("strike"), true)
+  assert(cell.source:find("strike", 1, true))
+  cell.source = "  "
+  cell.cursor = 1
+  eq(notebook:set_current_line_style("bold"), false)
+  eq(notebook:set_current_line_style("bogus"), false)
+end)
+
 test("converts current lines to headings, quotes, and bullets", function()
   local Notebook = require("notebook.model")
   local source = "# Old\n- item\n  - bullet\n> quote\n1. one\n"

@@ -1006,6 +1006,11 @@ function UI:palette_commands()
     { id = "line-h3", label = "Convert current line to H3" },
     { id = "line-quote", label = "Convert current line to blockquote" },
     { id = "line-bullet", label = "Convert current line to bullet" },
+    { id = "line-ordered", label = "Convert current line to ordered list" },
+    { id = "line-code", label = "Toggle inline code on current line" },
+    { id = "line-bold", label = "Toggle bold on current line" },
+    { id = "line-italic", label = "Toggle italic on current line" },
+    { id = "line-strike", label = "Toggle strikethrough on current line" },
     { id = "trim-cell", label = "Trim trailing whitespace in cell" },
     { id = "tabs-to-spaces", label = "Convert tabs to spaces in cell" },
     { id = "sort-lines-asc", label = "Sort cell lines ascending" },
@@ -1456,6 +1461,11 @@ function UI:run_palette_command(id)
   elseif id == "line-h3" then self.app:line_to_h3()
   elseif id == "line-quote" then self.app:line_to_quote()
   elseif id == "line-bullet" then self.app:line_to_bullet()
+  elseif id == "line-ordered" then self.app:line_to_ordered()
+  elseif id == "line-code" then self.app:line_to_code()
+  elseif id == "line-bold" then self.app:line_to_bold()
+  elseif id == "line-italic" then self.app:line_to_italic()
+  elseif id == "line-strike" then self.app:line_to_strike()
   elseif id == "trim-cell" then self.app:trim_trailing_whitespace()
   elseif id == "tabs-to-spaces" then self.app:tabs_to_spaces()
   elseif id == "sort-lines-asc" then self.app:sort_cell_lines(false)

@@ -1357,6 +1357,32 @@ function App:insert_footnote()
   self.status = changed and "inserted footnote" or "markdown cells only"
 end
 
+function App:set_current_line_style(style, label)
+  local changed = self:notebook():set_current_line_style(style)
+  self.status = changed and ("applied " .. label .. " to line") or
+    "line unchanged"
+end
+
+function App:line_to_ordered()
+  self:set_current_line_style("ordered", "ordered list")
+end
+
+function App:line_to_code()
+  self:set_current_line_style("code", "inline code")
+end
+
+function App:line_to_bold()
+  self:set_current_line_style("bold", "bold")
+end
+
+function App:line_to_italic()
+  self:set_current_line_style("italic", "italic")
+end
+
+function App:line_to_strike()
+  self:set_current_line_style("strike", "strikethrough")
+end
+
 function App:set_current_line_prefix(mode, label)
   local changed = self:notebook():set_current_line_prefix(mode)
   self.status = changed and ("converted line to " .. label) or
