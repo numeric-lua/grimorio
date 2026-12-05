@@ -1357,6 +1357,28 @@ function App:insert_footnote()
   self.status = changed and "inserted footnote" or "markdown cells only"
 end
 
+function App:toggle_current_line_case()
+  local changed = self:notebook():toggle_current_line_case()
+  self.status = changed and "toggled current line case" or "line unchanged"
+end
+
+function App:reverse_current_line()
+  local changed = self:notebook():reverse_current_line()
+  self.status = changed and "reversed current line" or "line unchanged"
+end
+
+function App:sort_current_line_words(mode, label)
+  local changed = self:notebook():sort_current_line_words(mode)
+  self.status = changed and ("sorted line words " .. label) or
+    "line needs at least two words"
+end
+
+function App:dedupe_current_line_words()
+  local changed = self:notebook():dedupe_current_line_words()
+  self.status = changed and "removed duplicate line words" or
+    "no duplicate words"
+end
+
 function App:trim_current_line()
   local changed = self:notebook():trim_current_line()
   self.status = changed and "trimmed current line" or "line unchanged"

@@ -68,7 +68,8 @@ local calls = {
   blank_above = 0, blank_below = 0, copy_line = 0, cut_line = 0,
   copy_line_numbered = 0, copy_line_quote = 0, copy_line_comment = 0,
   trim_line = 0, line_upper = 0, line_lower = 0, line_title = 0,
-  line_sentence = 0,
+  line_sentence = 0, line_toggle = 0, line_reverse = 0, line_sort = 0,
+  line_sort_length = 0, line_dedupe = 0,
   check_all = 0, uncheck_all = 0, toggle_all = 0, to_bullets = 0,
   to_tasks = 0, align_all_left = 0, align_all_center = 0,
   align_all_right = 0, align_all_default = 0, align_all_cycle = 0,
@@ -292,6 +293,13 @@ local app = {
     elseif mode == "title" then calls.line_title = calls.line_title + 1
     elseif mode == "sentence" then calls.line_sentence = calls.line_sentence + 1 end
   end,
+  toggle_current_line_case = function(self) calls.line_toggle = calls.line_toggle + 1 end,
+  reverse_current_line = function(self) calls.line_reverse = calls.line_reverse + 1 end,
+  sort_current_line_words = function(self, mode)
+    if mode == "length" then calls.line_sort_length = calls.line_sort_length + 1
+    else calls.line_sort = calls.line_sort + 1 end
+  end,
+  dedupe_current_line_words = function(self) calls.line_dedupe = calls.line_dedupe + 1 end,
   insert_callout = function(self, kind) calls.callouts = calls.callouts + 1 end,
   check_all_tasks = function(self) calls.check_all = calls.check_all + 1 end,
   uncheck_all_tasks = function(self) calls.uncheck_all = calls.uncheck_all + 1 end,
@@ -600,7 +608,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "comment-line", "word-upper", "word-lower", "word-title", "trim-cell",
     "tabs-to-spaces", "cell-upper", "cell-lower", "cell-title",
     "cell-sentence", "cell-toggle", "trim-line", "line-upper", "line-lower",
-    "line-title", "line-sentence", "sort-lines-asc", "sort-lines-desc",
+    "line-title", "line-sentence", "line-toggle", "line-reverse",
+    "line-sort-words", "line-sort-words-length", "line-dedupe-words",
+    "sort-lines-asc", "sort-lines-desc",
     "sort-lines-nocase", "sort-lines-length-asc", "sort-lines-length-desc",
     "sort-lines-numeric-asc", "sort-lines-numeric-desc",
     "reverse-lines",
@@ -888,6 +898,14 @@ ui:run_palette_command("line-upper")
 ui:run_palette_command("line-lower")
 ui:run_palette_command("line-title")
 ui:run_palette_command("line-sentence")
+ui:run_palette_command("line-toggle")
+ui:run_palette_command("line-reverse")
+ui:run_palette_command("line-sort-words")
+ui:run_palette_command("line-sort-words-length")
+ui:run_palette_command("line-dedupe-words")
+assert(calls.line_toggle == 1 and calls.line_reverse == 1 and
+  calls.line_sort == 1 and calls.line_sort_length == 1 and
+  calls.line_dedupe == 1, "palette line-transform commands are miswired")
 assert(calls.trim_line == 1 and calls.line_upper == 1 and
   calls.line_lower == 1 and calls.line_title == 1 and
   calls.line_sentence == 1, "palette line-case commands are miswired")

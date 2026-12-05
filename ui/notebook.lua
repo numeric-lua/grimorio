@@ -996,6 +996,11 @@ function UI:palette_commands()
     { id = "line-lower", label = "Lowercase current line" },
     { id = "line-title", label = "Title-case current line" },
     { id = "line-sentence", label = "Sentence-case current line" },
+    { id = "line-toggle", label = "Toggle case of current line" },
+    { id = "line-reverse", label = "Reverse current line" },
+    { id = "line-sort-words", label = "Sort words in current line" },
+    { id = "line-sort-words-length", label = "Sort line words by length" },
+    { id = "line-dedupe-words", label = "Remove duplicate words from line" },
     { id = "trim-cell", label = "Trim trailing whitespace in cell" },
     { id = "tabs-to-spaces", label = "Convert tabs to spaces in cell" },
     { id = "sort-lines-asc", label = "Sort cell lines ascending" },
@@ -1434,6 +1439,13 @@ function UI:run_palette_command(id)
     self.app:transform_current_line_case("title", "title case")
   elseif id == "line-sentence" then
     self.app:transform_current_line_case("sentence", "sentence case")
+  elseif id == "line-toggle" then self.app:toggle_current_line_case()
+  elseif id == "line-reverse" then self.app:reverse_current_line()
+  elseif id == "line-sort-words" then
+    self.app:sort_current_line_words("alpha", "alphabetically")
+  elseif id == "line-sort-words-length" then
+    self.app:sort_current_line_words("length", "by length")
+  elseif id == "line-dedupe-words" then self.app:dedupe_current_line_words()
   elseif id == "trim-cell" then self.app:trim_trailing_whitespace()
   elseif id == "tabs-to-spaces" then self.app:tabs_to_spaces()
   elseif id == "sort-lines-asc" then self.app:sort_cell_lines(false)

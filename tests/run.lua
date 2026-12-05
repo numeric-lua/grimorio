@@ -483,6 +483,40 @@ test("summarizes headings as TOC, outline, count, first, and last", function()
   eq(Format.heading_summary(cells, "bogus"), nil)
 end)
 
+test("toggles, reverses, sorts, and dedupes the current line", function()
+  local Notebook = require("notebook.model")
+  local source = "  banana Apple apple  \nnext"
+  local function fresh()
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = 3
+    return notebook, cell
+  end
+  local notebook, cell = fresh()
+  eq(notebook:toggle_current_line_case(), true)
+  eq(cell.source, "  BANANA aPPLE APPLE  \nnext")
+  notebook, cell = fresh()
+  eq(notebook:reverse_current_line(), true)
+  eq(cell.source, "  elppa elppA ananab  \nnext")
+  notebook, cell = fresh()
+  eq(notebook:sort_current_line_words("alpha"), true)
+  eq(cell.source, "Apple apple banana\nnext")
+  notebook, cell = fresh()
+  eq(notebook:sort_current_line_words("length"), true)
+  eq(cell.source, "Apple apple banana\nnext")
+  notebook, cell = fresh()
+  cell.source = "banana apple apple\nnext"
+  cell.cursor = 3
+  eq(notebook:dedupe_current_line_words(), true)
+  eq(cell.source, "banana apple\nnext")
+  cell.source = "single"
+  cell.cursor = 1
+  eq(notebook:sort_current_line_words("alpha"), false)
+  eq(notebook:dedupe_current_line_words(), false)
+end)
+
 test("trims and transforms the case of the current line", function()
   local Notebook = require("notebook.model")
   local source = "  hello WORLD  \nnext"

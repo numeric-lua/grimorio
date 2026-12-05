@@ -224,6 +224,11 @@
 - lowercase the current line;
 - title-case the current line;
 - sentence-case the current line;
+- toggle the case of the current line;
+- reverse the characters of the current line;
+- sort words in the current line alphabetically;
+- sort words in the current line by length;
+- remove duplicate words from the current line;
 - sort the selected cell's lines ascending from the palette;
 - sort the selected cell's lines descending from the palette;
 - reverse the selected cell's line order;

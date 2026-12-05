@@ -1471,6 +1471,97 @@ function Notebook:transform_current_line_case(mode)
   return true
 end
 
+local function replace_current_line(notebook, line, changed, label)
+  local cell = notebook:selected()
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = line_bounds(source, cursor)
+  if changed == line then return false end
+  notebook:push_undo(label)
+  local delta = #changed - #line
+  cell.source = source:sub(1, start - 1) .. changed .. source:sub(stop + 1)
+  cell.cursor = math.max(start, math.min(#cell.source + 1, cursor + delta))
+  notebook.dirty = true
+  return true
+end
+
+function Notebook:toggle_current_line_case()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = line_bounds(source, cursor)
+  local line = source:sub(start, stop)
+  local changed = line:gsub("%a", function(value)
+    if value == value:upper() then return value:lower() end
+    return value:upper()
+  end)
+  return replace_current_line(self, line, changed, "toggle line case")
+end
+
+function Notebook:reverse_current_line()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = line_bounds(source, cursor)
+  local line = source:sub(start, stop)
+  return replace_current_line(self, line, line:reverse(), "reverse line")
+end
+
+local function line_words(line)
+  local words = {}
+  for word in line:gmatch("%S+") do words[#words + 1] = word end
+  return words
+end
+
+function Notebook:sort_current_line_words(mode)
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = line_bounds(source, cursor)
+  local line = source:sub(start, stop)
+  local words = line_words(line)
+  if #words < 2 then return false end
+  table.sort(words, function(a, b)
+    if mode == "length" then
+      if #a == #b then return a < b end
+      return #a < #b
+    end
+    return a < b
+  end)
+  return replace_current_line(self, line, table.concat(words, " "),
+    "sort line words")
+end
+
+function Notebook:dedupe_current_line_words()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = line_bounds(source, cursor)
+  local line = source:sub(start, stop)
+  local words, seen = {}, {}
+  for word in line:gmatch("%S+") do
+    if not seen[word] then
+      seen[word] = true
+      words[#words + 1] = word
+    end
+  end
+  if #words == #line_words(line) then return false end
+  return replace_current_line(self, line, table.concat(words, " "),
+    "dedupe line words")
+end
+
 function Notebook:set_current_line_task(done)
   local cell = self:selected()
   if cell == nil or cell.kind ~= "markdown" then return false end
