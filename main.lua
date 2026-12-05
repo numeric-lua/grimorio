@@ -1284,6 +1284,33 @@ function App:insert_line_nonspace_count()
     "line non-space count")
 end
 
+function App:cursor_previous_paragraph()
+  local changed = self:notebook():move_cursor_previous_paragraph()
+  self.status = changed and "moved to previous paragraph" or
+    "no previous paragraph"
+end
+
+function App:cursor_word_start()
+  local changed = self:notebook():move_cursor_word_start()
+  self.status = changed and "moved to word start" or "no word"
+end
+
+function App:cursor_word_end()
+  local changed = self:notebook():move_cursor_word_end()
+  self.status = changed and "moved to word end" or "no word"
+end
+
+function App:cursor_next_sentence()
+  local changed = self:notebook():move_cursor_next_sentence()
+  self.status = changed and "moved to next sentence" or "no next sentence"
+end
+
+function App:cursor_previous_sentence()
+  local changed = self:notebook():move_cursor_previous_sentence()
+  self.status = changed and "moved to previous sentence" or
+    "no previous sentence"
+end
+
 function App:cursor_cell_start()
   local changed = self:notebook():move_cursor_cell_start()
   self.status = changed and "moved to cell start" or "no active cell"

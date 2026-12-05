@@ -46,7 +46,8 @@
   cell/word case, trailing whitespace, tab conversion, line-ending/BOM/final-
   newline/blank-run/typography normalization, line sorting (case/length/
   numeric)/reversal, dedupe, cell split/join by cursor/heading/rule/block,
-  cursor-position/cell/line metrics, cursor motion across cells/lines/paragraphs,
+  cursor-position/cell/line metrics, cursor motion across
+  cells/lines/paragraphs/words/sentences,
   heading TOC/outline,
   wiki-link/tag/task
   summaries, task-item navigation, line-level task editing, structural line

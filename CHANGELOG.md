@@ -199,6 +199,11 @@
 - move the cursor to the next line start;
 - move the cursor to the previous line start;
 - move the cursor to the next paragraph;
+- move the cursor to the previous paragraph;
+- move the cursor to the start of the current/next word;
+- move the cursor to the end of the current/next word;
+- move the cursor to the next sentence;
+- move the cursor to the previous sentence;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

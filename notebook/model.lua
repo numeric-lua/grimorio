@@ -3170,6 +3170,95 @@ function Notebook:move_cursor_next_paragraph()
   return true
 end
 
+function Notebook:move_cursor_previous_paragraph()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = math.max(1, cell.cursor or 1)
+  local target, position = nil, 1
+  while true do
+    local _, stop = source:find("\n%s*\n", position)
+    if stop == nil or stop >= cursor then break end
+    target = stop
+    position = stop + 1
+  end
+  if target == nil then return false end
+  cell.cursor = target + 1
+  return true
+end
+
+function Notebook:move_cursor_word_start()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = math.max(1, math.min(#source + 1, cell.cursor or 1))
+  if source:sub(cursor, cursor):match("%S") then
+    local position = cursor
+    while position > 1 and source:sub(position - 1, position - 1):match("%S") do
+      position = position - 1
+    end
+    cell.cursor = position
+    return true
+  end
+  local position = source:find("%S+", cursor)
+  if position == nil then return false end
+  cell.cursor = position
+  return true
+end
+
+function Notebook:move_cursor_word_end()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = math.max(1, math.min(#source + 1, cell.cursor or 1))
+  local position = cursor
+  if not source:sub(position, position):match("%S") then
+    position = source:find("%S+", position)
+    if position == nil then return false end
+  end
+  local stop = source:find("%s", position)
+  cell.cursor = stop or (#source + 1)
+  return true
+end
+
+function Notebook:move_cursor_next_sentence()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = math.max(1, cell.cursor or 1)
+  local _, stop = source:find("[%.%!%?]%s+", cursor)
+  if stop == nil then return false end
+  cell.cursor = stop + 1
+  return true
+end
+
+function Notebook:move_cursor_previous_sentence()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = math.max(1, cell.cursor or 1)
+  local stops, position = {}, 1
+  while true do
+    local _, stop = source:find("[%.%!%?]%s+", position)
+    if stop == nil or stop >= cursor then break end
+    stops[#stops + 1] = stop
+    position = stop + 1
+  end
+  if #stops < 2 then return false end
+  cell.cursor = stops[#stops - 1] + 1
+  return true
+end
+
 function Notebook:move_cursor(delta)
   local current = self:selected()
   if current.kind ~= "code" and current.kind ~= "markdown" then return end
