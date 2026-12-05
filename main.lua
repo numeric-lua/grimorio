@@ -1246,9 +1246,12 @@ function App:line_metrics()
 end
 
 function App:insert_first_line_word()
-  local first = self:line_metrics()
-  if first == nil then
+  local first, _, count = self:line_metrics()
+  if count == nil then
     self.status = "no active cell"
+    return
+  elseif first == nil then
+    self.status = "current line has no words"
     return
   end
   self:insert_snippet(first, "first line word")
