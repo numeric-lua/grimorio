@@ -67,6 +67,8 @@ local calls = {
   dup_above = 0, delete_line = 0, join_previous_line = 0,
   blank_above = 0, blank_below = 0, copy_line = 0, cut_line = 0,
   copy_line_numbered = 0, copy_line_quote = 0, copy_line_comment = 0,
+  trim_line = 0, line_upper = 0, line_lower = 0, line_title = 0,
+  line_sentence = 0,
   check_all = 0, uncheck_all = 0, toggle_all = 0, to_bullets = 0,
   to_tasks = 0, align_all_left = 0, align_all_center = 0,
   align_all_right = 0, align_all_default = 0, align_all_cycle = 0,
@@ -283,6 +285,13 @@ local app = {
   copy_line_numbered = function(self) calls.copy_line_numbered = calls.copy_line_numbered + 1 end,
   copy_line_quote = function(self) calls.copy_line_quote = calls.copy_line_quote + 1 end,
   copy_line_comment = function(self) calls.copy_line_comment = calls.copy_line_comment + 1 end,
+  trim_current_line = function(self) calls.trim_line = calls.trim_line + 1 end,
+  transform_current_line_case = function(self, mode)
+    if mode == "upper" then calls.line_upper = calls.line_upper + 1
+    elseif mode == "lower" then calls.line_lower = calls.line_lower + 1
+    elseif mode == "title" then calls.line_title = calls.line_title + 1
+    elseif mode == "sentence" then calls.line_sentence = calls.line_sentence + 1 end
+  end,
   insert_callout = function(self, kind) calls.callouts = calls.callouts + 1 end,
   check_all_tasks = function(self) calls.check_all = calls.check_all + 1 end,
   uncheck_all_tasks = function(self) calls.uncheck_all = calls.uncheck_all + 1 end,
@@ -590,7 +599,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "move-notebook", "duplicate-notebook", "reveal-notebook", "rename-title",
     "comment-line", "word-upper", "word-lower", "word-title", "trim-cell",
     "tabs-to-spaces", "cell-upper", "cell-lower", "cell-title",
-    "cell-sentence", "cell-toggle", "sort-lines-asc", "sort-lines-desc",
+    "cell-sentence", "cell-toggle", "trim-line", "line-upper", "line-lower",
+    "line-title", "line-sentence", "sort-lines-asc", "sort-lines-desc",
     "sort-lines-nocase", "sort-lines-length-asc", "sort-lines-length-desc",
     "sort-lines-numeric-asc", "sort-lines-numeric-desc",
     "reverse-lines",
@@ -873,6 +883,14 @@ ui:run_palette_command("cell-lower")
 ui:run_palette_command("cell-title")
 ui:run_palette_command("cell-sentence")
 ui:run_palette_command("cell-toggle")
+ui:run_palette_command("trim-line")
+ui:run_palette_command("line-upper")
+ui:run_palette_command("line-lower")
+ui:run_palette_command("line-title")
+ui:run_palette_command("line-sentence")
+assert(calls.trim_line == 1 and calls.line_upper == 1 and
+  calls.line_lower == 1 and calls.line_title == 1 and
+  calls.line_sentence == 1, "palette line-case commands are miswired")
 assert(calls.cell_upper == 1 and calls.cell_lower == 1 and
   calls.cell_title == 1 and calls.cell_sentence == 1 and
   calls.cell_toggle == 1, "palette cell-case commands are miswired")

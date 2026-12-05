@@ -1357,6 +1357,16 @@ function App:insert_footnote()
   self.status = changed and "inserted footnote" or "markdown cells only"
 end
 
+function App:trim_current_line()
+  local changed = self:notebook():trim_current_line()
+  self.status = changed and "trimmed current line" or "line unchanged"
+end
+
+function App:transform_current_line_case(mode, label)
+  local changed = self:notebook():transform_current_line_case(mode)
+  self.status = changed and (label .. " applied to line") or "line unchanged"
+end
+
 function App:transform_cell_case(mode, label)
   local changed = self:notebook():transform_cell_case(mode)
   self.status = changed and (label .. " applied to cell") or

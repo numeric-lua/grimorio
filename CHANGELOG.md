@@ -219,6 +219,11 @@
 - copy the current line prefixed with its line number;
 - copy the current line as a blockquote;
 - copy the current line as a Lua comment;
+- trim leading/trailing whitespace from the current line;
+- uppercase the current line;
+- lowercase the current line;
+- title-case the current line;
+- sentence-case the current line;
 - sort the selected cell's lines ascending from the palette;
 - sort the selected cell's lines descending from the palette;
 - reverse the selected cell's line order;

@@ -991,6 +991,11 @@ function UI:palette_commands()
     { id = "cell-title", label = "Title-case entire cell" },
     { id = "cell-sentence", label = "Sentence-case entire cell" },
     { id = "cell-toggle", label = "Toggle case of entire cell" },
+    { id = "trim-line", label = "Trim current line whitespace" },
+    { id = "line-upper", label = "Uppercase current line" },
+    { id = "line-lower", label = "Lowercase current line" },
+    { id = "line-title", label = "Title-case current line" },
+    { id = "line-sentence", label = "Sentence-case current line" },
     { id = "trim-cell", label = "Trim trailing whitespace in cell" },
     { id = "tabs-to-spaces", label = "Convert tabs to spaces in cell" },
     { id = "sort-lines-asc", label = "Sort cell lines ascending" },
@@ -1420,6 +1425,15 @@ function UI:run_palette_command(id)
     self.app:transform_cell_case("sentence", "sentence case")
   elseif id == "cell-toggle" then
     self.app:transform_cell_case("toggle", "toggle case")
+  elseif id == "trim-line" then self.app:trim_current_line()
+  elseif id == "line-upper" then
+    self.app:transform_current_line_case("upper", "uppercase")
+  elseif id == "line-lower" then
+    self.app:transform_current_line_case("lower", "lowercase")
+  elseif id == "line-title" then
+    self.app:transform_current_line_case("title", "title case")
+  elseif id == "line-sentence" then
+    self.app:transform_current_line_case("sentence", "sentence case")
   elseif id == "trim-cell" then self.app:trim_trailing_whitespace()
   elseif id == "tabs-to-spaces" then self.app:tabs_to_spaces()
   elseif id == "sort-lines-asc" then self.app:sort_cell_lines(false)

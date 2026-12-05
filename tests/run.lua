@@ -483,6 +483,37 @@ test("summarizes headings as TOC, outline, count, first, and last", function()
   eq(Format.heading_summary(cells, "bogus"), nil)
 end)
 
+test("trims and transforms the case of the current line", function()
+  local Notebook = require("notebook.model")
+  local source = "  hello WORLD  \nnext"
+  local function fresh()
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = 3
+    return notebook, cell
+  end
+  local notebook, cell = fresh()
+  eq(notebook:trim_current_line(), true)
+  eq(cell.source, "hello WORLD\nnext")
+  notebook, cell = fresh()
+  eq(notebook:transform_current_line_case("upper"), true)
+  eq(cell.source, "  HELLO WORLD  \nnext")
+  notebook, cell = fresh()
+  eq(notebook:transform_current_line_case("lower"), true)
+  eq(cell.source, "  hello world  \nnext")
+  notebook, cell = fresh()
+  eq(notebook:transform_current_line_case("title"), true)
+  eq(cell.source, "  Hello World  \nnext")
+  notebook, cell = fresh()
+  eq(notebook:transform_current_line_case("sentence"), true)
+  eq(cell.source, "  Hello world  \nnext")
+  eq(notebook:transform_current_line_case("bogus"), false)
+  cell.source = "  "
+  eq(notebook:trim_current_line(), false)
+end)
+
 test("duplicates, deletes, joins, and blanks lines around the cursor", function()
   local Notebook = require("notebook.model")
   local source = "one\ntwo\nthree"

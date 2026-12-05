@@ -458,7 +458,7 @@ notebook naming/move/duplicate/title/reveal, text/HTML/Markdown/code and
 output/scene export, cell split/join by cursor/heading/rule/block, cell-format copy including numbered/JSON/HTML/inline/trimmed, path copy/open/save-as,
 save/restart-all, bulk output
 folding, line/word editing, join, comment/duplicate/indent, word case/whitespace/line
-cleanup, cell case, typography normalization, special line sorts,
+cleanup, cell/line case, typography normalization, special line sorts,
 line structure/copy/indentation cleanup,
 Markdown inline/block/link
 formatting, task-list/line-task/rule/code/table/footnote/callout/context/statistics/
@@ -784,7 +784,9 @@ selected cell.
 
 Cell-wide case actions add **Uppercase entire cell**, **Lowercase entire
 cell**, **Title-case entire cell**, **Sentence-case entire cell**, and **Toggle
-case of entire cell**. They preserve line breaks and are undoable.
+case of entire cell**. They preserve line breaks and are undoable. Line-level
+actions trim whitespace and apply upper/lower/title/sentence case to the
+current line only.
 
 Case-insensitive and length/numeric line sorts add **Sort cell lines
 case-insensitively**, **Sort cell lines by length**, **Sort cell lines by length
