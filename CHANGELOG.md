@@ -189,6 +189,11 @@
 - insert the current line word count;
 - insert the current line character count;
 - insert the current line non-space character count;
+- move the cursor to the start of the line;
+- move the cursor to the end of the line;
+- move the cursor to the first non-blank character;
+- move the cursor to the next word;
+- move the cursor to the previous word;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

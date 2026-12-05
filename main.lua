@@ -1284,6 +1284,31 @@ function App:insert_line_nonspace_count()
     "line non-space count")
 end
 
+function App:cursor_line_start()
+  local changed = self:notebook():move_cursor_line_start()
+  self.status = changed and "moved to line start" or "no active cell"
+end
+
+function App:cursor_line_end()
+  local changed = self:notebook():move_cursor_line_end()
+  self.status = changed and "moved to line end" or "no active cell"
+end
+
+function App:cursor_first_nonblank()
+  local changed = self:notebook():move_cursor_first_nonblank()
+  self.status = changed and "moved to first non-blank" or "no active cell"
+end
+
+function App:cursor_next_word()
+  local changed = self:notebook():move_cursor_next_word()
+  self.status = changed and "moved to next word" or "no next word"
+end
+
+function App:cursor_previous_word()
+  local changed = self:notebook():move_cursor_previous_word()
+  self.status = changed and "moved to previous word" or "no previous word"
+end
+
 function App:insert_cursor_line()
   local line = self:notebook():cursor_position()
   if line == nil then

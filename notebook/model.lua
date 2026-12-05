@@ -3046,6 +3046,73 @@ function Notebook:join_line()
   return true
 end
 
+function Notebook:move_cursor_line_start()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local start = line_bounds(source, cell.cursor or 1)
+  cell.cursor = start
+  return true
+end
+
+function Notebook:move_cursor_line_end()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local _, stop = line_bounds(source, cell.cursor or 1)
+  cell.cursor = stop + 1
+  return true
+end
+
+function Notebook:move_cursor_first_nonblank()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local start, stop = line_bounds(source, cell.cursor or 1)
+  local position = source:sub(start, stop):find("%S")
+  cell.cursor = position ~= nil and (start + position - 1) or (stop + 1)
+  return true
+end
+
+function Notebook:move_cursor_next_word()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = math.max(1, cell.cursor or 1)
+  if source:sub(cursor, cursor):match("%S") then
+    local _, word_end = source:find("^%S+", cursor)
+    cursor = (word_end or cursor) + 1
+  end
+  local position = source:find("%S+", cursor)
+  if position == nil then return false end
+  cell.cursor = position
+  return true
+end
+
+function Notebook:move_cursor_previous_word()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = math.max(1, cell.cursor or 1)
+  local target
+  for position in source:gmatch("()%S+") do
+    if position < cursor then target = position else break end
+  end
+  if target == nil then return false end
+  cell.cursor = target
+  return true
+end
+
 function Notebook:move_cursor(delta)
   local current = self:selected()
   if current.kind ~= "code" and current.kind ~= "markdown" then return end

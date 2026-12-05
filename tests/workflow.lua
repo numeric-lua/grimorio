@@ -57,7 +57,9 @@ local calls = {
   table_unique = 0, table_numeric = 0, table_median = 0, table_mode = 0,
   cursor_line = 0, cursor_col = 0, line_text = 0, cell_words = 0,
   cell_lines = 0, first_line_word = 0, last_line_word = 0,
-  line_words = 0, line_chars = 0, line_nonspace = 0, insert_toc = 0, insert_outline = 0, heading_count = 0,
+  line_words = 0, line_chars = 0, line_nonspace = 0, insert_toc = 0,
+  cursor_start = 0, cursor_end = 0, cursor_nonblank = 0, cursor_next = 0,
+  cursor_prev = 0, insert_outline = 0, heading_count = 0,
   first_heading = 0, last_heading = 0, wiki_list = 0, wiki_inline = 0,
   wiki_count = 0, first_wiki = 0, last_wiki = 0, tag_list = 0,
   tag_inline = 0, tag_frequency = 0, first_tag = 0, last_tag = 0,
@@ -254,6 +256,11 @@ local app = {
   insert_line_word_count = function(self) calls.line_words = calls.line_words + 1 end,
   insert_line_char_count = function(self) calls.line_chars = calls.line_chars + 1 end,
   insert_line_nonspace_count = function(self) calls.line_nonspace = calls.line_nonspace + 1 end,
+  cursor_line_start = function(self) calls.cursor_start = calls.cursor_start + 1 end,
+  cursor_line_end = function(self) calls.cursor_end = calls.cursor_end + 1 end,
+  cursor_first_nonblank = function(self) calls.cursor_nonblank = calls.cursor_nonblank + 1 end,
+  cursor_next_word = function(self) calls.cursor_next = calls.cursor_next + 1 end,
+  cursor_previous_word = function(self) calls.cursor_prev = calls.cursor_prev + 1 end,
   insert_heading_toc = function(self) calls.insert_toc = calls.insert_toc + 1 end,
   insert_heading_outline = function(self) calls.insert_outline = calls.insert_outline + 1 end,
   insert_heading_count = function(self) calls.heading_count = calls.heading_count + 1 end,
@@ -690,6 +697,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "insert-cursor-column", "insert-line-text", "insert-cell-words",
     "insert-cell-lines", "insert-first-line-word", "insert-last-line-word",
     "insert-line-words", "insert-line-chars", "insert-line-nonspace",
+    "cursor-line-start", "cursor-line-end", "cursor-first-nonblank",
+    "cursor-next-word", "cursor-prev-word",
     "insert-toc", "insert-outline", "insert-heading-count",
     "insert-first-heading", "insert-last-heading", "insert-wiki-list",
     "insert-wiki-inline", "insert-wiki-count", "insert-first-wiki",
@@ -1148,6 +1157,14 @@ ui:run_palette_command("insert-last-line-word")
 ui:run_palette_command("insert-line-words")
 ui:run_palette_command("insert-line-chars")
 ui:run_palette_command("insert-line-nonspace")
+ui:run_palette_command("cursor-line-start")
+ui:run_palette_command("cursor-line-end")
+ui:run_palette_command("cursor-first-nonblank")
+ui:run_palette_command("cursor-next-word")
+ui:run_palette_command("cursor-prev-word")
+assert(calls.cursor_start == 1 and calls.cursor_end == 1 and
+  calls.cursor_nonblank == 1 and calls.cursor_next == 1 and
+  calls.cursor_prev == 1, "palette cursor-motion commands are miswired")
 assert(calls.first_line_word == 1 and calls.last_line_word == 1 and
   calls.line_words == 1 and calls.line_chars == 1 and
   calls.line_nonspace == 1, "palette line-metric insertion is miswired")

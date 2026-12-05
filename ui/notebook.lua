@@ -977,6 +977,11 @@ function UI:palette_commands()
     { id = "prev-done-task", label = "Select previous completed task item" },
     { id = "next-task-item", label = "Select next task item" },
     { id = "prev-task-item", label = "Select previous task item" },
+    { id = "cursor-line-start", label = "Move cursor to line start" },
+    { id = "cursor-line-end", label = "Move cursor to line end" },
+    { id = "cursor-first-nonblank", label = "Move cursor to first non-blank" },
+    { id = "cursor-next-word", label = "Move cursor to next word" },
+    { id = "cursor-prev-word", label = "Move cursor to previous word" },
     { id = "prev-heading", label = "Previous heading  (Ctrl+Shift+Up)" },
     { id = "next-heading", label = "Next heading  (Ctrl+Shift+Down)" },
     { id = "collapse-headings", label = "Collapse all headings" },
@@ -1428,6 +1433,11 @@ function UI:run_palette_command(id)
   elseif id == "prev-done-task" then self.app:previous_done_task()
   elseif id == "next-task-item" then self.app:next_task_item()
   elseif id == "prev-task-item" then self.app:previous_task_item()
+  elseif id == "cursor-line-start" then self.app:cursor_line_start()
+  elseif id == "cursor-line-end" then self.app:cursor_line_end()
+  elseif id == "cursor-first-nonblank" then self.app:cursor_first_nonblank()
+  elseif id == "cursor-next-word" then self.app:cursor_next_word()
+  elseif id == "cursor-prev-word" then self.app:cursor_previous_word()
   elseif id == "prev-heading" then self.app:goto_heading(-1)
   elseif id == "next-heading" then self.app:goto_heading(1)
   elseif id == "collapse-headings" then self.app:set_headings_collapsed(true)
