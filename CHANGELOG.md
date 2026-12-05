@@ -194,6 +194,11 @@
 - move the cursor to the first non-blank character;
 - move the cursor to the next word;
 - move the cursor to the previous word;
+- move the cursor to the start of the cell;
+- move the cursor to the end of the cell;
+- move the cursor to the next line start;
+- move the cursor to the previous line start;
+- move the cursor to the next paragraph;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

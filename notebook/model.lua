@@ -3113,6 +3113,63 @@ function Notebook:move_cursor_previous_word()
   return true
 end
 
+function Notebook:move_cursor_cell_start()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  cell.cursor = 1
+  return true
+end
+
+function Notebook:move_cursor_cell_end()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  cell.cursor = #(cell.source or "") + 1
+  return true
+end
+
+function Notebook:move_cursor_next_line_start()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = math.max(1, cell.cursor or 1)
+  local newline = source:find("\n", cursor, true)
+  if newline == nil then return false end
+  cell.cursor = newline + 1
+  return true
+end
+
+function Notebook:move_cursor_previous_line_start()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local start = line_bounds(source, cell.cursor or 1)
+  if start <= 1 then return false end
+  local previous = source:sub(1, start - 2):match(".*()\n")
+  cell.cursor = previous ~= nil and (previous + 1) or 1
+  return true
+end
+
+function Notebook:move_cursor_next_paragraph()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = math.max(1, cell.cursor or 1)
+  local _, stop = source:find("\n%s*\n", cursor)
+  if stop == nil then return false end
+  cell.cursor = stop + 1
+  return true
+end
+
 function Notebook:move_cursor(delta)
   local current = self:selected()
   if current.kind ~= "code" and current.kind ~= "markdown" then return end

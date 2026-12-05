@@ -982,6 +982,11 @@ function UI:palette_commands()
     { id = "cursor-first-nonblank", label = "Move cursor to first non-blank" },
     { id = "cursor-next-word", label = "Move cursor to next word" },
     { id = "cursor-prev-word", label = "Move cursor to previous word" },
+    { id = "cursor-cell-start", label = "Move cursor to cell start" },
+    { id = "cursor-cell-end", label = "Move cursor to cell end" },
+    { id = "cursor-next-line", label = "Move cursor to next line" },
+    { id = "cursor-prev-line", label = "Move cursor to previous line" },
+    { id = "cursor-next-paragraph", label = "Move cursor to next paragraph" },
     { id = "prev-heading", label = "Previous heading  (Ctrl+Shift+Up)" },
     { id = "next-heading", label = "Next heading  (Ctrl+Shift+Down)" },
     { id = "collapse-headings", label = "Collapse all headings" },
@@ -1438,6 +1443,11 @@ function UI:run_palette_command(id)
   elseif id == "cursor-first-nonblank" then self.app:cursor_first_nonblank()
   elseif id == "cursor-next-word" then self.app:cursor_next_word()
   elseif id == "cursor-prev-word" then self.app:cursor_previous_word()
+  elseif id == "cursor-cell-start" then self.app:cursor_cell_start()
+  elseif id == "cursor-cell-end" then self.app:cursor_cell_end()
+  elseif id == "cursor-next-line" then self.app:cursor_next_line()
+  elseif id == "cursor-prev-line" then self.app:cursor_previous_line()
+  elseif id == "cursor-next-paragraph" then self.app:cursor_next_paragraph()
   elseif id == "prev-heading" then self.app:goto_heading(-1)
   elseif id == "next-heading" then self.app:goto_heading(1)
   elseif id == "collapse-headings" then self.app:set_headings_collapsed(true)

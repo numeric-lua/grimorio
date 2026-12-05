@@ -712,6 +712,31 @@ test("navigates between open, completed, and any task items", function()
   eq(cell.cursor, source:find("- [x] done1", 1, true))
 end)
 
+test("moves the cursor to cell edges, adjacent lines, and next paragraph", function()
+  local Notebook = require("notebook.model")
+  local source = "one\ntwo\n\nthree\nfour"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = 6
+  eq(notebook:move_cursor_cell_start(), true)
+  eq(cell.cursor, 1)
+  eq(notebook:move_cursor_cell_end(), true)
+  eq(cell.cursor, #source + 1)
+  cell.cursor = 1
+  eq(notebook:move_cursor_next_line_start(), true)
+  eq(cell.cursor, 5)
+  cell.cursor = 6
+  eq(notebook:move_cursor_previous_line_start(), true)
+  eq(cell.cursor, 1)
+  cell.cursor = 1
+  eq(notebook:move_cursor_next_paragraph(), true)
+  eq(cell.cursor, 10)
+  cell.cursor = #source + 1
+  eq(notebook:move_cursor_next_paragraph(), false)
+end)
+
 test("moves the cursor to line edges, first nonblank, and words", function()
   local Notebook = require("notebook.model")
   local source = "  alpha beta\n  gamma"
