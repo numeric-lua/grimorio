@@ -1,3 +1,29 @@
+# lua-notebooks 1.60.0
+
+- add a built-in molecule renderer: a scene table with `type = "molecule"` now
+  draws atoms as spheres and bonds as cylinders, with per-representation radii
+  for ball-and-stick, licorice, spacefill, and line styles; dragging orbits,
+  the wheel zooms around the scene radius, and `r` resets the camera;
+- draw `cartoon` representations as double-sided ribbon triangle meshes (one
+  strip per secondary-structure segment), keeping two cylinder rails plus a
+  rung per cross-section as the fallback when the Mesh API is unavailable;
+- draw `surface` representations as double-sided translucent triangle meshes
+  with per-face normals;
+- put a molecular scene cell in the demo notebook and cover the renderer with
+  `tests/molecule_scene.lua` and the end-to-end `LUANB_SMOKE_MOLECULE=1` smoke
+  run;
+- accumulate the post-1.59.0 editor work: cursor motion across cells, lines,
+  paragraphs, words, sentences, and links; line and table editing plus Markdown
+  insertion actions; notebook, filetree, and tab management; bulk
+  save/restart/output folding; clipboard and export actions; and paged
+  command, search, outline, tag, and filetree overlays.
+
+No new runtime dependencies. The Neovim path, kernel protocol, and committed
+visual pixel baselines are unchanged. `make test`, `make test-nvim`,
+`make test-webapp`, `make qa-webapp`, `make rock`, and
+`LUANB_SMOKE_MOLECULE=1 lovr .` pass. The rock is
+`lua-notebooks-1.60.0-1.rockspec`, and this release is tagged `v1.60.0`.
+
 # lua-notebooks 1.59.0
 
 - add **Ctrl+Alt+G** and a palette action for a numeric **Go to cell** prompt;

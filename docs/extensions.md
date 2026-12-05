@@ -51,10 +51,16 @@ usable.
 - `extensions/molecule.lua`: molecular viewer for `chem.scene` tables.  A cell
   returns `{ scene = chem.scene.build(system) }`; the notebook sees a scene
   table, routes it to the extension named by `scene.type`, and stores the table
-  in the surface state.  Spheres are atoms, cylinders are bonds, drag orbits,
-  the wheel zooms and `r` resets the camera.  Geometry helpers live in
+  in the surface state.  Atoms draw as spheres and bonds as cylinders, with
+  per-representation radii for ball-and-stick, licorice, spacefill, and line
+  styles.  `cartoon` segments draw as double-sided ribbon meshes (falling back
+  to two cylinder rails plus a rung when the Mesh API is unavailable), and
+  `surface` representations draw double-sided translucent isosurface meshes.
+  Drag orbits, the wheel zooms around the scene radius, and `r` resets the
+  camera.  Geometry helpers live in
   `extensions/support/molecule_geometry.lua` and are covered by
-  `tests/molecule_scene.lua` without LÖVR.
+  `tests/molecule_scene.lua` without LÖVR; `LUANB_SMOKE_MOLECULE=1` exercises
+  the demo cell end to end.
 
 ## Not yet
 

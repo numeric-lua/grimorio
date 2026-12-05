@@ -3923,7 +3923,8 @@ Markdown footnotes use `[^label]` for the reference and a `[^label]: text` line 
 - **Ctrl+Shift+Up / Ctrl+Shift+Down** jumps between headings, and the command palette can collapse or expand every heading at once.
 - **F11** opens the heading outline; type to filter it and press Enter to jump.]]),
       cell("code", [[
--- A molecular scene: atoms become spheres, bonds become cylinders.
+-- A molecular scene: ball-and-stick atoms/bonds, a cartoon ribbon, and a
+-- translucent surface.  Drag to orbit, wheel to zoom, and press r to reset.
 return { scene = {
   type = "molecule", version = 1, frame = 1, n_frames = 1,
   atoms = {

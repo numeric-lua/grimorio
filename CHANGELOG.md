@@ -2,19 +2,17 @@
 
 ## Unreleased
 
+## [1.60.0] — 2026-12-05
+
+### Added
+
 - molecule scenes draw `surface` representations: flat triangle lists become
   a double-sided mesh with per-face normals and a translucent colour, and the
   demo and smoke scenes exercise the path;
-
-- cartoon ribbons are drawn as double-sided triangle meshes (one strip per
-  secondary-structure segment) instead of cylinder rails, with the old
-  cylinders kept as a fallback when the Mesh API is unavailable;
-
 - molecule scenes now draw `cartoon` representations: each secondary-structure
   segment becomes a ribbon strip of two cylinder rails plus a rung per
   cross-section, coloured by class.  The demo scene and
   `LUANB_SMOKE_MOLECULE=1` exercise the ribbon path;
-
 - a scene table with `type = "molecule"` now routes to the built-in molecule
   renderer: atoms become spheres and bonds cylinders, with per-representation
   radii that reproduce ball-and-stick, licorice, spacefill and line styles;
@@ -23,7 +21,6 @@
 - the demo notebook carries a molecular scene cell, and
   `LUANB_SMOKE_MOLECULE=1` checks the renderer end to end without needing a
   saved notebook;
-
 - paste clipboard text into the selected code or Markdown cell with **Ctrl+V**
   or the **Paste into selected cell** palette action; pastes use the normal
   undo history and report the inserted character count;
@@ -404,6 +401,19 @@
 - select the previous cell with more than six output lines;
 - select the next/previous running cell from the palette.
 
+### Changed
+
+- cartoon ribbons are drawn as double-sided triangle meshes (one strip per
+  secondary-structure segment) instead of cylinder rails, with the old
+  cylinders kept as a fallback when the Mesh API is unavailable;
+
+### Fixed
+
+- `insert first word` reports `current line has no words` on an empty
+  line instead of treating the line as a missing cell;
+- reordering notebook tabs remaps the closed-tab history and saves the
+  session, so reopening the last closed tab targets the right notebook;
+
 Tests: `tests/workflow.lua` covers paste, run-above dispatch, save/restart-all
 dispatch, filetree keyboard navigation, and output-fold dispatch; `tests/run.lua`
 covers filetree sorting, bulk output folding, duplicate-cell undo, line editing
@@ -417,9 +427,12 @@ navigation, tab move/number/close-side flows, and text/Markdown/HTML/code
 copy/export helpers, output/scene export, word-case/whitespace cleanup, and
 path copy/open/save-as flows, cell-edge/kind/error navigation, and line
 sort/reverse/dedupe/blank cleanup and table row/column/alignment editing, row/column move/duplicate/sort, and table
-delete/clear; the browser Markdown suite
-covers code-block badges/copy markup, heading anchor uniqueness, permalinks, and
-display math. The filetree overlay QA screenshot and
-`LUANB_SMOKE_WORKFLOW` (including save-all, restart-all, run-above, paste, and
-output folding) are green. Neovim behavior, the static export, and committed
-visual baselines are unchanged.
+delete/clear; `tests/molecule_scene.lua` covers molecule centring, camera
+distance, per-representation atom radii, bond frames and colours, surface and
+cartoon mesh vertex counts and normals, the cylinder fallbacks, and pointer/key
+interaction; the browser Markdown suite covers code-block badges/copy markup,
+heading anchor uniqueness, permalinks, and display math; and `make qa-webapp`
+passes the headless Chromium scene matrix. The filetree overlay QA screenshot,
+`LUANB_SMOKE_MOLECULE=1`, and `LUANB_SMOKE_WORKFLOW` (including save-all,
+restart-all, run-above, paste, and output folding) are green. Neovim behavior,
+the static export, and committed visual baselines are unchanged.

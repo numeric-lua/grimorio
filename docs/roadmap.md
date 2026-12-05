@@ -11,6 +11,10 @@
   arrows with shared scale/pivot/decimation geometry, and polar streamplot
   paths with mid-line arrow heads, circular-frame clipping, dashed/dotted/`none`
   strokes, and source/visible export attributes.
+- Built-in molecule renderer for `chem.scene` tables: sphere/cylinder atoms and
+  bonds with ball-and-stick, licorice, spacefill, and line radii, double-sided
+  cartoon ribbon meshes with a cylinder fallback, translucent surface meshes,
+  and orbit/zoom/camera-reset controls.
 - Browser front-end with local Canvas rendering for Cartesian
   line/scatter/bar/hist and polar
   line/scatter/bar/heatmap/contour/quiver/streamplot scenes, shared polar
@@ -118,5 +122,5 @@ LUANB_SMOKE_WORKFLOW=1 lovr . # shortcut and restart/run-all smoke
 ./scripts/input-smoke.sh   # needs a seat and /dev/uinput
 ./scripts/visual-smoke.sh  # needs a display
 ./scripts/scene-qa.sh      # needs chromium
-luarocks make lua-notebooks-1.59.0-1.rockspec --tree=/tmp/luanb-rocks
+luarocks make lua-notebooks-1.60.0-1.rockspec --tree=/tmp/luanb-rocks
 ```

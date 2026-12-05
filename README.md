@@ -15,7 +15,10 @@ Working in this milestone:
 - **one persistent Lua kernel per notebook**, each in a separate LÖVR thread on
   desktop and inline on the web
 - cell execution with captured `print`/`io.write`, errors, and return values
-- a **3D cube output** rendered by the host, never by the kernel
+- **3D cube and molecule outputs** rendered by the host, never by the kernel
+- a **built-in molecule renderer** for `chem.scene` tables: ball-and-stick,
+  licorice, spacefill, and line radii, double-sided cartoon ribbon meshes, and
+  translucent surface meshes, with orbit, zoom, and camera-reset controls
 - a **luaplotlib scene renderer**: Cartesian line/scatter/bar/hist and polar
   line/scatter/bar, heatmap, contour, quiver, and streamplot scenes, axes,
   rings/spokes, grid, title, labels, polar colourbars, category ticks, bounded
@@ -25,7 +28,7 @@ Working in this milestone:
   and browser
 - a **render-target extension platform**: manifest validation, filesystem
   discovery, local pointer/key routing, F8 reload, a filesystem watcher, and
-  two built-in extensions (`cube`, `grid`)
+  three built-in extensions (`cube`, `grid`, `molecule`)
 - F5 run, cell selection, add-cell, mouse tabs, scroll
 - offline LÖVR 0.19 API docs, examples, and LuaLS annotations under `docs/lovr/`
 - noninteractive smoke tests that exercise the kernel and renderer
@@ -249,8 +252,10 @@ Controls:
 | tabs / **+ Cell** | switch notebook / add cell |
 
 The welcome notebook has runnable cells for hello, a loop, a 3D cube scene,
-Cartesian and polar luaplotlib scenes (including polar quiver, streamplot, and
-clipped dashed streamplot fields), a grid extension, and widgets. The second notebook has an independent
+a molecular scene (ball-and-stick atoms and bonds plus cartoon and surface
+representations), Cartesian and polar luaplotlib scenes (including polar quiver,
+streamplot, and clipped dashed streamplot fields), a grid extension, and
+widgets. The second notebook has an independent
 kernel and global state.
 
 ## File tree and Vim mode
@@ -514,7 +519,7 @@ compositor and window stacking.
 ## LuaRocks
 
 ```sh
-luarocks make lua-notebooks-1.59.0-1.rockspec
+luarocks make lua-notebooks-1.60.0-1.rockspec
 lua-notebooks
 ```
 
@@ -523,7 +528,7 @@ The rockspec installs the app source under the LuaRocks share tree and a
 
 ```sh
 make rock
-luarocks install lua-notebooks-1.59.0-1.src.rock
+luarocks install lua-notebooks-1.60.0-1.src.rock
 ```
 
 Publishing to a remote rock server is intentionally not automated.
