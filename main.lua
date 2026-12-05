@@ -1357,6 +1357,22 @@ function App:insert_footnote()
   self.status = changed and "inserted footnote" or "markdown cells only"
 end
 
+function App:set_current_line_prefix(mode, label)
+  local changed = self:notebook():set_current_line_prefix(mode)
+  self.status = changed and ("converted line to " .. label) or
+    "line unchanged"
+end
+
+function App:line_to_h1() self:set_current_line_prefix("h1", "H1 heading") end
+function App:line_to_h2() self:set_current_line_prefix("h2", "H2 heading") end
+function App:line_to_h3() self:set_current_line_prefix("h3", "H3 heading") end
+function App:line_to_quote()
+  self:set_current_line_prefix("quote", "blockquote")
+end
+function App:line_to_bullet()
+  self:set_current_line_prefix("bullet", "bullet")
+end
+
 function App:toggle_current_line_case()
   local changed = self:notebook():toggle_current_line_case()
   self.status = changed and "toggled current line case" or "line unchanged"

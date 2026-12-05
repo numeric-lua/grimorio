@@ -69,7 +69,8 @@ local calls = {
   copy_line_numbered = 0, copy_line_quote = 0, copy_line_comment = 0,
   trim_line = 0, line_upper = 0, line_lower = 0, line_title = 0,
   line_sentence = 0, line_toggle = 0, line_reverse = 0, line_sort = 0,
-  line_sort_length = 0, line_dedupe = 0,
+  line_sort_length = 0, line_dedupe = 0, line_h1 = 0, line_h2 = 0,
+  line_h3 = 0, line_quote = 0, line_bullet = 0,
   check_all = 0, uncheck_all = 0, toggle_all = 0, to_bullets = 0,
   to_tasks = 0, align_all_left = 0, align_all_center = 0,
   align_all_right = 0, align_all_default = 0, align_all_cycle = 0,
@@ -300,6 +301,11 @@ local app = {
     else calls.line_sort = calls.line_sort + 1 end
   end,
   dedupe_current_line_words = function(self) calls.line_dedupe = calls.line_dedupe + 1 end,
+  line_to_h1 = function(self) calls.line_h1 = calls.line_h1 + 1 end,
+  line_to_h2 = function(self) calls.line_h2 = calls.line_h2 + 1 end,
+  line_to_h3 = function(self) calls.line_h3 = calls.line_h3 + 1 end,
+  line_to_quote = function(self) calls.line_quote = calls.line_quote + 1 end,
+  line_to_bullet = function(self) calls.line_bullet = calls.line_bullet + 1 end,
   insert_callout = function(self, kind) calls.callouts = calls.callouts + 1 end,
   check_all_tasks = function(self) calls.check_all = calls.check_all + 1 end,
   uncheck_all_tasks = function(self) calls.uncheck_all = calls.uncheck_all + 1 end,
@@ -610,6 +616,7 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "cell-sentence", "cell-toggle", "trim-line", "line-upper", "line-lower",
     "line-title", "line-sentence", "line-toggle", "line-reverse",
     "line-sort-words", "line-sort-words-length", "line-dedupe-words",
+    "line-h1", "line-h2", "line-h3", "line-quote", "line-bullet",
     "sort-lines-asc", "sort-lines-desc",
     "sort-lines-nocase", "sort-lines-length-asc", "sort-lines-length-desc",
     "sort-lines-numeric-asc", "sort-lines-numeric-desc",
@@ -903,6 +910,14 @@ ui:run_palette_command("line-reverse")
 ui:run_palette_command("line-sort-words")
 ui:run_palette_command("line-sort-words-length")
 ui:run_palette_command("line-dedupe-words")
+ui:run_palette_command("line-h1")
+ui:run_palette_command("line-h2")
+ui:run_palette_command("line-h3")
+ui:run_palette_command("line-quote")
+ui:run_palette_command("line-bullet")
+assert(calls.line_h1 == 1 and calls.line_h2 == 1 and calls.line_h3 == 1 and
+  calls.line_quote == 1 and calls.line_bullet == 1,
+  "palette line-prefix commands are miswired")
 assert(calls.line_toggle == 1 and calls.line_reverse == 1 and
   calls.line_sort == 1 and calls.line_sort_length == 1 and
   calls.line_dedupe == 1, "palette line-transform commands are miswired")

@@ -483,6 +483,38 @@ test("summarizes headings as TOC, outline, count, first, and last", function()
   eq(Format.heading_summary(cells, "bogus"), nil)
 end)
 
+test("converts current lines to headings, quotes, and bullets", function()
+  local Notebook = require("notebook.model")
+  local source = "# Old\n- item\n  - bullet\n> quote\n1. one\n"
+  local function fresh(line_text)
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = source:find(line_text, 1, true)
+    return notebook, cell
+  end
+  local notebook, cell = fresh("- item")
+  eq(notebook:set_current_line_prefix("h1"), true)
+  assert(cell.source:find("# item", 1, true))
+  notebook, cell = fresh("# Old")
+  eq(notebook:set_current_line_prefix("h2"), true)
+  assert(cell.source:find("## Old", 1, true))
+  notebook, cell = fresh("> quote")
+  eq(notebook:set_current_line_prefix("h3"), true)
+  assert(cell.source:find("### quote", 1, true))
+  notebook, cell = fresh("  - bullet")
+  eq(notebook:set_current_line_prefix("quote"), true)
+  assert(cell.source:find("  > bullet", 1, true))
+  notebook, cell = fresh("1. one")
+  eq(notebook:set_current_line_prefix("bullet"), true)
+  assert(cell.source:find("- one", 1, true))
+  eq(notebook:set_current_line_prefix("bogus"), false)
+  cell.source = "   "
+  cell.cursor = 1
+  eq(notebook:set_current_line_prefix("h1"), false)
+end)
+
 test("toggles, reverses, sorts, and dedupes the current line", function()
   local Notebook = require("notebook.model")
   local source = "  banana Apple apple  \nnext"

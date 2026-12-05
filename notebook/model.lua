@@ -1418,6 +1418,35 @@ function Notebook:toggle_task_item()
   return true
 end
 
+function Notebook:set_current_line_prefix(mode)
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = line_bounds(source, cursor)
+  local line = source:sub(start, stop)
+  if line:match("^%s*$") then return false end
+  local indent, rest = line:match("^(%s*)(.*)$")
+  rest = rest:gsub("^#+%s+", ""):gsub("^>%s?", "")
+    :gsub("^[-*+]%s+", ""):gsub("^%d+[%.%)]%s+", "")
+  local prefix
+  if mode == "h1" then prefix = "# "
+  elseif mode == "h2" then prefix = "## "
+  elseif mode == "h3" then prefix = "### "
+  elseif mode == "quote" then prefix = "> "
+  elseif mode == "bullet" then prefix = "- "
+  else return false end
+  local replacement = indent .. prefix .. rest
+  if replacement == line then return false end
+  self:push_undo("set line prefix")
+  local delta = #replacement - #line
+  cell.source = source:sub(1, start - 1) .. replacement ..
+    source:sub(stop + 1)
+  cell.cursor = math.max(start, math.min(#cell.source + 1, cursor + delta))
+  self.dirty = true
+  return true
+end
+
 function Notebook:trim_current_line()
   local cell = self:selected()
   if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then

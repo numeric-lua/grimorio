@@ -229,6 +229,11 @@
 - sort words in the current line alphabetically;
 - sort words in the current line by length;
 - remove duplicate words from the current line;
+- convert the current line to an H1 heading;
+- convert the current line to an H2 heading;
+- convert the current line to an H3 heading;
+- convert the current line to a blockquote;
+- convert the current line to a bullet item;
 - sort the selected cell's lines ascending from the palette;
 - sort the selected cell's lines descending from the palette;
 - reverse the selected cell's line order;

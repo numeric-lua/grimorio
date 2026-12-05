@@ -1001,6 +1001,11 @@ function UI:palette_commands()
     { id = "line-sort-words", label = "Sort words in current line" },
     { id = "line-sort-words-length", label = "Sort line words by length" },
     { id = "line-dedupe-words", label = "Remove duplicate words from line" },
+    { id = "line-h1", label = "Convert current line to H1" },
+    { id = "line-h2", label = "Convert current line to H2" },
+    { id = "line-h3", label = "Convert current line to H3" },
+    { id = "line-quote", label = "Convert current line to blockquote" },
+    { id = "line-bullet", label = "Convert current line to bullet" },
     { id = "trim-cell", label = "Trim trailing whitespace in cell" },
     { id = "tabs-to-spaces", label = "Convert tabs to spaces in cell" },
     { id = "sort-lines-asc", label = "Sort cell lines ascending" },
@@ -1446,6 +1451,11 @@ function UI:run_palette_command(id)
   elseif id == "line-sort-words-length" then
     self.app:sort_current_line_words("length", "by length")
   elseif id == "line-dedupe-words" then self.app:dedupe_current_line_words()
+  elseif id == "line-h1" then self.app:line_to_h1()
+  elseif id == "line-h2" then self.app:line_to_h2()
+  elseif id == "line-h3" then self.app:line_to_h3()
+  elseif id == "line-quote" then self.app:line_to_quote()
+  elseif id == "line-bullet" then self.app:line_to_bullet()
   elseif id == "trim-cell" then self.app:trim_trailing_whitespace()
   elseif id == "tabs-to-spaces" then self.app:tabs_to_spaces()
   elseif id == "sort-lines-asc" then self.app:sort_cell_lines(false)
