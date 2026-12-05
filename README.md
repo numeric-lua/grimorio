@@ -462,7 +462,7 @@ cleanup, cell/line case/line transforms/prefixes/H4-H6/rule/plain/styles, typogr
 line structure/copy/indentation cleanup,
 Markdown inline/block/link
 formatting, task-list/line-task/rule/code/table/footnote/callout/context/statistics/
-cursor-metrics/heading-summaries/wiki-link/tag/task-summaries
+cursor/line-metrics/heading-summaries/wiki-link/tag/task-summaries
 insertion and bulk
 task-state conversion, table row/column/alignment
 editing, row/column move/duplicate/sort, table delete/clear/CSV/TSV/sort/
@@ -871,7 +871,9 @@ the **plain notebook title**, the **current cell kind**, and notebook
 statistics: total cells, code cells, Markdown cells, source lines, source
 characters, output cells, error cells, scene cells, widgets, and tags.
 Cursor insertions add the current line number, column, current line text, and
-the selected cell's word/line counts. Heading insertions add a Markdown table
+the selected cell's word/line counts. Current-line metrics add the first/last
+word, word count, character count, and non-space character count. Heading
+insertions add a Markdown table
 of contents, a level-prefixed outline, the heading count, and the first/last
 heading text. Wiki-link insertions add unique links as a bullet list, inline,
 the link count, and the first/last link. Tag insertions add tags as a bullet

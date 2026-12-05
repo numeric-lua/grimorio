@@ -1153,6 +1153,11 @@ function UI:palette_commands()
     { id = "insert-line-text", label = "Insert current line text" },
     { id = "insert-cell-words", label = "Insert selected cell word count" },
     { id = "insert-cell-lines", label = "Insert selected cell line count" },
+    { id = "insert-first-line-word", label = "Insert first word of current line" },
+    { id = "insert-last-line-word", label = "Insert last word of current line" },
+    { id = "insert-line-words", label = "Insert current line word count" },
+    { id = "insert-line-chars", label = "Insert current line character count" },
+    { id = "insert-line-nonspace", label = "Insert current line non-space count" },
     { id = "insert-toc", label = "Insert Markdown table of contents" },
     { id = "insert-outline", label = "Insert heading outline" },
     { id = "insert-heading-count", label = "Insert heading count" },
@@ -1640,6 +1645,11 @@ function UI:run_palette_command(id)
   elseif id == "insert-line-text" then self.app:insert_current_line_text()
   elseif id == "insert-cell-words" then self.app:insert_cell_word_count()
   elseif id == "insert-cell-lines" then self.app:insert_cell_line_count()
+  elseif id == "insert-first-line-word" then self.app:insert_first_line_word()
+  elseif id == "insert-last-line-word" then self.app:insert_last_line_word()
+  elseif id == "insert-line-words" then self.app:insert_line_word_count()
+  elseif id == "insert-line-chars" then self.app:insert_line_char_count()
+  elseif id == "insert-line-nonspace" then self.app:insert_line_nonspace_count()
   elseif id == "insert-toc" then self.app:insert_heading_toc()
   elseif id == "insert-outline" then self.app:insert_heading_outline()
   elseif id == "insert-heading-count" then self.app:insert_heading_count()

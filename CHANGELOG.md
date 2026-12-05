@@ -184,6 +184,11 @@
 - insert the notebook heading count;
 - insert the first heading text;
 - insert the last heading text;
+- insert the first word of the current line;
+- insert the last word of the current line;
+- insert the current line word count;
+- insert the current line character count;
+- insert the current line non-space character count;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

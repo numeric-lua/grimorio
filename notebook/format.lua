@@ -241,6 +241,18 @@ local function prefix_lines(source, prefix)
   return table.concat(lines, "\n")
 end
 
+function Format.line_metrics(text)
+  text = text or ""
+  local first, last, count, nonspace = nil, nil, 0, 0
+  for word in text:gmatch("%S+") do
+    if first == nil then first = word end
+    last = word
+    count = count + 1
+  end
+  for _ in text:gmatch("%S") do nonspace = nonspace + 1 end
+  return first, last, count, #text, nonspace
+end
+
 function Format.line_export(text, line, mode)
   text = text or ""
   if mode == "plain" then return text end

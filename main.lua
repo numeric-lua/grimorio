@@ -1239,6 +1239,48 @@ function App:insert_last_heading()
   self:insert_snippet(text, "last heading")
 end
 
+function App:line_metrics()
+  local _, _, text = self:notebook():cursor_position()
+  if text == nil then return nil end
+  return require("notebook.format").line_metrics(text)
+end
+
+function App:insert_first_line_word()
+  local first = self:line_metrics()
+  if first == nil then
+    self.status = "no active cell"
+    return
+  end
+  self:insert_snippet(first, "first line word")
+end
+
+function App:insert_last_line_word()
+  local _, last = self:line_metrics()
+  if last == nil then
+    self.status = "current line has no words"
+    return
+  end
+  self:insert_snippet(last, "last line word")
+end
+
+function App:insert_line_word_count()
+  local _, _, count = self:line_metrics()
+  self:insert_snippet(tostring(count or 0) .. " line words",
+    "line word count")
+end
+
+function App:insert_line_char_count()
+  local _, _, _, chars = self:line_metrics()
+  self:insert_snippet(tostring(chars or 0) .. " line characters",
+    "line character count")
+end
+
+function App:insert_line_nonspace_count()
+  local _, _, _, _, nonspace = self:line_metrics()
+  self:insert_snippet(tostring(nonspace or 0) .. " non-space characters",
+    "line non-space count")
+end
+
 function App:insert_cursor_line()
   local line = self:notebook():cursor_position()
   if line == nil then
