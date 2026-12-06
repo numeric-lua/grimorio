@@ -993,6 +993,11 @@ function UI:palette_commands()
     { id = "paragraph-reverse", label = "Reverse cell paragraphs" },
     { id = "paragraph-sort", label = "Sort cell paragraphs" },
     { id = "paragraph-dedupe", label = "Remove duplicate paragraphs" },
+    { id = "paragraph-count", label = "Insert paragraph count" },
+    { id = "paragraph-words", label = "Insert paragraph word count" },
+    { id = "paragraph-average", label = "Insert average paragraph words" },
+    { id = "longest-paragraph-words", label = "Insert longest paragraph word count" },
+    { id = "longest-paragraph-text", label = "Insert longest paragraph text" },
     { id = "cursor-word-start", label = "Move cursor to word start" },
     { id = "cursor-word-end", label = "Move cursor to word end" },
     { id = "cursor-next-sentence", label = "Move cursor to next sentence" },
@@ -1505,6 +1510,13 @@ function UI:run_palette_command(id)
   elseif id == "paragraph-reverse" then self.app:reverse_paragraphs()
   elseif id == "paragraph-sort" then self.app:sort_paragraphs()
   elseif id == "paragraph-dedupe" then self.app:dedupe_paragraphs()
+  elseif id == "paragraph-count" then self.app:insert_paragraph_count()
+  elseif id == "paragraph-words" then self.app:insert_paragraph_word_count()
+  elseif id == "paragraph-average" then self.app:insert_paragraph_average()
+  elseif id == "longest-paragraph-words" then
+    self.app:insert_longest_paragraph_words()
+  elseif id == "longest-paragraph-text" then
+    self.app:insert_longest_paragraph_text()
   elseif id == "cursor-word-start" then self.app:cursor_word_start()
   elseif id == "cursor-word-end" then self.app:cursor_word_end()
   elseif id == "cursor-next-sentence" then self.app:cursor_next_sentence()

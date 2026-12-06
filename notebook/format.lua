@@ -241,6 +241,35 @@ local function prefix_lines(source, prefix)
   return table.concat(lines, "\n")
 end
 
+function Format.paragraph_stats(text)
+  text = text or ""
+  local count, words, longest, lines = 0, 0, 0, 0
+  local longest_text = nil
+  if text ~= "" then lines = select(2, text:gsub("\n", "")) + 1 end
+  local blocks = {}
+  local init = 1
+  while true do
+    local start, stop = text:find("\n%s*\n", init)
+    local block_end = start ~= nil and start - 1 or #text
+    blocks[#blocks + 1] = text:sub(init, block_end)
+    if start == nil then break end
+    init = stop + 1
+  end
+  for _, block in ipairs(blocks) do
+    local block_words = select(2, block:gsub("%S+", ""))
+    if block:match("%S") then
+      count = count + 1
+      words = words + block_words
+      if block_words > longest then
+        longest = block_words
+        longest_text = block:gsub("^%s*\n+", ""):gsub("\n+%s*$", "")
+      end
+    end
+  end
+  local average = count > 0 and words / count or 0
+  return count, words, average, longest, lines, longest_text
+end
+
 function Format.word_metrics(word)
   word = word or ""
   local letters, digits, upper, lower = 0, 0, 0, 0

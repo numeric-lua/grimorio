@@ -246,6 +246,11 @@
 - reverse all paragraphs in the cell;
 - sort all paragraphs in the cell;
 - remove duplicate paragraphs in the cell;
+- insert the paragraph count;
+- insert the total paragraph word count;
+- insert the average words per paragraph;
+- insert the longest paragraph word count;
+- insert the longest paragraph text;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

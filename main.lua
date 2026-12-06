@@ -1752,6 +1752,43 @@ function App:word_to_camel() self:word_naming("camel", "camelCase") end
 function App:word_to_pascal() self:word_naming("pascal", "PascalCase") end
 function App:word_to_constant() self:word_naming("constant", "CONSTANT_CASE") end
 
+function App:paragraph_stats()
+  local cell = self:notebook():selected()
+  return require("notebook.format").paragraph_stats(cell.source or "")
+end
+
+function App:insert_paragraph_count()
+  local count = self:paragraph_stats()
+  self:insert_snippet(tostring(count) .. " paragraphs", "paragraph count")
+end
+
+function App:insert_paragraph_word_count()
+  local _, words = self:paragraph_stats()
+  self:insert_snippet(tostring(words) .. " paragraph words",
+    "paragraph word count")
+end
+
+function App:insert_paragraph_average()
+  local _, _, average = self:paragraph_stats()
+  self:insert_snippet(string.format("average %g words", average),
+    "paragraph average")
+end
+
+function App:insert_longest_paragraph_words()
+  local _, _, _, longest = self:paragraph_stats()
+  self:insert_snippet(tostring(longest) .. " longest paragraph words",
+    "longest paragraph word count")
+end
+
+function App:insert_longest_paragraph_text()
+  local _, _, _, _, _, text = self:paragraph_stats()
+  if text == nil then
+    self.status = "cell has no paragraphs"
+    return
+  end
+  self:insert_snippet(text, "longest paragraph text")
+end
+
 function App:duplicate_current_paragraph()
   local changed = self:notebook():duplicate_current_paragraph()
   self.status = changed and "duplicated paragraph" or "no paragraph"
