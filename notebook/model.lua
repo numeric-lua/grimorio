@@ -1797,6 +1797,104 @@ function Notebook:insert_footnote()
   return true
 end
 
+function Notebook:duplicate_current_word()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = inline_word_bounds(source, cursor)
+  if start == nil or stop < start then return false end
+  local word = source:sub(start, stop)
+  self:push_undo("duplicate current word")
+  cell.source = source:sub(1, stop) .. " " .. word .. source:sub(stop + 1)
+  cell.cursor = start + #word + 2
+  self.dirty = true
+  return true
+end
+
+function Notebook:delete_current_word()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = inline_word_bounds(source, cursor)
+  if start == nil or stop < start then return false end
+  local from, to = start, stop
+  if source:sub(stop + 1, stop + 1):match("%s") then
+    to = stop + 1
+  elseif source:sub(start - 1, start - 1):match("%s") then
+    from = start - 1
+  end
+  self:push_undo("delete current word")
+  cell.source = source:sub(1, from - 1) .. source:sub(to + 1)
+  cell.cursor = math.min(#cell.source + 1, from)
+  self.dirty = true
+  return true
+end
+
+function Notebook:reverse_current_word()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = inline_word_bounds(source, cursor)
+  if start == nil or stop < start then return false end
+  local word = source:sub(start, stop):reverse()
+  self:push_undo("reverse current word")
+  cell.source = source:sub(1, start - 1) .. word .. source:sub(stop + 1)
+  cell.cursor = start
+  self.dirty = true
+  return true
+end
+
+function Notebook:move_current_word(delta)
+  if delta ~= 1 and delta ~= -1 then return false end
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = inline_word_bounds(source, cursor)
+  if start == nil or stop < start then return false end
+  local current = source:sub(start, stop)
+  if delta < 0 then
+    local position = start - 1
+    while position >= 1 and source:sub(position, position):match("%s") do
+      position = position - 1
+    end
+    local previous_start, previous_stop = inline_word_bounds(source, position)
+    if previous_start == nil or previous_stop >= start then return false end
+    local separator = source:sub(previous_stop + 1, start - 1)
+    local previous = source:sub(previous_start, previous_stop)
+    self:push_undo("move word left")
+    cell.source = source:sub(1, previous_start - 1) .. current ..
+      separator .. previous .. source:sub(stop + 1)
+    cell.cursor = previous_start
+  else
+    local position = stop + 1
+    while position <= #source and source:sub(position, position):match("%s") do
+      position = position + 1
+    end
+    local next_start, next_stop = inline_word_bounds(source, position)
+    if next_start == nil or next_start <= stop then return false end
+    local separator = source:sub(stop + 1, next_start - 1)
+    local next_word = source:sub(next_start, next_stop)
+    self:push_undo("move word right")
+    cell.source = source:sub(1, start - 1) .. next_word .. separator ..
+      current .. source:sub(next_stop + 1)
+    cell.cursor = start
+  end
+  self.dirty = true
+  return true
+end
+
 function Notebook:style_current_word(style)
   local cell = self:selected()
   if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then

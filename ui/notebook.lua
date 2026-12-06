@@ -1012,6 +1012,11 @@ function UI:palette_commands()
     { id = "word-code", label = "Toggle inline code on current word" },
     { id = "word-strike", label = "Toggle strikethrough on current word" },
     { id = "word-highlight", label = "Toggle highlight on current word" },
+    { id = "word-duplicate", label = "Duplicate current word" },
+    { id = "word-delete", label = "Delete current word" },
+    { id = "word-reverse", label = "Reverse current word" },
+    { id = "word-move-left", label = "Move current word left" },
+    { id = "word-move-right", label = "Move current word right" },
     { id = "cell-upper", label = "Uppercase entire cell" },
     { id = "cell-lower", label = "Lowercase entire cell" },
     { id = "cell-title", label = "Title-case entire cell" },
@@ -1492,6 +1497,11 @@ function UI:run_palette_command(id)
   elseif id == "word-code" then self.app:word_to_code()
   elseif id == "word-strike" then self.app:word_to_strike()
   elseif id == "word-highlight" then self.app:word_to_highlight()
+  elseif id == "word-duplicate" then self.app:duplicate_current_word()
+  elseif id == "word-delete" then self.app:delete_current_word()
+  elseif id == "word-reverse" then self.app:reverse_current_word()
+  elseif id == "word-move-left" then self.app:move_current_word(-1)
+  elseif id == "word-move-right" then self.app:move_current_word(1)
   elseif id == "cell-upper" then
     self.app:transform_cell_case("upper", "uppercase")
   elseif id == "cell-lower" then

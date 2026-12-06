@@ -51,7 +51,7 @@
   newline/blank-run/typography normalization, line sorting (case/length/
   numeric)/reversal, dedupe, cell split/join by cursor/heading/rule/block,
   cursor-position/cell/line metrics, cursor motion across
-  cells/lines/paragraphs/words/sentences/links, word styles,
+  cells/lines/paragraphs/words/sentences/links, word styles/editing,
   heading TOC/outline,
   wiki-link/tag/task
   summaries, task-item navigation, line-level task editing, structural line

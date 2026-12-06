@@ -33,7 +33,9 @@ local calls = {
   task_item = 0, rule = 0, code_block = 0, table = 0, footnote = 0,
   upper = 0, lower = 0, title_case = 0, trim = 0, tabs = 0,
   word_bold = 0, word_italic = 0, word_code = 0, word_strike = 0,
-  word_highlight = 0, cell_upper = 0, cell_lower = 0, cell_title = 0,
+  word_highlight = 0, word_duplicate = 0, word_delete = 0,
+  word_reverse = 0, word_move_left = 0, word_move_right = 0,
+  cell_upper = 0, cell_lower = 0, cell_title = 0,
   cell_sentence = 0,
   cell_toggle = 0, sort_nocase = 0, sort_len_asc = 0, sort_len_desc = 0,
   sort_num_asc = 0, sort_num_desc = 0,
@@ -159,6 +161,13 @@ local app = {
   word_to_code = function(self) calls.word_code = calls.word_code + 1 end,
   word_to_strike = function(self) calls.word_strike = calls.word_strike + 1 end,
   word_to_highlight = function(self) calls.word_highlight = calls.word_highlight + 1 end,
+  duplicate_current_word = function(self) calls.word_duplicate = calls.word_duplicate + 1 end,
+  delete_current_word = function(self) calls.word_delete = calls.word_delete + 1 end,
+  reverse_current_word = function(self) calls.word_reverse = calls.word_reverse + 1 end,
+  move_current_word = function(self, delta)
+    if delta < 0 then calls.word_move_left = calls.word_move_left + 1
+    else calls.word_move_right = calls.word_move_right + 1 end
+  end,
   transform_cell_case = function(self, mode)
     if mode == "upper" then calls.cell_upper = calls.cell_upper + 1
     elseif mode == "lower" then calls.cell_lower = calls.cell_lower + 1
@@ -665,7 +674,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "close-others", "duplicate-cell", "tree-expand-all", "tree-collapse-all",
     "move-notebook", "duplicate-notebook", "reveal-notebook", "rename-title",
     "comment-line", "word-upper", "word-lower", "word-title", "word-bold",
-    "word-italic", "word-code", "word-strike", "word-highlight", "trim-cell",
+    "word-italic", "word-code", "word-strike", "word-highlight",
+    "word-duplicate", "word-delete", "word-reverse", "word-move-left",
+    "word-move-right", "trim-cell",
     "tabs-to-spaces", "cell-upper", "cell-lower", "cell-title",
     "cell-sentence", "cell-toggle", "trim-line", "line-upper", "line-lower",
     "line-title", "line-sentence", "line-toggle", "line-reverse",
@@ -965,6 +976,14 @@ ui:run_palette_command("word-italic")
 ui:run_palette_command("word-code")
 ui:run_palette_command("word-strike")
 ui:run_palette_command("word-highlight")
+ui:run_palette_command("word-duplicate")
+ui:run_palette_command("word-delete")
+ui:run_palette_command("word-reverse")
+ui:run_palette_command("word-move-left")
+ui:run_palette_command("word-move-right")
+assert(calls.word_duplicate == 1 and calls.word_delete == 1 and
+  calls.word_reverse == 1 and calls.word_move_left == 1 and
+  calls.word_move_right == 1, "palette word-edit commands are miswired")
 assert(calls.word_bold == 1 and calls.word_italic == 1 and
   calls.word_code == 1 and calls.word_strike == 1 and
   calls.word_highlight == 1, "palette word-style commands are miswired")

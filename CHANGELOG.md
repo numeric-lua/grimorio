@@ -211,6 +211,11 @@
 - toggle inline code on the current word;
 - toggle strikethrough on the current word;
 - toggle highlight on the current word;
+- duplicate the current word;
+- delete the current word;
+- reverse the current word;
+- move the current word left;
+- move the current word right;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

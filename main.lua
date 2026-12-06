@@ -1583,6 +1583,28 @@ function App:transform_current_line_case(mode, label)
   self.status = changed and (label .. " applied to line") or "line unchanged"
 end
 
+function App:duplicate_current_word()
+  local changed = self:notebook():duplicate_current_word()
+  self.status = changed and "duplicated current word" or "no word at cursor"
+end
+
+function App:delete_current_word()
+  local changed = self:notebook():delete_current_word()
+  self.status = changed and "deleted current word" or "no word at cursor"
+end
+
+function App:reverse_current_word()
+  local changed = self:notebook():reverse_current_word()
+  self.status = changed and "reversed current word" or "no word at cursor"
+end
+
+function App:move_current_word(delta)
+  local changed = self:notebook():move_current_word(delta)
+  local direction = delta < 0 and "left" or "right"
+  self.status = changed and ("moved current word " .. direction) or
+    ("cannot move word " .. direction)
+end
+
 function App:style_current_word(style, label)
   local changed = self:notebook():style_current_word(style)
   self.status = changed and ("styled word as " .. label) or

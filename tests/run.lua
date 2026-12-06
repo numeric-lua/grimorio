@@ -712,6 +712,38 @@ test("navigates between open, completed, and any task items", function()
   eq(cell.cursor, source:find("- [x] done1", 1, true))
 end)
 
+test("duplicates, deletes, reverses, and moves the current word", function()
+  local Notebook = require("notebook.model")
+  local source = "alpha beta gamma"
+  local function fresh(word)
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = source:find(word or "beta", 1, true)
+    return notebook, cell
+  end
+  local notebook, cell = fresh()
+  eq(notebook:duplicate_current_word(), true)
+  eq(cell.source, "alpha beta beta gamma")
+  notebook, cell = fresh()
+  eq(notebook:delete_current_word(), true)
+  eq(cell.source, "alpha gamma")
+  notebook, cell = fresh()
+  eq(notebook:reverse_current_word(), true)
+  eq(cell.source, "alpha ateb gamma")
+  notebook, cell = fresh()
+  eq(notebook:move_current_word(-1), true)
+  eq(cell.source, "beta alpha gamma")
+  notebook, cell = fresh()
+  eq(notebook:move_current_word(1), true)
+  eq(cell.source, "alpha gamma beta")
+  notebook, cell = fresh("alpha")
+  eq(notebook:move_current_word(-1), false)
+  notebook, cell = fresh("gamma")
+  eq(notebook:move_current_word(1), false)
+end)
+
 test("wraps the current word in bold, italic, code, strike, highlight", function()
   local Notebook = require("notebook.model")
   local source = "alpha beta gamma"
