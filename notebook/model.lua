@@ -1797,6 +1797,38 @@ function Notebook:insert_footnote()
   return true
 end
 
+function Notebook:style_current_word(style)
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = inline_word_bounds(source, cursor)
+  if start == nil or stop < start then return false end
+  local word = source:sub(start, stop)
+  local marker
+  if style == "bold" then marker = "**"
+  elseif style == "italic" then marker = "*"
+  elseif style == "code" then marker = "`"
+  elseif style == "strike" then marker = "~~"
+  elseif style == "highlight" then marker = "=="
+  else return false end
+  local length = #marker
+  if word:sub(1, length) == marker and word:sub(-length) == marker and
+    #word > length * 2 then
+    word = word:sub(length + 1, -length - 1)
+  else
+    word = marker .. word .. marker
+  end
+  self:push_undo("style current word")
+  cell.source = source:sub(1, start - 1) .. word .. source:sub(stop + 1)
+  cell.cursor = math.max(start, math.min(#cell.source + 1, cursor +
+    #word - (stop - start + 1)))
+  self.dirty = true
+  return true
+end
+
 function Notebook:transform_word(mode)
   local cell = self:selected()
   if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then

@@ -1583,6 +1583,20 @@ function App:transform_current_line_case(mode, label)
   self.status = changed and (label .. " applied to line") or "line unchanged"
 end
 
+function App:style_current_word(style, label)
+  local changed = self:notebook():style_current_word(style)
+  self.status = changed and ("styled word as " .. label) or
+    "no word at cursor"
+end
+
+function App:word_to_bold() self:style_current_word("bold", "bold") end
+function App:word_to_italic() self:style_current_word("italic", "italic") end
+function App:word_to_code() self:style_current_word("code", "inline code") end
+function App:word_to_strike() self:style_current_word("strike", "strikethrough") end
+function App:word_to_highlight()
+  self:style_current_word("highlight", "highlight")
+end
+
 function App:transform_cell_case(mode, label)
   local changed = self:notebook():transform_cell_case(mode)
   self.status = changed and (label .. " applied to cell") or

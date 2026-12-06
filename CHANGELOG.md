@@ -206,6 +206,11 @@
 - move the cursor to the next wiki link;
 - move the cursor to the previous wiki link;
 - move the cursor to the next/previous Markdown link of any kind;
+- toggle bold on the current word;
+- toggle italic on the current word;
+- toggle inline code on the current word;
+- toggle strikethrough on the current word;
+- toggle highlight on the current word;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

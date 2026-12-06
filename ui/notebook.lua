@@ -1007,6 +1007,11 @@ function UI:palette_commands()
     { id = "word-upper", label = "Uppercase current word" },
     { id = "word-lower", label = "Lowercase current word" },
     { id = "word-title", label = "Title-case current word" },
+    { id = "word-bold", label = "Toggle bold on current word" },
+    { id = "word-italic", label = "Toggle italic on current word" },
+    { id = "word-code", label = "Toggle inline code on current word" },
+    { id = "word-strike", label = "Toggle strikethrough on current word" },
+    { id = "word-highlight", label = "Toggle highlight on current word" },
     { id = "cell-upper", label = "Uppercase entire cell" },
     { id = "cell-lower", label = "Lowercase entire cell" },
     { id = "cell-title", label = "Title-case entire cell" },
@@ -1482,6 +1487,11 @@ function UI:run_palette_command(id)
     self.app:transform_current_word("lower", "lowercase")
   elseif id == "word-title" then
     self.app:transform_current_word("title", "title case")
+  elseif id == "word-bold" then self.app:word_to_bold()
+  elseif id == "word-italic" then self.app:word_to_italic()
+  elseif id == "word-code" then self.app:word_to_code()
+  elseif id == "word-strike" then self.app:word_to_strike()
+  elseif id == "word-highlight" then self.app:word_to_highlight()
   elseif id == "cell-upper" then
     self.app:transform_cell_case("upper", "uppercase")
   elseif id == "cell-lower" then

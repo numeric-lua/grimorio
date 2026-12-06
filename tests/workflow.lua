@@ -32,7 +32,9 @@ local calls = {
   quote = 0, bullet = 0, ordered = 0, cycle_heading = 0, link = 0,
   task_item = 0, rule = 0, code_block = 0, table = 0, footnote = 0,
   upper = 0, lower = 0, title_case = 0, trim = 0, tabs = 0,
-  cell_upper = 0, cell_lower = 0, cell_title = 0, cell_sentence = 0,
+  word_bold = 0, word_italic = 0, word_code = 0, word_strike = 0,
+  word_highlight = 0, cell_upper = 0, cell_lower = 0, cell_title = 0,
+  cell_sentence = 0,
   cell_toggle = 0, sort_nocase = 0, sort_len_asc = 0, sort_len_desc = 0,
   sort_num_asc = 0, sort_num_desc = 0,
   join_previous = 0, join_adjacent = 0, split_blank = 0,
@@ -152,6 +154,11 @@ local app = {
   end,
   insert_footnote = function(self) calls.footnote = calls.footnote + 1 end,
   move_cell_edge = function(self, edge) calls.move_edge = calls.move_edge + 1 end,
+  word_to_bold = function(self) calls.word_bold = calls.word_bold + 1 end,
+  word_to_italic = function(self) calls.word_italic = calls.word_italic + 1 end,
+  word_to_code = function(self) calls.word_code = calls.word_code + 1 end,
+  word_to_strike = function(self) calls.word_strike = calls.word_strike + 1 end,
+  word_to_highlight = function(self) calls.word_highlight = calls.word_highlight + 1 end,
   transform_cell_case = function(self, mode)
     if mode == "upper" then calls.cell_upper = calls.cell_upper + 1
     elseif mode == "lower" then calls.cell_lower = calls.cell_lower + 1
@@ -657,7 +664,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "expand-outputs", "collapse-outputs", "clear-cell-output", "reopen-closed", "go-to-cell",
     "close-others", "duplicate-cell", "tree-expand-all", "tree-collapse-all",
     "move-notebook", "duplicate-notebook", "reveal-notebook", "rename-title",
-    "comment-line", "word-upper", "word-lower", "word-title", "trim-cell",
+    "comment-line", "word-upper", "word-lower", "word-title", "word-bold",
+    "word-italic", "word-code", "word-strike", "word-highlight", "trim-cell",
     "tabs-to-spaces", "cell-upper", "cell-lower", "cell-title",
     "cell-sentence", "cell-toggle", "trim-line", "line-upper", "line-lower",
     "line-title", "line-sentence", "line-toggle", "line-reverse",
@@ -952,6 +960,14 @@ ui:run_palette_command("tabs-to-spaces")
 assert(calls.upper == 1 and calls.lower == 1 and calls.title_case == 1 and
   calls.trim == 1 and calls.tabs == 1,
   "palette text-transform commands are miswired")
+ui:run_palette_command("word-bold")
+ui:run_palette_command("word-italic")
+ui:run_palette_command("word-code")
+ui:run_palette_command("word-strike")
+ui:run_palette_command("word-highlight")
+assert(calls.word_bold == 1 and calls.word_italic == 1 and
+  calls.word_code == 1 and calls.word_strike == 1 and
+  calls.word_highlight == 1, "palette word-style commands are miswired")
 ui:run_palette_command("cell-upper")
 ui:run_palette_command("cell-lower")
 ui:run_palette_command("cell-title")

@@ -712,6 +712,36 @@ test("navigates between open, completed, and any task items", function()
   eq(cell.cursor, source:find("- [x] done1", 1, true))
 end)
 
+test("wraps the current word in bold, italic, code, strike, highlight", function()
+  local Notebook = require("notebook.model")
+  local source = "alpha beta gamma"
+  local function fresh()
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = source:find("beta", 1, true) + 1
+    return notebook, cell
+  end
+  local cases = {
+    { "bold", "**beta**" }, { "italic", "*beta*" },
+    { "code", "`beta`" }, { "strike", "~~beta~~" },
+    { "highlight", "==beta==" },
+  }
+  for _, case in ipairs(cases) do
+    local notebook, cell = fresh()
+    eq(notebook:style_current_word(case[1]), true)
+    eq(cell.source, "alpha " .. case[2] .. " gamma")
+  end
+  local notebook, cell = fresh()
+  eq(notebook:style_current_word("bold"), true)
+  eq(notebook:style_current_word("bold"), true)
+  eq(cell.source, source)
+  local _, code_cell = fresh()
+  code_cell.kind = "code"
+  eq(notebook:style_current_word("bogus"), false)
+end)
+
 test("moves the cursor between inline, wiki, and any Markdown links", function()
   local Notebook = require("notebook.model")
   local source = "text [A](u) [[B]] [C](v)"
