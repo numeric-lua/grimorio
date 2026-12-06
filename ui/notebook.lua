@@ -1032,6 +1032,11 @@ function UI:palette_commands()
     { id = "word-occurrence-count", label = "Insert current word occurrence count" },
     { id = "unique-word-count", label = "Insert unique word count" },
     { id = "most-frequent-word", label = "Insert most frequent word" },
+    { id = "copy-word", label = "Copy current word" },
+    { id = "cut-word", label = "Cut current word" },
+    { id = "copy-word-json", label = "Copy current word as JSON string" },
+    { id = "copy-word-code", label = "Copy current word as inline code" },
+    { id = "copy-word-quote", label = "Copy current word quoted" },
     { id = "cell-upper", label = "Uppercase entire cell" },
     { id = "cell-lower", label = "Lowercase entire cell" },
     { id = "cell-title", label = "Title-case entire cell" },
@@ -1533,6 +1538,11 @@ function UI:run_palette_command(id)
     self.app:insert_word_occurrence_count()
   elseif id == "unique-word-count" then self.app:insert_unique_word_count()
   elseif id == "most-frequent-word" then self.app:insert_most_frequent_word()
+  elseif id == "copy-word" then self.app:copy_word_plain()
+  elseif id == "cut-word" then self.app:cut_current_word()
+  elseif id == "copy-word-json" then self.app:copy_word_json()
+  elseif id == "copy-word-code" then self.app:copy_word_code()
+  elseif id == "copy-word-quote" then self.app:copy_word_quote()
   elseif id == "cell-upper" then
     self.app:transform_cell_case("upper", "uppercase")
   elseif id == "cell-lower" then

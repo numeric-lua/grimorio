@@ -2201,6 +2201,14 @@ test("exports plain text and code-only files", function()
   eq(Format.code_text(notebook), "")
 end)
 
+test("exports a word as plain, JSON, inline code, and quoted text", function()
+  eq(Format.word_export("beta", "plain"), "beta")
+  eq(json.decode(Format.word_export("be\"ta", "json")), "be\"ta")
+  eq(Format.word_export("beta", "code"), "`beta`")
+  eq(Format.word_export("beta", "quote"), '"beta"')
+  eq(Format.word_export("beta", "bogus"), nil)
+end)
+
 test("computes unique, total, most frequent word and count", function()
   local unique, total, most, most_count =
     Format.word_stats("alpha beta alpha gamma beta beta")

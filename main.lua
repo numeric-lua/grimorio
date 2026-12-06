@@ -1583,6 +1583,54 @@ function App:transform_current_line_case(mode, label)
   self.status = changed and (label .. " applied to line") or "line unchanged"
 end
 
+function App:copy_current_word(mode, label)
+  local word = self:notebook():current_word()
+  if word == nil then
+    self.status = "no word at cursor"
+    return false
+  end
+  local text = require("notebook.format").word_export(word, mode)
+  if text == nil then
+    self.status = "unsupported word format"
+    return false
+  end
+  local ok = copy_text(text)
+  self.status = ok and ("copied word as " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_word_plain()
+  return self:copy_current_word("plain", "plain text")
+end
+
+function App:copy_word_json()
+  return self:copy_current_word("json", "JSON string")
+end
+
+function App:copy_word_code()
+  return self:copy_current_word("code", "inline code")
+end
+
+function App:copy_word_quote()
+  return self:copy_current_word("quote", "quoted text")
+end
+
+function App:cut_current_word()
+  local word = self:notebook():current_word()
+  if word == nil then
+    self.status = "no word at cursor"
+    return false
+  end
+  if not copy_text(word) then
+    self.status = "clipboard is unavailable"
+    return false
+  end
+  self:notebook():delete_current_word()
+  self.status = "cut current word"
+  return true
+end
+
 function App:goto_word_occurrence(delta)
   local changed = self:notebook():goto_word_occurrence(delta)
   local direction = delta > 0 and "next" or "previous"

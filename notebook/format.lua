@@ -241,6 +241,15 @@ local function prefix_lines(source, prefix)
   return table.concat(lines, "\n")
 end
 
+function Format.word_export(word, mode)
+  word = word or ""
+  if mode == "plain" then return word end
+  if mode == "json" then return require("notebook.json").encode(word) end
+  if mode == "code" then return "`" .. word .. "`" end
+  if mode == "quote" then return '"' .. word .. '"' end
+  return nil
+end
+
 function Format.word_stats(text)
   local counts, order, total = {}, {}, 0
   local most, most_count = nil, 0

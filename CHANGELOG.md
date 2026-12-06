@@ -231,6 +231,11 @@
 - insert the current word occurrence count in the cell;
 - insert the cell's unique word count;
 - insert the cell's most frequent word and count;
+- copy the current word as plain text;
+- cut the current word to the clipboard;
+- copy the current word as a JSON string;
+- copy the current word as inline code;
+- copy the current word with surrounding double quotes;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

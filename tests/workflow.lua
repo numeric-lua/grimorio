@@ -39,6 +39,8 @@ local calls = {
   word_constant = 0, word_dquote = 0, word_squote = 0, word_parens = 0,
   word_brackets = 0, word_braces = 0, occ_next = 0, occ_prev = 0,
   occ_count = 0, unique_words = 0, frequent_word = 0,
+  copy_word = 0, cut_word = 0, copy_word_json = 0, copy_word_code = 0,
+  copy_word_quote = 0,
   cell_upper = 0, cell_lower = 0, cell_title = 0,
   cell_sentence = 0,
   cell_toggle = 0, sort_nocase = 0, sort_len_asc = 0, sort_len_desc = 0,
@@ -183,6 +185,11 @@ local app = {
   insert_word_occurrence_count = function(self) calls.occ_count = calls.occ_count + 1 end,
   insert_unique_word_count = function(self) calls.unique_words = calls.unique_words + 1 end,
   insert_most_frequent_word = function(self) calls.frequent_word = calls.frequent_word + 1 end,
+  copy_word_plain = function(self) calls.copy_word = calls.copy_word + 1 end,
+  cut_current_word = function(self) calls.cut_word = calls.cut_word + 1 end,
+  copy_word_json = function(self) calls.copy_word_json = calls.copy_word_json + 1 end,
+  copy_word_code = function(self) calls.copy_word_code = calls.copy_word_code + 1 end,
+  copy_word_quote = function(self) calls.copy_word_quote = calls.copy_word_quote + 1 end,
   move_current_word = function(self, delta)
     if delta < 0 then calls.word_move_left = calls.word_move_left + 1
     else calls.word_move_right = calls.word_move_right + 1 end
@@ -699,7 +706,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "word-pascal", "word-constant", "word-double-quote",
     "word-single-quote", "word-parentheses", "word-brackets", "word-braces",
     "next-word-occurrence", "prev-word-occurrence", "word-occurrence-count",
-    "unique-word-count", "most-frequent-word",
+    "unique-word-count", "most-frequent-word", "copy-word", "cut-word",
+    "copy-word-json", "copy-word-code", "copy-word-quote",
     "trim-cell",
     "tabs-to-spaces", "cell-upper", "cell-lower", "cell-title",
     "cell-sentence", "cell-toggle", "trim-line", "line-upper", "line-lower",
@@ -1020,6 +1028,14 @@ ui:run_palette_command("prev-word-occurrence")
 ui:run_palette_command("word-occurrence-count")
 ui:run_palette_command("unique-word-count")
 ui:run_palette_command("most-frequent-word")
+ui:run_palette_command("copy-word")
+ui:run_palette_command("cut-word")
+ui:run_palette_command("copy-word-json")
+ui:run_palette_command("copy-word-code")
+ui:run_palette_command("copy-word-quote")
+assert(calls.copy_word == 1 and calls.cut_word == 1 and
+  calls.copy_word_json == 1 and calls.copy_word_code == 1 and
+  calls.copy_word_quote == 1, "palette word-copy commands are miswired")
 assert(calls.occ_next == 1 and calls.occ_prev == 1 and
   calls.occ_count == 1 and calls.unique_words == 1 and
   calls.frequent_word == 1, "palette word-occurrence commands are miswired")
