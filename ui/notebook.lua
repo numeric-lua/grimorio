@@ -1017,6 +1017,11 @@ function UI:palette_commands()
     { id = "word-reverse", label = "Reverse current word" },
     { id = "word-move-left", label = "Move current word left" },
     { id = "word-move-right", label = "Move current word right" },
+    { id = "word-snake", label = "Convert current word to snake_case" },
+    { id = "word-kebab", label = "Convert current word to kebab-case" },
+    { id = "word-camel", label = "Convert current word to camelCase" },
+    { id = "word-pascal", label = "Convert current word to PascalCase" },
+    { id = "word-constant", label = "Convert current word to CONSTANT_CASE" },
     { id = "cell-upper", label = "Uppercase entire cell" },
     { id = "cell-lower", label = "Lowercase entire cell" },
     { id = "cell-title", label = "Title-case entire cell" },
@@ -1502,6 +1507,11 @@ function UI:run_palette_command(id)
   elseif id == "word-reverse" then self.app:reverse_current_word()
   elseif id == "word-move-left" then self.app:move_current_word(-1)
   elseif id == "word-move-right" then self.app:move_current_word(1)
+  elseif id == "word-snake" then self.app:word_to_snake()
+  elseif id == "word-kebab" then self.app:word_to_kebab()
+  elseif id == "word-camel" then self.app:word_to_camel()
+  elseif id == "word-pascal" then self.app:word_to_pascal()
+  elseif id == "word-constant" then self.app:word_to_constant()
   elseif id == "cell-upper" then
     self.app:transform_cell_case("upper", "uppercase")
   elseif id == "cell-lower" then

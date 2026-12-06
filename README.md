@@ -462,7 +462,7 @@ workflow shortcut dispatch, run-next/run-insert/clear-rerun, run-above, paste,
 notebook naming/move/duplicate/title/reveal, text/HTML/Markdown/code and
 output/scene export, cell split/join by cursor/heading/rule/block, cell-format copy including numbered/JSON/HTML/inline/trimmed, path copy/open/save-as,
 save/restart-all, bulk output
-folding, line/word editing, join, comment/duplicate/indent, word case/styles/edit/whitespace/line
+folding, line/word editing, join, comment/duplicate/indent, word case/styles/edit/naming/whitespace/line
 cleanup, cell/line case/line transforms/prefixes/H4-H6/rule/plain/styles, typography normalization, special line sorts,
 line structure/copy/indentation cleanup,
 Markdown inline/block/link
@@ -790,7 +790,8 @@ as the inline formatting commands and are undoable; cleanup actions replace
 tabs with two spaces and strip trailing spaces/tabs from every line in the
 selected cell. Word-style actions toggle bold, italic, inline code,
 strikethrough, and highlight around the current word. Word editing adds
-duplicate, delete, reverse, and move-left/right actions.
+duplicate, delete, reverse, and move-left/right actions, plus snake/kebab/
+camel/Pascal/CONSTANT naming conversions.
 
 Cell-wide case actions add **Uppercase entire cell**, **Lowercase entire
 cell**, **Title-case entire cell**, **Sentence-case entire cell**, and **Toggle

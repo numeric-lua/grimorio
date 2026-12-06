@@ -634,9 +634,9 @@ end)
 test("duplicates, deletes, joins, and blanks lines around the cursor", function()
   local Notebook = require("notebook.model")
   local source = "one\ntwo\nthree"
-  local function fresh()
+  local function fresh(text)
     local notebook = Notebook.new({ cells = {
-      { kind = "code", source = source },
+      { kind = "code", source = text or source },
     } })
     local cell = notebook.cells[1]
     cell.cursor = source:find("two", 1, true)
@@ -710,6 +710,33 @@ test("navigates between open, completed, and any task items", function()
   eq(cell.cursor, source:find("- [ ] open2", 1, true))
   eq(notebook:goto_task_item(nil, -1), true)
   eq(cell.cursor, source:find("- [x] done1", 1, true))
+end)
+
+test("converts the current word to snake, kebab, camel, pascal, constant", function()
+  local Notebook = require("notebook.model")
+  local source = "helloWorld"
+  local function fresh(text)
+    local notebook = Notebook.new({ cells = {
+      { kind = "code", source = text or source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = 2
+    return notebook, cell
+  end
+  local cases = {
+    { "snake", "hello_world" }, { "kebab", "hello-world" },
+    { "camel", "helloWorld", "hello_world" }, { "pascal", "HelloWorld" },
+    { "constant", "HELLO_WORLD" },
+  }
+  for _, case in ipairs(cases) do
+    local notebook, cell = fresh(case[3])
+    eq(notebook:transform_current_word_naming(case[1]), true)
+    eq(cell.source, case[2])
+  end
+  local notebook, cell = fresh()
+  eq(notebook:transform_current_word_naming("bogus"), false)
+  cell.source = "hello_world"
+  eq(notebook:transform_current_word_naming("snake"), false)
 end)
 
 test("duplicates, deletes, reverses, and moves the current word", function()

@@ -35,6 +35,8 @@ local calls = {
   word_bold = 0, word_italic = 0, word_code = 0, word_strike = 0,
   word_highlight = 0, word_duplicate = 0, word_delete = 0,
   word_reverse = 0, word_move_left = 0, word_move_right = 0,
+  word_snake = 0, word_kebab = 0, word_camel = 0, word_pascal = 0,
+  word_constant = 0,
   cell_upper = 0, cell_lower = 0, cell_title = 0,
   cell_sentence = 0,
   cell_toggle = 0, sort_nocase = 0, sort_len_asc = 0, sort_len_desc = 0,
@@ -164,6 +166,11 @@ local app = {
   duplicate_current_word = function(self) calls.word_duplicate = calls.word_duplicate + 1 end,
   delete_current_word = function(self) calls.word_delete = calls.word_delete + 1 end,
   reverse_current_word = function(self) calls.word_reverse = calls.word_reverse + 1 end,
+  word_to_snake = function(self) calls.word_snake = calls.word_snake + 1 end,
+  word_to_kebab = function(self) calls.word_kebab = calls.word_kebab + 1 end,
+  word_to_camel = function(self) calls.word_camel = calls.word_camel + 1 end,
+  word_to_pascal = function(self) calls.word_pascal = calls.word_pascal + 1 end,
+  word_to_constant = function(self) calls.word_constant = calls.word_constant + 1 end,
   move_current_word = function(self, delta)
     if delta < 0 then calls.word_move_left = calls.word_move_left + 1
     else calls.word_move_right = calls.word_move_right + 1 end
@@ -676,7 +683,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "comment-line", "word-upper", "word-lower", "word-title", "word-bold",
     "word-italic", "word-code", "word-strike", "word-highlight",
     "word-duplicate", "word-delete", "word-reverse", "word-move-left",
-    "word-move-right", "trim-cell",
+    "word-move-right", "word-snake", "word-kebab", "word-camel",
+    "word-pascal", "word-constant", "trim-cell",
     "tabs-to-spaces", "cell-upper", "cell-lower", "cell-title",
     "cell-sentence", "cell-toggle", "trim-line", "line-upper", "line-lower",
     "line-title", "line-sentence", "line-toggle", "line-reverse",
@@ -981,6 +989,14 @@ ui:run_palette_command("word-delete")
 ui:run_palette_command("word-reverse")
 ui:run_palette_command("word-move-left")
 ui:run_palette_command("word-move-right")
+ui:run_palette_command("word-snake")
+ui:run_palette_command("word-kebab")
+ui:run_palette_command("word-camel")
+ui:run_palette_command("word-pascal")
+ui:run_palette_command("word-constant")
+assert(calls.word_snake == 1 and calls.word_kebab == 1 and
+  calls.word_camel == 1 and calls.word_pascal == 1 and
+  calls.word_constant == 1, "palette word-naming commands are miswired")
 assert(calls.word_duplicate == 1 and calls.word_delete == 1 and
   calls.word_reverse == 1 and calls.word_move_left == 1 and
   calls.word_move_right == 1, "palette word-edit commands are miswired")

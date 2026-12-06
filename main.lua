@@ -1583,6 +1583,18 @@ function App:transform_current_line_case(mode, label)
   self.status = changed and (label .. " applied to line") or "line unchanged"
 end
 
+function App:word_naming(style, label)
+  local changed = self:notebook():transform_current_word_naming(style)
+  self.status = changed and ("converted word to " .. label) or
+    "word unchanged"
+end
+
+function App:word_to_snake() self:word_naming("snake", "snake_case") end
+function App:word_to_kebab() self:word_naming("kebab", "kebab-case") end
+function App:word_to_camel() self:word_naming("camel", "camelCase") end
+function App:word_to_pascal() self:word_naming("pascal", "PascalCase") end
+function App:word_to_constant() self:word_naming("constant", "CONSTANT_CASE") end
+
 function App:duplicate_current_word()
   local changed = self:notebook():duplicate_current_word()
   self.status = changed and "duplicated current word" or "no word at cursor"

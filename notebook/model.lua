@@ -1797,6 +1797,51 @@ function Notebook:insert_footnote()
   return true
 end
 
+function Notebook:transform_current_word_naming(style)
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = inline_word_bounds(source, cursor)
+  if start == nil or stop < start then return false end
+  local word = source:sub(start, stop)
+  local parts = {}
+  for part in word:gmatch("[%a%d]+") do
+    part = part:gsub("(%l)(%u)", "%1 %2")
+    for piece in part:gmatch("%S+") do parts[#parts + 1] = piece:lower() end
+  end
+  if #parts == 0 then return false end
+  local changed
+  if style == "snake" then
+    changed = table.concat(parts, "_")
+  elseif style == "kebab" then
+    changed = table.concat(parts, "-")
+  elseif style == "constant" then
+    changed = table.concat(parts, "_"):upper()
+  elseif style == "camel" or style == "pascal" then
+    local converted = {}
+    for index, part in ipairs(parts) do
+      if index == 1 and style == "camel" then
+        converted[index] = part
+      else
+        converted[index] = part:sub(1, 1):upper() .. part:sub(2)
+      end
+    end
+    changed = table.concat(converted)
+  else
+    return false
+  end
+  if changed == word then return false end
+  self:push_undo("transform word naming")
+  cell.source = source:sub(1, start - 1) .. changed .. source:sub(stop + 1)
+  cell.cursor = math.max(start, math.min(#cell.source + 1, cursor +
+    #changed - #word))
+  self.dirty = true
+  return true
+end
+
 function Notebook:duplicate_current_word()
   local cell = self:selected()
   if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then

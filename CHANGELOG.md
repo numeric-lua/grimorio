@@ -216,6 +216,11 @@
 - reverse the current word;
 - move the current word left;
 - move the current word right;
+- convert the current word to `snake_case`;
+- convert the current word to `kebab-case`;
+- convert the current word to `camelCase`;
+- convert the current word to `PascalCase`;
+- convert the current word to `CONSTANT_CASE`;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;
