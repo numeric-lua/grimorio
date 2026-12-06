@@ -1928,6 +1928,125 @@ function Notebook:transform_current_word_naming(style)
   return true
 end
 
+local function paragraph_list(source)
+  local list, init = {}, 1
+  while true do
+    local start, stop = source:find("\n%s*\n", init)
+    local block_end = start ~= nil and start - 1 or #source
+    local text = source:sub(init, block_end):gsub("^%s*\n+", "")
+      :gsub("\n+%s*$", "")
+    if text ~= "" then
+      list[#list + 1] = { text = text, start = init, stop = block_end }
+    end
+    if start == nil then break end
+    init = stop + 1
+  end
+  return list
+end
+
+local function paragraph_index(list, cursor)
+  for index, paragraph in ipairs(list) do
+    if cursor >= paragraph.start and cursor <= paragraph.stop + 1 then
+      return index
+    end
+  end
+  return #list > 0 and #list or nil
+end
+
+local function replace_paragraphs(notebook, list, index, trailing_newline, label)
+  if #list == 0 then return false end
+  local texts = {}
+  for position, paragraph in ipairs(list) do
+    texts[position] = paragraph.text
+  end
+  local source = table.concat(texts, "\n\n")
+  if trailing_newline then source = source .. "\n" end
+  local cell = notebook:selected()
+  notebook:push_undo(label)
+  cell.source = source
+  local cursor = 1
+  for position = 1, math.min(index or 1, #list) - 1 do
+    cursor = cursor + #texts[position] + 2
+  end
+  cell.cursor = cursor
+  notebook.dirty = true
+  return true
+end
+
+function Notebook:duplicate_current_paragraph()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local list = paragraph_list(source)
+  local index = paragraph_index(list, cell.cursor or 1)
+  if index == nil then return false end
+  table.insert(list, index + 1, { text = list[index].text })
+  return replace_paragraphs(self, list, index + 1,
+    source:sub(-1) == "\n", "duplicate paragraph")
+end
+
+function Notebook:delete_current_paragraph()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local list = paragraph_list(source)
+  local index = paragraph_index(list, cell.cursor or 1)
+  if index == nil or #list <= 1 then return false end
+  table.remove(list, index)
+  if index > #list then index = #list end
+  return replace_paragraphs(self, list, index, source:sub(-1) == "\n",
+    "delete paragraph")
+end
+
+function Notebook:reverse_paragraphs()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local list = paragraph_list(source)
+  if #list < 2 then return false end
+  local reversed = {}
+  for index = #list, 1, -1 do reversed[#reversed + 1] = list[index] end
+  return replace_paragraphs(self, reversed, 1, source:sub(-1) == "\n",
+    "reverse paragraphs")
+end
+
+function Notebook:sort_paragraphs()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local list = paragraph_list(source)
+  if #list < 2 then return false end
+  table.sort(list, function(a, b) return a.text < b.text end)
+  return replace_paragraphs(self, list, 1, source:sub(-1) == "\n",
+    "sort paragraphs")
+end
+
+function Notebook:dedupe_paragraphs()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local list = paragraph_list(source)
+  if #list < 2 then return false end
+  local seen, kept, removed = {}, {}, false
+  for _, paragraph in ipairs(list) do
+    if seen[paragraph.text] then removed = true
+    else seen[paragraph.text] = true; kept[#kept + 1] = paragraph end
+  end
+  if not removed then return false end
+  return replace_paragraphs(self, kept, 1, source:sub(-1) == "\n",
+    "dedupe paragraphs")
+end
+
 function Notebook:duplicate_current_word()
   local cell = self:selected()
   if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then

@@ -988,6 +988,11 @@ function UI:palette_commands()
     { id = "cursor-prev-line", label = "Move cursor to previous line" },
     { id = "cursor-next-paragraph", label = "Move cursor to next paragraph" },
     { id = "cursor-prev-paragraph", label = "Move cursor to previous paragraph" },
+    { id = "paragraph-duplicate", label = "Duplicate current paragraph" },
+    { id = "paragraph-delete", label = "Delete current paragraph" },
+    { id = "paragraph-reverse", label = "Reverse cell paragraphs" },
+    { id = "paragraph-sort", label = "Sort cell paragraphs" },
+    { id = "paragraph-dedupe", label = "Remove duplicate paragraphs" },
     { id = "cursor-word-start", label = "Move cursor to word start" },
     { id = "cursor-word-end", label = "Move cursor to word end" },
     { id = "cursor-next-sentence", label = "Move cursor to next sentence" },
@@ -1495,6 +1500,11 @@ function UI:run_palette_command(id)
   elseif id == "cursor-prev-line" then self.app:cursor_previous_line()
   elseif id == "cursor-next-paragraph" then self.app:cursor_next_paragraph()
   elseif id == "cursor-prev-paragraph" then self.app:cursor_previous_paragraph()
+  elseif id == "paragraph-duplicate" then self.app:duplicate_current_paragraph()
+  elseif id == "paragraph-delete" then self.app:delete_current_paragraph()
+  elseif id == "paragraph-reverse" then self.app:reverse_paragraphs()
+  elseif id == "paragraph-sort" then self.app:sort_paragraphs()
+  elseif id == "paragraph-dedupe" then self.app:dedupe_paragraphs()
   elseif id == "cursor-word-start" then self.app:cursor_word_start()
   elseif id == "cursor-word-end" then self.app:cursor_word_end()
   elseif id == "cursor-next-sentence" then self.app:cursor_next_sentence()

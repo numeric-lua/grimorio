@@ -52,7 +52,7 @@
   numeric)/reversal, dedupe, cell split/join by cursor/heading/rule/block,
   cursor-position/cell/line metrics, cursor motion across
   cells/lines/paragraphs/words/sentences/links, word
-  styles/editing/naming/wrapping/occurrences/copy/metrics,
+  styles/editing/naming/wrapping/occurrences/copy/metrics/paragraph editing,
   heading TOC/outline,
   wiki-link/tag/task
   summaries, task-item navigation, line-level task editing, structural line

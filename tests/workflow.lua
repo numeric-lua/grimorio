@@ -41,7 +41,8 @@ local calls = {
   occ_count = 0, unique_words = 0, frequent_word = 0,
   copy_word = 0, cut_word = 0, copy_word_json = 0, copy_word_code = 0,
   copy_word_quote = 0, word_length = 0, word_letters = 0, word_digits = 0,
-  word_uppers = 0, word_lowers = 0,
+  word_uppers = 0, word_lowers = 0, para_duplicate = 0, para_delete = 0,
+  para_reverse = 0, para_sort = 0, para_dedupe = 0,
   cell_upper = 0, cell_lower = 0, cell_title = 0,
   cell_sentence = 0,
   cell_toggle = 0, sort_nocase = 0, sort_len_asc = 0, sort_len_desc = 0,
@@ -196,6 +197,11 @@ local app = {
   insert_word_digit_count = function(self) calls.word_digits = calls.word_digits + 1 end,
   insert_word_upper_count = function(self) calls.word_uppers = calls.word_uppers + 1 end,
   insert_word_lower_count = function(self) calls.word_lowers = calls.word_lowers + 1 end,
+  duplicate_current_paragraph = function(self) calls.para_duplicate = calls.para_duplicate + 1 end,
+  delete_current_paragraph = function(self) calls.para_delete = calls.para_delete + 1 end,
+  reverse_paragraphs = function(self) calls.para_reverse = calls.para_reverse + 1 end,
+  sort_paragraphs = function(self) calls.para_sort = calls.para_sort + 1 end,
+  dedupe_paragraphs = function(self) calls.para_dedupe = calls.para_dedupe + 1 end,
   move_current_word = function(self, delta)
     if delta < 0 then calls.word_move_left = calls.word_move_left + 1
     else calls.word_move_right = calls.word_move_right + 1 end
@@ -779,7 +785,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "cursor-line-start", "cursor-line-end", "cursor-first-nonblank",
     "cursor-next-word", "cursor-prev-word", "cursor-cell-start",
     "cursor-cell-end", "cursor-next-line", "cursor-prev-line",
-    "cursor-next-paragraph", "cursor-prev-paragraph", "cursor-word-start",
+    "cursor-next-paragraph", "cursor-prev-paragraph", "paragraph-duplicate",
+    "paragraph-delete", "paragraph-reverse", "paragraph-sort",
+    "paragraph-dedupe", "cursor-word-start",
     "cursor-word-end", "cursor-next-sentence", "cursor-prev-sentence",
     "next-inline-link", "prev-inline-link", "next-wiki-link",
     "prev-wiki-link", "next-any-link", "prev-any-link",
@@ -1307,6 +1315,14 @@ ui:run_palette_command("cursor-cell-end")
 ui:run_palette_command("cursor-next-line")
 ui:run_palette_command("cursor-prev-line")
 ui:run_palette_command("cursor-next-paragraph")
+ui:run_palette_command("paragraph-duplicate")
+ui:run_palette_command("paragraph-delete")
+ui:run_palette_command("paragraph-reverse")
+ui:run_palette_command("paragraph-sort")
+ui:run_palette_command("paragraph-dedupe")
+assert(calls.para_duplicate == 1 and calls.para_delete == 1 and
+  calls.para_reverse == 1 and calls.para_sort == 1 and
+  calls.para_dedupe == 1, "palette paragraph-edit commands are miswired")
 ui:run_palette_command("cursor-prev-paragraph")
 ui:run_palette_command("cursor-word-start")
 ui:run_palette_command("cursor-word-end")

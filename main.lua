@@ -1752,6 +1752,32 @@ function App:word_to_camel() self:word_naming("camel", "camelCase") end
 function App:word_to_pascal() self:word_naming("pascal", "PascalCase") end
 function App:word_to_constant() self:word_naming("constant", "CONSTANT_CASE") end
 
+function App:duplicate_current_paragraph()
+  local changed = self:notebook():duplicate_current_paragraph()
+  self.status = changed and "duplicated paragraph" or "no paragraph"
+end
+
+function App:delete_current_paragraph()
+  local changed = self:notebook():delete_current_paragraph()
+  self.status = changed and "deleted paragraph" or
+    "cannot delete only paragraph"
+end
+
+function App:reverse_paragraphs()
+  local changed = self:notebook():reverse_paragraphs()
+  self.status = changed and "reversed paragraphs" or "need two paragraphs"
+end
+
+function App:sort_paragraphs()
+  local changed = self:notebook():sort_paragraphs()
+  self.status = changed and "sorted paragraphs" or "need two paragraphs"
+end
+
+function App:dedupe_paragraphs()
+  local changed = self:notebook():dedupe_paragraphs()
+  self.status = changed and "deduped paragraphs" or "no duplicate paragraphs"
+end
+
 function App:duplicate_current_word()
   local changed = self:notebook():duplicate_current_word()
   self.status = changed and "duplicated current word" or "no word at cursor"

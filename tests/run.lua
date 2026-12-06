@@ -712,6 +712,37 @@ test("navigates between open, completed, and any task items", function()
   eq(cell.cursor, source:find("- [x] done1", 1, true))
 end)
 
+test("duplicates, deletes, reverses, sorts, and dedupes paragraphs", function()
+  local Notebook = require("notebook.model")
+  local source = "Para one.\n\nPara two.\n\nPara three.\n"
+  local function fresh(text)
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = text or source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = (text or source):find("Para two", 1, true)
+    return notebook, cell
+  end
+  local notebook, cell = fresh()
+  eq(notebook:duplicate_current_paragraph(), true)
+  eq(cell.source,
+    "Para one.\n\nPara two.\n\nPara two.\n\nPara three.\n")
+  notebook, cell = fresh()
+  eq(notebook:delete_current_paragraph(), true)
+  eq(cell.source, "Para one.\n\nPara three.\n")
+  notebook, cell = fresh()
+  eq(notebook:reverse_paragraphs(), true)
+  eq(cell.source, "Para three.\n\nPara two.\n\nPara one.\n")
+  notebook, cell = fresh()
+  eq(notebook:sort_paragraphs(), true)
+  eq(cell.source, "Para one.\n\nPara three.\n\nPara two.\n")
+  notebook, cell = fresh("A\n\nB\n\nA\n")
+  eq(notebook:dedupe_paragraphs(), true)
+  eq(cell.source, "A\n\nB\n")
+  notebook, cell = fresh("single")
+  eq(notebook:reverse_paragraphs(), false)
+end)
+
 test("finds, counts, and navigates occurrences of the current word", function()
   local Notebook = require("notebook.model")
   local source = "alpha beta alpha alphabet alpha"

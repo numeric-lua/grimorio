@@ -241,6 +241,11 @@
 - insert the current word digit count;
 - insert the current word uppercase-letter count;
 - insert the current word lowercase-letter count;
+- duplicate the current paragraph;
+- delete the current paragraph;
+- reverse all paragraphs in the cell;
+- sort all paragraphs in the cell;
+- remove duplicate paragraphs in the cell;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;
