@@ -221,6 +221,11 @@
 - convert the current word to `camelCase`;
 - convert the current word to `PascalCase`;
 - convert the current word to `CONSTANT_CASE`;
+- toggle double quotes around the current word;
+- toggle single quotes around the current word;
+- toggle parentheses around the current word;
+- toggle brackets around the current word;
+- toggle braces around the current word;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

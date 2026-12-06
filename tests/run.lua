@@ -712,6 +712,33 @@ test("navigates between open, completed, and any task items", function()
   eq(cell.cursor, source:find("- [x] done1", 1, true))
 end)
 
+test("wraps the current word in quotes, parentheses, brackets, braces", function()
+  local Notebook = require("notebook.model")
+  local function fresh(text)
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = text or "beta" },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = 2
+    return notebook, cell
+  end
+  local cases = {
+    { '"', '"', '"beta"' }, { "'", "'", "'beta'" },
+    { "(", ")", "(beta)" }, { "[", "]", "[beta]" },
+    { "{", "}", "{beta}" },
+  }
+  for _, case in ipairs(cases) do
+    local notebook, cell = fresh()
+    eq(notebook:wrap_current_word(case[1], case[2]), true)
+    eq(cell.source, case[3])
+    eq(notebook:wrap_current_word(case[1], case[2]), true)
+    eq(cell.source, "beta")
+  end
+  local notebook, cell = fresh("")
+  cell.cursor = 1
+  eq(notebook:wrap_current_word("(", ")"), false)
+end)
+
 test("converts the current word to snake, kebab, camel, pascal, constant", function()
   local Notebook = require("notebook.model")
   local source = "helloWorld"

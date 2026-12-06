@@ -1797,6 +1797,32 @@ function Notebook:insert_footnote()
   return true
 end
 
+function Notebook:wrap_current_word(open_mark, close_mark)
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = inline_word_bounds(source, cursor)
+  if start == nil or stop < start then return false end
+  local word = source:sub(start, stop)
+  local open_length, close_length = #open_mark, #close_mark
+  if word:sub(1, open_length) == open_mark and
+    word:sub(-close_length) == close_mark and
+    #word > open_length + close_length then
+    word = word:sub(open_length + 1, -close_length - 1)
+  else
+    word = open_mark .. word .. close_mark
+  end
+  self:push_undo("wrap current word")
+  cell.source = source:sub(1, start - 1) .. word .. source:sub(stop + 1)
+  cell.cursor = math.max(start, math.min(#cell.source + 1, cursor +
+    #word - (stop - start + 1)))
+  self.dirty = true
+  return true
+end
+
 function Notebook:transform_current_word_naming(style)
   local cell = self:selected()
   if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then

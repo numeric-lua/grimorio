@@ -36,7 +36,8 @@ local calls = {
   word_highlight = 0, word_duplicate = 0, word_delete = 0,
   word_reverse = 0, word_move_left = 0, word_move_right = 0,
   word_snake = 0, word_kebab = 0, word_camel = 0, word_pascal = 0,
-  word_constant = 0,
+  word_constant = 0, word_dquote = 0, word_squote = 0, word_parens = 0,
+  word_brackets = 0, word_braces = 0,
   cell_upper = 0, cell_lower = 0, cell_title = 0,
   cell_sentence = 0,
   cell_toggle = 0, sort_nocase = 0, sort_len_asc = 0, sort_len_desc = 0,
@@ -171,6 +172,11 @@ local app = {
   word_to_camel = function(self) calls.word_camel = calls.word_camel + 1 end,
   word_to_pascal = function(self) calls.word_pascal = calls.word_pascal + 1 end,
   word_to_constant = function(self) calls.word_constant = calls.word_constant + 1 end,
+  word_double_quote = function(self) calls.word_dquote = calls.word_dquote + 1 end,
+  word_single_quote = function(self) calls.word_squote = calls.word_squote + 1 end,
+  word_parentheses = function(self) calls.word_parens = calls.word_parens + 1 end,
+  word_brackets = function(self) calls.word_brackets = calls.word_brackets + 1 end,
+  word_braces = function(self) calls.word_braces = calls.word_braces + 1 end,
   move_current_word = function(self, delta)
     if delta < 0 then calls.word_move_left = calls.word_move_left + 1
     else calls.word_move_right = calls.word_move_right + 1 end
@@ -684,7 +690,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "word-italic", "word-code", "word-strike", "word-highlight",
     "word-duplicate", "word-delete", "word-reverse", "word-move-left",
     "word-move-right", "word-snake", "word-kebab", "word-camel",
-    "word-pascal", "word-constant", "trim-cell",
+    "word-pascal", "word-constant", "word-double-quote",
+    "word-single-quote", "word-parentheses", "word-brackets", "word-braces",
+    "trim-cell",
     "tabs-to-spaces", "cell-upper", "cell-lower", "cell-title",
     "cell-sentence", "cell-toggle", "trim-line", "line-upper", "line-lower",
     "line-title", "line-sentence", "line-toggle", "line-reverse",
@@ -994,6 +1002,14 @@ ui:run_palette_command("word-kebab")
 ui:run_palette_command("word-camel")
 ui:run_palette_command("word-pascal")
 ui:run_palette_command("word-constant")
+ui:run_palette_command("word-double-quote")
+ui:run_palette_command("word-single-quote")
+ui:run_palette_command("word-parentheses")
+ui:run_palette_command("word-brackets")
+ui:run_palette_command("word-braces")
+assert(calls.word_dquote == 1 and calls.word_squote == 1 and
+  calls.word_parens == 1 and calls.word_brackets == 1 and
+  calls.word_braces == 1, "palette word-wrap commands are miswired")
 assert(calls.word_snake == 1 and calls.word_kebab == 1 and
   calls.word_camel == 1 and calls.word_pascal == 1 and
   calls.word_constant == 1, "palette word-naming commands are miswired")

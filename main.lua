@@ -1583,6 +1583,22 @@ function App:transform_current_line_case(mode, label)
   self.status = changed and (label .. " applied to line") or "line unchanged"
 end
 
+function App:wrap_word(open_mark, close_mark, label)
+  local changed = self:notebook():wrap_current_word(open_mark, close_mark)
+  self.status = changed and ("wrapped word in " .. label) or
+    "no word at cursor"
+end
+
+function App:word_double_quote()
+  self:wrap_word('"', '"', "double quotes")
+end
+function App:word_single_quote()
+  self:wrap_word("'", "'", "single quotes")
+end
+function App:word_parentheses() self:wrap_word("(", ")", "parentheses") end
+function App:word_brackets() self:wrap_word("[", "]", "brackets") end
+function App:word_braces() self:wrap_word("{", "}", "braces") end
+
 function App:word_naming(style, label)
   local changed = self:notebook():transform_current_word_naming(style)
   self.status = changed and ("converted word to " .. label) or

@@ -1022,6 +1022,11 @@ function UI:palette_commands()
     { id = "word-camel", label = "Convert current word to camelCase" },
     { id = "word-pascal", label = "Convert current word to PascalCase" },
     { id = "word-constant", label = "Convert current word to CONSTANT_CASE" },
+    { id = "word-double-quote", label = "Wrap current word in double quotes" },
+    { id = "word-single-quote", label = "Wrap current word in single quotes" },
+    { id = "word-parentheses", label = "Wrap current word in parentheses" },
+    { id = "word-brackets", label = "Wrap current word in brackets" },
+    { id = "word-braces", label = "Wrap current word in braces" },
     { id = "cell-upper", label = "Uppercase entire cell" },
     { id = "cell-lower", label = "Lowercase entire cell" },
     { id = "cell-title", label = "Title-case entire cell" },
@@ -1512,6 +1517,11 @@ function UI:run_palette_command(id)
   elseif id == "word-camel" then self.app:word_to_camel()
   elseif id == "word-pascal" then self.app:word_to_pascal()
   elseif id == "word-constant" then self.app:word_to_constant()
+  elseif id == "word-double-quote" then self.app:word_double_quote()
+  elseif id == "word-single-quote" then self.app:word_single_quote()
+  elseif id == "word-parentheses" then self.app:word_parentheses()
+  elseif id == "word-brackets" then self.app:word_brackets()
+  elseif id == "word-braces" then self.app:word_braces()
   elseif id == "cell-upper" then
     self.app:transform_cell_case("upper", "uppercase")
   elseif id == "cell-lower" then
