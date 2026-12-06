@@ -1752,6 +1752,54 @@ function App:word_to_camel() self:word_naming("camel", "camelCase") end
 function App:word_to_pascal() self:word_naming("pascal", "PascalCase") end
 function App:word_to_constant() self:word_naming("constant", "CONSTANT_CASE") end
 
+function App:copy_current_paragraph(mode, label)
+  local text = self:notebook():current_paragraph_text()
+  if text == nil then
+    self.status = "no paragraph at cursor"
+    return false
+  end
+  text = require("notebook.format").paragraph_export(text, mode)
+  if text == nil then
+    self.status = "unsupported paragraph format"
+    return false
+  end
+  local ok = copy_text(text)
+  self.status = ok and ("copied paragraph as " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_paragraph_plain()
+  return self:copy_current_paragraph("plain", "plain text")
+end
+
+function App:copy_paragraph_quote()
+  return self:copy_current_paragraph("quote", "blockquote")
+end
+
+function App:copy_paragraph_comment()
+  return self:copy_current_paragraph("comment", "Lua comment")
+end
+
+function App:copy_paragraph_bullets()
+  return self:copy_current_paragraph("bullets", "bullet list")
+end
+
+function App:cut_current_paragraph()
+  local text = self:notebook():current_paragraph_text()
+  if text == nil then
+    self.status = "no paragraph at cursor"
+    return false
+  end
+  if not copy_text(text) then
+    self.status = "clipboard is unavailable"
+    return false
+  end
+  self:notebook():delete_current_paragraph()
+  self.status = "cut current paragraph"
+  return true
+end
+
 function App:paragraph_stats()
   local cell = self:notebook():selected()
   return require("notebook.format").paragraph_stats(cell.source or "")

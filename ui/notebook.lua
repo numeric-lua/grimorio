@@ -998,6 +998,11 @@ function UI:palette_commands()
     { id = "paragraph-average", label = "Insert average paragraph words" },
     { id = "longest-paragraph-words", label = "Insert longest paragraph word count" },
     { id = "longest-paragraph-text", label = "Insert longest paragraph text" },
+    { id = "copy-paragraph", label = "Copy current paragraph" },
+    { id = "cut-paragraph", label = "Cut current paragraph" },
+    { id = "copy-paragraph-quote", label = "Copy paragraph as blockquote" },
+    { id = "copy-paragraph-comment", label = "Copy paragraph as Lua comment" },
+    { id = "copy-paragraph-bullets", label = "Copy paragraph as bullet list" },
     { id = "cursor-word-start", label = "Move cursor to word start" },
     { id = "cursor-word-end", label = "Move cursor to word end" },
     { id = "cursor-next-sentence", label = "Move cursor to next sentence" },
@@ -1517,6 +1522,11 @@ function UI:run_palette_command(id)
     self.app:insert_longest_paragraph_words()
   elseif id == "longest-paragraph-text" then
     self.app:insert_longest_paragraph_text()
+  elseif id == "copy-paragraph" then self.app:copy_paragraph_plain()
+  elseif id == "cut-paragraph" then self.app:cut_current_paragraph()
+  elseif id == "copy-paragraph-quote" then self.app:copy_paragraph_quote()
+  elseif id == "copy-paragraph-comment" then self.app:copy_paragraph_comment()
+  elseif id == "copy-paragraph-bullets" then self.app:copy_paragraph_bullets()
   elseif id == "cursor-word-start" then self.app:cursor_word_start()
   elseif id == "cursor-word-end" then self.app:cursor_word_end()
   elseif id == "cursor-next-sentence" then self.app:cursor_next_sentence()

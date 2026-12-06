@@ -44,7 +44,8 @@ local calls = {
   word_uppers = 0, word_lowers = 0, para_duplicate = 0, para_delete = 0,
   para_reverse = 0, para_sort = 0, para_dedupe = 0, para_count = 0,
   para_words = 0, para_average = 0, para_longest_words = 0,
-  para_longest_text = 0,
+  para_longest_text = 0, copy_paragraph = 0, cut_paragraph = 0,
+  copy_para_quote = 0, copy_para_comment = 0, copy_para_bullets = 0,
   cell_upper = 0, cell_lower = 0, cell_title = 0,
   cell_sentence = 0,
   cell_toggle = 0, sort_nocase = 0, sort_len_asc = 0, sort_len_desc = 0,
@@ -209,6 +210,11 @@ local app = {
   insert_paragraph_average = function(self) calls.para_average = calls.para_average + 1 end,
   insert_longest_paragraph_words = function(self) calls.para_longest_words = calls.para_longest_words + 1 end,
   insert_longest_paragraph_text = function(self) calls.para_longest_text = calls.para_longest_text + 1 end,
+  copy_paragraph_plain = function(self) calls.copy_paragraph = calls.copy_paragraph + 1 end,
+  cut_current_paragraph = function(self) calls.cut_paragraph = calls.cut_paragraph + 1 end,
+  copy_paragraph_quote = function(self) calls.copy_para_quote = calls.copy_para_quote + 1 end,
+  copy_paragraph_comment = function(self) calls.copy_para_comment = calls.copy_para_comment + 1 end,
+  copy_paragraph_bullets = function(self) calls.copy_para_bullets = calls.copy_para_bullets + 1 end,
   move_current_word = function(self, delta)
     if delta < 0 then calls.word_move_left = calls.word_move_left + 1
     else calls.word_move_right = calls.word_move_right + 1 end
@@ -796,7 +802,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "paragraph-delete", "paragraph-reverse", "paragraph-sort",
     "paragraph-dedupe", "paragraph-count", "paragraph-words",
     "paragraph-average", "longest-paragraph-words",
-    "longest-paragraph-text", "cursor-word-start",
+    "longest-paragraph-text", "copy-paragraph", "cut-paragraph",
+    "copy-paragraph-quote", "copy-paragraph-comment",
+    "copy-paragraph-bullets", "cursor-word-start",
     "cursor-word-end", "cursor-next-sentence", "cursor-prev-sentence",
     "next-inline-link", "prev-inline-link", "next-wiki-link",
     "prev-wiki-link", "next-any-link", "prev-any-link",
@@ -1334,6 +1342,14 @@ ui:run_palette_command("paragraph-words")
 ui:run_palette_command("paragraph-average")
 ui:run_palette_command("longest-paragraph-words")
 ui:run_palette_command("longest-paragraph-text")
+ui:run_palette_command("copy-paragraph")
+ui:run_palette_command("cut-paragraph")
+ui:run_palette_command("copy-paragraph-quote")
+ui:run_palette_command("copy-paragraph-comment")
+ui:run_palette_command("copy-paragraph-bullets")
+assert(calls.copy_paragraph == 1 and calls.cut_paragraph == 1 and
+  calls.copy_para_quote == 1 and calls.copy_para_comment == 1 and
+  calls.copy_para_bullets == 1, "palette paragraph-copy commands are miswired")
 assert(calls.para_count == 1 and calls.para_words == 1 and
   calls.para_average == 1 and calls.para_longest_words == 1 and
   calls.para_longest_text == 1, "palette paragraph-metric commands are miswired")

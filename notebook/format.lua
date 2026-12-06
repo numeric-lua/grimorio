@@ -241,6 +241,15 @@ local function prefix_lines(source, prefix)
   return table.concat(lines, "\n")
 end
 
+function Format.paragraph_export(text, mode)
+  text = text or ""
+  if mode == "plain" then return text end
+  if mode == "quote" then return prefix_lines(text, "> ") end
+  if mode == "comment" then return prefix_lines(text, "-- ") end
+  if mode == "bullets" then return prefix_lines(text, "- ") end
+  return nil
+end
+
 function Format.paragraph_stats(text)
   text = text or ""
   local count, words, longest, lines = 0, 0, 0, 0

@@ -251,6 +251,11 @@
 - insert the average words per paragraph;
 - insert the longest paragraph word count;
 - insert the longest paragraph text;
+- copy the current paragraph as plain text;
+- cut the current paragraph to the clipboard;
+- copy the current paragraph as a blockquote;
+- copy the current paragraph as Lua comments;
+- copy the current paragraph as a bullet list;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

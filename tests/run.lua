@@ -724,6 +724,7 @@ test("duplicates, deletes, reverses, sorts, and dedupes paragraphs", function()
     return notebook, cell
   end
   local notebook, cell = fresh()
+  eq(notebook:current_paragraph_text(), "Para two.")
   eq(notebook:duplicate_current_paragraph(), true)
   eq(cell.source,
     "Para one.\n\nPara two.\n\nPara two.\n\nPara three.\n")
@@ -2230,6 +2231,14 @@ test("exports plain text and code-only files", function()
   assert(text:find("Output:\n1", 1, true))
   notebook.cells[2].kind = "markdown"
   eq(Format.code_text(notebook), "")
+end)
+
+test("exports a paragraph as plain, quote, comment, and bullets", function()
+  eq(Format.paragraph_export("one\ntwo", "plain"), "one\ntwo")
+  eq(Format.paragraph_export("one\ntwo", "quote"), "> one\n> two")
+  eq(Format.paragraph_export("one\ntwo", "comment"), "-- one\n-- two")
+  eq(Format.paragraph_export("one\ntwo", "bullets"), "- one\n- two")
+  eq(Format.paragraph_export("one", "bogus"), nil)
 end)
 
 test("computes paragraph count, words, average, longest, and lines", function()

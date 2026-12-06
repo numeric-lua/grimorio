@@ -1973,6 +1973,18 @@ local function replace_paragraphs(notebook, list, index, trailing_newline, label
   return true
 end
 
+function Notebook:current_paragraph_text()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return nil
+  end
+  local source = cell.source or ""
+  local list = paragraph_list(source)
+  local index = paragraph_index(list, cell.cursor or 1)
+  if index == nil then return nil end
+  return list[index].text
+end
+
 function Notebook:duplicate_current_paragraph()
   local cell = self:selected()
   if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
