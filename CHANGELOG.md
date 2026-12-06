@@ -236,6 +236,11 @@
 - copy the current word as a JSON string;
 - copy the current word as inline code;
 - copy the current word with surrounding double quotes;
+- insert the current word length;
+- insert the current word letter count;
+- insert the current word digit count;
+- insert the current word uppercase-letter count;
+- insert the current word lowercase-letter count;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

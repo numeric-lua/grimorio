@@ -40,7 +40,8 @@ local calls = {
   word_brackets = 0, word_braces = 0, occ_next = 0, occ_prev = 0,
   occ_count = 0, unique_words = 0, frequent_word = 0,
   copy_word = 0, cut_word = 0, copy_word_json = 0, copy_word_code = 0,
-  copy_word_quote = 0,
+  copy_word_quote = 0, word_length = 0, word_letters = 0, word_digits = 0,
+  word_uppers = 0, word_lowers = 0,
   cell_upper = 0, cell_lower = 0, cell_title = 0,
   cell_sentence = 0,
   cell_toggle = 0, sort_nocase = 0, sort_len_asc = 0, sort_len_desc = 0,
@@ -190,6 +191,11 @@ local app = {
   copy_word_json = function(self) calls.copy_word_json = calls.copy_word_json + 1 end,
   copy_word_code = function(self) calls.copy_word_code = calls.copy_word_code + 1 end,
   copy_word_quote = function(self) calls.copy_word_quote = calls.copy_word_quote + 1 end,
+  insert_word_length = function(self) calls.word_length = calls.word_length + 1 end,
+  insert_word_letter_count = function(self) calls.word_letters = calls.word_letters + 1 end,
+  insert_word_digit_count = function(self) calls.word_digits = calls.word_digits + 1 end,
+  insert_word_upper_count = function(self) calls.word_uppers = calls.word_uppers + 1 end,
+  insert_word_lower_count = function(self) calls.word_lowers = calls.word_lowers + 1 end,
   move_current_word = function(self, delta)
     if delta < 0 then calls.word_move_left = calls.word_move_left + 1
     else calls.word_move_right = calls.word_move_right + 1 end
@@ -707,7 +713,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "word-single-quote", "word-parentheses", "word-brackets", "word-braces",
     "next-word-occurrence", "prev-word-occurrence", "word-occurrence-count",
     "unique-word-count", "most-frequent-word", "copy-word", "cut-word",
-    "copy-word-json", "copy-word-code", "copy-word-quote",
+    "copy-word-json", "copy-word-code", "copy-word-quote", "word-length",
+    "word-letters", "word-digits", "word-uppers", "word-lowers",
     "trim-cell",
     "tabs-to-spaces", "cell-upper", "cell-lower", "cell-title",
     "cell-sentence", "cell-toggle", "trim-line", "line-upper", "line-lower",
@@ -1033,6 +1040,14 @@ ui:run_palette_command("cut-word")
 ui:run_palette_command("copy-word-json")
 ui:run_palette_command("copy-word-code")
 ui:run_palette_command("copy-word-quote")
+ui:run_palette_command("word-length")
+ui:run_palette_command("word-letters")
+ui:run_palette_command("word-digits")
+ui:run_palette_command("word-uppers")
+ui:run_palette_command("word-lowers")
+assert(calls.word_length == 1 and calls.word_letters == 1 and
+  calls.word_digits == 1 and calls.word_uppers == 1 and
+  calls.word_lowers == 1, "palette word-metric commands are miswired")
 assert(calls.copy_word == 1 and calls.cut_word == 1 and
   calls.copy_word_json == 1 and calls.copy_word_code == 1 and
   calls.copy_word_quote == 1, "palette word-copy commands are miswired")

@@ -462,7 +462,7 @@ workflow shortcut dispatch, run-next/run-insert/clear-rerun, run-above, paste,
 notebook naming/move/duplicate/title/reveal, text/HTML/Markdown/code and
 output/scene export, cell split/join by cursor/heading/rule/block, cell-format copy including numbered/JSON/HTML/inline/trimmed, path copy/open/save-as,
 save/restart-all, bulk output
-folding, line/word editing, join, comment/duplicate/indent, word case/styles/edit/naming/wrapping/occurrences/copy/whitespace/line
+folding, line/word editing, join, comment/duplicate/indent, word case/styles/edit/naming/wrapping/occurrences/copy/metrics/whitespace/line
 cleanup, cell/line case/line transforms/prefixes/H4-H6/rule/plain/styles, typography normalization, special line sorts,
 line structure/copy/indentation cleanup,
 Markdown inline/block/link
@@ -795,7 +795,8 @@ camel/Pascal/CONSTANT naming conversions, and toggles for double quotes, single
 quotes, parentheses, brackets, and braces. Occurrence actions select the
 next/previous match of the current word and insert its count, the cell's unique
 word count, or its most frequent word. Word copy actions produce plain text,
-JSON, inline code, or quoted text; cut copies then deletes the word.
+JSON, inline code, or quoted text; cut copies then deletes the word. Word
+metrics insert length, letter count, digit count, and upper/lowercase counts.
 
 Cell-wide case actions add **Uppercase entire cell**, **Lowercase entire
 cell**, **Title-case entire cell**, **Sentence-case entire cell**, and **Toggle

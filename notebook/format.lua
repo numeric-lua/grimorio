@@ -241,6 +241,21 @@ local function prefix_lines(source, prefix)
   return table.concat(lines, "\n")
 end
 
+function Format.word_metrics(word)
+  word = word or ""
+  local letters, digits, upper, lower = 0, 0, 0, 0
+  for character in word:gmatch(".") do
+    if character:match("%a") then
+      letters = letters + 1
+      if character == character:upper() then upper = upper + 1
+      else lower = lower + 1 end
+    elseif character:match("%d") then
+      digits = digits + 1
+    end
+  end
+  return #word, letters, digits, upper, lower
+end
+
 function Format.word_export(word, mode)
   word = word or ""
   if mode == "plain" then return word end

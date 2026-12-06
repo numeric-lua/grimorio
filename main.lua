@@ -1641,6 +1641,62 @@ end
 function App:next_word_occurrence() self:goto_word_occurrence(1) end
 function App:previous_word_occurrence() self:goto_word_occurrence(-1) end
 
+function App:word_metrics()
+  local word = self:notebook():current_word()
+  if word == nil then return nil end
+  return require("notebook.format").word_metrics(word)
+end
+
+function App:insert_word_length()
+  local length = self:word_metrics()
+  if length == nil then
+    self.status = "no word at cursor"
+    return
+  end
+  self:insert_snippet(tostring(length) .. " word characters",
+    "word length")
+end
+
+function App:insert_word_letter_count()
+  local _, letters = self:word_metrics()
+  if letters == nil then
+    self.status = "no word at cursor"
+    return
+  end
+  self:insert_snippet(tostring(letters) .. " word letters",
+    "word letter count")
+end
+
+function App:insert_word_digit_count()
+  local _, _, digits = self:word_metrics()
+  if digits == nil then
+    self.status = "no word at cursor"
+    return
+  end
+  self:insert_snippet(tostring(digits) .. " word digits",
+    "word digit count")
+end
+
+function App:insert_word_upper_count()
+  local _, _, _, upper = self:word_metrics()
+  if upper == nil then
+    self.status = "no word at cursor"
+    return
+  end
+  self:insert_snippet(tostring(upper) .. " uppercase letters",
+    "word uppercase count")
+end
+
+function App:insert_word_lower_count()
+  local _, _, _, _, lower = self:word_metrics()
+  if lower == nil then
+    self.status = "no word at cursor"
+    return
+  end
+  self:insert_snippet(tostring(lower) .. " lowercase letters",
+    "word lowercase count")
+end
+
 function App:insert_word_occurrence_count()
   local word = self:notebook():current_word()
   if word == nil then
