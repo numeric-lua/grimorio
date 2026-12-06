@@ -1583,6 +1583,43 @@ function App:transform_current_line_case(mode, label)
   self.status = changed and (label .. " applied to line") or "line unchanged"
 end
 
+function App:goto_word_occurrence(delta)
+  local changed = self:notebook():goto_word_occurrence(delta)
+  local direction = delta > 0 and "next" or "previous"
+  self.status = changed and ("selected " .. direction .. " occurrence") or
+    "no word occurrence in that direction"
+end
+
+function App:next_word_occurrence() self:goto_word_occurrence(1) end
+function App:previous_word_occurrence() self:goto_word_occurrence(-1) end
+
+function App:insert_word_occurrence_count()
+  local word = self:notebook():current_word()
+  if word == nil then
+    self.status = "no word at cursor"
+    return
+  end
+  self:insert_snippet(tostring(self:notebook():count_word_occurrences(word)) ..
+    " occurrences", "word occurrence count")
+end
+
+function App:insert_unique_word_count()
+  local cell = self:notebook():selected()
+  local unique = require("notebook.format").word_stats(cell.source or "")
+  self:insert_snippet(tostring(unique) .. " unique words", "unique word count")
+end
+
+function App:insert_most_frequent_word()
+  local cell = self:notebook():selected()
+  local _, _, most, count = require("notebook.format").word_stats(
+    cell.source or "")
+  if most == nil then
+    self.status = "cell has no words"
+    return
+  end
+  self:insert_snippet(string.format("%s (%d)", most, count), "most frequent word")
+end
+
 function App:wrap_word(open_mark, close_mark, label)
   local changed = self:notebook():wrap_current_word(open_mark, close_mark)
   self.status = changed and ("wrapped word in " .. label) or

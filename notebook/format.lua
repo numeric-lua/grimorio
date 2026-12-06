@@ -241,6 +241,20 @@ local function prefix_lines(source, prefix)
   return table.concat(lines, "\n")
 end
 
+function Format.word_stats(text)
+  local counts, order, total = {}, {}, 0
+  local most, most_count = nil, 0
+  for word in (text or ""):gmatch("%S+") do
+    total = total + 1
+    if counts[word] == nil then order[#order + 1] = word end
+    counts[word] = (counts[word] or 0) + 1
+    if counts[word] > most_count then
+      most, most_count = word, counts[word]
+    end
+  end
+  return #order, total, most, most_count
+end
+
 function Format.line_metrics(text)
   text = text or ""
   local first, last, count, nonspace = nil, nil, 0, 0

@@ -37,7 +37,8 @@ local calls = {
   word_reverse = 0, word_move_left = 0, word_move_right = 0,
   word_snake = 0, word_kebab = 0, word_camel = 0, word_pascal = 0,
   word_constant = 0, word_dquote = 0, word_squote = 0, word_parens = 0,
-  word_brackets = 0, word_braces = 0,
+  word_brackets = 0, word_braces = 0, occ_next = 0, occ_prev = 0,
+  occ_count = 0, unique_words = 0, frequent_word = 0,
   cell_upper = 0, cell_lower = 0, cell_title = 0,
   cell_sentence = 0,
   cell_toggle = 0, sort_nocase = 0, sort_len_asc = 0, sort_len_desc = 0,
@@ -177,6 +178,11 @@ local app = {
   word_parentheses = function(self) calls.word_parens = calls.word_parens + 1 end,
   word_brackets = function(self) calls.word_brackets = calls.word_brackets + 1 end,
   word_braces = function(self) calls.word_braces = calls.word_braces + 1 end,
+  next_word_occurrence = function(self) calls.occ_next = calls.occ_next + 1 end,
+  previous_word_occurrence = function(self) calls.occ_prev = calls.occ_prev + 1 end,
+  insert_word_occurrence_count = function(self) calls.occ_count = calls.occ_count + 1 end,
+  insert_unique_word_count = function(self) calls.unique_words = calls.unique_words + 1 end,
+  insert_most_frequent_word = function(self) calls.frequent_word = calls.frequent_word + 1 end,
   move_current_word = function(self, delta)
     if delta < 0 then calls.word_move_left = calls.word_move_left + 1
     else calls.word_move_right = calls.word_move_right + 1 end
@@ -692,6 +698,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "word-move-right", "word-snake", "word-kebab", "word-camel",
     "word-pascal", "word-constant", "word-double-quote",
     "word-single-quote", "word-parentheses", "word-brackets", "word-braces",
+    "next-word-occurrence", "prev-word-occurrence", "word-occurrence-count",
+    "unique-word-count", "most-frequent-word",
     "trim-cell",
     "tabs-to-spaces", "cell-upper", "cell-lower", "cell-title",
     "cell-sentence", "cell-toggle", "trim-line", "line-upper", "line-lower",
@@ -1007,6 +1015,14 @@ ui:run_palette_command("word-single-quote")
 ui:run_palette_command("word-parentheses")
 ui:run_palette_command("word-brackets")
 ui:run_palette_command("word-braces")
+ui:run_palette_command("next-word-occurrence")
+ui:run_palette_command("prev-word-occurrence")
+ui:run_palette_command("word-occurrence-count")
+ui:run_palette_command("unique-word-count")
+ui:run_palette_command("most-frequent-word")
+assert(calls.occ_next == 1 and calls.occ_prev == 1 and
+  calls.occ_count == 1 and calls.unique_words == 1 and
+  calls.frequent_word == 1, "palette word-occurrence commands are miswired")
 assert(calls.word_dquote == 1 and calls.word_squote == 1 and
   calls.word_parens == 1 and calls.word_brackets == 1 and
   calls.word_braces == 1, "palette word-wrap commands are miswired")

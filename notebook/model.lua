@@ -1797,6 +1797,66 @@ function Notebook:insert_footnote()
   return true
 end
 
+function Notebook:current_word()
+  local cell = self:selected()
+  if cell == nil then return nil end
+  local source = cell.source or ""
+  local start, stop = inline_word_bounds(source, cell.cursor or 1)
+  if start == nil or stop < start then return nil end
+  return source:sub(start, stop)
+end
+
+function Notebook:count_word_occurrences(word)
+  local cell = self:selected()
+  if cell == nil or word == nil or word == "" then return 0 end
+  local count = 0
+  for token in (cell.source or ""):gmatch("%S+") do
+    if token == word then count = count + 1 end
+  end
+  return count
+end
+
+local function is_word_boundary(source, position, length)
+  local before = position > 1 and source:sub(position - 1, position - 1) or ""
+  local after = source:sub(position + length, position + length)
+  return not before:match("[%w_]") and not after:match("[%w_]")
+end
+
+function Notebook:goto_word_occurrence(delta)
+  if delta ~= 1 and delta ~= -1 then return false end
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local cursor = cell.cursor or (#source + 1)
+  local start, stop = inline_word_bounds(source, cursor)
+  if start == nil or stop < start then return false end
+  local word = source:sub(start, stop)
+  if delta > 0 then
+    local position = stop + 1
+    while true do
+      local found = source:find(word, position, true)
+      if found == nil then return false end
+      if is_word_boundary(source, found, #word) then
+        cell.cursor = found
+        return true
+      end
+      position = found + 1
+    end
+  end
+  local target, position = nil, 1
+  while true do
+    local found = source:find(word, position, true)
+    if found == nil or found >= start then break end
+    if is_word_boundary(source, found, #word) then target = found end
+    position = found + 1
+  end
+  if target == nil then return false end
+  cell.cursor = target
+  return true
+end
+
 function Notebook:wrap_current_word(open_mark, close_mark)
   local cell = self:selected()
   if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then

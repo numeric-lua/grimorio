@@ -226,6 +226,11 @@
 - toggle parentheses around the current word;
 - toggle brackets around the current word;
 - toggle braces around the current word;
+- select the next occurrence of the current word;
+- select the previous occurrence of the current word;
+- insert the current word occurrence count in the cell;
+- insert the cell's unique word count;
+- insert the cell's most frequent word and count;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

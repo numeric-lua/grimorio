@@ -712,6 +712,27 @@ test("navigates between open, completed, and any task items", function()
   eq(cell.cursor, source:find("- [x] done1", 1, true))
 end)
 
+test("finds, counts, and navigates occurrences of the current word", function()
+  local Notebook = require("notebook.model")
+  local source = "alpha beta alpha alphabet alpha"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = 1
+  eq(notebook:current_word(), "alpha")
+  eq(notebook:count_word_occurrences("alpha"), 3)
+  eq(notebook:goto_word_occurrence(1), true)
+  eq(cell.cursor, source:find("alpha", 2, true))
+  eq(notebook:goto_word_occurrence(1), true)
+  eq(cell.cursor, source:find("alpha", 20, true))
+  eq(notebook:goto_word_occurrence(1), false)
+  eq(notebook:goto_word_occurrence(-1), true)
+  eq(cell.cursor, source:find("alpha", 2, true))
+  cell.cursor = 1
+  eq(notebook:goto_word_occurrence(-1), false)
+end)
+
 test("wraps the current word in quotes, parentheses, brackets, braces", function()
   local Notebook = require("notebook.model")
   local function fresh(text)
@@ -2178,6 +2199,20 @@ test("exports plain text and code-only files", function()
   assert(text:find("Output:\n1", 1, true))
   notebook.cells[2].kind = "markdown"
   eq(Format.code_text(notebook), "")
+end)
+
+test("computes unique, total, most frequent word and count", function()
+  local unique, total, most, most_count =
+    Format.word_stats("alpha beta alpha gamma beta beta")
+  eq(unique, 3)
+  eq(total, 6)
+  eq(most, "beta")
+  eq(most_count, 3)
+  unique, total, most, most_count = Format.word_stats("")
+  eq(unique, 0)
+  eq(total, 0)
+  eq(most, nil)
+  eq(most_count, 0)
 end)
 
 test("computes first, last, count, length, and non-space line metrics", function()

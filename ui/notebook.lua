@@ -1027,6 +1027,11 @@ function UI:palette_commands()
     { id = "word-parentheses", label = "Wrap current word in parentheses" },
     { id = "word-brackets", label = "Wrap current word in brackets" },
     { id = "word-braces", label = "Wrap current word in braces" },
+    { id = "next-word-occurrence", label = "Select next occurrence of word" },
+    { id = "prev-word-occurrence", label = "Select previous occurrence of word" },
+    { id = "word-occurrence-count", label = "Insert current word occurrence count" },
+    { id = "unique-word-count", label = "Insert unique word count" },
+    { id = "most-frequent-word", label = "Insert most frequent word" },
     { id = "cell-upper", label = "Uppercase entire cell" },
     { id = "cell-lower", label = "Lowercase entire cell" },
     { id = "cell-title", label = "Title-case entire cell" },
@@ -1522,6 +1527,12 @@ function UI:run_palette_command(id)
   elseif id == "word-parentheses" then self.app:word_parentheses()
   elseif id == "word-brackets" then self.app:word_brackets()
   elseif id == "word-braces" then self.app:word_braces()
+  elseif id == "next-word-occurrence" then self.app:next_word_occurrence()
+  elseif id == "prev-word-occurrence" then self.app:previous_word_occurrence()
+  elseif id == "word-occurrence-count" then
+    self.app:insert_word_occurrence_count()
+  elseif id == "unique-word-count" then self.app:insert_unique_word_count()
+  elseif id == "most-frequent-word" then self.app:insert_most_frequent_word()
   elseif id == "cell-upper" then
     self.app:transform_cell_case("upper", "uppercase")
   elseif id == "cell-lower" then
