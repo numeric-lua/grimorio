@@ -2014,6 +2014,58 @@ function Notebook:delete_current_paragraph()
     "delete paragraph")
 end
 
+function Notebook:move_paragraph(delta)
+  if delta ~= 1 and delta ~= -1 then return false end
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local list = paragraph_list(source)
+  local index = paragraph_index(list, cell.cursor or 1)
+  if index == nil then return false end
+  local target = index + delta
+  if target < 1 or target > #list then return false end
+  list[index], list[target] = list[target], list[index]
+  return replace_paragraphs(self, list, target, source:sub(-1) == "\n",
+    "move paragraph")
+end
+
+function Notebook:merge_paragraph_with(delta)
+  if delta ~= 1 and delta ~= -1 then return false end
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local list = paragraph_list(source)
+  local index = paragraph_index(list, cell.cursor or 1)
+  if index == nil then return false end
+  local target = index + delta
+  if target < 1 or target > #list then return false end
+  local first, second = index, target
+  if delta < 0 then first, second = target, index end
+  list[first].text = list[first].text .. " " .. list[second].text
+  table.remove(list, second)
+  return replace_paragraphs(self, list, first, source:sub(-1) == "\n",
+    "merge paragraph")
+end
+
+function Notebook:merge_all_paragraphs()
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local list = paragraph_list(source)
+  if #list < 2 then return false end
+  local texts = {}
+  for _, paragraph in ipairs(list) do texts[#texts + 1] = paragraph.text end
+  local merged = { { text = table.concat(texts, " ") } }
+  return replace_paragraphs(self, merged, 1, source:sub(-1) == "\n",
+    "merge all paragraphs")
+end
+
 function Notebook:reverse_paragraphs()
   local cell = self:selected()
   if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then

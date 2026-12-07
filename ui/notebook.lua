@@ -993,6 +993,11 @@ function UI:palette_commands()
     { id = "paragraph-reverse", label = "Reverse cell paragraphs" },
     { id = "paragraph-sort", label = "Sort cell paragraphs" },
     { id = "paragraph-dedupe", label = "Remove duplicate paragraphs" },
+    { id = "paragraph-up", label = "Move current paragraph up" },
+    { id = "paragraph-down", label = "Move current paragraph down" },
+    { id = "paragraph-merge-next", label = "Merge paragraph with next" },
+    { id = "paragraph-merge-prev", label = "Merge paragraph with previous" },
+    { id = "paragraph-merge-all", label = "Merge all paragraphs" },
     { id = "paragraph-count", label = "Insert paragraph count" },
     { id = "paragraph-words", label = "Insert paragraph word count" },
     { id = "paragraph-average", label = "Insert average paragraph words" },
@@ -1515,6 +1520,11 @@ function UI:run_palette_command(id)
   elseif id == "paragraph-reverse" then self.app:reverse_paragraphs()
   elseif id == "paragraph-sort" then self.app:sort_paragraphs()
   elseif id == "paragraph-dedupe" then self.app:dedupe_paragraphs()
+  elseif id == "paragraph-up" then self.app:move_paragraph(-1)
+  elseif id == "paragraph-down" then self.app:move_paragraph(1)
+  elseif id == "paragraph-merge-next" then self.app:merge_paragraph_with(1)
+  elseif id == "paragraph-merge-prev" then self.app:merge_paragraph_with(-1)
+  elseif id == "paragraph-merge-all" then self.app:merge_all_paragraphs()
   elseif id == "paragraph-count" then self.app:insert_paragraph_count()
   elseif id == "paragraph-words" then self.app:insert_paragraph_word_count()
   elseif id == "paragraph-average" then self.app:insert_paragraph_average()

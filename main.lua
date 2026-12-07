@@ -1752,6 +1752,26 @@ function App:word_to_camel() self:word_naming("camel", "camelCase") end
 function App:word_to_pascal() self:word_naming("pascal", "PascalCase") end
 function App:word_to_constant() self:word_naming("constant", "CONSTANT_CASE") end
 
+function App:move_paragraph(delta)
+  local changed = self:notebook():move_paragraph(delta)
+  local direction = delta < 0 and "up" or "down"
+  self.status = changed and ("moved paragraph " .. direction) or
+    ("cannot move paragraph " .. direction)
+end
+
+function App:merge_paragraph_with(delta)
+  local changed = self:notebook():merge_paragraph_with(delta)
+  local direction = delta < 0 and "previous" or "next"
+  self.status = changed and ("merged paragraph with " .. direction) or
+    ("no " .. direction .. " paragraph")
+end
+
+function App:merge_all_paragraphs()
+  local changed = self:notebook():merge_all_paragraphs()
+  self.status = changed and "merged all paragraphs" or
+    "need at least two paragraphs"
+end
+
 function App:copy_current_paragraph(mode, label)
   local text = self:notebook():current_paragraph_text()
   if text == nil then
@@ -1795,7 +1815,10 @@ function App:cut_current_paragraph()
     self.status = "clipboard is unavailable"
     return false
   end
-  self:notebook():delete_current_paragraph()
+  if not self:notebook():delete_current_paragraph() then
+    self.status = "single paragraph cannot be cut"
+    return false
+  end
   self.status = "cut current paragraph"
   return true
 end

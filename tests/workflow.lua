@@ -44,7 +44,8 @@ local calls = {
   word_uppers = 0, word_lowers = 0, para_duplicate = 0, para_delete = 0,
   para_reverse = 0, para_sort = 0, para_dedupe = 0, para_count = 0,
   para_words = 0, para_average = 0, para_longest_words = 0,
-  para_longest_text = 0, copy_paragraph = 0, cut_paragraph = 0,
+  para_longest_text = 0, para_up = 0, para_down = 0, para_merge_next = 0,
+  para_merge_prev = 0, para_merge_all = 0, copy_paragraph = 0, cut_paragraph = 0,
   copy_para_quote = 0, copy_para_comment = 0, copy_para_bullets = 0,
   cell_upper = 0, cell_lower = 0, cell_title = 0,
   cell_sentence = 0,
@@ -210,6 +211,15 @@ local app = {
   insert_paragraph_average = function(self) calls.para_average = calls.para_average + 1 end,
   insert_longest_paragraph_words = function(self) calls.para_longest_words = calls.para_longest_words + 1 end,
   insert_longest_paragraph_text = function(self) calls.para_longest_text = calls.para_longest_text + 1 end,
+  move_paragraph = function(self, delta)
+    if delta < 0 then calls.para_up = calls.para_up + 1
+    else calls.para_down = calls.para_down + 1 end
+  end,
+  merge_paragraph_with = function(self, delta)
+    if delta < 0 then calls.para_merge_prev = calls.para_merge_prev + 1
+    else calls.para_merge_next = calls.para_merge_next + 1 end
+  end,
+  merge_all_paragraphs = function(self) calls.para_merge_all = calls.para_merge_all + 1 end,
   copy_paragraph_plain = function(self) calls.copy_paragraph = calls.copy_paragraph + 1 end,
   cut_current_paragraph = function(self) calls.cut_paragraph = calls.cut_paragraph + 1 end,
   copy_paragraph_quote = function(self) calls.copy_para_quote = calls.copy_para_quote + 1 end,
@@ -800,7 +810,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "cursor-cell-end", "cursor-next-line", "cursor-prev-line",
     "cursor-next-paragraph", "cursor-prev-paragraph", "paragraph-duplicate",
     "paragraph-delete", "paragraph-reverse", "paragraph-sort",
-    "paragraph-dedupe", "paragraph-count", "paragraph-words",
+    "paragraph-dedupe", "paragraph-up", "paragraph-down",
+    "paragraph-merge-next", "paragraph-merge-prev", "paragraph-merge-all",
+    "paragraph-count", "paragraph-words",
     "paragraph-average", "longest-paragraph-words",
     "longest-paragraph-text", "copy-paragraph", "cut-paragraph",
     "copy-paragraph-quote", "copy-paragraph-comment",
@@ -1353,6 +1365,14 @@ assert(calls.copy_paragraph == 1 and calls.cut_paragraph == 1 and
 assert(calls.para_count == 1 and calls.para_words == 1 and
   calls.para_average == 1 and calls.para_longest_words == 1 and
   calls.para_longest_text == 1, "palette paragraph-metric commands are miswired")
+ui:run_palette_command("paragraph-up")
+ui:run_palette_command("paragraph-down")
+ui:run_palette_command("paragraph-merge-next")
+ui:run_palette_command("paragraph-merge-prev")
+ui:run_palette_command("paragraph-merge-all")
+assert(calls.para_up == 1 and calls.para_down == 1 and
+  calls.para_merge_next == 1 and calls.para_merge_prev == 1 and
+  calls.para_merge_all == 1, "palette paragraph-arrange commands are miswired")
 assert(calls.para_duplicate == 1 and calls.para_delete == 1 and
   calls.para_reverse == 1 and calls.para_sort == 1 and
   calls.para_dedupe == 1, "palette paragraph-edit commands are miswired")

@@ -712,6 +712,36 @@ test("navigates between open, completed, and any task items", function()
   eq(cell.cursor, source:find("- [x] done1", 1, true))
 end)
 
+test("moves, merges adjacent, and merges all paragraphs", function()
+  local Notebook = require("notebook.model")
+  local source = "A\n\nB\n\nC\n"
+  local function fresh()
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = source:find("B", 1, true)
+    return notebook, cell
+  end
+  local notebook, cell = fresh()
+  eq(notebook:move_paragraph(-1), true)
+  eq(cell.source, "B\n\nA\n\nC\n")
+  notebook, cell = fresh()
+  eq(notebook:move_paragraph(1), true)
+  eq(cell.source, "A\n\nC\n\nB\n")
+  notebook, cell = fresh()
+  eq(notebook:merge_paragraph_with(1), true)
+  eq(cell.source, "A\n\nB C\n")
+  notebook, cell = fresh()
+  eq(notebook:merge_paragraph_with(-1), true)
+  eq(cell.source, "A B\n\nC\n")
+  notebook, cell = fresh()
+  eq(notebook:merge_all_paragraphs(), true)
+  eq(cell.source, "A B C\n")
+  cell.cursor = 1
+  eq(notebook:move_paragraph(-1), false)
+end)
+
 test("duplicates, deletes, reverses, sorts, and dedupes paragraphs", function()
   local Notebook = require("notebook.model")
   local source = "Para one.\n\nPara two.\n\nPara three.\n"

@@ -256,6 +256,11 @@
 - copy the current paragraph as a blockquote;
 - copy the current paragraph as Lua comments;
 - copy the current paragraph as a bullet list;
+- move the current paragraph up;
+- move the current paragraph down;
+- merge the current paragraph with the next paragraph;
+- merge the current paragraph with the previous paragraph;
+- merge all paragraphs in the cell into one;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;
