@@ -25,7 +25,7 @@ through the async client (with a local fallback).
 The standalone stdio service is `notebook/lsp_server.lua`:
 
 ```sh
-scripts/lua-notebooks-lsp < framed-input > framed-output
+scripts/grimorio-lsp < framed-input > framed-output
 ```
 
 Cell IDs are persisted in `.luanb`. `notebook/lsp_client.lua` implements

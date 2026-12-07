@@ -14,7 +14,7 @@ OUT=$(CDPATH='' cd -- "$OUT" && pwd)
 # Keep the throwaway notebook and LÖVR session/screenshots out of the user's
 # save directory so repeated QA runs never restore this fixture.
 QA_HOME="$OUT/home"
-SAVE="$QA_HOME/.local/share/LOVR/lua-notebooks"
+SAVE="$QA_HOME/.local/share/LOVR/grimorio"
 mkdir -p "$SAVE"
 cd "$ROOT"
 

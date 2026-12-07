@@ -4008,7 +4008,7 @@ function Notebook.demo()
     name = "welcome.luanb",
     cells = {
       cell("code", [[
-print("hello from Lua Notebooks")
+print("hello from Grimório")
 print("press F5 to run a cell")]]),
       cell("code", [[
 local total = 0

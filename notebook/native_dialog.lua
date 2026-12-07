@@ -45,7 +45,7 @@ function Dialog.open(start)
   elseif backend == "powershell" then
     local command = "Add-Type -AssemblyName System.Windows.Forms; " ..
       "$d=New-Object System.Windows.Forms.OpenFileDialog; " ..
-      "$d.Filter='Lua notebooks (*.luanb)|*.luanb|All files (*.*)|*.*'; " ..
+      "$d.Filter='Grimório (*.luanb)|*.luanb|All files (*.*)|*.*'; " ..
       "if($d.ShowDialog() -eq 'OK'){Write-Output $d.FileName}"
     return run("powershell -NoProfile -Command " .. quote(command))
   elseif backend == "osascript" then
@@ -66,7 +66,7 @@ function Dialog.save(default_name)
   elseif backend == "powershell" then
     local command = "Add-Type -AssemblyName System.Windows.Forms; " ..
       "$d=New-Object System.Windows.Forms.SaveFileDialog; " ..
-      "$d.Filter='Lua notebooks (*.luanb)|*.luanb'; " ..
+      "$d.Filter='Grimório (*.luanb)|*.luanb'; " ..
       "$d.FileName=" .. quote(default_name) .. "; " ..
       "if($d.ShowDialog() -eq 'OK'){Write-Output $d.FileName}"
     return run("powershell -NoProfile -Command " .. quote(command))

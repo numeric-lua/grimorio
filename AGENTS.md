@@ -1,11 +1,11 @@
-# AGENTS.md — lua-notebooks
+# AGENTS.md — Grimório (grimorio)
 
 Local instructions for coding agents. The organization-wide rules in
 `../AGENTS.md` still apply.
 
 ## Scope
 
-`lua-notebooks` is a desktop-first LÖVR notebook environment with an
+`grimorio` is a desktop-first LÖVR notebook environment with an
 experimental web export. It is not a JavaScript Jupyter clone.
 
 - **Host owns graphics.** Only `main.lua`, `ui/`, and future extension hosts may

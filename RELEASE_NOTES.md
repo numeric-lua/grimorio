@@ -1,3 +1,17 @@
+# Grimório 2.0.0
+
+Lua Notebooks is now **Grimório** — a magical notebook for Lua, LÖVR and
+shaders. This is a rebranding release; the notebook format and APIs are
+unchanged.
+
+- LuaRocks package: **`grimorio`** (new rock);
+- launchers: **`grimorio`** and **`grimorio-lsp`**;
+- compatibility aliases: `lua-notebooks` and `lua-notebooks-lsp`;
+- LÖVR identity/window: `grimorio` / **Grimório**;
+- `.luanb` notebooks and `luanb://` URIs are unchanged;
+- `scripts/migrate-data.sh` migrates the old LÖVR save directory;
+- the repository/homepage move to `numeric-lua/grimorio`.
+
 # lua-notebooks 1.61.0
 
 - word-level editing: occurrence navigation/statistics, copy/cut, wrapping,

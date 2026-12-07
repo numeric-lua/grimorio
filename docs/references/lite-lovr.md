@@ -13,7 +13,7 @@ inside LÖVR, based on rxi/lite.
 - Input events are sent from the host to the focused editor.
 - Clipping is implemented with stencils; the 2D UI is drawn on a plane.
 
-## What lua-notebooks borrows
+## What grimorio borrows
 
 - Separate Lua states for code execution and UI.
 - A host/worker channel protocol rather than sharing globals.

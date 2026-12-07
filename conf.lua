@@ -1,6 +1,6 @@
 function lovr.conf(t)
-  t.identity = "lua-notebooks"
-  t.window.title = "Lua Notebooks"
+  t.identity = "grimorio"
+  t.window.title = "Grimório"
   t.window.width = 1280
   t.window.height = 800
   t.window.resizable = true

@@ -108,7 +108,7 @@ end
 
 function Engine:_set_chunk_environment(chunk)
   if type(setfenv) ~= "function" then
-    error("lua-notebooks requires a Lua 5.1-compatible runtime", 3)
+    error("grimorio requires a Lua 5.1-compatible runtime", 3)
   end
   setfenv(chunk, self.env)
 end

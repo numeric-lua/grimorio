@@ -1,6 +1,6 @@
 # Remote kernels
 
-lua-notebooks can act as a front-end for a LuaJIT kernel running elsewhere, in
+grimorio can act as a front-end for a LuaJIT kernel running elsewhere, in
 the same way JupyterLab fronts a remote Python kernel.
 
 ## Status
@@ -86,7 +86,7 @@ Any WebSocket client can then use the protocol.
 
 To make luatorch, tensorflow-lua, numlua, or lua-polars available to cells,
 start the gateway with the same `LUA_PATH`, `LUA_CPATH`, and native-library
-environment used by a desktop lua-notebooks session.
+environment used by a desktop grimorio session.
 
 ## Protocol
 

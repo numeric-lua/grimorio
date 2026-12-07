@@ -51,7 +51,7 @@ function Server:diagnostics_notification(uri, text)
         ["end"] = { line = line + 1, character = 0 },
       },
       severity = 1,
-      source = "lua-notebooks",
+      source = "grimorio",
       code = "syntax",
       message = diagnostic.message,
     }
@@ -122,7 +122,7 @@ function Server:handle(message)
         signatureHelpProvider = { triggerCharacters = { "(", "," } },
         renameProvider = { prepareProvider = false },
       },
-      serverInfo = { name = "lua-notebooks-lsp", version = "0.1.0" },
+      serverInfo = { name = "grimorio-lsp", version = "0.1.0" },
     })
   elseif message.method == "initialized" then
     self.ready = true

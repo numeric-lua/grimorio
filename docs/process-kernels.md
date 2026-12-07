@@ -12,7 +12,7 @@ LUANB_KERNEL_MODE=process lovr .
 Each notebook gets a work directory under:
 
 ```text
-/tmp/lua-notebooks-process-<time>-<notebook>/
+/tmp/grimorio-process-<time>-<notebook>/
 ```
 
 The host atomically writes `job.json`; the child atomically writes

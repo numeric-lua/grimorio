@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+SELF=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+ROOT=${GRIMORIO_ROOT:-${LUA_NOTEBOOKS_ROOT:-}}
+if [ -z "$ROOT" ]; then
+  for candidate in \
+    "$SELF/../share/grimorio" \
+    "$SELF"/../lib/luarocks/rocks-*/grimorio/*/share/grimorio \
+    "$SELF/.."; do
+    if [ -f "$candidate/main.lua" ]; then ROOT=$candidate; break; fi
+  done
+fi
+if [ -z "$ROOT" ] || [ ! -f "$ROOT/main.lua" ]; then
+  echo "grimorio: cannot locate the app source" >&2
+  exit 1
+fi
+exec lovr "$ROOT" "$@"

@@ -1,5 +1,5 @@
-const STORAGE_KEY = "lua-notebooks-web:v1";
-const URL_KEY = "lua-notebooks-web:url";
+const STORAGE_KEY = "grimorio-web:v1";
+const URL_KEY = "grimorio-web:url";
 
 function randomId(prefix) {
   if (globalThis.crypto?.randomUUID) return `${prefix}-${crypto.randomUUID().slice(0, 8)}`;
@@ -21,7 +21,7 @@ export function createNotebook(name = "Untitled.luanb", cells = null) {
 
 function welcomeNotebook() {
   return createNotebook("welcome.luanb", [
-    createCell("markdown", `# Lua Notebooks · Web
+    createCell("markdown", `# Grimório · Web
 
 A browser front-end for a **remote LuaJIT kernel**. The editor and 3D/2D outputs run here; the kernel runs on the machine with your Lua libraries.
 
@@ -392,7 +392,7 @@ export function exportNotebook(notebook) {
 export function importNotebook(text) {
   const data = JSON.parse(text);
   if (!data || data.version !== 1 || typeof data.name !== "string" || !Array.isArray(data.cells)) {
-    throw new Error("Not a lua-notebooks v1 file");
+    throw new Error("Not a grimorio v1 file");
   }
   const cells = data.cells.map((cell) => {
     if (!cell || (cell.kind !== "code" && cell.kind !== "markdown")) {

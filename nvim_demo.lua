@@ -7,7 +7,7 @@ local session
 local font
 
 function lovr.load()
-  local path = "/tmp/lua-notebooks-nvim-demo.lua"
+  local path = "/tmp/grimorio-nvim-demo.lua"
   local sample = assert(io.open(path, "wb"))
   sample:write([[
 -- Neovim inside LÖVR

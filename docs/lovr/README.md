@@ -1,6 +1,6 @@
 # Offline LÖVR reference
 
-Vendored documentation for agents working on lua-notebooks.
+Vendored documentation for agents working on grimorio.
 
 - **Installed runtime:** LÖVR `0.19.0` (`lovr-bin` on this machine).
 - **Docs source:** <https://github.com/bjornbytes/lovr-docs>, cloned at the

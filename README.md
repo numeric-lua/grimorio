@@ -1,10 +1,11 @@
-# lua-notebooks
+# Grimório
 
-**Notebooks with a 3D viewport.** A LÖVR-hosted notebook environment for Lua,
-built for interactive science, visualization, and game development.
+**Um caderno mágico para Lua, LÖVR e shaders.** A LÖVR-hosted notebook
+environment for interactive science, visualization, and game development.
 
-This is an early first milestone, not a JupyterLab replacement yet. The goal is
-a native notebook that treats a real-time scene as a first-class output.
+This is the **Grimório 2.0.0** rebranding milestone. It is still not a
+JupyterLab replacement; the goal is a native notebook that treats a real-time
+scene as a first-class output.
 
 ## Status
 
@@ -69,7 +70,7 @@ Remaining limits:
 ## Web (experimental)
 
 LÖVR’s web exporter builds against **PUC Lua 5.1** and disables threads and
-processes. lua-notebooks detects this with `notebook/runtime.lua` and switches
+processes. grimorio detects this with `notebook/runtime.lua` and switches
 to an inline kernel supervisor, so the same notebook/engine code runs without
 LuaJIT.
 
@@ -145,7 +146,7 @@ LÖVR's text render pipeline in Chromium.
 ## Run
 
 ```sh
-cd ~/Códigos/numeric-lua/lua-notebooks
+cd ~/Códigos/numeric-lua/grimorio
 lovr .
 ```
 
@@ -154,13 +155,13 @@ Open a notebook at startup by passing its `.luanb` path:
 ```sh
 lovr . /path/to/notebook.luanb
 # or from the installed command:
-lua-notebooks /path/to/notebook.luanb
+grimorio /path/to/notebook.luanb
 ```
 
 Pass more than one path to open several notebooks as tabs:
 
 ```sh
-lua-notebooks santa-2026.luanb enveda-casmi26.luanb
+grimorio santa-2026.luanb enveda-casmi26.luanb
 ```
 
 External notebooks are read with `io.open`; F6 saves them back to the same
@@ -406,7 +407,7 @@ a 3s/256MB limit; only their static display-list result reaches the host.
 Drop a `.lua` extension module into:
 
 ```text
-~/.local/share/LOVR/lua-notebooks/user-extensions/
+~/.local/share/LOVR/grimorio/user-extensions/
 ```
 
 Press **F9** to reload them. User files override built-in extensions with the
@@ -420,7 +421,7 @@ best-effort Lua environment, not an OS sandbox.
 
 ```sh
 make package
-lovr dist/lua-notebooks.zip
+lovr dist/grimorio.zip
 ```
 
 The archive contains `conf.lua`, `main.lua`, `notebook/`, `kernel/`, `ui/`, and
@@ -519,16 +520,16 @@ compositor and window stacking.
 ## LuaRocks
 
 ```sh
-luarocks make lua-notebooks-1.61.0-1.rockspec
-lua-notebooks
+luarocks make grimorio-2.0.0-1.rockspec
+grimorio
 ```
 
 The rockspec installs the app source under the LuaRocks share tree and a
-`lua-notebooks` launcher under its bin directory.
+`grimorio` launcher under its bin directory.
 
 ```sh
 make rock
-luarocks install lua-notebooks-1.61.0-1.src.rock
+luarocks install grimorio-2.0.0-1.src.rock
 ```
 
 Publishing to a remote rock server is intentionally not automated.
@@ -537,7 +538,7 @@ Publishing to a remote rock server is intentionally not automated.
 
 ```sh
 make install
-lovr ~/.local/share/lua-notebooks
+lovr ~/.local/share/grimorio
 ```
 
 `PREFIX=/path make install` installs elsewhere. To also create a local desktop

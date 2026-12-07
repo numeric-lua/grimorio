@@ -26,7 +26,7 @@ if 'lovr_websocket_preload(L);' not in text:
 main.write_text(text)
 cmake = root / "CMakeLists.txt"
 text = cmake.read_text()
-marker = "# lua-notebooks WebSocket bridge"
+marker = "# grimorio WebSocket bridge"
 if marker not in text:
     text += f'''
 

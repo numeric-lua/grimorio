@@ -1,5 +1,23 @@
 # Changelog
 
+## [2.0.0] — 2026-12-07
+
+### Changed
+
+- rebranded Lua Notebooks as **Grimório**: the LuaRocks package is now
+  `grimorio`, the launchers are `grimorio` / `grimorio-lsp`, and the LÖVR
+  identity/window title are `grimorio` / `Grimório`;
+- `lua-notebooks` and `lua-notebooks-lsp` remain installed as compatibility
+  aliases for one migration cycle;
+- `.luanb` notebooks and the `luanb://` LSP URIs remain unchanged;
+- `scripts/migrate-data.sh` copies the old LÖVR save directory to the new
+  identity.
+
+### Compatibility
+
+- existing `.luanb` files and kernel/API behaviour are unchanged; only package,
+  display and save-directory names moved.
+
 ## [1.61.0] — 2026-12-07
 
 ### Added

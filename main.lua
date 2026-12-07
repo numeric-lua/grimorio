@@ -1,5 +1,5 @@
 --
--- lua-notebooks: a LÖVR-hosted notebook shell.
+-- grimorio: a LÖVR-hosted notebook shell.
 --
 -- The host owns graphics and input.  On desktop each notebook gets a
 -- persistent LÖVR thread with its own Lua state; on web/WASM, where LÖVR
@@ -49,10 +49,10 @@ function App:new(notebooks)
   }, App)
   self.lsp_diagnostics = {}
   if Runtime.has_threads() then
-    self.lsp_in = lovr.thread.getChannel("lua-notebooks:lsp:in")
-    self.lsp_out = lovr.thread.getChannel("lua-notebooks:lsp:out")
+    self.lsp_in = lovr.thread.getChannel("grimorio:lsp:in")
+    self.lsp_out = lovr.thread.getChannel("grimorio:lsp:out")
     self.lsp_thread = lovr.thread.newThread("notebook/lsp_worker.lua")
-    self.lsp_thread:start("lua-notebooks:lsp:in", "lua-notebooks:lsp:out")
+    self.lsp_thread:start("grimorio:lsp:in", "grimorio:lsp:out")
     self.lsp = LspClient.new({
       send = function(bytes) self.lsp_in:push(bytes) end,
       on_initialized = function() self.lsp_ready = true end,

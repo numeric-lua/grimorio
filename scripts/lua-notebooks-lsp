@@ -1,4 +1,3 @@
 #!/bin/sh
-set -eu
-ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
-exec luajit "$ROOT/scripts/lsp-stdio.lua" "$@"
+# Compatibility alias for the pre-2.0 language server.
+exec "$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)/grimorio-lsp" "$@"

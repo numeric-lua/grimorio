@@ -2,7 +2,7 @@
 # Build a runnable LÖVR archive.  LÖVR accepts a zip file as its source.
 set -eu
 ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
-OUT="$ROOT/dist/lua-notebooks.zip"
+OUT="$ROOT/dist/grimorio.zip"
 rm -rf "$ROOT/dist"
 mkdir -p "$ROOT/dist"
 cd "$ROOT"

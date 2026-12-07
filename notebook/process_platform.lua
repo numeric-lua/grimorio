@@ -24,10 +24,10 @@ end
 function Platform.temp_dir(id, time_value)
   if Platform.detect() == "windows" then
     local base = os.getenv("TEMP") or os.getenv("TMP") or "."
-    return base .. "\\lua-notebooks-process-" .. tostring(time_value) .. "-" ..
+    return base .. "\\grimorio-process-" .. tostring(time_value) .. "-" ..
       tostring(id):gsub("[^%w_-]", "_")
   end
-  return string.format("/tmp/lua-notebooks-process-%d-%s", time_value,
+  return string.format("/tmp/grimorio-process-%d-%s", time_value,
     tostring(id):gsub("[^%w_-]", "_"))
 end
 

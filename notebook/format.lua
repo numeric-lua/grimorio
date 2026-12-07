@@ -2140,7 +2140,7 @@ local function render_scene(scene, number)
   out[#out + 1] = '<span class="figure-meta">' .. escape_html(label) ..
     "</span>"
   out[#out + 1] = '<span class="figure-note">Static preview — run the ' ..
-    "notebook in lua-notebooks for the live scene.</span></figcaption>"
+    "notebook in grimorio for the live scene.</span></figcaption>"
   local data, truncated = Format.scene_json(scene)
   if data ~= nil then
     out[#out + 1] = "<details><summary>Scene data" ..
@@ -2480,7 +2480,7 @@ function Format.to_html(notebook, backlinks, options)
     "<head>",
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
-    '<meta name="generator" content="lua-notebooks">',
+    '<meta name="generator" content="grimorio">',
     '<meta name="color-scheme" content="light dark">',
     '<meta name="description" content="' .. escape_html(description) .. '">',
     '<meta property="og:title" content="' .. escape_html(title) .. '">',
@@ -2494,7 +2494,7 @@ function Format.to_html(notebook, backlinks, options)
     "<body>",
     '<a class="skip" href="#content">Skip to content</a>',
     '<header class="document-header">',
-    '<p class="eyebrow">lua-notebooks · ' .. escape_html(kernel) ..
+    '<p class="eyebrow">grimorio · ' .. escape_html(kernel) ..
       " kernel</p>",
     "<h1>" .. escape_html(title) .. "</h1>",
     '<p class="meta">' .. string.format(
@@ -2604,7 +2604,7 @@ function Format.to_html(notebook, backlinks, options)
     out[#out + 1] = "</aside>"
   end
   out[#out + 1] = '<footer class="footer">Static export from ' ..
-    "lua-notebooks · " .. stats.cells .. " cells · " .. #headings ..
+    "grimorio · " .. stats.cells .. " cells · " .. #headings ..
     " heading(s) · " .. stats.tags .. " tag(s)</footer>"
   out[#out + 1] = "<script>" .. HTML_CODE_SCRIPT .. "</script>"
   out[#out + 1] = "<script>" .. HTML_SEARCH_SCRIPT .. "</script>"

@@ -4,7 +4,7 @@ LÖVR supports an Emscripten/WASM build. The browser cannot run LuaJIT, so LÖVR
 uses the bundled **PUC Lua 5.1** interpreter for the web build. Threads are also
 disabled under Emscripten.
 
-lua-notebooks targets that runtime in two ways:
+grimorio targets that runtime in two ways:
 
 1. the kernel engine is Lua 5.1-compatible and has no `ffi` dependency
    (`kernel/engine.lua`);
@@ -60,7 +60,7 @@ git clone https://github.com/bjornbytes/lovr.git
 cd lovr
 git submodule update --init --recursive
 git clone https://github.com/bjornbytes/tincture deps/tincture
-emcmake cmake -B build -DLOVR_PROJECT=/absolute/path/to/lua-notebooks
+emcmake cmake -B build -DLOVR_PROJECT=/absolute/path/to/grimorio
 cmake --build build
 ```
 

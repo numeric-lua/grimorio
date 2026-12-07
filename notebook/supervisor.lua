@@ -21,8 +21,8 @@ end
 
 function Supervisor:open(id)
   if self.kernels[id] then return self.kernels[id] end
-  local in_name = "lua-notebooks:" .. id .. ":in"
-  local out_name = "lua-notebooks:" .. id .. ":out"
+  local in_name = "grimorio:" .. id .. ":in"
+  local out_name = "grimorio:" .. id .. ":out"
   local thread = lovr.thread.newThread("kernel/worker.lua")
   thread:start(in_name, out_name, self.root)
   local kernel = {

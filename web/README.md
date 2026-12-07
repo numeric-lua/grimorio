@@ -1,7 +1,7 @@
 # LÖVR WebSocket bridge
 
 This directory contains the C bridge that lets the LÖVR web build use a remote
-lua-notebooks kernel. The browser owns the WebSocket; the module exposes a small
+grimorio kernel. The browser owns the WebSocket; the module exposes a small
 nonblocking event queue to Lua 5.1.
 
 ## Install into a LÖVR checkout
@@ -14,7 +14,7 @@ cd lovr
 git submodule update --init --recursive
 git clone https://github.com/bjornbytes/tincture deps/tincture
 
-/path/to/lua-notebooks/web/install-bridge.sh .
+/path/to/grimorio/web/install-bridge.sh .
 ```
 
 The installer:
@@ -30,7 +30,7 @@ From the LÖVR checkout, with `emsdk` active:
 ```sh
 emcmake cmake -B build
 cmake --build build
-python3 /path/to/lua-notebooks/web/serve.py build
+python3 /path/to/grimorio/web/serve.py build
 ```
 
 `serve.py` adds the COOP/COEP headers needed by LÖVR's threaded/JSPI web
@@ -41,7 +41,7 @@ directory, either create `remote.txt` containing the URL, or set
 `LUANB_REMOTE_URL` at build/runtime if the environment is available:
 
 ```sh
-printf '%s\n' 'ws://127.0.0.1:8765' > /absolute/path/to/lua-notebooks/remote.txt
+printf '%s\n' 'ws://127.0.0.1:8765' > /absolute/path/to/grimorio/remote.txt
 ```
 
 For a public deployment use `wss://` and put authentication and TLS at the

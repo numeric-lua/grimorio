@@ -19,7 +19,7 @@ end
 
 function Sandbox.run(source_path, id, root)
   root = root or "."
-  local stamp = string.format("/tmp/lua-notebooks-ext-%d-%s", os.time(),
+  local stamp = string.format("/tmp/grimorio-ext-%d-%s", os.time(),
     tostring(id):gsub("[^%w_-]", "_"))
   os.execute("rm -rf " .. quote(stamp))
   os.execute("mkdir -p " .. quote(stamp .. "/notebook"))

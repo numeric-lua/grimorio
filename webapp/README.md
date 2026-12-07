@@ -1,4 +1,4 @@
-# Lua Notebooks · Web
+# Grimório · Web
 
 A dependency-free browser front-end for the remote LuaJIT kernel. It uses
 only the native browser WebSocket, Canvas, and WebGL APIs — no Emscripten,

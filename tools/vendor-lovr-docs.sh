@@ -3,7 +3,7 @@
 # Requires git, curl, and a matching lovr binary on PATH.
 set -eu
 ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
-TMP=${TMPDIR:-/tmp}/lua-notebooks-lovr-docs
+TMP=${TMPDIR:-/tmp}/grimorio-lovr-docs
 rm -rf "$TMP"
 git clone --depth 1 https://github.com/bjornbytes/lovr-docs.git "$TMP"
 cp "$TMP"/guides/*.md "$ROOT/docs/lovr/guides/"

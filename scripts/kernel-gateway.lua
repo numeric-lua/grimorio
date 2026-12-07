@@ -1,6 +1,6 @@
 #!/usr/bin/env luajit
 --
--- Local WebSocket gateway for remote lua-notebooks kernels.
+-- Local WebSocket gateway for remote grimorio kernels.
 -- Prototype: one sequential connection, no authentication, localhost by
 -- default.  Run cells in the gateway process, which may use LuaJIT FFI
 -- libraries available on LUA_PATH/LUA_CPATH.

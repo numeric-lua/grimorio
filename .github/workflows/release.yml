@@ -30,8 +30,8 @@ jobs:
   release:
     uses: numeric-lua/.github/.github/workflows/release.yml@main
     with:
-      package: lua-notebooks
-      rockspec: "lua-notebooks-*.rockspec"
+      package: grimorio
+      rockspec: "grimorio-*.rockspec"
       version_file: ""
       publish_luarocks: true
       publish_only: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_only || false }}

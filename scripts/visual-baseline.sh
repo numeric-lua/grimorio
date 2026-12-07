@@ -10,7 +10,7 @@ else
   IMAGE_TOOL=convert
   COMPARE_TOOL=compare
 fi
-SAVE=${LOVR_SAVE_DIR:-$HOME/.local/share/LOVR/lua-notebooks}
+SAVE=${LOVR_SAVE_DIR:-$HOME/.local/share/LOVR/grimorio}
 cd "$ROOT"
 mkdir -p tests/visual/baseline
 UPDATE=${1:-}
