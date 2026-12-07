@@ -261,6 +261,11 @@
 - merge the current paragraph with the next paragraph;
 - merge the current paragraph with the previous paragraph;
 - merge all paragraphs in the cell into one;
+- convert the current paragraph to a blockquote;
+- convert the current paragraph to a bullet list;
+- convert the current paragraph to an ordered list;
+- convert the current paragraph to a task list;
+- strip Markdown prefixes from the current paragraph;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

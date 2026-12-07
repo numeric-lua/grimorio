@@ -2014,6 +2014,36 @@ function Notebook:delete_current_paragraph()
     "delete paragraph")
 end
 
+function Notebook:set_current_paragraph_prefix(mode)
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local list = paragraph_list(source)
+  local index = paragraph_index(list, cell.cursor or 1)
+  if index == nil then return false end
+  local paragraph = list[index]
+  local lines, count = {}, 0
+  for line in (paragraph.text .. "\n"):gmatch("(.-)\n") do
+    local indent, rest = line:match("^(%s*)(.*)$")
+    rest = rest:gsub("^#+%s+", ""):gsub("^>%s?", "")
+      :gsub("^[-*+]%s+", ""):gsub("^%d+[%.%)]%s+", "")
+    local prefix
+    if mode == "quote" then prefix = "> "
+    elseif mode == "bullet" then prefix = "- "
+    elseif mode == "ordered" then
+      count = count + 1
+      prefix = count .. ". "
+    elseif mode == "task" then prefix = "- [ ] "
+    elseif mode == "plain" then prefix = ""
+    else return false end
+    lines[#lines + 1] = indent .. prefix .. rest
+  end
+  if #lines > 0 and lines[#lines] == "" then table.remove(lines) end
+  paragraph.text = table.concat(lines, "\n")
+  return replace_paragraphs(self, list, index, source:sub(-1) == "\n",
+    "set paragraph prefix")
+end
+
 function Notebook:move_paragraph(delta)
   if delta ~= 1 and delta ~= -1 then return false end
   local cell = self:selected()

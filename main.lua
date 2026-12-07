@@ -1752,6 +1752,28 @@ function App:word_to_camel() self:word_naming("camel", "camelCase") end
 function App:word_to_pascal() self:word_naming("pascal", "PascalCase") end
 function App:word_to_constant() self:word_naming("constant", "CONSTANT_CASE") end
 
+function App:set_paragraph_prefix(mode, label)
+  local changed = self:notebook():set_current_paragraph_prefix(mode)
+  self.status = changed and ("converted paragraph to " .. label) or
+    "no paragraph to convert"
+end
+
+function App:paragraph_to_quote()
+  self:set_paragraph_prefix("quote", "blockquote")
+end
+function App:paragraph_to_bullets()
+  self:set_paragraph_prefix("bullet", "bullet list")
+end
+function App:paragraph_to_ordered()
+  self:set_paragraph_prefix("ordered", "ordered list")
+end
+function App:paragraph_to_tasks()
+  self:set_paragraph_prefix("task", "task list")
+end
+function App:paragraph_to_plain()
+  self:set_paragraph_prefix("plain", "plain text")
+end
+
 function App:move_paragraph(delta)
   local changed = self:notebook():move_paragraph(delta)
   local direction = delta < 0 and "up" or "down"

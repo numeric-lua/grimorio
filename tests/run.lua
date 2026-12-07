@@ -712,6 +712,33 @@ test("navigates between open, completed, and any task items", function()
   eq(cell.cursor, source:find("- [x] done1", 1, true))
 end)
 
+test("converts a paragraph to quote, bullet, ordered, task, and plain", function()
+  local Notebook = require("notebook.model")
+  local function fresh(source)
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = 1
+    return notebook, cell
+  end
+  local cases = {
+    { "quote", "> one\n> two\n\nnext" },
+    { "bullet", "- one\n- two\n\nnext" },
+    { "ordered", "1. one\n2. two\n\nnext" },
+    { "task", "- [ ] one\n- [ ] two\n\nnext" },
+  }
+  for _, case in ipairs(cases) do
+    local notebook, cell = fresh("one\ntwo\n\nnext")
+    eq(notebook:set_current_paragraph_prefix(case[1]), true)
+    eq(cell.source, case[2])
+  end
+  local notebook, cell = fresh("> one\n> two\n\nnext")
+  eq(notebook:set_current_paragraph_prefix("plain"), true)
+  eq(cell.source, "one\ntwo\n\nnext")
+  eq(notebook:set_current_paragraph_prefix("bogus"), false)
+end)
+
 test("moves, merges adjacent, and merges all paragraphs", function()
   local Notebook = require("notebook.model")
   local source = "A\n\nB\n\nC\n"

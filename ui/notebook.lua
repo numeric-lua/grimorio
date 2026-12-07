@@ -998,6 +998,11 @@ function UI:palette_commands()
     { id = "paragraph-merge-next", label = "Merge paragraph with next" },
     { id = "paragraph-merge-prev", label = "Merge paragraph with previous" },
     { id = "paragraph-merge-all", label = "Merge all paragraphs" },
+    { id = "paragraph-quote", label = "Convert paragraph to blockquote" },
+    { id = "paragraph-bullets", label = "Convert paragraph to bullet list" },
+    { id = "paragraph-ordered", label = "Convert paragraph to ordered list" },
+    { id = "paragraph-tasks", label = "Convert paragraph to task list" },
+    { id = "paragraph-plain", label = "Remove Markdown prefixes from paragraph" },
     { id = "paragraph-count", label = "Insert paragraph count" },
     { id = "paragraph-words", label = "Insert paragraph word count" },
     { id = "paragraph-average", label = "Insert average paragraph words" },
@@ -1525,6 +1530,11 @@ function UI:run_palette_command(id)
   elseif id == "paragraph-merge-next" then self.app:merge_paragraph_with(1)
   elseif id == "paragraph-merge-prev" then self.app:merge_paragraph_with(-1)
   elseif id == "paragraph-merge-all" then self.app:merge_all_paragraphs()
+  elseif id == "paragraph-quote" then self.app:paragraph_to_quote()
+  elseif id == "paragraph-bullets" then self.app:paragraph_to_bullets()
+  elseif id == "paragraph-ordered" then self.app:paragraph_to_ordered()
+  elseif id == "paragraph-tasks" then self.app:paragraph_to_tasks()
+  elseif id == "paragraph-plain" then self.app:paragraph_to_plain()
   elseif id == "paragraph-count" then self.app:insert_paragraph_count()
   elseif id == "paragraph-words" then self.app:insert_paragraph_word_count()
   elseif id == "paragraph-average" then self.app:insert_paragraph_average()

@@ -45,7 +45,9 @@ local calls = {
   para_reverse = 0, para_sort = 0, para_dedupe = 0, para_count = 0,
   para_words = 0, para_average = 0, para_longest_words = 0,
   para_longest_text = 0, para_up = 0, para_down = 0, para_merge_next = 0,
-  para_merge_prev = 0, para_merge_all = 0, copy_paragraph = 0, cut_paragraph = 0,
+  para_merge_prev = 0, para_merge_all = 0, para_quote = 0,
+  para_bullets = 0, para_ordered = 0, para_tasks = 0, para_plain = 0,
+  copy_paragraph = 0, cut_paragraph = 0,
   copy_para_quote = 0, copy_para_comment = 0, copy_para_bullets = 0,
   cell_upper = 0, cell_lower = 0, cell_title = 0,
   cell_sentence = 0,
@@ -220,6 +222,11 @@ local app = {
     else calls.para_merge_next = calls.para_merge_next + 1 end
   end,
   merge_all_paragraphs = function(self) calls.para_merge_all = calls.para_merge_all + 1 end,
+  paragraph_to_quote = function(self) calls.para_quote = calls.para_quote + 1 end,
+  paragraph_to_bullets = function(self) calls.para_bullets = calls.para_bullets + 1 end,
+  paragraph_to_ordered = function(self) calls.para_ordered = calls.para_ordered + 1 end,
+  paragraph_to_tasks = function(self) calls.para_tasks = calls.para_tasks + 1 end,
+  paragraph_to_plain = function(self) calls.para_plain = calls.para_plain + 1 end,
   copy_paragraph_plain = function(self) calls.copy_paragraph = calls.copy_paragraph + 1 end,
   cut_current_paragraph = function(self) calls.cut_paragraph = calls.cut_paragraph + 1 end,
   copy_paragraph_quote = function(self) calls.copy_para_quote = calls.copy_para_quote + 1 end,
@@ -812,6 +819,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "paragraph-delete", "paragraph-reverse", "paragraph-sort",
     "paragraph-dedupe", "paragraph-up", "paragraph-down",
     "paragraph-merge-next", "paragraph-merge-prev", "paragraph-merge-all",
+    "paragraph-quote", "paragraph-bullets", "paragraph-ordered",
+    "paragraph-tasks", "paragraph-plain",
     "paragraph-count", "paragraph-words",
     "paragraph-average", "longest-paragraph-words",
     "longest-paragraph-text", "copy-paragraph", "cut-paragraph",
@@ -1370,6 +1379,14 @@ ui:run_palette_command("paragraph-down")
 ui:run_palette_command("paragraph-merge-next")
 ui:run_palette_command("paragraph-merge-prev")
 ui:run_palette_command("paragraph-merge-all")
+ui:run_palette_command("paragraph-quote")
+ui:run_palette_command("paragraph-bullets")
+ui:run_palette_command("paragraph-ordered")
+ui:run_palette_command("paragraph-tasks")
+ui:run_palette_command("paragraph-plain")
+assert(calls.para_quote == 1 and calls.para_bullets == 1 and
+  calls.para_ordered == 1 and calls.para_tasks == 1 and
+  calls.para_plain == 1, "palette paragraph-prefix commands are miswired")
 assert(calls.para_up == 1 and calls.para_down == 1 and
   calls.para_merge_next == 1 and calls.para_merge_prev == 1 and
   calls.para_merge_all == 1, "palette paragraph-arrange commands are miswired")
