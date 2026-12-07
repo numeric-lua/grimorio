@@ -1,3 +1,12 @@
+# lua-notebooks 1.61.0
+
+- word-level editing: occurrence navigation/statistics, copy/cut, wrapping,
+  naming-convention conversion, Markdown emphasis/code styles, and replacement;
+- paragraph-level editing: copy/cut, statistics insertion, move up/down, merge
+  with the next paragraph, prefix conversion, and normalisation;
+- commands are exposed in the palette/keymap and covered by workflow tests;
+- 162 core tests plus the runtime/engine/inline/remote/widget/polar suites pass.
+
 # lua-notebooks 1.60.0
 
 - add a built-in molecule renderer: a scene table with `type = "molecule"` now

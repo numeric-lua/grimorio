@@ -1,7 +1,23 @@
 # Changelog
 
-## Unreleased
+## [1.61.0] — 2026-12-07
 
+### Added
+
+- current-word navigation and statistics: next/previous occurrence, occurrence
+  count, and frequency insertion;
+- current-word editing commands: copy/cut, wrapping, naming-convention
+  conversion, Markdown emphasis/code styles, and replacement;
+- paragraph editing: copy/cut, insertion of word/character/line statistics,
+  move up/down, merge with the next paragraph, prefix conversion, and
+  normalisation;
+- all commands are wired into the palette/keymap and covered by the workflow
+  tests.
+
+### Tests
+
+- 162 core tests plus runtime/engine/inline/remote/widget and polar suites, all
+  passing.
 ## [1.60.0] — 2026-12-05
 
 ### Added
