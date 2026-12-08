@@ -1752,6 +1752,20 @@ function App:word_to_camel() self:word_naming("camel", "camelCase") end
 function App:word_to_pascal() self:word_naming("pascal", "PascalCase") end
 function App:word_to_constant() self:word_naming("constant", "CONSTANT_CASE") end
 
+function App:style_paragraph(style, label)
+  local changed = self:notebook():style_current_paragraph(style)
+  self.status = changed and ("styled paragraph as " .. label) or
+    "paragraph unchanged"
+end
+
+function App:paragraph_bold() self:style_paragraph("bold", "bold") end
+function App:paragraph_italic() self:style_paragraph("italic", "italic") end
+function App:paragraph_code() self:style_paragraph("code", "inline code") end
+function App:paragraph_strike() self:style_paragraph("strike", "strikethrough") end
+function App:paragraph_highlight()
+  self:style_paragraph("highlight", "highlight")
+end
+
 function App:join_paragraph_lines()
   local changed = self:notebook():join_current_paragraph_lines()
   self.status = changed and "joined paragraph lines" or "paragraph unchanged"

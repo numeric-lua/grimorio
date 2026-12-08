@@ -49,7 +49,8 @@ local calls = {
   para_bullets = 0, para_ordered = 0, para_tasks = 0, para_plain = 0,
   para_upper = 0, para_lower = 0, para_title = 0, para_sentence = 0,
   para_toggle = 0, para_join = 0, para_normalize = 0, para_split_sent = 0,
-  para_wrap72 = 0, para_wrap80 = 0,
+  para_wrap72 = 0, para_wrap80 = 0, para_bold = 0, para_italic = 0,
+  para_code = 0, para_strike = 0, para_highlight = 0,
   copy_paragraph = 0, cut_paragraph = 0,
   copy_para_quote = 0, copy_para_comment = 0, copy_para_bullets = 0,
   cell_upper = 0, cell_lower = 0, cell_title = 0,
@@ -240,6 +241,11 @@ local app = {
   split_paragraph_sentences = function(self) calls.para_split_sent = calls.para_split_sent + 1 end,
   wrap_paragraph_72 = function(self) calls.para_wrap72 = calls.para_wrap72 + 1 end,
   wrap_paragraph_80 = function(self) calls.para_wrap80 = calls.para_wrap80 + 1 end,
+  paragraph_bold = function(self) calls.para_bold = calls.para_bold + 1 end,
+  paragraph_italic = function(self) calls.para_italic = calls.para_italic + 1 end,
+  paragraph_code = function(self) calls.para_code = calls.para_code + 1 end,
+  paragraph_strike = function(self) calls.para_strike = calls.para_strike + 1 end,
+  paragraph_highlight = function(self) calls.para_highlight = calls.para_highlight + 1 end,
   copy_paragraph_plain = function(self) calls.copy_paragraph = calls.copy_paragraph + 1 end,
   cut_current_paragraph = function(self) calls.cut_paragraph = calls.cut_paragraph + 1 end,
   copy_paragraph_quote = function(self) calls.copy_para_quote = calls.copy_para_quote + 1 end,
@@ -837,6 +843,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "paragraph-lower", "paragraph-title", "paragraph-sentence",
     "paragraph-toggle", "paragraph-join-lines", "paragraph-normalize-spaces",
     "paragraph-split-sentences", "paragraph-wrap-72", "paragraph-wrap-80",
+    "paragraph-bold", "paragraph-italic", "paragraph-code",
+    "paragraph-strike", "paragraph-highlight",
     "paragraph-count", "paragraph-words",
     "paragraph-average", "longest-paragraph-words",
     "longest-paragraph-text", "copy-paragraph", "cut-paragraph",
@@ -1410,6 +1418,14 @@ ui:run_palette_command("paragraph-normalize-spaces")
 ui:run_palette_command("paragraph-split-sentences")
 ui:run_palette_command("paragraph-wrap-72")
 ui:run_palette_command("paragraph-wrap-80")
+ui:run_palette_command("paragraph-bold")
+ui:run_palette_command("paragraph-italic")
+ui:run_palette_command("paragraph-code")
+ui:run_palette_command("paragraph-strike")
+ui:run_palette_command("paragraph-highlight")
+assert(calls.para_bold == 1 and calls.para_italic == 1 and
+  calls.para_code == 1 and calls.para_strike == 1 and
+  calls.para_highlight == 1, "palette paragraph-style commands are miswired")
 assert(calls.para_join == 1 and calls.para_normalize == 1 and
   calls.para_split_sent == 1 and calls.para_wrap72 == 1 and
   calls.para_wrap80 == 1, "palette paragraph-reflow commands are miswired")

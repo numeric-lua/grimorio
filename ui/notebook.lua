@@ -1013,6 +1013,11 @@ function UI:palette_commands()
     { id = "paragraph-split-sentences", label = "Split paragraph into sentences" },
     { id = "paragraph-wrap-72", label = "Wrap paragraph at 72 columns" },
     { id = "paragraph-wrap-80", label = "Wrap paragraph at 80 columns" },
+    { id = "paragraph-bold", label = "Toggle bold on current paragraph" },
+    { id = "paragraph-italic", label = "Toggle italic on current paragraph" },
+    { id = "paragraph-code", label = "Toggle inline code on current paragraph" },
+    { id = "paragraph-strike", label = "Toggle strikethrough on current paragraph" },
+    { id = "paragraph-highlight", label = "Toggle highlight on current paragraph" },
     { id = "paragraph-count", label = "Insert paragraph count" },
     { id = "paragraph-words", label = "Insert paragraph word count" },
     { id = "paragraph-average", label = "Insert average paragraph words" },
@@ -1557,6 +1562,11 @@ function UI:run_palette_command(id)
     self.app:split_paragraph_sentences()
   elseif id == "paragraph-wrap-72" then self.app:wrap_paragraph_72()
   elseif id == "paragraph-wrap-80" then self.app:wrap_paragraph_80()
+  elseif id == "paragraph-bold" then self.app:paragraph_bold()
+  elseif id == "paragraph-italic" then self.app:paragraph_italic()
+  elseif id == "paragraph-code" then self.app:paragraph_code()
+  elseif id == "paragraph-strike" then self.app:paragraph_strike()
+  elseif id == "paragraph-highlight" then self.app:paragraph_highlight()
   elseif id == "paragraph-count" then self.app:insert_paragraph_count()
   elseif id == "paragraph-words" then self.app:insert_paragraph_word_count()
   elseif id == "paragraph-average" then self.app:insert_paragraph_average()

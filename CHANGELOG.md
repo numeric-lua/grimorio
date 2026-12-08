@@ -310,6 +310,11 @@
 - split the current paragraph into one line per sentence;
 - wrap the current paragraph at 72 columns;
 - wrap the current paragraph at 80 columns;
+- toggle bold around the current paragraph;
+- toggle italic around the current paragraph;
+- toggle inline code around the current paragraph;
+- toggle strikethrough around the current paragraph;
+- toggle highlight around the current paragraph;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

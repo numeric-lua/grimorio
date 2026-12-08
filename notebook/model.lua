@@ -2014,6 +2014,35 @@ function Notebook:delete_current_paragraph()
     "delete paragraph")
 end
 
+function Notebook:style_current_paragraph(style)
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local list = paragraph_list(source)
+  local index = paragraph_index(list, cell.cursor or 1)
+  if index == nil then return false end
+  local marker
+  if style == "bold" then marker = "**"
+  elseif style == "italic" then marker = "*"
+  elseif style == "code" then marker = "`"
+  elseif style == "strike" then marker = "~~"
+  elseif style == "highlight" then marker = "=="
+  else return false end
+  local text = list[index].text
+  local length = #marker
+  if text:sub(1, length) == marker and text:sub(-length) == marker and
+    #text > length * 2 then
+    text = text:sub(length + 1, -length - 1)
+  else
+    text = marker .. text .. marker
+  end
+  list[index].text = text
+  return replace_paragraphs(self, list, index, source:sub(-1) == "\n",
+    "style paragraph")
+end
+
 local function replace_current_paragraph_text(notebook, text, label)
   local cell = notebook:selected()
   if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then

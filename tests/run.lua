@@ -712,6 +712,34 @@ test("navigates between open, completed, and any task items", function()
   eq(cell.cursor, source:find("- [x] done1", 1, true))
 end)
 
+test("wraps the current paragraph in bold, italic, code, strike, highlight", function()
+  local Notebook = require("notebook.model")
+  local source = "one\ntwo\n\nafter"
+  local function fresh()
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = 1
+    return notebook, cell
+  end
+  local cases = {
+    { "bold", "**one\ntwo**" }, { "italic", "*one\ntwo*" },
+    { "code", "`one\ntwo`" }, { "strike", "~~one\ntwo~~" },
+    { "highlight", "==one\ntwo==" },
+  }
+  for _, case in ipairs(cases) do
+    local notebook, cell = fresh()
+    eq(notebook:style_current_paragraph(case[1]), true)
+    eq(cell.source, case[2] .. "\n\nafter")
+  end
+  local notebook, cell = fresh()
+  eq(notebook:style_current_paragraph("bold"), true)
+  eq(notebook:style_current_paragraph("bold"), true)
+  eq(cell.source, source)
+  eq(notebook:style_current_paragraph("bogus"), false)
+end)
+
 test("joins, normalizes, splits, and wraps the current paragraph", function()
   local Notebook = require("notebook.model")
   local function fresh(source)

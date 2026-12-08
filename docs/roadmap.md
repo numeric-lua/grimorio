@@ -53,7 +53,7 @@
   cursor-position/cell/line metrics, cursor motion across
   cells/lines/paragraphs/words/sentences/links, word
   styles/editing/naming/wrapping/occurrences/copy/metrics/paragraph
-  editing/statistics/copy/arrangement/prefixes/case/reflow,
+  editing/statistics/copy/arrangement/prefixes/case/reflow/styles,
   heading TOC/outline,
   wiki-link/tag/task
   summaries, task-item navigation, line-level task editing, structural line
