@@ -1933,6 +1933,26 @@ function App:copy_current_paragraph(mode, label)
   return ok
 end
 
+function App:copy_paragraph_json()
+  return self:copy_current_paragraph("json", "JSON string")
+end
+
+function App:copy_paragraph_code()
+  return self:copy_current_paragraph("code", "inline code")
+end
+
+function App:copy_paragraph_numbered()
+  return self:copy_current_paragraph("numbered", "numbered lines")
+end
+
+function App:copy_paragraph_html_pre()
+  return self:copy_current_paragraph("html-pre", "HTML pre")
+end
+
+function App:copy_paragraph_fence()
+  return self:copy_current_paragraph("fence", "fenced block")
+end
+
 function App:copy_paragraph_plain()
   return self:copy_current_paragraph("plain", "plain text")
 end

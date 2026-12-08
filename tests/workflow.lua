@@ -58,6 +58,8 @@ local calls = {
   para_sort_words_desc = 0, para_sort_nocase = 0,
   copy_paragraph = 0, cut_paragraph = 0,
   copy_para_quote = 0, copy_para_comment = 0, copy_para_bullets = 0,
+  copy_para_json = 0, copy_para_code = 0, copy_para_numbered = 0,
+  copy_para_html = 0, copy_para_fence = 0,
   cell_upper = 0, cell_lower = 0, cell_title = 0,
   cell_sentence = 0,
   cell_toggle = 0, sort_nocase = 0, sort_len_asc = 0, sort_len_desc = 0,
@@ -271,6 +273,11 @@ local app = {
   copy_paragraph_quote = function(self) calls.copy_para_quote = calls.copy_para_quote + 1 end,
   copy_paragraph_comment = function(self) calls.copy_para_comment = calls.copy_para_comment + 1 end,
   copy_paragraph_bullets = function(self) calls.copy_para_bullets = calls.copy_para_bullets + 1 end,
+  copy_paragraph_json = function(self) calls.copy_para_json = calls.copy_para_json + 1 end,
+  copy_paragraph_code = function(self) calls.copy_para_code = calls.copy_para_code + 1 end,
+  copy_paragraph_numbered = function(self) calls.copy_para_numbered = calls.copy_para_numbered + 1 end,
+  copy_paragraph_html_pre = function(self) calls.copy_para_html = calls.copy_para_html + 1 end,
+  copy_paragraph_fence = function(self) calls.copy_para_fence = calls.copy_para_fence + 1 end,
   move_current_word = function(self, delta)
     if delta < 0 then calls.word_move_left = calls.word_move_left + 1
     else calls.word_move_right = calls.word_move_right + 1 end
@@ -875,7 +882,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "paragraph-average", "longest-paragraph-words",
     "longest-paragraph-text", "copy-paragraph", "cut-paragraph",
     "copy-paragraph-quote", "copy-paragraph-comment",
-    "copy-paragraph-bullets", "cursor-word-start",
+    "copy-paragraph-bullets", "copy-paragraph-json", "copy-paragraph-code",
+    "copy-paragraph-numbered", "copy-paragraph-html-pre",
+    "copy-paragraph-fence", "cursor-word-start",
     "cursor-word-end", "cursor-next-sentence", "cursor-prev-sentence",
     "next-inline-link", "prev-inline-link", "next-wiki-link",
     "prev-wiki-link", "next-any-link", "prev-any-link",
@@ -1426,6 +1435,14 @@ ui:run_palette_command("cut-paragraph")
 ui:run_palette_command("copy-paragraph-quote")
 ui:run_palette_command("copy-paragraph-comment")
 ui:run_palette_command("copy-paragraph-bullets")
+ui:run_palette_command("copy-paragraph-json")
+ui:run_palette_command("copy-paragraph-code")
+ui:run_palette_command("copy-paragraph-numbered")
+ui:run_palette_command("copy-paragraph-html-pre")
+ui:run_palette_command("copy-paragraph-fence")
+assert(calls.copy_para_json == 1 and calls.copy_para_code == 1 and
+  calls.copy_para_numbered == 1 and calls.copy_para_html == 1 and
+  calls.copy_para_fence == 1, "palette paragraph-format copy is miswired")
 assert(calls.copy_paragraph == 1 and calls.cut_paragraph == 1 and
   calls.copy_para_quote == 1 and calls.copy_para_comment == 1 and
   calls.copy_para_bullets == 1, "palette paragraph-copy commands are miswired")

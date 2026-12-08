@@ -330,6 +330,11 @@
 - convert the current paragraph to an important callout;
 - convert the current paragraph to a warning callout;
 - convert the current paragraph to a caution callout;
+- copy the current paragraph as a JSON string;
+- copy the current paragraph as inline code;
+- copy the current paragraph as numbered lines;
+- copy the current paragraph as an HTML `<pre>` block;
+- copy the current paragraph as a fenced code block;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

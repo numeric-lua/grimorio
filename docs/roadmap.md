@@ -53,7 +53,8 @@
   cursor-position/cell/line metrics, cursor motion across
   cells/lines/paragraphs/words/sentences/links, word
   styles/editing/naming/wrapping/occurrences/copy/metrics/paragraph
-  editing/statistics/copy/arrangement/sorting/headings/callouts/prefixes/
+  editing/statistics/copy/formats/arrangement/sorting/headings/callouts/
+  prefixes/
   case/reflow/
   styles,
   heading TOC/outline,

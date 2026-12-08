@@ -247,6 +247,27 @@ function Format.paragraph_export(text, mode)
   if mode == "quote" then return prefix_lines(text, "> ") end
   if mode == "comment" then return prefix_lines(text, "-- ") end
   if mode == "bullets" then return prefix_lines(text, "- ") end
+  if mode == "json" then return require("notebook.json").encode(text) end
+  if mode == "code" then
+    local inline = text:gsub("\n", " "):gsub("`", "\\`")
+    return "`" .. inline .. "`"
+  end
+  if mode == "numbered" then
+    local lines, index = {}, 0
+    for line in (text .. "\n"):gmatch("(.-)\n") do
+      index = index + 1
+      lines[#lines + 1] = index .. ": " .. line
+    end
+    if #lines > 0 and lines[#lines]:match("^%d+: $") then
+      table.remove(lines)
+    end
+    return table.concat(lines, "\n")
+  end
+  if mode == "html-pre" then
+    local escaped = text:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")
+    return "<pre>" .. escaped .. "</pre>"
+  end
+  if mode == "fence" then return "```\n" .. text .. "\n```" end
   return nil
 end
 

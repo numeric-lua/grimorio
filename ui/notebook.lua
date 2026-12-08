@@ -1043,6 +1043,11 @@ function UI:palette_commands()
     { id = "copy-paragraph-quote", label = "Copy paragraph as blockquote" },
     { id = "copy-paragraph-comment", label = "Copy paragraph as Lua comment" },
     { id = "copy-paragraph-bullets", label = "Copy paragraph as bullet list" },
+    { id = "copy-paragraph-json", label = "Copy paragraph as JSON string" },
+    { id = "copy-paragraph-code", label = "Copy paragraph as inline code" },
+    { id = "copy-paragraph-numbered", label = "Copy paragraph as numbered lines" },
+    { id = "copy-paragraph-html-pre", label = "Copy paragraph as HTML <pre>" },
+    { id = "copy-paragraph-fence", label = "Copy paragraph as fenced block" },
     { id = "cursor-word-start", label = "Move cursor to word start" },
     { id = "cursor-word-end", label = "Move cursor to word end" },
     { id = "cursor-next-sentence", label = "Move cursor to next sentence" },
@@ -1611,6 +1616,11 @@ function UI:run_palette_command(id)
   elseif id == "copy-paragraph-quote" then self.app:copy_paragraph_quote()
   elseif id == "copy-paragraph-comment" then self.app:copy_paragraph_comment()
   elseif id == "copy-paragraph-bullets" then self.app:copy_paragraph_bullets()
+  elseif id == "copy-paragraph-json" then self.app:copy_paragraph_json()
+  elseif id == "copy-paragraph-code" then self.app:copy_paragraph_code()
+  elseif id == "copy-paragraph-numbered" then self.app:copy_paragraph_numbered()
+  elseif id == "copy-paragraph-html-pre" then self.app:copy_paragraph_html_pre()
+  elseif id == "copy-paragraph-fence" then self.app:copy_paragraph_fence()
   elseif id == "cursor-word-start" then self.app:cursor_word_start()
   elseif id == "cursor-word-end" then self.app:cursor_word_end()
   elseif id == "cursor-next-sentence" then self.app:cursor_next_sentence()
