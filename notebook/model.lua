@@ -3708,6 +3708,58 @@ function Notebook:join_line()
   return true
 end
 
+function Notebook:goto_heading_level(level, delta)
+  if type(level) ~= "number" or level < 1 or level > 6 then return false end
+  if delta ~= 1 and delta ~= -1 then return false end
+  local index = self.active
+  local cell = self.cells[index]
+  if cell == nil then return false end
+  local cursor = cell.cursor or 1
+  local current_line = select(2, (cell.source or ""):sub(1, cursor - 1):gsub("\n", "")) + 1
+  local last = delta > 0 and #self.cells or 1
+  for cell_index = index, last, delta do
+    local item = self.cells[cell_index]
+    if item ~= nil and item.kind == "markdown" then
+      local source = item.source or ""
+      local offsets = line_offsets(source)
+      local candidates, fenced = {}, false
+      for line_index = 1, #offsets do
+        local start = offsets[line_index]
+        local stop = offsets[line_index + 1]
+        local line = source:sub(start, (stop or (#source + 1)) - 1)
+        local fence = line:match("^%s*```") or line:match("^%s*~~~")
+        if fence then
+          fenced = not fenced
+        elseif not fenced then
+          local hashes = line:match("^%s*(#+)%s+")
+          if hashes ~= nil and #hashes == level then
+            candidates[#candidates + 1] = { line = line_index, start = start }
+          end
+        end
+      end
+      if delta > 0 then
+        for _, candidate in ipairs(candidates) do
+          if cell_index ~= index or candidate.line > current_line then
+            self.active = cell_index
+            item.cursor = candidate.start
+            return true
+          end
+        end
+      else
+        for candidate_index = #candidates, 1, -1 do
+          local candidate = candidates[candidate_index]
+          if cell_index ~= index or candidate.line < current_line then
+            self.active = cell_index
+            item.cursor = candidate.start
+            return true
+          end
+        end
+      end
+    end
+  end
+  return false
+end
+
 function Notebook:move_cursor_line_start()
   local cell = self:selected()
   if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then

@@ -761,7 +761,9 @@ Markdown cell at headings**, **Split Markdown cell at horizontal rules**,
 **Split Markdown cell at callouts**, **Join
 cell with next**, **Join cell with previous**, and **Join adjacent cells of same
 kind**; joining requires the same cell kind and clears the combined output. **Ctrl+Shift+Up** and **Ctrl+Shift+Down** jump to the nearest Markdown
-heading before or after the selected cell without wrapping. The command palette
+heading before or after the selected cell without wrapping. Level-specific
+actions select the next/previous H1, H2, H3, H4, or H5 heading across cells,
+skipping fenced code. The command palette
 adds **Collapse all headings** and **Expand all headings**, which change every
 heading as one undoable edit while leaving code cells alone.
 

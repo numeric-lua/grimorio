@@ -87,7 +87,9 @@ local calls = {
   cursor_line = 0, cursor_col = 0, line_text = 0, cell_words = 0,
   cell_lines = 0, first_line_word = 0, last_line_word = 0,
   line_words = 0, line_chars = 0, line_nonspace = 0, insert_toc = 0,
-  cursor_start = 0, cursor_end = 0, cursor_nonblank = 0, cursor_next = 0,
+  h1_next = 0, h1_prev = 0, h2_next = 0, h2_prev = 0,
+  h3_next = 0, h3_prev = 0, h4_next = 0, h4_prev = 0,
+  h5_next = 0, h5_prev = 0, cursor_start = 0, cursor_end = 0, cursor_nonblank = 0, cursor_next = 0,
   cursor_prev = 0, cursor_cell_start = 0, cursor_cell_end = 0,
   cursor_next_line = 0, cursor_prev_line = 0, cursor_next_para = 0,
   cursor_prev_para = 0, cursor_word_start = 0, cursor_word_end = 0,
@@ -405,6 +407,16 @@ local app = {
   cursor_previous_line = function(self) calls.cursor_prev_line = calls.cursor_prev_line + 1 end,
   cursor_next_paragraph = function(self) calls.cursor_next_para = calls.cursor_next_para + 1 end,
   cursor_previous_paragraph = function(self) calls.cursor_prev_para = calls.cursor_prev_para + 1 end,
+  next_h1 = function(self) calls.h1_next = calls.h1_next + 1 end,
+  previous_h1 = function(self) calls.h1_prev = calls.h1_prev + 1 end,
+  next_h2 = function(self) calls.h2_next = calls.h2_next + 1 end,
+  previous_h2 = function(self) calls.h2_prev = calls.h2_prev + 1 end,
+  next_h3 = function(self) calls.h3_next = calls.h3_next + 1 end,
+  previous_h3 = function(self) calls.h3_prev = calls.h3_prev + 1 end,
+  next_h4 = function(self) calls.h4_next = calls.h4_next + 1 end,
+  previous_h4 = function(self) calls.h4_prev = calls.h4_prev + 1 end,
+  next_h5 = function(self) calls.h5_next = calls.h5_next + 1 end,
+  previous_h5 = function(self) calls.h5_prev = calls.h5_prev + 1 end,
   cursor_word_start = function(self) calls.cursor_word_start = calls.cursor_word_start + 1 end,
   cursor_word_end = function(self) calls.cursor_word_end = calls.cursor_word_end + 1 end,
   cursor_next_sentence = function(self) calls.cursor_next_sentence = calls.cursor_next_sentence + 1 end,
@@ -928,6 +940,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "indent-line", "outdent-line",
     "delete-word-back", "delete-word-forward", "join-line", "cell-start",
     "cell-end", "go-to-line", "tree-sort", "prev-heading", "next-heading",
+    "next-h1", "prev-h1", "next-h2", "prev-h2", "next-h3", "prev-h3",
+    "next-h4", "prev-h4", "next-h5", "prev-h5",
     "collapse-headings", "expand-headings" }) do
   assert(commands[id] ~= nil, "missing palette command: " .. id)
 end
@@ -996,6 +1010,22 @@ assert(calls.open_next == 1 and calls.open_prev == 1 and
   calls.done_next == 1 and calls.done_prev == 1 and
   calls.any_next == 1 and calls.any_prev == 1,
   "palette task-item navigation is miswired")
+ui:run_palette_command("next-h1")
+ui:run_palette_command("prev-h1")
+ui:run_palette_command("next-h2")
+ui:run_palette_command("prev-h2")
+ui:run_palette_command("next-h3")
+ui:run_palette_command("prev-h3")
+ui:run_palette_command("next-h4")
+ui:run_palette_command("prev-h4")
+ui:run_palette_command("next-h5")
+ui:run_palette_command("prev-h5")
+assert(calls.h1_next == 1 and calls.h1_prev == 1 and
+  calls.h2_next == 1 and calls.h2_prev == 1 and
+  calls.h3_next == 1 and calls.h3_prev == 1 and
+  calls.h4_next == 1 and calls.h4_prev == 1 and
+  calls.h5_next == 1 and calls.h5_prev == 1,
+  "palette heading-level navigation is miswired")
 ui:run_palette_command("next-heading")
 ui:run_palette_command("prev-heading")
 assert(calls.heading == 0, "palette heading commands are miswired")

@@ -1096,6 +1096,38 @@ test("wraps the current word in bold, italic, code, strike, highlight", function
   eq(notebook:style_current_word("bogus"), false)
 end)
 
+test("navigates to next/previous headings by level, skipping fences", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\n## B\n### C\n# D\n```\n# fenced\n```\n# E"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+    { kind = "markdown", source = "# F" },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = 1
+  eq(notebook:goto_heading_level(1, 1), true)
+  eq(cell.cursor, source:find("# D", 1, true))
+  eq(notebook:goto_heading_level(1, 1), true)
+  eq(cell.cursor, source:find("# E", 1, true))
+  eq(notebook:goto_heading_level(1, 1), true)
+  eq(notebook.active, 2)
+  eq(notebook.cells[2].cursor, 1)
+  notebook:select(1)
+  cell.cursor = source:find("# E", 1, true)
+  eq(notebook:goto_heading_level(1, -1), true)
+  eq(cell.cursor, source:find("# D", 1, true))
+  eq(notebook:goto_heading_level(1, -1), true)
+  eq(cell.cursor, 1)
+  cell.cursor = 1
+  eq(notebook:goto_heading_level(2, 1), true)
+  eq(cell.cursor, source:find("## B", 1, true))
+  cell.cursor = source:find("### C", 1, true)
+  eq(notebook:goto_heading_level(2, -1), true)
+  eq(cell.cursor, source:find("## B", 1, true))
+  cell.cursor = 1
+  eq(notebook:goto_heading_level(4, 1), false)
+end)
+
 test("moves the cursor between inline, wiki, and any Markdown links", function()
   local Notebook = require("notebook.model")
   local source = "text [A](u) [[B]] [C](v)"

@@ -345,6 +345,11 @@
 - insert the deepest heading level;
 - insert the shallowest heading level;
 - insert the most common heading level;
+- select the next/previous H1 heading;
+- select the next/previous H2 heading;
+- select the next/previous H3 heading;
+- select the next/previous H4 heading;
+- select the next/previous H5 heading;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

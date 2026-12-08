@@ -1059,6 +1059,16 @@ function UI:palette_commands()
     { id = "next-any-link", label = "Move cursor to next link" },
     { id = "prev-any-link", label = "Move cursor to previous link" },
     { id = "prev-heading", label = "Previous heading  (Ctrl+Shift+Up)" },
+    { id = "next-h1", label = "Select next H1 heading" },
+    { id = "prev-h1", label = "Select previous H1 heading" },
+    { id = "next-h2", label = "Select next H2 heading" },
+    { id = "prev-h2", label = "Select previous H2 heading" },
+    { id = "next-h3", label = "Select next H3 heading" },
+    { id = "prev-h3", label = "Select previous H3 heading" },
+    { id = "next-h4", label = "Select next H4 heading" },
+    { id = "prev-h4", label = "Select previous H4 heading" },
+    { id = "next-h5", label = "Select next H5 heading" },
+    { id = "prev-h5", label = "Select previous H5 heading" },
     { id = "next-heading", label = "Next heading  (Ctrl+Shift+Down)" },
     { id = "collapse-headings", label = "Collapse all headings" },
     { id = "expand-headings", label = "Expand all headings" },
@@ -1642,6 +1652,16 @@ function UI:run_palette_command(id)
   elseif id == "next-any-link" then self.app:next_any_link()
   elseif id == "prev-any-link" then self.app:previous_any_link()
   elseif id == "prev-heading" then self.app:goto_heading(-1)
+  elseif id == "next-h1" then self.app:next_h1()
+  elseif id == "prev-h1" then self.app:previous_h1()
+  elseif id == "next-h2" then self.app:next_h2()
+  elseif id == "prev-h2" then self.app:previous_h2()
+  elseif id == "next-h3" then self.app:next_h3()
+  elseif id == "prev-h3" then self.app:previous_h3()
+  elseif id == "next-h4" then self.app:next_h4()
+  elseif id == "prev-h4" then self.app:previous_h4()
+  elseif id == "next-h5" then self.app:next_h5()
+  elseif id == "prev-h5" then self.app:previous_h5()
   elseif id == "next-heading" then self.app:goto_heading(1)
   elseif id == "collapse-headings" then self.app:set_headings_collapsed(true)
   elseif id == "expand-headings" then self.app:set_headings_collapsed(false)

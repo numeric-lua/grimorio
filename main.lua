@@ -1386,6 +1386,24 @@ function App:cursor_previous_sentence()
     "no previous sentence"
 end
 
+function App:goto_heading_level(level, delta)
+  local changed = self:notebook():goto_heading_level(level, delta)
+  local direction = delta > 0 and "next" or "previous"
+  self.status = changed and ("selected " .. direction .. " H" .. level) or
+    ("no H" .. level .. " in that direction")
+end
+
+function App:next_h1() self:goto_heading_level(1, 1) end
+function App:previous_h1() self:goto_heading_level(1, -1) end
+function App:next_h2() self:goto_heading_level(2, 1) end
+function App:previous_h2() self:goto_heading_level(2, -1) end
+function App:next_h3() self:goto_heading_level(3, 1) end
+function App:previous_h3() self:goto_heading_level(3, -1) end
+function App:next_h4() self:goto_heading_level(4, 1) end
+function App:previous_h4() self:goto_heading_level(4, -1) end
+function App:next_h5() self:goto_heading_level(5, 1) end
+function App:previous_h5() self:goto_heading_level(5, -1) end
+
 function App:cursor_cell_start()
   local changed = self:notebook():move_cursor_cell_start()
   self.status = changed and "moved to cell start" or "no active cell"
