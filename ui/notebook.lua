@@ -1008,6 +1008,11 @@ function UI:palette_commands()
     { id = "paragraph-title", label = "Title-case current paragraph" },
     { id = "paragraph-sentence", label = "Sentence-case current paragraph" },
     { id = "paragraph-toggle", label = "Toggle case of current paragraph" },
+    { id = "paragraph-join-lines", label = "Join paragraph lines" },
+    { id = "paragraph-normalize-spaces", label = "Normalize paragraph spaces" },
+    { id = "paragraph-split-sentences", label = "Split paragraph into sentences" },
+    { id = "paragraph-wrap-72", label = "Wrap paragraph at 72 columns" },
+    { id = "paragraph-wrap-80", label = "Wrap paragraph at 80 columns" },
     { id = "paragraph-count", label = "Insert paragraph count" },
     { id = "paragraph-words", label = "Insert paragraph word count" },
     { id = "paragraph-average", label = "Insert average paragraph words" },
@@ -1545,6 +1550,13 @@ function UI:run_palette_command(id)
   elseif id == "paragraph-title" then self.app:paragraph_title()
   elseif id == "paragraph-sentence" then self.app:paragraph_sentence()
   elseif id == "paragraph-toggle" then self.app:paragraph_toggle()
+  elseif id == "paragraph-join-lines" then self.app:join_paragraph_lines()
+  elseif id == "paragraph-normalize-spaces" then
+    self.app:normalize_paragraph_spaces()
+  elseif id == "paragraph-split-sentences" then
+    self.app:split_paragraph_sentences()
+  elseif id == "paragraph-wrap-72" then self.app:wrap_paragraph_72()
+  elseif id == "paragraph-wrap-80" then self.app:wrap_paragraph_80()
   elseif id == "paragraph-count" then self.app:insert_paragraph_count()
   elseif id == "paragraph-words" then self.app:insert_paragraph_word_count()
   elseif id == "paragraph-average" then self.app:insert_paragraph_average()

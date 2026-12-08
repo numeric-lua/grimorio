@@ -712,6 +712,30 @@ test("navigates between open, completed, and any task items", function()
   eq(cell.cursor, source:find("- [x] done1", 1, true))
 end)
 
+test("joins, normalizes, splits, and wraps the current paragraph", function()
+  local Notebook = require("notebook.model")
+  local function fresh(source)
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = 1
+    return notebook, cell
+  end
+  local notebook, cell = fresh("one two\nthree four.\nFive six! seven\n\nafter")
+  eq(notebook:join_current_paragraph_lines(), true)
+  eq(cell.source, "one two three four. Five six! seven\n\nafter")
+  notebook, cell = fresh("a   b\tc\n\nafter")
+  eq(notebook:normalize_current_paragraph_spaces(), true)
+  eq(cell.source, "a b c\n\nafter")
+  notebook, cell = fresh("One. Two! Three?\n\nafter")
+  eq(notebook:split_current_paragraph_sentences(), true)
+  eq(cell.source, "One.\nTwo!\nThree?\n\nafter")
+  notebook, cell = fresh("one two three four five")
+  eq(notebook:wrap_current_paragraph(10), true)
+  eq(cell.source, "one two\nthree four\nfive")
+end)
+
 test("transforms the case of the current paragraph", function()
   local Notebook = require("notebook.model")
   local source = "hello WORLD.\nsecond line!\n\nnext"

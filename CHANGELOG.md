@@ -305,6 +305,11 @@
 - title-case the current paragraph;
 - sentence-case the current paragraph;
 - toggle the case of the current paragraph;
+- join all lines of the current paragraph into one;
+- normalize whitespace in the current paragraph;
+- split the current paragraph into one line per sentence;
+- wrap the current paragraph at 72 columns;
+- wrap the current paragraph at 80 columns;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

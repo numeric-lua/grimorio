@@ -1752,6 +1752,32 @@ function App:word_to_camel() self:word_naming("camel", "camelCase") end
 function App:word_to_pascal() self:word_naming("pascal", "PascalCase") end
 function App:word_to_constant() self:word_naming("constant", "CONSTANT_CASE") end
 
+function App:join_paragraph_lines()
+  local changed = self:notebook():join_current_paragraph_lines()
+  self.status = changed and "joined paragraph lines" or "paragraph unchanged"
+end
+
+function App:normalize_paragraph_spaces()
+  local changed = self:notebook():normalize_current_paragraph_spaces()
+  self.status = changed and "normalized paragraph spaces" or
+    "paragraph unchanged"
+end
+
+function App:split_paragraph_sentences()
+  local changed = self:notebook():split_current_paragraph_sentences()
+  self.status = changed and "split paragraph into sentences" or
+    "paragraph unchanged"
+end
+
+function App:wrap_paragraph(width)
+  local changed = self:notebook():wrap_current_paragraph(width)
+  self.status = changed and ("wrapped paragraph at " .. width .. " columns") or
+    "paragraph unchanged"
+end
+
+function App:wrap_paragraph_72() self:wrap_paragraph(72) end
+function App:wrap_paragraph_80() self:wrap_paragraph(80) end
+
 function App:transform_paragraph_case(mode, label)
   local changed = self:notebook():transform_current_paragraph_case(mode)
   self.status = changed and (label .. " applied to paragraph") or

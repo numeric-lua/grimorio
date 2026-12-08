@@ -2014,6 +2014,65 @@ function Notebook:delete_current_paragraph()
     "delete paragraph")
 end
 
+local function replace_current_paragraph_text(notebook, text, label)
+  local cell = notebook:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local list = paragraph_list(source)
+  local index = paragraph_index(list, cell.cursor or 1)
+  if index == nil then return false end
+  if list[index].text == text then return false end
+  list[index].text = text
+  return replace_paragraphs(notebook, list, index, source:sub(-1) == "\n",
+    label)
+end
+
+function Notebook:join_current_paragraph_lines()
+  local cell = self:selected()
+  if cell == nil then return false end
+  local text = self:current_paragraph_text()
+  if text == nil then return false end
+  return replace_current_paragraph_text(self,
+    text:gsub("%s*\n%s*", " "), "join paragraph lines")
+end
+
+function Notebook:normalize_current_paragraph_spaces()
+  local text = self:current_paragraph_text()
+  if text == nil then return false end
+  return replace_current_paragraph_text(self,
+    text:gsub("%s+", " "), "normalize paragraph spaces")
+end
+
+function Notebook:split_current_paragraph_sentences()
+  local text = self:current_paragraph_text()
+  if text == nil then return false end
+  local changed = text:gsub("([%.%!%?])%s+", "%1\n")
+  return replace_current_paragraph_text(self, changed,
+    "split paragraph sentences")
+end
+
+function Notebook:wrap_current_paragraph(width)
+  if type(width) ~= "number" or width < 10 then return false end
+  local text = self:current_paragraph_text()
+  if text == nil then return false end
+  local lines, line = {}, ""
+  for word in text:gmatch("%S+") do
+    if line == "" then
+      line = word
+    elseif #line + 1 + #word <= width then
+      line = line .. " " .. word
+    else
+      lines[#lines + 1] = line
+      line = word
+    end
+  end
+  if line ~= "" then lines[#lines + 1] = line end
+  return replace_current_paragraph_text(self, table.concat(lines, "\n"),
+    "wrap paragraph")
+end
+
 function Notebook:transform_current_paragraph_case(mode)
   local cell = self:selected()
   if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
