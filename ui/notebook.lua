@@ -1277,6 +1277,11 @@ function UI:palette_commands()
     { id = "insert-toc", label = "Insert Markdown table of contents" },
     { id = "insert-outline", label = "Insert heading outline" },
     { id = "insert-heading-count", label = "Insert heading count" },
+    { id = "insert-h1-count", label = "Insert H1 heading count" },
+    { id = "insert-h2-count", label = "Insert H2 heading count" },
+    { id = "insert-h3-count", label = "Insert H3 heading count" },
+    { id = "insert-h4-count", label = "Insert H4 heading count" },
+    { id = "insert-h5-count", label = "Insert H5 heading count" },
     { id = "insert-first-heading", label = "Insert first heading text" },
     { id = "insert-last-heading", label = "Insert last heading text" },
     { id = "insert-wiki-list", label = "Insert wiki links as bullet list" },
@@ -1892,6 +1897,11 @@ function UI:run_palette_command(id)
   elseif id == "insert-toc" then self.app:insert_heading_toc()
   elseif id == "insert-outline" then self.app:insert_heading_outline()
   elseif id == "insert-heading-count" then self.app:insert_heading_count()
+  elseif id == "insert-h1-count" then self.app:insert_h1_count()
+  elseif id == "insert-h2-count" then self.app:insert_h2_count()
+  elseif id == "insert-h3-count" then self.app:insert_h3_count()
+  elseif id == "insert-h4-count" then self.app:insert_h4_count()
+  elseif id == "insert-h5-count" then self.app:insert_h5_count()
   elseif id == "insert-first-heading" then self.app:insert_first_heading()
   elseif id == "insert-last-heading" then self.app:insert_last_heading()
   elseif id == "insert-wiki-list" then self.app:insert_wiki_link_list()

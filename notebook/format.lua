@@ -2732,6 +2732,14 @@ end
 
 -- Case-insensitive substring filter over outline heading text.  An empty query
 -- returns the original list unchanged.
+function Format.heading_level_count(cells, level)
+  local count = 0
+  for _, heading in ipairs(Format.headings(cells)) do
+    if heading.level == level then count = count + 1 end
+  end
+  return count
+end
+
 function Format.heading_summary(cells, mode)
   local headings = Format.headings(cells)
   if mode == "count" then return #headings end

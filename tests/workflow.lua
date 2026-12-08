@@ -94,7 +94,8 @@ local calls = {
   cursor_next_sentence = 0, cursor_prev_sentence = 0,
   inline_next = 0, inline_prev = 0, wiki_next = 0, wiki_prev = 0,
   link_any_next = 0, link_any_prev = 0, insert_outline = 0, heading_count = 0,
-  first_heading = 0, last_heading = 0, wiki_list = 0, wiki_inline = 0,
+  first_heading = 0, last_heading = 0, h1_count = 0, h2_count = 0,
+  h3_count = 0, h4_count = 0, h5_count = 0, wiki_list = 0, wiki_inline = 0,
   wiki_count = 0, first_wiki = 0, last_wiki = 0, tag_list = 0,
   tag_inline = 0, tag_frequency = 0, first_tag = 0, last_tag = 0,
   task_total = 0, task_done = 0, task_open = 0, task_percent = 0,
@@ -415,6 +416,11 @@ local app = {
   insert_heading_toc = function(self) calls.insert_toc = calls.insert_toc + 1 end,
   insert_heading_outline = function(self) calls.insert_outline = calls.insert_outline + 1 end,
   insert_heading_count = function(self) calls.heading_count = calls.heading_count + 1 end,
+  insert_h1_count = function(self) calls.h1_count = calls.h1_count + 1 end,
+  insert_h2_count = function(self) calls.h2_count = calls.h2_count + 1 end,
+  insert_h3_count = function(self) calls.h3_count = calls.h3_count + 1 end,
+  insert_h4_count = function(self) calls.h4_count = calls.h4_count + 1 end,
+  insert_h5_count = function(self) calls.h5_count = calls.h5_count + 1 end,
   insert_first_heading = function(self) calls.first_heading = calls.first_heading + 1 end,
   insert_last_heading = function(self) calls.last_heading = calls.last_heading + 1 end,
   insert_wiki_link_list = function(self) calls.wiki_list = calls.wiki_list + 1 end,
@@ -888,7 +894,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "cursor-word-end", "cursor-next-sentence", "cursor-prev-sentence",
     "next-inline-link", "prev-inline-link", "next-wiki-link",
     "prev-wiki-link", "next-any-link", "prev-any-link",
-    "insert-toc", "insert-outline", "insert-heading-count",
+    "insert-toc", "insert-outline", "insert-heading-count", "insert-h1-count",
+    "insert-h2-count", "insert-h3-count", "insert-h4-count", "insert-h5-count",
     "insert-first-heading", "insert-last-heading", "insert-wiki-list",
     "insert-wiki-inline", "insert-wiki-count", "insert-first-wiki",
     "insert-last-wiki", "insert-tag-list", "insert-tag-inline",
@@ -1537,6 +1544,14 @@ assert(calls.first_line_word == 1 and calls.last_line_word == 1 and
   calls.line_nonspace == 1, "palette line-metric insertion is miswired")
 ui:run_palette_command("insert-toc")
 ui:run_palette_command("insert-outline")
+ui:run_palette_command("insert-h1-count")
+ui:run_palette_command("insert-h2-count")
+ui:run_palette_command("insert-h3-count")
+ui:run_palette_command("insert-h4-count")
+ui:run_palette_command("insert-h5-count")
+assert(calls.h1_count == 1 and calls.h2_count == 1 and calls.h3_count == 1 and
+  calls.h4_count == 1 and calls.h5_count == 1,
+  "palette heading-level counts are miswired")
 ui:run_palette_command("insert-heading-count")
 ui:run_palette_command("insert-first-heading")
 ui:run_palette_command("insert-last-heading")

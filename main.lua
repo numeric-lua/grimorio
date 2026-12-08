@@ -1214,6 +1214,19 @@ function App:insert_heading_outline()
   self:insert_snippet(text, "heading outline")
 end
 
+function App:insert_heading_level_count(level)
+  local count = require("notebook.format").heading_level_count(
+    self:notebook().cells, level)
+  self:insert_snippet(tostring(count) .. " H" .. level .. " headings",
+    "H" .. level .. " heading count")
+end
+
+function App:insert_h1_count() self:insert_heading_level_count(1) end
+function App:insert_h2_count() self:insert_heading_level_count(2) end
+function App:insert_h3_count() self:insert_heading_level_count(3) end
+function App:insert_h4_count() self:insert_heading_level_count(4) end
+function App:insert_h5_count() self:insert_heading_level_count(5) end
+
 function App:insert_heading_count()
   self:insert_snippet(tostring(require("notebook.format").heading_summary(
     self:notebook().cells, "count")) .. " headings", "heading count")

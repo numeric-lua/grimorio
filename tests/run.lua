@@ -467,6 +467,17 @@ test("summarizes unique wiki links as list, inline, count, first, last", functio
   eq(Format.wiki_link_summary(cells, "bogus"), nil)
 end)
 
+test("counts headings by level", function()
+  local cells = {
+    { kind = "markdown", source = "# A\n# B\n### C\n## D" },
+  }
+  eq(Format.heading_level_count(cells, 1), 2)
+  eq(Format.heading_level_count(cells, 2), 1)
+  eq(Format.heading_level_count(cells, 3), 1)
+  eq(Format.heading_level_count(cells, 4), 0)
+  eq(Format.heading_level_count({}, 1), 0)
+end)
+
 test("summarizes headings as TOC, outline, count, first, and last", function()
   local cells = {
     { kind = "markdown", source = "# A\ntext\n### B\n## C" },

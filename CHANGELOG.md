@@ -335,6 +335,11 @@
 - copy the current paragraph as numbered lines;
 - copy the current paragraph as an HTML `<pre>` block;
 - copy the current paragraph as a fenced code block;
+- insert the H1 heading count;
+- insert the H2 heading count;
+- insert the H3 heading count;
+- insert the H4 heading count;
+- insert the H5 heading count;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;
