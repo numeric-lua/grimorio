@@ -47,6 +47,8 @@ local calls = {
   para_longest_text = 0, para_up = 0, para_down = 0, para_merge_next = 0,
   para_merge_prev = 0, para_merge_all = 0, para_quote = 0,
   para_bullets = 0, para_ordered = 0, para_tasks = 0, para_plain = 0,
+  para_upper = 0, para_lower = 0, para_title = 0, para_sentence = 0,
+  para_toggle = 0,
   copy_paragraph = 0, cut_paragraph = 0,
   copy_para_quote = 0, copy_para_comment = 0, copy_para_bullets = 0,
   cell_upper = 0, cell_lower = 0, cell_title = 0,
@@ -227,6 +229,11 @@ local app = {
   paragraph_to_ordered = function(self) calls.para_ordered = calls.para_ordered + 1 end,
   paragraph_to_tasks = function(self) calls.para_tasks = calls.para_tasks + 1 end,
   paragraph_to_plain = function(self) calls.para_plain = calls.para_plain + 1 end,
+  paragraph_upper = function(self) calls.para_upper = calls.para_upper + 1 end,
+  paragraph_lower = function(self) calls.para_lower = calls.para_lower + 1 end,
+  paragraph_title = function(self) calls.para_title = calls.para_title + 1 end,
+  paragraph_sentence = function(self) calls.para_sentence = calls.para_sentence + 1 end,
+  paragraph_toggle = function(self) calls.para_toggle = calls.para_toggle + 1 end,
   copy_paragraph_plain = function(self) calls.copy_paragraph = calls.copy_paragraph + 1 end,
   cut_current_paragraph = function(self) calls.cut_paragraph = calls.cut_paragraph + 1 end,
   copy_paragraph_quote = function(self) calls.copy_para_quote = calls.copy_para_quote + 1 end,
@@ -820,7 +827,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "paragraph-dedupe", "paragraph-up", "paragraph-down",
     "paragraph-merge-next", "paragraph-merge-prev", "paragraph-merge-all",
     "paragraph-quote", "paragraph-bullets", "paragraph-ordered",
-    "paragraph-tasks", "paragraph-plain",
+    "paragraph-tasks", "paragraph-plain", "paragraph-upper",
+    "paragraph-lower", "paragraph-title", "paragraph-sentence",
+    "paragraph-toggle",
     "paragraph-count", "paragraph-words",
     "paragraph-average", "longest-paragraph-words",
     "longest-paragraph-text", "copy-paragraph", "cut-paragraph",
@@ -1384,6 +1393,14 @@ ui:run_palette_command("paragraph-bullets")
 ui:run_palette_command("paragraph-ordered")
 ui:run_palette_command("paragraph-tasks")
 ui:run_palette_command("paragraph-plain")
+ui:run_palette_command("paragraph-upper")
+ui:run_palette_command("paragraph-lower")
+ui:run_palette_command("paragraph-title")
+ui:run_palette_command("paragraph-sentence")
+ui:run_palette_command("paragraph-toggle")
+assert(calls.para_upper == 1 and calls.para_lower == 1 and
+  calls.para_title == 1 and calls.para_sentence == 1 and
+  calls.para_toggle == 1, "palette paragraph-case commands are miswired")
 assert(calls.para_quote == 1 and calls.para_bullets == 1 and
   calls.para_ordered == 1 and calls.para_tasks == 1 and
   calls.para_plain == 1, "palette paragraph-prefix commands are miswired")

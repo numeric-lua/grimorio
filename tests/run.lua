@@ -712,6 +712,35 @@ test("navigates between open, completed, and any task items", function()
   eq(cell.cursor, source:find("- [x] done1", 1, true))
 end)
 
+test("transforms the case of the current paragraph", function()
+  local Notebook = require("notebook.model")
+  local source = "hello WORLD.\nsecond line!\n\nnext"
+  local function fresh()
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = 2
+    return notebook, cell
+  end
+  local notebook, cell = fresh()
+  eq(notebook:transform_current_paragraph_case("upper"), true)
+  eq(cell.source, "HELLO WORLD.\nSECOND LINE!\n\nnext")
+  notebook, cell = fresh()
+  eq(notebook:transform_current_paragraph_case("lower"), true)
+  eq(cell.source, "hello world.\nsecond line!\n\nnext")
+  notebook, cell = fresh()
+  eq(notebook:transform_current_paragraph_case("title"), true)
+  eq(cell.source, "Hello World.\nSecond Line!\n\nnext")
+  notebook, cell = fresh()
+  eq(notebook:transform_current_paragraph_case("sentence"), true)
+  eq(cell.source, "Hello world.\nSecond line!\n\nnext")
+  notebook, cell = fresh()
+  eq(notebook:transform_current_paragraph_case("toggle"), true)
+  eq(cell.source, "HELLO world.\nSECOND LINE!\n\nnext")
+  eq(notebook:transform_current_paragraph_case("bogus"), false)
+end)
+
 test("converts a paragraph to quote, bullet, ordered, task, and plain", function()
   local Notebook = require("notebook.model")
   local function fresh(source)

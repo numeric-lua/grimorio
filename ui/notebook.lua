@@ -1003,6 +1003,11 @@ function UI:palette_commands()
     { id = "paragraph-ordered", label = "Convert paragraph to ordered list" },
     { id = "paragraph-tasks", label = "Convert paragraph to task list" },
     { id = "paragraph-plain", label = "Remove Markdown prefixes from paragraph" },
+    { id = "paragraph-upper", label = "Uppercase current paragraph" },
+    { id = "paragraph-lower", label = "Lowercase current paragraph" },
+    { id = "paragraph-title", label = "Title-case current paragraph" },
+    { id = "paragraph-sentence", label = "Sentence-case current paragraph" },
+    { id = "paragraph-toggle", label = "Toggle case of current paragraph" },
     { id = "paragraph-count", label = "Insert paragraph count" },
     { id = "paragraph-words", label = "Insert paragraph word count" },
     { id = "paragraph-average", label = "Insert average paragraph words" },
@@ -1535,6 +1540,11 @@ function UI:run_palette_command(id)
   elseif id == "paragraph-ordered" then self.app:paragraph_to_ordered()
   elseif id == "paragraph-tasks" then self.app:paragraph_to_tasks()
   elseif id == "paragraph-plain" then self.app:paragraph_to_plain()
+  elseif id == "paragraph-upper" then self.app:paragraph_upper()
+  elseif id == "paragraph-lower" then self.app:paragraph_lower()
+  elseif id == "paragraph-title" then self.app:paragraph_title()
+  elseif id == "paragraph-sentence" then self.app:paragraph_sentence()
+  elseif id == "paragraph-toggle" then self.app:paragraph_toggle()
   elseif id == "paragraph-count" then self.app:insert_paragraph_count()
   elseif id == "paragraph-words" then self.app:insert_paragraph_word_count()
   elseif id == "paragraph-average" then self.app:insert_paragraph_average()

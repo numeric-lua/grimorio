@@ -300,6 +300,11 @@
 - convert the current paragraph to an ordered list;
 - convert the current paragraph to a task list;
 - strip Markdown prefixes from the current paragraph;
+- uppercase the current paragraph;
+- lowercase the current paragraph;
+- title-case the current paragraph;
+- sentence-case the current paragraph;
+- toggle the case of the current paragraph;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

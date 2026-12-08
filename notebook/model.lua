@@ -2014,6 +2014,48 @@ function Notebook:delete_current_paragraph()
     "delete paragraph")
 end
 
+function Notebook:transform_current_paragraph_case(mode)
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local list = paragraph_list(source)
+  local index = paragraph_index(list, cell.cursor or 1)
+  if index == nil then return false end
+  local text = list[index].text
+  local changed
+  if mode == "upper" then
+    changed = text:upper()
+  elseif mode == "lower" then
+    changed = text:lower()
+  elseif mode == "title" then
+    changed = text:gsub("(%a)([%w']*)", function(first, rest)
+      return first:upper() .. rest:lower()
+    end)
+  elseif mode == "sentence" then
+    changed = text:lower()
+    changed = changed:gsub("^%s*%a", function(value) return value:upper() end)
+    changed = changed:gsub("([%.%!%?]%s*%a)", function(value)
+      return value:upper()
+    end)
+    changed = changed:gsub("(\n%s*%a)", function(value)
+      return value:upper()
+    end)
+  elseif mode == "toggle" then
+    changed = text:gsub("%a", function(value)
+      if value == value:upper() then return value:lower() end
+      return value:upper()
+    end)
+  else
+    return false
+  end
+  if changed == text then return false end
+  list[index].text = changed
+  return replace_paragraphs(self, list, index, source:sub(-1) == "\n",
+    "transform paragraph case")
+end
+
 function Notebook:set_current_paragraph_prefix(mode)
   local cell = self:selected()
   if cell == nil or cell.kind ~= "markdown" then return false end

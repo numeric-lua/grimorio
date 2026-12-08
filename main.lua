@@ -1752,6 +1752,28 @@ function App:word_to_camel() self:word_naming("camel", "camelCase") end
 function App:word_to_pascal() self:word_naming("pascal", "PascalCase") end
 function App:word_to_constant() self:word_naming("constant", "CONSTANT_CASE") end
 
+function App:transform_paragraph_case(mode, label)
+  local changed = self:notebook():transform_current_paragraph_case(mode)
+  self.status = changed and (label .. " applied to paragraph") or
+    "paragraph unchanged"
+end
+
+function App:paragraph_upper()
+  self:transform_paragraph_case("upper", "uppercase")
+end
+function App:paragraph_lower()
+  self:transform_paragraph_case("lower", "lowercase")
+end
+function App:paragraph_title()
+  self:transform_paragraph_case("title", "title case")
+end
+function App:paragraph_sentence()
+  self:transform_paragraph_case("sentence", "sentence case")
+end
+function App:paragraph_toggle()
+  self:transform_paragraph_case("toggle", "toggle case")
+end
+
 function App:set_paragraph_prefix(mode, label)
   local changed = self:notebook():set_current_paragraph_prefix(mode)
   self.status = changed and ("converted paragraph to " .. label) or
