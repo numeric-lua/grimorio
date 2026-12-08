@@ -1003,6 +1003,11 @@ function UI:palette_commands()
     { id = "paragraph-merge-next", label = "Merge paragraph with next" },
     { id = "paragraph-merge-prev", label = "Merge paragraph with previous" },
     { id = "paragraph-merge-all", label = "Merge all paragraphs" },
+    { id = "paragraph-h1", label = "Convert paragraph to H1" },
+    { id = "paragraph-h2", label = "Convert paragraph to H2" },
+    { id = "paragraph-h3", label = "Convert paragraph to H3" },
+    { id = "paragraph-h4", label = "Convert paragraph to H4" },
+    { id = "paragraph-h5", label = "Convert paragraph to H5" },
     { id = "paragraph-quote", label = "Convert paragraph to blockquote" },
     { id = "paragraph-bullets", label = "Convert paragraph to bullet list" },
     { id = "paragraph-ordered", label = "Convert paragraph to ordered list" },
@@ -1557,6 +1562,11 @@ function UI:run_palette_command(id)
   elseif id == "paragraph-merge-next" then self.app:merge_paragraph_with(1)
   elseif id == "paragraph-merge-prev" then self.app:merge_paragraph_with(-1)
   elseif id == "paragraph-merge-all" then self.app:merge_all_paragraphs()
+  elseif id == "paragraph-h1" then self.app:paragraph_to_h1()
+  elseif id == "paragraph-h2" then self.app:paragraph_to_h2()
+  elseif id == "paragraph-h3" then self.app:paragraph_to_h3()
+  elseif id == "paragraph-h4" then self.app:paragraph_to_h4()
+  elseif id == "paragraph-h5" then self.app:paragraph_to_h5()
   elseif id == "paragraph-quote" then self.app:paragraph_to_quote()
   elseif id == "paragraph-bullets" then self.app:paragraph_to_bullets()
   elseif id == "paragraph-ordered" then self.app:paragraph_to_ordered()

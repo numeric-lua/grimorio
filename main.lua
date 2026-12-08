@@ -1842,6 +1842,22 @@ function App:set_paragraph_prefix(mode, label)
     "no paragraph to convert"
 end
 
+function App:paragraph_to_h1()
+  self:set_paragraph_prefix("h1", "H1 heading")
+end
+function App:paragraph_to_h2()
+  self:set_paragraph_prefix("h2", "H2 heading")
+end
+function App:paragraph_to_h3()
+  self:set_paragraph_prefix("h3", "H3 heading")
+end
+function App:paragraph_to_h4()
+  self:set_paragraph_prefix("h4", "H4 heading")
+end
+function App:paragraph_to_h5()
+  self:set_paragraph_prefix("h5", "H5 heading")
+end
+
 function App:paragraph_to_quote()
   self:set_paragraph_prefix("quote", "blockquote")
 end

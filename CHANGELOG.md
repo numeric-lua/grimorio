@@ -320,6 +320,11 @@
 - sort paragraphs by word count ascending;
 - sort paragraphs by word count descending;
 - sort paragraphs case-insensitively;
+- convert the current paragraph to an H1 heading;
+- convert the current paragraph to an H2 heading;
+- convert the current paragraph to an H3 heading;
+- convert the current paragraph to an H4 heading;
+- convert the current paragraph to an H5 heading;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

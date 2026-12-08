@@ -804,6 +804,11 @@ test("converts a paragraph to quote, bullet, ordered, task, and plain", function
     return notebook, cell
   end
   local cases = {
+    { "h1", "# one\n# two\n\nnext" },
+    { "h2", "## one\n## two\n\nnext" },
+    { "h3", "### one\n### two\n\nnext" },
+    { "h4", "#### one\n#### two\n\nnext" },
+    { "h5", "##### one\n##### two\n\nnext" },
     { "quote", "> one\n> two\n\nnext" },
     { "bullet", "- one\n- two\n\nnext" },
     { "ordered", "1. one\n2. two\n\nnext" },

@@ -2158,7 +2158,12 @@ function Notebook:set_current_paragraph_prefix(mode)
     rest = rest:gsub("^#+%s+", ""):gsub("^>%s?", "")
       :gsub("^[-*+]%s+", ""):gsub("^%d+[%.%)]%s+", "")
     local prefix
-    if mode == "quote" then prefix = "> "
+    if mode == "h1" then prefix = "# "
+    elseif mode == "h2" then prefix = "## "
+    elseif mode == "h3" then prefix = "### "
+    elseif mode == "h4" then prefix = "#### "
+    elseif mode == "h5" then prefix = "##### "
+    elseif mode == "quote" then prefix = "> "
     elseif mode == "bullet" then prefix = "- "
     elseif mode == "ordered" then
       count = count + 1

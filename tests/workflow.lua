@@ -46,6 +46,7 @@ local calls = {
   para_words = 0, para_average = 0, para_longest_words = 0,
   para_longest_text = 0, para_up = 0, para_down = 0, para_merge_next = 0,
   para_merge_prev = 0, para_merge_all = 0, para_quote = 0,
+  para_h1 = 0, para_h2 = 0, para_h3 = 0, para_h4 = 0, para_h5 = 0,
   para_bullets = 0, para_ordered = 0, para_tasks = 0, para_plain = 0,
   para_upper = 0, para_lower = 0, para_title = 0, para_sentence = 0,
   para_toggle = 0, para_join = 0, para_normalize = 0, para_split_sent = 0,
@@ -229,6 +230,11 @@ local app = {
   end,
   merge_all_paragraphs = function(self) calls.para_merge_all = calls.para_merge_all + 1 end,
   paragraph_to_quote = function(self) calls.para_quote = calls.para_quote + 1 end,
+  paragraph_to_h1 = function(self) calls.para_h1 = calls.para_h1 + 1 end,
+  paragraph_to_h2 = function(self) calls.para_h2 = calls.para_h2 + 1 end,
+  paragraph_to_h3 = function(self) calls.para_h3 = calls.para_h3 + 1 end,
+  paragraph_to_h4 = function(self) calls.para_h4 = calls.para_h4 + 1 end,
+  paragraph_to_h5 = function(self) calls.para_h5 = calls.para_h5 + 1 end,
   paragraph_to_bullets = function(self) calls.para_bullets = calls.para_bullets + 1 end,
   paragraph_to_ordered = function(self) calls.para_ordered = calls.para_ordered + 1 end,
   paragraph_to_tasks = function(self) calls.para_tasks = calls.para_tasks + 1 end,
@@ -848,7 +854,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "paragraph-sort-nocase",
     "paragraph-dedupe", "paragraph-up", "paragraph-down",
     "paragraph-merge-next", "paragraph-merge-prev", "paragraph-merge-all",
-    "paragraph-quote", "paragraph-bullets", "paragraph-ordered",
+    "paragraph-h1", "paragraph-h2", "paragraph-h3", "paragraph-h4",
+    "paragraph-h5", "paragraph-quote", "paragraph-bullets", "paragraph-ordered",
     "paragraph-tasks", "paragraph-plain", "paragraph-upper",
     "paragraph-lower", "paragraph-title", "paragraph-sentence",
     "paragraph-toggle", "paragraph-join-lines", "paragraph-normalize-spaces",
@@ -1421,6 +1428,14 @@ ui:run_palette_command("paragraph-down")
 ui:run_palette_command("paragraph-merge-next")
 ui:run_palette_command("paragraph-merge-prev")
 ui:run_palette_command("paragraph-merge-all")
+ui:run_palette_command("paragraph-h1")
+ui:run_palette_command("paragraph-h2")
+ui:run_palette_command("paragraph-h3")
+ui:run_palette_command("paragraph-h4")
+ui:run_palette_command("paragraph-h5")
+assert(calls.para_h1 == 1 and calls.para_h2 == 1 and calls.para_h3 == 1 and
+  calls.para_h4 == 1 and calls.para_h5 == 1,
+  "palette paragraph-heading commands are miswired")
 ui:run_palette_command("paragraph-quote")
 ui:run_palette_command("paragraph-bullets")
 ui:run_palette_command("paragraph-ordered")
