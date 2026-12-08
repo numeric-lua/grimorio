@@ -1752,6 +1752,28 @@ function App:word_to_camel() self:word_naming("camel", "camelCase") end
 function App:word_to_pascal() self:word_naming("pascal", "PascalCase") end
 function App:word_to_constant() self:word_naming("constant", "CONSTANT_CASE") end
 
+function App:sort_paragraphs_by(mode, label)
+  local changed = self:notebook():sort_paragraphs_by(mode)
+  self.status = changed and ("sorted paragraphs " .. label) or
+    "need two paragraphs"
+end
+
+function App:sort_paragraphs_length()
+  self:sort_paragraphs_by("length", "by length")
+end
+function App:sort_paragraphs_length_desc()
+  self:sort_paragraphs_by("length-desc", "by length descending")
+end
+function App:sort_paragraphs_words()
+  self:sort_paragraphs_by("words", "by word count")
+end
+function App:sort_paragraphs_words_desc()
+  self:sort_paragraphs_by("words-desc", "by word count descending")
+end
+function App:sort_paragraphs_nocase()
+  self:sort_paragraphs_by("nocase", "case-insensitively")
+end
+
 function App:style_paragraph(style, label)
   local changed = self:notebook():style_current_paragraph(style)
   self.status = changed and ("styled paragraph as " .. label) or

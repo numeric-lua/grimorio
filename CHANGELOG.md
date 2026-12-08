@@ -315,6 +315,11 @@
 - toggle inline code around the current paragraph;
 - toggle strikethrough around the current paragraph;
 - toggle highlight around the current paragraph;
+- sort paragraphs by length ascending;
+- sort paragraphs by length descending;
+- sort paragraphs by word count ascending;
+- sort paragraphs by word count descending;
+- sort paragraphs case-insensitively;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

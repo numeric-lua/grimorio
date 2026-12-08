@@ -820,6 +820,28 @@ test("converts a paragraph to quote, bullet, ordered, task, and plain", function
   eq(notebook:set_current_paragraph_prefix("bogus"), false)
 end)
 
+test("sorts paragraphs by length, word count, and case-insensitively", function()
+  local Notebook = require("notebook.model")
+  local function sort(source, mode)
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local ok = notebook:sort_paragraphs_by(mode)
+    return ok, notebook.cells[1].source
+  end
+  local ok, source = sort("bbb\n\nA\n\ncc\n\ndddd", "length")
+  eq(ok, true)
+  eq(source, "A\n\ncc\n\nbbb\n\ndddd")
+  ok, source = sort("bbb\n\nA\n\ncc\n\ndddd", "length-desc")
+  eq(source, "dddd\n\nbbb\n\ncc\n\nA")
+  ok, source = sort("bbb\n\nA\n\ncc\n\ndddd", "nocase")
+  eq(source, "A\n\nbbb\n\ncc\n\ndddd")
+  ok, source = sort("a b c\n\none\n\ntwo three", "words")
+  eq(source, "one\n\ntwo three\n\na b c")
+  ok, source = sort("a b c\n\none\n\ntwo three", "words-desc")
+  eq(source, "a b c\n\ntwo three\n\none")
+end)
+
 test("moves, merges adjacent, and merges all paragraphs", function()
   local Notebook = require("notebook.model")
   local source = "A\n\nB\n\nC\n"

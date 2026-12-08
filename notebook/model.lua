@@ -2253,6 +2253,38 @@ function Notebook:sort_paragraphs()
     "sort paragraphs")
 end
 
+function Notebook:sort_paragraphs_by(mode)
+  local cell = self:selected()
+  if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
+    return false
+  end
+  local source = cell.source or ""
+  local list = paragraph_list(source)
+  if #list < 2 then return false end
+  local function words(text)
+    return select(2, text:gsub("%S+", ""))
+  end
+  table.sort(list, function(a, b)
+    if mode == "length" or mode == "length-desc" then
+      if #a.text == #b.text then return a.text < b.text end
+      if mode == "length-desc" then return #a.text > #b.text end
+      return #a.text < #b.text
+    elseif mode == "words" or mode == "words-desc" then
+      local left, right = words(a.text), words(b.text)
+      if left == right then return a.text < b.text end
+      if mode == "words-desc" then return left > right end
+      return left < right
+    elseif mode == "nocase" then
+      local left, right = a.text:lower(), b.text:lower()
+      if left == right then return a.text < b.text end
+      return left < right
+    end
+    return a.text < b.text
+  end)
+  return replace_paragraphs(self, list, 1, source:sub(-1) == "\n",
+    "sort paragraphs " .. mode)
+end
+
 function Notebook:dedupe_paragraphs()
   local cell = self:selected()
   if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then

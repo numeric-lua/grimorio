@@ -51,6 +51,8 @@ local calls = {
   para_toggle = 0, para_join = 0, para_normalize = 0, para_split_sent = 0,
   para_wrap72 = 0, para_wrap80 = 0, para_bold = 0, para_italic = 0,
   para_code = 0, para_strike = 0, para_highlight = 0,
+  para_sort_len = 0, para_sort_len_desc = 0, para_sort_words = 0,
+  para_sort_words_desc = 0, para_sort_nocase = 0,
   copy_paragraph = 0, cut_paragraph = 0,
   copy_para_quote = 0, copy_para_comment = 0, copy_para_bullets = 0,
   cell_upper = 0, cell_lower = 0, cell_title = 0,
@@ -246,6 +248,11 @@ local app = {
   paragraph_code = function(self) calls.para_code = calls.para_code + 1 end,
   paragraph_strike = function(self) calls.para_strike = calls.para_strike + 1 end,
   paragraph_highlight = function(self) calls.para_highlight = calls.para_highlight + 1 end,
+  sort_paragraphs_length = function(self) calls.para_sort_len = calls.para_sort_len + 1 end,
+  sort_paragraphs_length_desc = function(self) calls.para_sort_len_desc = calls.para_sort_len_desc + 1 end,
+  sort_paragraphs_words = function(self) calls.para_sort_words = calls.para_sort_words + 1 end,
+  sort_paragraphs_words_desc = function(self) calls.para_sort_words_desc = calls.para_sort_words_desc + 1 end,
+  sort_paragraphs_nocase = function(self) calls.para_sort_nocase = calls.para_sort_nocase + 1 end,
   copy_paragraph_plain = function(self) calls.copy_paragraph = calls.copy_paragraph + 1 end,
   cut_current_paragraph = function(self) calls.cut_paragraph = calls.cut_paragraph + 1 end,
   copy_paragraph_quote = function(self) calls.copy_para_quote = calls.copy_para_quote + 1 end,
@@ -836,6 +843,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "cursor-cell-end", "cursor-next-line", "cursor-prev-line",
     "cursor-next-paragraph", "cursor-prev-paragraph", "paragraph-duplicate",
     "paragraph-delete", "paragraph-reverse", "paragraph-sort",
+    "paragraph-sort-length", "paragraph-sort-length-desc",
+    "paragraph-sort-words", "paragraph-sort-words-desc",
+    "paragraph-sort-nocase",
     "paragraph-dedupe", "paragraph-up", "paragraph-down",
     "paragraph-merge-next", "paragraph-merge-prev", "paragraph-merge-all",
     "paragraph-quote", "paragraph-bullets", "paragraph-ordered",
@@ -1380,6 +1390,14 @@ ui:run_palette_command("cursor-next-paragraph")
 ui:run_palette_command("paragraph-duplicate")
 ui:run_palette_command("paragraph-delete")
 ui:run_palette_command("paragraph-reverse")
+ui:run_palette_command("paragraph-sort-length")
+ui:run_palette_command("paragraph-sort-length-desc")
+ui:run_palette_command("paragraph-sort-words")
+ui:run_palette_command("paragraph-sort-words-desc")
+ui:run_palette_command("paragraph-sort-nocase")
+assert(calls.para_sort_len == 1 and calls.para_sort_len_desc == 1 and
+  calls.para_sort_words == 1 and calls.para_sort_words_desc == 1 and
+  calls.para_sort_nocase == 1, "palette paragraph-sort commands are miswired")
 ui:run_palette_command("paragraph-sort")
 ui:run_palette_command("paragraph-dedupe")
 ui:run_palette_command("paragraph-count")

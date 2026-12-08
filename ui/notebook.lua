@@ -992,6 +992,11 @@ function UI:palette_commands()
     { id = "paragraph-delete", label = "Delete current paragraph" },
     { id = "paragraph-reverse", label = "Reverse cell paragraphs" },
     { id = "paragraph-sort", label = "Sort cell paragraphs" },
+    { id = "paragraph-sort-length", label = "Sort paragraphs by length" },
+    { id = "paragraph-sort-length-desc", label = "Sort paragraphs by length descending" },
+    { id = "paragraph-sort-words", label = "Sort paragraphs by word count" },
+    { id = "paragraph-sort-words-desc", label = "Sort paragraphs by word count descending" },
+    { id = "paragraph-sort-nocase", label = "Sort paragraphs case-insensitively" },
     { id = "paragraph-dedupe", label = "Remove duplicate paragraphs" },
     { id = "paragraph-up", label = "Move current paragraph up" },
     { id = "paragraph-down", label = "Move current paragraph down" },
@@ -1539,6 +1544,13 @@ function UI:run_palette_command(id)
   elseif id == "paragraph-delete" then self.app:delete_current_paragraph()
   elseif id == "paragraph-reverse" then self.app:reverse_paragraphs()
   elseif id == "paragraph-sort" then self.app:sort_paragraphs()
+  elseif id == "paragraph-sort-length" then self.app:sort_paragraphs_length()
+  elseif id == "paragraph-sort-length-desc" then
+    self.app:sort_paragraphs_length_desc()
+  elseif id == "paragraph-sort-words" then self.app:sort_paragraphs_words()
+  elseif id == "paragraph-sort-words-desc" then
+    self.app:sort_paragraphs_words_desc()
+  elseif id == "paragraph-sort-nocase" then self.app:sort_paragraphs_nocase()
   elseif id == "paragraph-dedupe" then self.app:dedupe_paragraphs()
   elseif id == "paragraph-up" then self.app:move_paragraph(-1)
   elseif id == "paragraph-down" then self.app:move_paragraph(1)
