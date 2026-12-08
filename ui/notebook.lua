@@ -1282,6 +1282,11 @@ function UI:palette_commands()
     { id = "insert-h3-count", label = "Insert H3 heading count" },
     { id = "insert-h4-count", label = "Insert H4 heading count" },
     { id = "insert-h5-count", label = "Insert H5 heading count" },
+    { id = "insert-h6-count", label = "Insert H6 heading count" },
+    { id = "insert-major-heading-count", label = "Insert H1/H2 heading count" },
+    { id = "insert-deepest-heading", label = "Insert deepest heading level" },
+    { id = "insert-shallowest-heading", label = "Insert shallowest heading level" },
+    { id = "insert-common-heading", label = "Insert most common heading level" },
     { id = "insert-first-heading", label = "Insert first heading text" },
     { id = "insert-last-heading", label = "Insert last heading text" },
     { id = "insert-wiki-list", label = "Insert wiki links as bullet list" },
@@ -1902,6 +1907,15 @@ function UI:run_palette_command(id)
   elseif id == "insert-h3-count" then self.app:insert_h3_count()
   elseif id == "insert-h4-count" then self.app:insert_h4_count()
   elseif id == "insert-h5-count" then self.app:insert_h5_count()
+  elseif id == "insert-h6-count" then self.app:insert_h6_count()
+  elseif id == "insert-major-heading-count" then
+    self.app:insert_major_heading_count()
+  elseif id == "insert-deepest-heading" then
+    self.app:insert_deepest_heading_level()
+  elseif id == "insert-shallowest-heading" then
+    self.app:insert_shallowest_heading_level()
+  elseif id == "insert-common-heading" then
+    self.app:insert_most_common_heading_level()
   elseif id == "insert-first-heading" then self.app:insert_first_heading()
   elseif id == "insert-last-heading" then self.app:insert_last_heading()
   elseif id == "insert-wiki-list" then self.app:insert_wiki_link_list()

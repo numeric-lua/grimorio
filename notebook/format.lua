@@ -2740,6 +2740,21 @@ function Format.heading_level_count(cells, level)
   return count
 end
 
+function Format.heading_level_stats(cells)
+  local counts, deepest, shallowest = {}, nil, nil
+  local common, common_count = nil, 0
+  for _, heading in ipairs(Format.headings(cells)) do
+    counts[heading.level] = (counts[heading.level] or 0) + 1
+    deepest = deepest == nil and heading.level or math.max(deepest, heading.level)
+    shallowest = shallowest == nil and heading.level or
+      math.min(shallowest, heading.level)
+    if counts[heading.level] > common_count then
+      common, common_count = heading.level, counts[heading.level]
+    end
+  end
+  return counts, deepest, shallowest, common
+end
+
 function Format.heading_summary(cells, mode)
   local headings = Format.headings(cells)
   if mode == "count" then return #headings end

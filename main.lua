@@ -1221,6 +1221,48 @@ function App:insert_heading_level_count(level)
     "H" .. level .. " heading count")
 end
 
+function App:insert_h6_count()
+  self:insert_heading_level_count(6)
+end
+
+function App:insert_major_heading_count()
+  local counts = require("notebook.format").heading_level_stats(
+    self:notebook().cells)
+  local count = (counts[1] or 0) + (counts[2] or 0)
+  self:insert_snippet(tostring(count) .. " H1/H2 headings",
+    "H1/H2 heading count")
+end
+
+function App:insert_deepest_heading_level()
+  local _, deepest = require("notebook.format").heading_level_stats(
+    self:notebook().cells)
+  if deepest == nil then
+    self.status = "notebook has no headings"
+    return
+  end
+  self:insert_snippet("H" .. deepest, "deepest heading level")
+end
+
+function App:insert_shallowest_heading_level()
+  local _, _, shallowest = require("notebook.format").heading_level_stats(
+    self:notebook().cells)
+  if shallowest == nil then
+    self.status = "notebook has no headings"
+    return
+  end
+  self:insert_snippet("H" .. shallowest, "shallowest heading level")
+end
+
+function App:insert_most_common_heading_level()
+  local _, _, _, common = require("notebook.format").heading_level_stats(
+    self:notebook().cells)
+  if common == nil then
+    self.status = "notebook has no headings"
+    return
+  end
+  self:insert_snippet("H" .. common, "most common heading level")
+end
+
 function App:insert_h1_count() self:insert_heading_level_count(1) end
 function App:insert_h2_count() self:insert_heading_level_count(2) end
 function App:insert_h3_count() self:insert_heading_level_count(3) end

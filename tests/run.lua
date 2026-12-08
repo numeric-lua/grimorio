@@ -467,6 +467,23 @@ test("summarizes unique wiki links as list, inline, count, first, last", functio
   eq(Format.wiki_link_summary(cells, "bogus"), nil)
 end)
 
+test("computes heading level stats: deepest, shallowest, common", function()
+  local cells = {
+    { kind = "markdown", source = "# A\n# B\n### C\n## D" },
+  }
+  local counts, deepest, shallowest, common = Format.heading_level_stats(cells)
+  eq(counts[1], 2)
+  eq(counts[2], 1)
+  eq(counts[3], 1)
+  eq(deepest, 3)
+  eq(shallowest, 1)
+  eq(common, 1)
+  counts, deepest, shallowest, common = Format.heading_level_stats({})
+  eq(deepest, nil)
+  eq(shallowest, nil)
+  eq(common, nil)
+end)
+
 test("counts headings by level", function()
   local cells = {
     { kind = "markdown", source = "# A\n# B\n### C\n## D" },

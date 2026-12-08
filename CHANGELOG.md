@@ -340,6 +340,11 @@
 - insert the H3 heading count;
 - insert the H4 heading count;
 - insert the H5 heading count;
+- insert the H6 heading count;
+- insert the combined H1/H2 heading count;
+- insert the deepest heading level;
+- insert the shallowest heading level;
+- insert the most common heading level;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;
