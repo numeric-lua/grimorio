@@ -1003,6 +1003,11 @@ function UI:palette_commands()
     { id = "paragraph-merge-next", label = "Merge paragraph with next" },
     { id = "paragraph-merge-prev", label = "Merge paragraph with previous" },
     { id = "paragraph-merge-all", label = "Merge all paragraphs" },
+    { id = "paragraph-note", label = "Convert paragraph to note callout" },
+    { id = "paragraph-tip", label = "Convert paragraph to tip callout" },
+    { id = "paragraph-important", label = "Convert paragraph to important callout" },
+    { id = "paragraph-warning", label = "Convert paragraph to warning callout" },
+    { id = "paragraph-caution", label = "Convert paragraph to caution callout" },
     { id = "paragraph-h1", label = "Convert paragraph to H1" },
     { id = "paragraph-h2", label = "Convert paragraph to H2" },
     { id = "paragraph-h3", label = "Convert paragraph to H3" },
@@ -1562,6 +1567,11 @@ function UI:run_palette_command(id)
   elseif id == "paragraph-merge-next" then self.app:merge_paragraph_with(1)
   elseif id == "paragraph-merge-prev" then self.app:merge_paragraph_with(-1)
   elseif id == "paragraph-merge-all" then self.app:merge_all_paragraphs()
+  elseif id == "paragraph-note" then self.app:paragraph_to_note()
+  elseif id == "paragraph-tip" then self.app:paragraph_to_tip()
+  elseif id == "paragraph-important" then self.app:paragraph_to_important()
+  elseif id == "paragraph-warning" then self.app:paragraph_to_warning()
+  elseif id == "paragraph-caution" then self.app:paragraph_to_caution()
   elseif id == "paragraph-h1" then self.app:paragraph_to_h1()
   elseif id == "paragraph-h2" then self.app:paragraph_to_h2()
   elseif id == "paragraph-h3" then self.app:paragraph_to_h3()

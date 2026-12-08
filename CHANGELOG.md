@@ -325,6 +325,11 @@
 - convert the current paragraph to an H3 heading;
 - convert the current paragraph to an H4 heading;
 - convert the current paragraph to an H5 heading;
+- convert the current paragraph to a note callout;
+- convert the current paragraph to a tip callout;
+- convert the current paragraph to an important callout;
+- convert the current paragraph to a warning callout;
+- convert the current paragraph to a caution callout;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

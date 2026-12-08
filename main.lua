@@ -1842,6 +1842,28 @@ function App:set_paragraph_prefix(mode, label)
     "no paragraph to convert"
 end
 
+function App:paragraph_to_callout(kind, label)
+  local changed = self:notebook():set_current_paragraph_callout(kind)
+  self.status = changed and ("converted paragraph to " .. label .. " callout") or
+    "no paragraph to convert"
+end
+
+function App:paragraph_to_note()
+  self:paragraph_to_callout("note", "note")
+end
+function App:paragraph_to_tip()
+  self:paragraph_to_callout("tip", "tip")
+end
+function App:paragraph_to_important()
+  self:paragraph_to_callout("important", "important")
+end
+function App:paragraph_to_warning()
+  self:paragraph_to_callout("warning", "warning")
+end
+function App:paragraph_to_caution()
+  self:paragraph_to_callout("caution", "caution")
+end
+
 function App:paragraph_to_h1()
   self:set_paragraph_prefix("h1", "H1 heading")
 end

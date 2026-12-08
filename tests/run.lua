@@ -825,6 +825,28 @@ test("converts a paragraph to quote, bullet, ordered, task, and plain", function
   eq(notebook:set_current_paragraph_prefix("bogus"), false)
 end)
 
+test("converts the current paragraph to note/tip/important/warning/caution", function()
+  local Notebook = require("notebook.model")
+  local source = "one\ntwo\n\nafter"
+  local labels = {
+    { "note", "NOTE" }, { "tip", "TIP" }, { "important", "IMPORTANT" },
+    { "warning", "WARNING" }, { "caution", "CAUTION" },
+  }
+  for _, entry in ipairs(labels) do
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = 1
+    eq(notebook:set_current_paragraph_callout(entry[1]), true)
+    eq(cell.source, "> [!" .. entry[2] .. "]\n> one\n> two\n\nafter")
+  end
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  eq(notebook:set_current_paragraph_callout("bogus"), false)
+end)
+
 test("sorts paragraphs by length, word count, and case-insensitively", function()
   local Notebook = require("notebook.model")
   local function sort(source, mode)

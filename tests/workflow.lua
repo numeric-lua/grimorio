@@ -47,6 +47,8 @@ local calls = {
   para_longest_text = 0, para_up = 0, para_down = 0, para_merge_next = 0,
   para_merge_prev = 0, para_merge_all = 0, para_quote = 0,
   para_h1 = 0, para_h2 = 0, para_h3 = 0, para_h4 = 0, para_h5 = 0,
+  para_note = 0, para_tip = 0, para_important = 0, para_warning = 0,
+  para_caution = 0,
   para_bullets = 0, para_ordered = 0, para_tasks = 0, para_plain = 0,
   para_upper = 0, para_lower = 0, para_title = 0, para_sentence = 0,
   para_toggle = 0, para_join = 0, para_normalize = 0, para_split_sent = 0,
@@ -231,6 +233,11 @@ local app = {
   merge_all_paragraphs = function(self) calls.para_merge_all = calls.para_merge_all + 1 end,
   paragraph_to_quote = function(self) calls.para_quote = calls.para_quote + 1 end,
   paragraph_to_h1 = function(self) calls.para_h1 = calls.para_h1 + 1 end,
+  paragraph_to_note = function(self) calls.para_note = calls.para_note + 1 end,
+  paragraph_to_tip = function(self) calls.para_tip = calls.para_tip + 1 end,
+  paragraph_to_important = function(self) calls.para_important = calls.para_important + 1 end,
+  paragraph_to_warning = function(self) calls.para_warning = calls.para_warning + 1 end,
+  paragraph_to_caution = function(self) calls.para_caution = calls.para_caution + 1 end,
   paragraph_to_h2 = function(self) calls.para_h2 = calls.para_h2 + 1 end,
   paragraph_to_h3 = function(self) calls.para_h3 = calls.para_h3 + 1 end,
   paragraph_to_h4 = function(self) calls.para_h4 = calls.para_h4 + 1 end,
@@ -854,7 +861,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "paragraph-sort-nocase",
     "paragraph-dedupe", "paragraph-up", "paragraph-down",
     "paragraph-merge-next", "paragraph-merge-prev", "paragraph-merge-all",
-    "paragraph-h1", "paragraph-h2", "paragraph-h3", "paragraph-h4",
+    "paragraph-note", "paragraph-tip", "paragraph-important",
+    "paragraph-warning", "paragraph-caution", "paragraph-h1", "paragraph-h2",
+    "paragraph-h3", "paragraph-h4",
     "paragraph-h5", "paragraph-quote", "paragraph-bullets", "paragraph-ordered",
     "paragraph-tasks", "paragraph-plain", "paragraph-upper",
     "paragraph-lower", "paragraph-title", "paragraph-sentence",
@@ -1428,6 +1437,14 @@ ui:run_palette_command("paragraph-down")
 ui:run_palette_command("paragraph-merge-next")
 ui:run_palette_command("paragraph-merge-prev")
 ui:run_palette_command("paragraph-merge-all")
+ui:run_palette_command("paragraph-note")
+ui:run_palette_command("paragraph-tip")
+ui:run_palette_command("paragraph-important")
+ui:run_palette_command("paragraph-warning")
+ui:run_palette_command("paragraph-caution")
+assert(calls.para_note == 1 and calls.para_tip == 1 and
+  calls.para_important == 1 and calls.para_warning == 1 and
+  calls.para_caution == 1, "palette paragraph-callout commands are miswired")
 ui:run_palette_command("paragraph-h1")
 ui:run_palette_command("paragraph-h2")
 ui:run_palette_command("paragraph-h3")

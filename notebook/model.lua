@@ -2014,6 +2014,27 @@ function Notebook:delete_current_paragraph()
     "delete paragraph")
 end
 
+function Notebook:set_current_paragraph_callout(kind)
+  local labels = { note = "NOTE", tip = "TIP", important = "IMPORTANT",
+    warning = "WARNING", caution = "CAUTION" }
+  local label = labels[kind]
+  if label == nil then return false end
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local list = paragraph_list(source)
+  local index = paragraph_index(list, cell.cursor or 1)
+  if index == nil then return false end
+  local body = {}
+  for line in (list[index].text .. "\n"):gmatch("(.-)\n") do
+    body[#body + 1] = "> " .. line
+  end
+  if #body > 0 and body[#body] == "> " then table.remove(body) end
+  list[index].text = "> [!" .. label .. "]\n" .. table.concat(body, "\n")
+  return replace_paragraphs(self, list, index, source:sub(-1) == "\n",
+    "convert paragraph to " .. kind .. " callout")
+end
+
 function Notebook:style_current_paragraph(style)
   local cell = self:selected()
   if cell == nil or (cell.kind ~= "code" and cell.kind ~= "markdown") then
