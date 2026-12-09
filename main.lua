@@ -1541,6 +1541,18 @@ function App:cursor_previous_sentence()
     "no previous sentence"
 end
 
+function App:style_section(style, label)
+  local changed = self:notebook():style_current_section(style)
+  self.status = changed and ("styled section as " .. label) or
+    "section unchanged"
+end
+
+function App:section_bold() self:style_section("bold", "bold") end
+function App:section_italic() self:style_section("italic", "italic") end
+function App:section_code() self:style_section("code", "inline code") end
+function App:section_strike() self:style_section("strike", "strikethrough") end
+function App:section_highlight() self:style_section("highlight", "highlight") end
+
 function App:transform_section_case(mode, label)
   local changed = self:notebook():transform_current_section_case(mode)
   self.status = changed and (label .. " applied to section") or

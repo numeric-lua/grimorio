@@ -1020,6 +1020,11 @@ function UI:palette_commands()
     { id = "section-title", label = "Title-case current section" },
     { id = "section-sentence", label = "Sentence-case current section" },
     { id = "section-toggle", label = "Toggle case of current section" },
+    { id = "section-bold", label = "Toggle bold on current section" },
+    { id = "section-italic", label = "Toggle italic on current section" },
+    { id = "section-code", label = "Toggle inline code on current section" },
+    { id = "section-strike", label = "Toggle strikethrough on current section" },
+    { id = "section-highlight", label = "Toggle highlight on current section" },
     { id = "section-copy", label = "Copy current heading section" },
     { id = "section-duplicate", label = "Duplicate current heading section" },
     { id = "section-delete", label = "Delete current heading section" },
@@ -1634,6 +1639,11 @@ function UI:run_palette_command(id)
   elseif id == "section-title" then self.app:section_title()
   elseif id == "section-sentence" then self.app:section_sentence()
   elseif id == "section-toggle" then self.app:section_toggle()
+  elseif id == "section-bold" then self.app:section_bold()
+  elseif id == "section-italic" then self.app:section_italic()
+  elseif id == "section-code" then self.app:section_code()
+  elseif id == "section-strike" then self.app:section_strike()
+  elseif id == "section-highlight" then self.app:section_highlight()
   elseif id == "section-copy" then self.app:copy_section()
   elseif id == "section-duplicate" then self.app:duplicate_section()
   elseif id == "section-delete" then self.app:delete_section()

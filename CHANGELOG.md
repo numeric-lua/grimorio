@@ -375,6 +375,11 @@
 - title-case the current heading section;
 - sentence-case the current heading section;
 - toggle the case of the current heading section;
+- toggle bold around the current heading section;
+- toggle italic around the current heading section;
+- toggle inline code around the current heading section;
+- toggle strikethrough around the current heading section;
+- toggle highlight around the current heading section;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

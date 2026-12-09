@@ -1129,6 +1129,34 @@ test("wraps the current word in bold, italic, code, strike, highlight", function
   eq(notebook:style_current_word("bogus"), false)
 end)
 
+test("wraps the current heading section in five Markdown styles", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\ntext\n## B\nsub\n# C\nend"
+  local function fresh()
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = source:find("## B", 1, true)
+    return notebook, cell
+  end
+  local cases = {
+    { "bold", "**## B\nsub**" }, { "italic", "*## B\nsub*" },
+    { "code", "`## B\nsub`" }, { "strike", "~~## B\nsub~~" },
+    { "highlight", "==## B\nsub==" },
+  }
+  for _, case in ipairs(cases) do
+    local notebook, cell = fresh()
+    eq(notebook:style_current_section(case[1]), true)
+    eq(cell.source, "# A\ntext\n" .. case[2] .. "\n# C\nend")
+  end
+  local notebook, cell = fresh()
+  eq(notebook:style_current_section("bold"), true)
+  eq(notebook:style_current_section("bold"), true)
+  eq(cell.source, source)
+  eq(notebook:style_current_section("bogus"), false)
+end)
+
 test("transforms the case of the current heading section", function()
   local Notebook = require("notebook.model")
   local source = "# A\nhello WORLD.\n\n## B\ntext\n# C\nend"

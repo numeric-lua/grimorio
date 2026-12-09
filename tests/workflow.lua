@@ -49,7 +49,8 @@ local calls = {
   section_start = 0, section_end = 0, section_copy = 0,
   section_duplicate = 0, section_delete = 0, section_upper = 0,
   section_lower = 0, section_title = 0, section_sentence = 0,
-  section_toggle = 0, para_h1 = 0, para_h2 = 0, para_h3 = 0, para_h4 = 0, para_h5 = 0,
+  section_toggle = 0, section_bold = 0, section_italic = 0,
+  section_code = 0, section_strike = 0, section_highlight = 0, para_h1 = 0, para_h2 = 0, para_h3 = 0, para_h4 = 0, para_h5 = 0,
   para_note = 0, para_tip = 0, para_important = 0, para_warning = 0,
   para_caution = 0,
   para_bullets = 0, para_ordered = 0, para_tasks = 0, para_plain = 0,
@@ -256,6 +257,11 @@ local app = {
   section_title = function(self) calls.section_title = calls.section_title + 1 end,
   section_sentence = function(self) calls.section_sentence = calls.section_sentence + 1 end,
   section_toggle = function(self) calls.section_toggle = calls.section_toggle + 1 end,
+  section_bold = function(self) calls.section_bold = calls.section_bold + 1 end,
+  section_italic = function(self) calls.section_italic = calls.section_italic + 1 end,
+  section_code = function(self) calls.section_code = calls.section_code + 1 end,
+  section_strike = function(self) calls.section_strike = calls.section_strike + 1 end,
+  section_highlight = function(self) calls.section_highlight = calls.section_highlight + 1 end,
   paragraph_to_h1 = function(self) calls.para_h1 = calls.para_h1 + 1 end,
   paragraph_to_note = function(self) calls.para_note = calls.para_note + 1 end,
   paragraph_to_tip = function(self) calls.para_tip = calls.para_tip + 1 end,
@@ -928,7 +934,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "paragraph-note", "paragraph-tip", "paragraph-important",
     "paragraph-warning", "paragraph-caution", "section-start", "section-end",
     "section-upper", "section-lower", "section-title", "section-sentence",
-    "section-toggle",
+    "section-toggle", "section-bold", "section-italic", "section-code",
+    "section-strike", "section-highlight",
     "section-copy", "section-duplicate", "section-delete", "paragraph-h1",
     "paragraph-h2",
     "paragraph-h3", "paragraph-h4",
@@ -1556,6 +1563,14 @@ ui:run_palette_command("section-lower")
 ui:run_palette_command("section-title")
 ui:run_palette_command("section-sentence")
 ui:run_palette_command("section-toggle")
+ui:run_palette_command("section-bold")
+ui:run_palette_command("section-italic")
+ui:run_palette_command("section-code")
+ui:run_palette_command("section-strike")
+ui:run_palette_command("section-highlight")
+assert(calls.section_bold == 1 and calls.section_italic == 1 and
+  calls.section_code == 1 and calls.section_strike == 1 and
+  calls.section_highlight == 1, "palette section-style commands are miswired")
 assert(calls.section_upper == 1 and calls.section_lower == 1 and
   calls.section_title == 1 and calls.section_sentence == 1 and
   calls.section_toggle == 1, "palette section-case commands are miswired")

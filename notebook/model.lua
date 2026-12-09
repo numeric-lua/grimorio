@@ -3718,7 +3718,7 @@ local function heading_line_entries(source)
     if fence then
       fenced = not fenced
     elseif not fenced then
-      local hashes = line:match("^%s*(#+)%s+")
+      local _, hashes = line:match("^%s*([%*~=`]*)(#+)%s+")
       if hashes ~= nil then
         entries[#entries + 1] = { line = index, start = start, level = #hashes }
       end
@@ -3747,6 +3747,34 @@ local function section_bounds(source, cursor)
     end_offset = end_offset - 1
   end
   return current.start, end_offset
+end
+
+function Notebook:style_current_section(style)
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local start, stop = section_bounds(source, cell.cursor or 1)
+  if start == nil then return false end
+  local marker
+  if style == "bold" then marker = "**"
+  elseif style == "italic" then marker = "*"
+  elseif style == "code" then marker = "`"
+  elseif style == "strike" then marker = "~~"
+  elseif style == "highlight" then marker = "=="
+  else return false end
+  local text = source:sub(start, stop)
+  local length = #marker
+  if text:sub(1, length) == marker and text:sub(-length) == marker and
+    #text > length * 2 then
+    text = text:sub(length + 1, -length - 1)
+  else
+    text = marker .. text .. marker
+  end
+  self:push_undo("style section")
+  cell.source = source:sub(1, start - 1) .. text .. source:sub(stop + 1)
+  cell.cursor = math.min(#cell.source + 1, start + length)
+  self.dirty = true
+  return true
 end
 
 function Notebook:transform_current_section_case(mode)
