@@ -1031,6 +1031,11 @@ function UI:palette_commands()
     { id = "section-tasks", label = "Convert section to task list" },
     { id = "section-plain", label = "Remove Markdown prefixes from section" },
     { id = "section-copy", label = "Copy current heading section" },
+    { id = "section-copy-json", label = "Copy section as JSON string" },
+    { id = "section-copy-code", label = "Copy section as inline code" },
+    { id = "section-copy-numbered", label = "Copy section as numbered lines" },
+    { id = "section-copy-html-pre", label = "Copy section as HTML <pre>" },
+    { id = "section-copy-fence", label = "Copy section as fenced block" },
     { id = "section-duplicate", label = "Duplicate current heading section" },
     { id = "section-delete", label = "Delete current heading section" },
     { id = "paragraph-quote", label = "Convert paragraph to blockquote" },
@@ -1655,6 +1660,11 @@ function UI:run_palette_command(id)
   elseif id == "section-tasks" then self.app:section_to_tasks()
   elseif id == "section-plain" then self.app:section_to_plain()
   elseif id == "section-copy" then self.app:copy_section()
+  elseif id == "section-copy-json" then self.app:copy_section_json()
+  elseif id == "section-copy-code" then self.app:copy_section_code()
+  elseif id == "section-copy-numbered" then self.app:copy_section_numbered()
+  elseif id == "section-copy-html-pre" then self.app:copy_section_html_pre()
+  elseif id == "section-copy-fence" then self.app:copy_section_fence()
   elseif id == "section-duplicate" then self.app:duplicate_section()
   elseif id == "section-delete" then self.app:delete_section()
   elseif id == "paragraph-quote" then self.app:paragraph_to_quote()

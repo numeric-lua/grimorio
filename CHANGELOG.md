@@ -385,6 +385,11 @@
 - convert the current section to an ordered list;
 - convert the current section to a task list;
 - strip Markdown prefixes from the current section;
+- copy the current section as a JSON string;
+- copy the current section as inline code;
+- copy the current section as numbered lines;
+- copy the current section as an HTML `<pre>` block;
+- copy the current section as a fenced code block;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

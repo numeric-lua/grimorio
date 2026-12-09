@@ -1599,6 +1599,39 @@ function App:select_section_end()
   self.status = changed and "selected section end" or "no heading section"
 end
 
+function App:copy_section_format(mode, label)
+  local text = self:notebook():current_section_text()
+  if text == nil then
+    self.status = "no heading section"
+    return false
+  end
+  text = require("notebook.format").paragraph_export(text, mode)
+  if text == nil then
+    self.status = "unsupported section format"
+    return false
+  end
+  local ok = copy_text(text)
+  self.status = ok and ("copied section as " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_json()
+  return self:copy_section_format("json", "JSON string")
+end
+function App:copy_section_code()
+  return self:copy_section_format("code", "inline code")
+end
+function App:copy_section_numbered()
+  return self:copy_section_format("numbered", "numbered lines")
+end
+function App:copy_section_html_pre()
+  return self:copy_section_format("html-pre", "HTML pre")
+end
+function App:copy_section_fence()
+  return self:copy_section_format("fence", "fenced block")
+end
+
 function App:copy_section()
   local text = self:notebook():current_section_text()
   if text == nil then

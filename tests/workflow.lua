@@ -47,6 +47,8 @@ local calls = {
   para_longest_text = 0, para_up = 0, para_down = 0, para_merge_next = 0,
   para_merge_prev = 0, para_merge_all = 0, para_quote = 0,
   section_start = 0, section_end = 0, section_copy = 0,
+  section_copy_json = 0, section_copy_code = 0, section_copy_numbered = 0,
+  section_copy_html = 0, section_copy_fence = 0,
   section_duplicate = 0, section_delete = 0, section_upper = 0,
   section_lower = 0, section_title = 0, section_sentence = 0,
   section_toggle = 0, section_bold = 0, section_italic = 0,
@@ -252,6 +254,11 @@ local app = {
   select_section_start = function(self) calls.section_start = calls.section_start + 1 end,
   select_section_end = function(self) calls.section_end = calls.section_end + 1 end,
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
+  copy_section_json = function(self) calls.section_copy_json = calls.section_copy_json + 1 end,
+  copy_section_code = function(self) calls.section_copy_code = calls.section_copy_code + 1 end,
+  copy_section_numbered = function(self) calls.section_copy_numbered = calls.section_copy_numbered + 1 end,
+  copy_section_html_pre = function(self) calls.section_copy_html = calls.section_copy_html + 1 end,
+  copy_section_fence = function(self) calls.section_copy_fence = calls.section_copy_fence + 1 end,
   duplicate_section = function(self) calls.section_duplicate = calls.section_duplicate + 1 end,
   delete_section = function(self) calls.section_delete = calls.section_delete + 1 end,
   section_upper = function(self) calls.section_upper = calls.section_upper + 1 end,
@@ -944,7 +951,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-toggle", "section-bold", "section-italic", "section-code",
     "section-strike", "section-highlight", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
-    "section-copy", "section-duplicate", "section-delete", "paragraph-h1",
+    "section-copy", "section-copy-json", "section-copy-code",
+    "section-copy-numbered", "section-copy-html-pre", "section-copy-fence",
+    "section-duplicate", "section-delete", "paragraph-h1",
     "paragraph-h2",
     "paragraph-h3", "paragraph-h4",
     "paragraph-h5", "paragraph-quote", "paragraph-bullets", "paragraph-ordered",
@@ -1592,6 +1601,14 @@ assert(calls.section_upper == 1 and calls.section_lower == 1 and
   calls.section_toggle == 1, "palette section-case commands are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
+ui:run_palette_command("section-copy-json")
+ui:run_palette_command("section-copy-code")
+ui:run_palette_command("section-copy-numbered")
+ui:run_palette_command("section-copy-html-pre")
+ui:run_palette_command("section-copy-fence")
+assert(calls.section_copy_json == 1 and calls.section_copy_code == 1 and
+  calls.section_copy_numbered == 1 and calls.section_copy_html == 1 and
+  calls.section_copy_fence == 1, "palette section-copy formats are miswired")
 ui:run_palette_command("section-copy")
 ui:run_palette_command("section-duplicate")
 ui:run_palette_command("section-delete")
