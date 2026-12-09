@@ -2798,6 +2798,22 @@ function Format.heading_at(cells, cell_index, cursor)
   }
 end
 
+function Format.heading_link(heading, mode)
+  if heading == nil then return nil end
+  if mode == "markdown" then
+    return "[" .. heading.text .. "](#" .. heading.id .. ")"
+  elseif mode == "wiki" then
+    return "[[" .. heading.text .. "]]"
+  elseif mode == "reference" then
+    return "[" .. heading.id .. "]: #" .. heading.id
+  elseif mode == "anchor" then
+    return "#" .. heading.id
+  elseif mode == "text" then
+    return heading.text
+  end
+  return nil
+end
+
 function Format.heading_level_count(cells, level)
   local count = 0
   for _, heading in ipairs(Format.headings(cells)) do

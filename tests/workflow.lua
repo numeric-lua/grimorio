@@ -99,7 +99,9 @@ local calls = {
   first_heading = 0, last_heading = 0, h1_count = 0, h2_count = 0,
   h3_count = 0, h4_count = 0, h5_count = 0, h6_count = 0,
   heading_trail = 0, current_heading = 0, current_heading_level = 0,
-  parent_heading = 0, heading_anchor = 0, major_count = 0, deepest_heading = 0, shallowest_heading = 0,
+  parent_heading = 0, heading_anchor = 0, heading_md_link = 0,
+  heading_wiki_link = 0, heading_reference = 0, copy_heading_anchor = 0,
+  copy_heading_link = 0, major_count = 0, deepest_heading = 0, shallowest_heading = 0,
   common_heading = 0, wiki_list = 0, wiki_inline = 0,
   wiki_count = 0, first_wiki = 0, last_wiki = 0, tag_list = 0,
   tag_inline = 0, tag_frequency = 0, first_tag = 0, last_tag = 0,
@@ -442,6 +444,11 @@ local app = {
   insert_current_heading_level = function(self) calls.current_heading_level = calls.current_heading_level + 1 end,
   insert_parent_heading = function(self) calls.parent_heading = calls.parent_heading + 1 end,
   insert_heading_anchor = function(self) calls.heading_anchor = calls.heading_anchor + 1 end,
+  insert_heading_markdown_link = function(self) calls.heading_md_link = calls.heading_md_link + 1 end,
+  insert_heading_wiki_link = function(self) calls.heading_wiki_link = calls.heading_wiki_link + 1 end,
+  insert_heading_reference = function(self) calls.heading_reference = calls.heading_reference + 1 end,
+  copy_heading_anchor = function(self) calls.copy_heading_anchor = calls.copy_heading_anchor + 1 end,
+  copy_heading_markdown_link = function(self) calls.copy_heading_link = calls.copy_heading_link + 1 end,
   insert_major_heading_count = function(self) calls.major_count = calls.major_count + 1 end,
   insert_deepest_heading_level = function(self) calls.deepest_heading = calls.deepest_heading + 1 end,
   insert_shallowest_heading_level = function(self) calls.shallowest_heading = calls.shallowest_heading + 1 end,
@@ -923,7 +930,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "insert-h2-count", "insert-h3-count", "insert-h4-count", "insert-h5-count",
     "insert-h6-count", "insert-heading-trail", "insert-current-heading",
     "insert-current-heading-level", "insert-parent-heading",
-    "insert-heading-anchor", "insert-major-heading-count",
+    "insert-heading-anchor", "insert-heading-md-link",
+    "insert-heading-wiki-link", "insert-heading-reference",
+    "copy-heading-anchor", "copy-heading-link", "insert-major-heading-count",
     "insert-deepest-heading",
     "insert-shallowest-heading", "insert-common-heading",
     "insert-first-heading", "insert-last-heading", "insert-wiki-list",
@@ -1600,6 +1609,14 @@ ui:run_palette_command("insert-heading-trail")
 ui:run_palette_command("insert-current-heading")
 ui:run_palette_command("insert-current-heading-level")
 ui:run_palette_command("insert-parent-heading")
+ui:run_palette_command("insert-heading-md-link")
+ui:run_palette_command("insert-heading-wiki-link")
+ui:run_palette_command("insert-heading-reference")
+ui:run_palette_command("copy-heading-anchor")
+ui:run_palette_command("copy-heading-link")
+assert(calls.heading_md_link == 1 and calls.heading_wiki_link == 1 and
+  calls.heading_reference == 1 and calls.copy_heading_anchor == 1 and
+  calls.copy_heading_link == 1, "palette heading-link commands are miswired")
 ui:run_palette_command("insert-heading-anchor")
 assert(calls.heading_trail == 1 and calls.current_heading == 1 and
   calls.current_heading_level == 1 and calls.parent_heading == 1 and

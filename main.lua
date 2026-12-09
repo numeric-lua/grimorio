@@ -1266,6 +1266,51 @@ function App:insert_heading_anchor()
   self:insert_snippet("#" .. heading.id, "heading anchor")
 end
 
+function App:insert_heading_link(mode, label)
+  local heading = self:heading_at_cursor()
+  if heading == nil then
+    self.status = "no heading before cursor"
+    return
+  end
+  local text = require("notebook.format").heading_link(heading, mode)
+  self:insert_snippet(text, label)
+end
+
+function App:insert_heading_markdown_link()
+  self:insert_heading_link("markdown", "heading Markdown link")
+end
+
+function App:insert_heading_wiki_link()
+  self:insert_heading_link("wiki", "heading wiki link")
+end
+
+function App:insert_heading_reference()
+  self:insert_heading_link("reference", "heading reference definition")
+end
+
+function App:copy_heading_anchor()
+  local heading = self:heading_at_cursor()
+  if heading == nil then
+    self.status = "no heading before cursor"
+    return false
+  end
+  local ok = copy_text("#" .. heading.id)
+  self.status = ok and "copied heading anchor" or "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_heading_markdown_link()
+  local heading = self:heading_at_cursor()
+  if heading == nil then
+    self.status = "no heading before cursor"
+    return false
+  end
+  local ok = copy_text(require("notebook.format").heading_link(
+    heading, "markdown"))
+  self.status = ok and "copied heading link" or "clipboard is unavailable"
+  return ok
+end
+
 function App:insert_heading_level_count(level)
   local count = require("notebook.format").heading_level_count(
     self:notebook().cells, level)

@@ -484,6 +484,17 @@ test("computes heading level stats: deepest, shallowest, common", function()
   eq(common, nil)
 end)
 
+test("formats heading links, references, anchors, and text", function()
+  local heading = { text = "A B", id = "a-b" }
+  eq(Format.heading_link(heading, "markdown"), "[A B](#a-b)")
+  eq(Format.heading_link(heading, "wiki"), "[[A B]]")
+  eq(Format.heading_link(heading, "reference"), "[a-b]: #a-b")
+  eq(Format.heading_link(heading, "anchor"), "#a-b")
+  eq(Format.heading_link(heading, "text"), "A B")
+  eq(Format.heading_link(heading, "bogus"), nil)
+  eq(Format.heading_link(nil, "markdown"), nil)
+end)
+
 test("resolves the heading at a cursor with trail, parent, and id", function()
   local cells = {
     { kind = "markdown", source = "# A\ntext\n### C\n" },

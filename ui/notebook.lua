@@ -1302,6 +1302,11 @@ function UI:palette_commands()
     { id = "insert-current-heading-level", label = "Insert current heading level" },
     { id = "insert-parent-heading", label = "Insert parent heading text" },
     { id = "insert-heading-anchor", label = "Insert current heading anchor" },
+    { id = "insert-heading-md-link", label = "Insert current heading Markdown link" },
+    { id = "insert-heading-wiki-link", label = "Insert current heading wiki link" },
+    { id = "insert-heading-reference", label = "Insert current heading reference definition" },
+    { id = "copy-heading-anchor", label = "Copy current heading anchor" },
+    { id = "copy-heading-link", label = "Copy current heading Markdown link" },
     { id = "insert-first-heading", label = "Insert first heading text" },
     { id = "insert-last-heading", label = "Insert last heading text" },
     { id = "insert-wiki-list", label = "Insert wiki links as bullet list" },
@@ -1947,6 +1952,14 @@ function UI:run_palette_command(id)
     self.app:insert_current_heading_level()
   elseif id == "insert-parent-heading" then self.app:insert_parent_heading()
   elseif id == "insert-heading-anchor" then self.app:insert_heading_anchor()
+  elseif id == "insert-heading-md-link" then
+    self.app:insert_heading_markdown_link()
+  elseif id == "insert-heading-wiki-link" then
+    self.app:insert_heading_wiki_link()
+  elseif id == "insert-heading-reference" then
+    self.app:insert_heading_reference()
+  elseif id == "copy-heading-anchor" then self.app:copy_heading_anchor()
+  elseif id == "copy-heading-link" then self.app:copy_heading_markdown_link()
   elseif id == "insert-first-heading" then self.app:insert_first_heading()
   elseif id == "insert-last-heading" then self.app:insert_last_heading()
   elseif id == "insert-wiki-list" then self.app:insert_wiki_link_list()

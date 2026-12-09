@@ -51,7 +51,7 @@
   newline/blank-run/typography normalization, line sorting (case/length/
   numeric)/reversal, dedupe, cell split/join by cursor/heading/rule/block,
   cursor-position/cell/line metrics, heading-level
-  statistics/navigation/current-heading,
+  statistics/navigation/current-heading/links,
   cursor motion across
   cells/lines/paragraphs/words/sentences/links, word
   styles/editing/naming/wrapping/occurrences/copy/metrics/paragraph

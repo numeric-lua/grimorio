@@ -468,7 +468,7 @@ cleanup, cell/line case/line transforms/prefixes/H4-H6/rule/plain/styles, typogr
 line structure/copy/indentation cleanup,
 Markdown inline/block/link
 formatting, task-list/line-task/rule/code/table/footnote/callout/context/statistics/
-cursor/line-metrics/heading-summaries/level-stats/current-heading/wiki-link/tag/task-summaries
+cursor/line-metrics/heading-summaries/level-stats/current-heading/links/wiki-link/tag/task-summaries
 insertion and bulk
 task-state conversion, table row/column/alignment
 editing, row/column move/duplicate/sort, table delete/clear/CSV/TSV/sort/
@@ -910,8 +910,8 @@ word, word count, character count, and non-space character count. Heading
 insertions add a Markdown table
 of contents, a level-prefixed outline, total and per-level heading counts, H1/H2 major-section count, deepest/
 shallowest/most-common level, and the first/last heading text. Current-heading
-actions insert the heading trail, text, level, parent text, or anchor id at the
-cursor. Wiki-link insertions add unique links as a bullet list, inline,
+actions insert the heading trail, text, level, parent text, anchor id, Markdown
+link, wiki link, or reference definition, and copy the anchor or Markdown link. Wiki-link insertions add unique links as a bullet list, inline,
 the link count, and the first/last link. Tag insertions add tags as a bullet
 list, inline, a frequency list with counts, and the first/last tag. Task
 summaries insert total, completed, open, completion percentage, and a

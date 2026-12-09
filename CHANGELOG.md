@@ -355,6 +355,11 @@
 - insert the current heading level;
 - insert the parent heading text;
 - insert the current heading anchor id;
+- insert the current heading as a Markdown link;
+- insert the current heading as a wiki link;
+- insert a reference-style link definition for the current heading;
+- copy the current heading anchor;
+- copy the current heading Markdown link;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;
