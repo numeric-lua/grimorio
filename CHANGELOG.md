@@ -360,6 +360,11 @@
 - insert a reference-style link definition for the current heading;
 - copy the current heading anchor;
 - copy the current heading Markdown link;
+- copy the current heading wiki link;
+- copy the current heading reference definition;
+- copy the current heading trail;
+- copy the current heading text;
+- copy the parent heading text;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

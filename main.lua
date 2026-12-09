@@ -1288,6 +1288,64 @@ function App:insert_heading_reference()
   self:insert_heading_link("reference", "heading reference definition")
 end
 
+function App:copy_heading_wiki_link()
+  local heading = self:heading_at_cursor()
+  if heading == nil then
+    self.status = "no heading before cursor"
+    return false
+  end
+  local ok = copy_text(require("notebook.format").heading_link(heading, "wiki"))
+  self.status = ok and "copied heading wiki link" or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_heading_reference()
+  local heading = self:heading_at_cursor()
+  if heading == nil then
+    self.status = "no heading before cursor"
+    return false
+  end
+  local ok = copy_text(require("notebook.format").heading_link(
+    heading, "reference"))
+  self.status = ok and "copied heading reference" or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_heading_trail()
+  local heading = self:heading_at_cursor()
+  if heading == nil then
+    self.status = "no heading before cursor"
+    return false
+  end
+  local ok = copy_text(heading.trail)
+  self.status = ok and "copied heading trail" or "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_heading_text()
+  local heading = self:heading_at_cursor()
+  if heading == nil then
+    self.status = "no heading before cursor"
+    return false
+  end
+  local ok = copy_text(heading.text)
+  self.status = ok and "copied heading text" or "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_parent_heading()
+  local heading = self:heading_at_cursor()
+  if heading == nil or heading.parent == nil then
+    self.status = "no parent heading"
+    return false
+  end
+  local ok = copy_text(heading.parent)
+  self.status = ok and "copied parent heading" or "clipboard is unavailable"
+  return ok
+end
+
 function App:copy_heading_anchor()
   local heading = self:heading_at_cursor()
   if heading == nil then
