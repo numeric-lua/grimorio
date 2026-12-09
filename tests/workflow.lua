@@ -53,6 +53,8 @@ local calls = {
   section_lower = 0, section_title = 0, section_sentence = 0,
   section_toggle = 0, section_bold = 0, section_italic = 0,
   section_code = 0, section_strike = 0, section_highlight = 0,
+  section_note = 0, section_tip = 0, section_important = 0,
+  section_warning = 0, section_caution = 0,
   section_quote = 0, section_bullets = 0, section_ordered = 0,
   section_tasks = 0, section_plain = 0, para_h1 = 0, para_h2 = 0, para_h3 = 0, para_h4 = 0, para_h5 = 0,
   para_note = 0, para_tip = 0, para_important = 0, para_warning = 0,
@@ -271,6 +273,11 @@ local app = {
   section_code = function(self) calls.section_code = calls.section_code + 1 end,
   section_strike = function(self) calls.section_strike = calls.section_strike + 1 end,
   section_highlight = function(self) calls.section_highlight = calls.section_highlight + 1 end,
+  section_note = function(self) calls.section_note = calls.section_note + 1 end,
+  section_tip = function(self) calls.section_tip = calls.section_tip + 1 end,
+  section_important = function(self) calls.section_important = calls.section_important + 1 end,
+  section_warning = function(self) calls.section_warning = calls.section_warning + 1 end,
+  section_caution = function(self) calls.section_caution = calls.section_caution + 1 end,
   section_to_quote = function(self) calls.section_quote = calls.section_quote + 1 end,
   section_to_bullets = function(self) calls.section_bullets = calls.section_bullets + 1 end,
   section_to_ordered = function(self) calls.section_ordered = calls.section_ordered + 1 end,
@@ -949,7 +956,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "paragraph-warning", "paragraph-caution", "section-start", "section-end",
     "section-upper", "section-lower", "section-title", "section-sentence",
     "section-toggle", "section-bold", "section-italic", "section-code",
-    "section-strike", "section-highlight", "section-quote",
+    "section-strike", "section-highlight", "section-note", "section-tip",
+    "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
     "section-copy", "section-copy-json", "section-copy-code",
     "section-copy-numbered", "section-copy-html-pre", "section-copy-fence",
@@ -1585,6 +1593,14 @@ ui:run_palette_command("section-italic")
 ui:run_palette_command("section-code")
 ui:run_palette_command("section-strike")
 ui:run_palette_command("section-highlight")
+ui:run_palette_command("section-note")
+ui:run_palette_command("section-tip")
+ui:run_palette_command("section-important")
+ui:run_palette_command("section-warning")
+ui:run_palette_command("section-caution")
+assert(calls.section_note == 1 and calls.section_tip == 1 and
+  calls.section_important == 1 and calls.section_warning == 1 and
+  calls.section_caution == 1, "palette section-callout commands are miswired")
 ui:run_palette_command("section-quote")
 ui:run_palette_command("section-bullets")
 ui:run_palette_command("section-ordered")

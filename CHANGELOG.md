@@ -380,6 +380,11 @@
 - toggle inline code around the current heading section;
 - toggle strikethrough around the current heading section;
 - toggle highlight around the current heading section;
+- convert the current section to a note callout;
+- convert the current section to a tip callout;
+- convert the current section to an important callout;
+- convert the current section to a warning callout;
+- convert the current section to a caution callout;
 - convert the current section to a blockquote;
 - convert the current section to a bullet list;
 - convert the current section to an ordered list;

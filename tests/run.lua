@@ -1129,6 +1129,29 @@ test("wraps the current word in bold, italic, code, strike, highlight", function
   eq(notebook:style_current_word("bogus"), false)
 end)
 
+test("converts the current section to five callout kinds", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\ntext\n## B\nsub\n# C\nend"
+  local labels = {
+    { "note", "NOTE" }, { "tip", "TIP" }, { "important", "IMPORTANT" },
+    { "warning", "WARNING" }, { "caution", "CAUTION" },
+  }
+  for _, entry in ipairs(labels) do
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = source:find("## B", 1, true)
+    eq(notebook:set_current_section_callout(entry[1]), true)
+    eq(cell.source, "# A\ntext\n> [!" .. entry[2] ..
+      "]\n> ## B\n> sub\n# C\nend")
+  end
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  eq(notebook:set_current_section_callout("bogus"), false)
+end)
+
 test("converts the current section to quote, bullet, ordered, task, plain", function()
   local Notebook = require("notebook.model")
   local source = "# A\ntext\n## B\nsub\n# C\nend"

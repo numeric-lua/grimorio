@@ -1541,6 +1541,20 @@ function App:cursor_previous_sentence()
     "no previous sentence"
 end
 
+function App:section_callout(kind, label)
+  local changed = self:notebook():set_current_section_callout(kind)
+  self.status = changed and ("converted section to " .. label .. " callout") or
+    "section unchanged"
+end
+
+function App:section_note() self:section_callout("note", "note") end
+function App:section_tip() self:section_callout("tip", "tip") end
+function App:section_important()
+  self:section_callout("important", "important")
+end
+function App:section_warning() self:section_callout("warning", "warning") end
+function App:section_caution() self:section_callout("caution", "caution") end
+
 function App:set_section_prefix(mode, label)
   local changed = self:notebook():set_current_section_prefix(mode)
   self.status = changed and ("converted section to " .. label) or

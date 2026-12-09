@@ -1025,6 +1025,11 @@ function UI:palette_commands()
     { id = "section-code", label = "Toggle inline code on current section" },
     { id = "section-strike", label = "Toggle strikethrough on current section" },
     { id = "section-highlight", label = "Toggle highlight on current section" },
+    { id = "section-note", label = "Convert section to note callout" },
+    { id = "section-tip", label = "Convert section to tip callout" },
+    { id = "section-important", label = "Convert section to important callout" },
+    { id = "section-warning", label = "Convert section to warning callout" },
+    { id = "section-caution", label = "Convert section to caution callout" },
     { id = "section-quote", label = "Convert section to blockquote" },
     { id = "section-bullets", label = "Convert section to bullet list" },
     { id = "section-ordered", label = "Convert section to ordered list" },
@@ -1654,6 +1659,11 @@ function UI:run_palette_command(id)
   elseif id == "section-code" then self.app:section_code()
   elseif id == "section-strike" then self.app:section_strike()
   elseif id == "section-highlight" then self.app:section_highlight()
+  elseif id == "section-note" then self.app:section_note()
+  elseif id == "section-tip" then self.app:section_tip()
+  elseif id == "section-important" then self.app:section_important()
+  elseif id == "section-warning" then self.app:section_warning()
+  elseif id == "section-caution" then self.app:section_caution()
   elseif id == "section-quote" then self.app:section_to_quote()
   elseif id == "section-bullets" then self.app:section_to_bullets()
   elseif id == "section-ordered" then self.app:section_to_ordered()

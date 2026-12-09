@@ -3749,6 +3749,29 @@ local function section_bounds(source, cursor)
   return current.start, end_offset
 end
 
+function Notebook:set_current_section_callout(kind)
+  local labels = { note = "NOTE", tip = "TIP", important = "IMPORTANT",
+    warning = "WARNING", caution = "CAUTION" }
+  local label = labels[kind]
+  if label == nil then return false end
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local start, stop = section_bounds(source, cell.cursor or 1)
+  if start == nil then return false end
+  local body = {}
+  for line in (source:sub(start, stop) .. "\n"):gmatch("(.-)\n") do
+    body[#body + 1] = "> " .. line
+  end
+  if #body > 0 and body[#body] == "> " then table.remove(body) end
+  local changed = "> [!" .. label .. "]\n" .. table.concat(body, "\n")
+  self:push_undo("convert section to " .. kind .. " callout")
+  cell.source = source:sub(1, start - 1) .. changed .. source:sub(stop + 1)
+  cell.cursor = start
+  self.dirty = true
+  return true
+end
+
 function Notebook:set_current_section_prefix(mode)
   local cell = self:selected()
   if cell == nil or cell.kind ~= "markdown" then return false end
