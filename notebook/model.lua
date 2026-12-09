@@ -3749,6 +3749,39 @@ local function section_bounds(source, cursor)
   return current.start, end_offset
 end
 
+function Notebook:set_current_section_prefix(mode)
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local start, stop = section_bounds(source, cell.cursor or 1)
+  if start == nil then return false end
+  local text = source:sub(start, stop)
+  local lines, count = {}, 0
+  for line in (text .. "\n"):gmatch("(.-)\n") do
+    local indent, rest = line:match("^(%s*)(.*)$")
+    rest = rest:gsub("^#+%s+", ""):gsub("^>%s?", "")
+      :gsub("^[-*+]%s+", ""):gsub("^%d+[%.%)]%s+", "")
+    local prefix
+    if mode == "quote" then prefix = "> "
+    elseif mode == "bullet" then prefix = "- "
+    elseif mode == "ordered" then
+      count = count + 1
+      prefix = count .. ". "
+    elseif mode == "task" then prefix = "- [ ] "
+    elseif mode == "plain" then prefix = ""
+    else return false end
+    lines[#lines + 1] = indent .. prefix .. rest
+  end
+  if #lines > 0 and lines[#lines] == "" then table.remove(lines) end
+  local changed = table.concat(lines, "\n")
+  if changed == text then return false end
+  self:push_undo("set section prefix")
+  cell.source = source:sub(1, start - 1) .. changed .. source:sub(stop + 1)
+  cell.cursor = start
+  self.dirty = true
+  return true
+end
+
 function Notebook:style_current_section(style)
   local cell = self:selected()
   if cell == nil or cell.kind ~= "markdown" then return false end

@@ -380,6 +380,11 @@
 - toggle inline code around the current heading section;
 - toggle strikethrough around the current heading section;
 - toggle highlight around the current heading section;
+- convert the current section to a blockquote;
+- convert the current section to a bullet list;
+- convert the current section to an ordered list;
+- convert the current section to a task list;
+- strip Markdown prefixes from the current section;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

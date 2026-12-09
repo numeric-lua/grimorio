@@ -1541,6 +1541,28 @@ function App:cursor_previous_sentence()
     "no previous sentence"
 end
 
+function App:set_section_prefix(mode, label)
+  local changed = self:notebook():set_current_section_prefix(mode)
+  self.status = changed and ("converted section to " .. label) or
+    "section unchanged"
+end
+
+function App:section_to_quote()
+  self:set_section_prefix("quote", "blockquote")
+end
+function App:section_to_bullets()
+  self:set_section_prefix("bullet", "bullet list")
+end
+function App:section_to_ordered()
+  self:set_section_prefix("ordered", "ordered list")
+end
+function App:section_to_tasks()
+  self:set_section_prefix("task", "task list")
+end
+function App:section_to_plain()
+  self:set_section_prefix("plain", "plain text")
+end
+
 function App:style_section(style, label)
   local changed = self:notebook():style_current_section(style)
   self.status = changed and ("styled section as " .. label) or

@@ -50,7 +50,9 @@ local calls = {
   section_duplicate = 0, section_delete = 0, section_upper = 0,
   section_lower = 0, section_title = 0, section_sentence = 0,
   section_toggle = 0, section_bold = 0, section_italic = 0,
-  section_code = 0, section_strike = 0, section_highlight = 0, para_h1 = 0, para_h2 = 0, para_h3 = 0, para_h4 = 0, para_h5 = 0,
+  section_code = 0, section_strike = 0, section_highlight = 0,
+  section_quote = 0, section_bullets = 0, section_ordered = 0,
+  section_tasks = 0, section_plain = 0, para_h1 = 0, para_h2 = 0, para_h3 = 0, para_h4 = 0, para_h5 = 0,
   para_note = 0, para_tip = 0, para_important = 0, para_warning = 0,
   para_caution = 0,
   para_bullets = 0, para_ordered = 0, para_tasks = 0, para_plain = 0,
@@ -262,6 +264,11 @@ local app = {
   section_code = function(self) calls.section_code = calls.section_code + 1 end,
   section_strike = function(self) calls.section_strike = calls.section_strike + 1 end,
   section_highlight = function(self) calls.section_highlight = calls.section_highlight + 1 end,
+  section_to_quote = function(self) calls.section_quote = calls.section_quote + 1 end,
+  section_to_bullets = function(self) calls.section_bullets = calls.section_bullets + 1 end,
+  section_to_ordered = function(self) calls.section_ordered = calls.section_ordered + 1 end,
+  section_to_tasks = function(self) calls.section_tasks = calls.section_tasks + 1 end,
+  section_to_plain = function(self) calls.section_plain = calls.section_plain + 1 end,
   paragraph_to_h1 = function(self) calls.para_h1 = calls.para_h1 + 1 end,
   paragraph_to_note = function(self) calls.para_note = calls.para_note + 1 end,
   paragraph_to_tip = function(self) calls.para_tip = calls.para_tip + 1 end,
@@ -935,7 +942,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "paragraph-warning", "paragraph-caution", "section-start", "section-end",
     "section-upper", "section-lower", "section-title", "section-sentence",
     "section-toggle", "section-bold", "section-italic", "section-code",
-    "section-strike", "section-highlight",
+    "section-strike", "section-highlight", "section-quote",
+    "section-bullets", "section-ordered", "section-tasks", "section-plain",
     "section-copy", "section-duplicate", "section-delete", "paragraph-h1",
     "paragraph-h2",
     "paragraph-h3", "paragraph-h4",
@@ -1568,6 +1576,14 @@ ui:run_palette_command("section-italic")
 ui:run_palette_command("section-code")
 ui:run_palette_command("section-strike")
 ui:run_palette_command("section-highlight")
+ui:run_palette_command("section-quote")
+ui:run_palette_command("section-bullets")
+ui:run_palette_command("section-ordered")
+ui:run_palette_command("section-tasks")
+ui:run_palette_command("section-plain")
+assert(calls.section_quote == 1 and calls.section_bullets == 1 and
+  calls.section_ordered == 1 and calls.section_tasks == 1 and
+  calls.section_plain == 1, "palette section-prefix commands are miswired")
 assert(calls.section_bold == 1 and calls.section_italic == 1 and
   calls.section_code == 1 and calls.section_strike == 1 and
   calls.section_highlight == 1, "palette section-style commands are miswired")

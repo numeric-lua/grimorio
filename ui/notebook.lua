@@ -1025,6 +1025,11 @@ function UI:palette_commands()
     { id = "section-code", label = "Toggle inline code on current section" },
     { id = "section-strike", label = "Toggle strikethrough on current section" },
     { id = "section-highlight", label = "Toggle highlight on current section" },
+    { id = "section-quote", label = "Convert section to blockquote" },
+    { id = "section-bullets", label = "Convert section to bullet list" },
+    { id = "section-ordered", label = "Convert section to ordered list" },
+    { id = "section-tasks", label = "Convert section to task list" },
+    { id = "section-plain", label = "Remove Markdown prefixes from section" },
     { id = "section-copy", label = "Copy current heading section" },
     { id = "section-duplicate", label = "Duplicate current heading section" },
     { id = "section-delete", label = "Delete current heading section" },
@@ -1644,6 +1649,11 @@ function UI:run_palette_command(id)
   elseif id == "section-code" then self.app:section_code()
   elseif id == "section-strike" then self.app:section_strike()
   elseif id == "section-highlight" then self.app:section_highlight()
+  elseif id == "section-quote" then self.app:section_to_quote()
+  elseif id == "section-bullets" then self.app:section_to_bullets()
+  elseif id == "section-ordered" then self.app:section_to_ordered()
+  elseif id == "section-tasks" then self.app:section_to_tasks()
+  elseif id == "section-plain" then self.app:section_to_plain()
   elseif id == "section-copy" then self.app:copy_section()
   elseif id == "section-duplicate" then self.app:duplicate_section()
   elseif id == "section-delete" then self.app:delete_section()

@@ -1129,6 +1129,34 @@ test("wraps the current word in bold, italic, code, strike, highlight", function
   eq(notebook:style_current_word("bogus"), false)
 end)
 
+test("converts the current section to quote, bullet, ordered, task, plain", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\ntext\n## B\nsub\n# C\nend"
+  local function fresh(text)
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = text or source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = (text or source):find("## B", 1, true) or 1
+    return notebook, cell
+  end
+  local cases = {
+    { "quote", "# A\ntext\n> B\n> sub\n# C\nend" },
+    { "bullet", "# A\ntext\n- B\n- sub\n# C\nend" },
+    { "ordered", "# A\ntext\n1. B\n2. sub\n# C\nend" },
+    { "task", "# A\ntext\n- [ ] B\n- [ ] sub\n# C\nend" },
+  }
+  for _, case in ipairs(cases) do
+    local notebook, cell = fresh()
+    eq(notebook:set_current_section_prefix(case[1]), true)
+    eq(cell.source, case[2])
+  end
+  local notebook, cell = fresh()
+  eq(notebook:set_current_section_prefix("plain"), true)
+  eq(cell.source, "# A\ntext\nB\nsub\n# C\nend")
+  eq(notebook:set_current_section_prefix("bogus"), false)
+end)
+
 test("wraps the current heading section in five Markdown styles", function()
   local Notebook = require("notebook.model")
   local source = "# A\ntext\n## B\nsub\n# C\nend"
