@@ -350,6 +350,11 @@
 - select the next/previous H3 heading;
 - select the next/previous H4 heading;
 - select the next/previous H5 heading;
+- insert the heading trail at the cursor;
+- insert the current heading text;
+- insert the current heading level;
+- insert the parent heading text;
+- insert the current heading anchor id;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

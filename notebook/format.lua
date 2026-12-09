@@ -2732,6 +2732,72 @@ end
 
 -- Case-insensitive substring filter over outline heading text.  An empty query
 -- returns the original list unchanged.
+function Format.heading_entries(cells)
+  local entries, used = {}, {}
+  for cell_index, cell in ipairs(cells or {}) do
+    if cell.kind == "markdown" then
+      local source = cell.source or ""
+      local position, line_number, fenced = 1, 1, false
+      for line in (source .. "\n"):gmatch("(.-)\n") do
+        local fence = line:match("^%s*```") or line:match("^%s*~~~")
+        if fence then
+          fenced = not fenced
+        elseif not fenced then
+          local hashes, raw = line:match("^%s*(#+)%s+(.+)$")
+          if hashes ~= nil and #hashes <= 6 then
+            local text = heading_text(raw)
+            if text ~= "" then
+              local base = slugify(text)
+              local id, suffix = base, 1
+              while used[id] do
+                suffix = suffix + 1
+                id = base .. "-" .. suffix
+              end
+              used[id] = true
+              entries[#entries + 1] = {
+                level = #hashes, text = text, id = id,
+                cell = cell_index, start = position, line = line_number,
+              }
+            end
+          end
+        end
+        position = position + #line + 1
+        line_number = line_number + 1
+      end
+    end
+  end
+  return entries
+end
+
+function Format.heading_at(cells, cell_index, cursor)
+  local entries = Format.heading_entries(cells)
+  local target
+  for index, entry in ipairs(entries) do
+    if entry.cell < (cell_index or 1) or
+      (entry.cell == (cell_index or 1) and entry.start <= (cursor or 1)) then
+      target = index
+    end
+  end
+  if target == nil then return nil end
+  local current = entries[target]
+  local stack = {}
+  for index = 1, target do
+    local entry = entries[index]
+    while #stack > 0 and stack[#stack].level >= entry.level do
+      table.remove(stack)
+    end
+    stack[#stack + 1] = entry
+  end
+  local texts = {}
+  for _, entry in ipairs(stack) do texts[#texts + 1] = entry.text end
+  local parent = #stack > 1 and stack[#stack - 1].text or nil
+  return {
+    level = current.level, text = current.text, id = current.id,
+    cell = current.cell, parent = parent,
+    trail = table.concat(texts, " > "),
+  }
+end
+
 function Format.heading_level_count(cells, level)
   local count = 0
   for _, heading in ipairs(Format.headings(cells)) do

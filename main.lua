@@ -1214,6 +1214,58 @@ function App:insert_heading_outline()
   self:insert_snippet(text, "heading outline")
 end
 
+function App:heading_at_cursor()
+  local notebook = self:notebook()
+  local cell = notebook:selected()
+  return require("notebook.format").heading_at(notebook.cells,
+    notebook.active, cell.cursor or 1)
+end
+
+function App:insert_heading_trail()
+  local heading = self:heading_at_cursor()
+  if heading == nil then
+    self.status = "no heading before cursor"
+    return
+  end
+  self:insert_snippet(heading.trail, "heading trail")
+end
+
+function App:insert_current_heading_text()
+  local heading = self:heading_at_cursor()
+  if heading == nil then
+    self.status = "no heading before cursor"
+    return
+  end
+  self:insert_snippet(heading.text, "current heading text")
+end
+
+function App:insert_current_heading_level()
+  local heading = self:heading_at_cursor()
+  if heading == nil then
+    self.status = "no heading before cursor"
+    return
+  end
+  self:insert_snippet("H" .. heading.level, "current heading level")
+end
+
+function App:insert_parent_heading()
+  local heading = self:heading_at_cursor()
+  if heading == nil or heading.parent == nil then
+    self.status = "no parent heading"
+    return
+  end
+  self:insert_snippet(heading.parent, "parent heading text")
+end
+
+function App:insert_heading_anchor()
+  local heading = self:heading_at_cursor()
+  if heading == nil then
+    self.status = "no heading before cursor"
+    return
+  end
+  self:insert_snippet("#" .. heading.id, "heading anchor")
+end
+
 function App:insert_heading_level_count(level)
   local count = require("notebook.format").heading_level_count(
     self:notebook().cells, level)

@@ -484,6 +484,28 @@ test("computes heading level stats: deepest, shallowest, common", function()
   eq(common, nil)
 end)
 
+test("resolves the heading at a cursor with trail, parent, and id", function()
+  local cells = {
+    { kind = "markdown", source = "# A\ntext\n### C\n" },
+    { kind = "markdown", source = "## B\ntext" },
+  }
+  local heading = Format.heading_at(cells, 1, cells[1].source:find("### C", 1, true))
+  eq(heading.level, 3)
+  eq(heading.text, "C")
+  eq(heading.id, "c")
+  eq(heading.parent, "A")
+  eq(heading.trail, "A > C")
+  heading = Format.heading_at(cells, 1, 1)
+  eq(heading.text, "A")
+  eq(heading.parent, nil)
+  eq(heading.trail, "A")
+  heading = Format.heading_at(cells, 2, 1)
+  eq(heading.text, "B")
+  eq(heading.parent, "A")
+  eq(heading.trail, "A > B")
+  eq(Format.heading_at({}, 1, 1), nil)
+end)
+
 test("counts headings by level", function()
   local cells = {
     { kind = "markdown", source = "# A\n# B\n### C\n## D" },

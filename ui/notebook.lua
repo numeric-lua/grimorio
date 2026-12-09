@@ -1297,6 +1297,11 @@ function UI:palette_commands()
     { id = "insert-deepest-heading", label = "Insert deepest heading level" },
     { id = "insert-shallowest-heading", label = "Insert shallowest heading level" },
     { id = "insert-common-heading", label = "Insert most common heading level" },
+    { id = "insert-heading-trail", label = "Insert heading trail at cursor" },
+    { id = "insert-current-heading", label = "Insert current heading text" },
+    { id = "insert-current-heading-level", label = "Insert current heading level" },
+    { id = "insert-parent-heading", label = "Insert parent heading text" },
+    { id = "insert-heading-anchor", label = "Insert current heading anchor" },
     { id = "insert-first-heading", label = "Insert first heading text" },
     { id = "insert-last-heading", label = "Insert last heading text" },
     { id = "insert-wiki-list", label = "Insert wiki links as bullet list" },
@@ -1936,6 +1941,12 @@ function UI:run_palette_command(id)
     self.app:insert_shallowest_heading_level()
   elseif id == "insert-common-heading" then
     self.app:insert_most_common_heading_level()
+  elseif id == "insert-heading-trail" then self.app:insert_heading_trail()
+  elseif id == "insert-current-heading" then self.app:insert_current_heading_text()
+  elseif id == "insert-current-heading-level" then
+    self.app:insert_current_heading_level()
+  elseif id == "insert-parent-heading" then self.app:insert_parent_heading()
+  elseif id == "insert-heading-anchor" then self.app:insert_heading_anchor()
   elseif id == "insert-first-heading" then self.app:insert_first_heading()
   elseif id == "insert-last-heading" then self.app:insert_last_heading()
   elseif id == "insert-wiki-list" then self.app:insert_wiki_link_list()
