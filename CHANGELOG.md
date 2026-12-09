@@ -365,6 +365,11 @@
 - copy the current heading trail;
 - copy the current heading text;
 - copy the parent heading text;
+- select the current heading section start;
+- select the current heading section end;
+- copy the current heading section;
+- duplicate the current heading section;
+- delete the current heading section;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

@@ -1013,6 +1013,11 @@ function UI:palette_commands()
     { id = "paragraph-h3", label = "Convert paragraph to H3" },
     { id = "paragraph-h4", label = "Convert paragraph to H4" },
     { id = "paragraph-h5", label = "Convert paragraph to H5" },
+    { id = "section-start", label = "Select current section start" },
+    { id = "section-end", label = "Select current section end" },
+    { id = "section-copy", label = "Copy current heading section" },
+    { id = "section-duplicate", label = "Duplicate current heading section" },
+    { id = "section-delete", label = "Delete current heading section" },
     { id = "paragraph-quote", label = "Convert paragraph to blockquote" },
     { id = "paragraph-bullets", label = "Convert paragraph to bullet list" },
     { id = "paragraph-ordered", label = "Convert paragraph to ordered list" },
@@ -1617,6 +1622,11 @@ function UI:run_palette_command(id)
   elseif id == "paragraph-h3" then self.app:paragraph_to_h3()
   elseif id == "paragraph-h4" then self.app:paragraph_to_h4()
   elseif id == "paragraph-h5" then self.app:paragraph_to_h5()
+  elseif id == "section-start" then self.app:select_section_start()
+  elseif id == "section-end" then self.app:select_section_end()
+  elseif id == "section-copy" then self.app:copy_section()
+  elseif id == "section-duplicate" then self.app:duplicate_section()
+  elseif id == "section-delete" then self.app:delete_section()
   elseif id == "paragraph-quote" then self.app:paragraph_to_quote()
   elseif id == "paragraph-bullets" then self.app:paragraph_to_bullets()
   elseif id == "paragraph-ordered" then self.app:paragraph_to_ordered()

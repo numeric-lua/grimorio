@@ -3708,6 +3708,110 @@ function Notebook:join_line()
   return true
 end
 
+local function heading_line_entries(source)
+  local entries, offsets, fenced = {}, line_offsets(source), false
+  for index = 1, #offsets do
+    local start = offsets[index]
+    local stop = offsets[index + 1]
+    local line = source:sub(start, (stop or (#source + 1)) - 1)
+    local fence = line:match("^%s*```") or line:match("^%s*~~~")
+    if fence then
+      fenced = not fenced
+    elseif not fenced then
+      local hashes = line:match("^%s*(#+)%s+")
+      if hashes ~= nil then
+        entries[#entries + 1] = { line = index, start = start, level = #hashes }
+      end
+    end
+  end
+  return entries, offsets
+end
+
+local function section_bounds(source, cursor)
+  local entries, offsets = heading_line_entries(source)
+  local current
+  for _, entry in ipairs(entries) do
+    if entry.start <= cursor then current = entry else break end
+  end
+  if current == nil then return nil end
+  local last_line = #offsets
+  for _, entry in ipairs(entries) do
+    if entry.start > current.start and entry.level <= current.level then
+      last_line = entry.line - 1
+      break
+    end
+  end
+  local end_offset = (offsets[last_line + 1] or (#source + 1)) - 1
+  while end_offset >= current.start and
+    source:sub(end_offset, end_offset):match("%s") do
+    end_offset = end_offset - 1
+  end
+  return current.start, end_offset
+end
+
+function Notebook:current_section_text()
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return nil end
+  local source = cell.source or ""
+  local start, stop = section_bounds(source, cell.cursor or 1)
+  if start == nil then return nil end
+  return source:sub(start, stop)
+end
+
+function Notebook:select_section_start()
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local start = section_bounds(cell.source or "", cell.cursor or 1)
+  if start == nil then return false end
+  cell.cursor = start
+  return true
+end
+
+function Notebook:select_section_end()
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local _, stop = section_bounds(cell.source or "", cell.cursor or 1)
+  if stop == nil then return false end
+  cell.cursor = stop + 1
+  return true
+end
+
+function Notebook:duplicate_section()
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local start, stop = section_bounds(source, cell.cursor or 1)
+  if start == nil then return false end
+  local section = source:sub(start, stop)
+  self:push_undo("duplicate section")
+  local insertion = "\n\n" .. section
+  cell.source = source:sub(1, stop) .. insertion .. source:sub(stop + 1)
+  cell.cursor = stop + 3
+  self.dirty = true
+  return true
+end
+
+function Notebook:delete_section()
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local start, stop = section_bounds(source, cell.cursor or 1)
+  if start == nil then return false end
+  local left = source:sub(1, start - 1):gsub("\n+$", "")
+  local right = source:sub(stop + 1):gsub("^\n+", "")
+  self:push_undo("delete section")
+  if left == "" then
+    cell.source = right
+  elseif right == "" then
+    cell.source = left
+  else
+    cell.source = left .. "\n\n" .. right
+  end
+  cell.cursor = math.min(#cell.source + 1, #left + 1)
+  self.dirty = true
+  return true
+end
+
 function Notebook:goto_heading_level(level, delta)
   if type(level) ~= "number" or level < 1 or level > 6 then return false end
   if delta ~= 1 and delta ~= -1 then return false end

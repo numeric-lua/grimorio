@@ -46,7 +46,8 @@ local calls = {
   para_words = 0, para_average = 0, para_longest_words = 0,
   para_longest_text = 0, para_up = 0, para_down = 0, para_merge_next = 0,
   para_merge_prev = 0, para_merge_all = 0, para_quote = 0,
-  para_h1 = 0, para_h2 = 0, para_h3 = 0, para_h4 = 0, para_h5 = 0,
+  section_start = 0, section_end = 0, section_copy = 0,
+  section_duplicate = 0, section_delete = 0, para_h1 = 0, para_h2 = 0, para_h3 = 0, para_h4 = 0, para_h5 = 0,
   para_note = 0, para_tip = 0, para_important = 0, para_warning = 0,
   para_caution = 0,
   para_bullets = 0, para_ordered = 0, para_tasks = 0, para_plain = 0,
@@ -243,6 +244,11 @@ local app = {
   end,
   merge_all_paragraphs = function(self) calls.para_merge_all = calls.para_merge_all + 1 end,
   paragraph_to_quote = function(self) calls.para_quote = calls.para_quote + 1 end,
+  select_section_start = function(self) calls.section_start = calls.section_start + 1 end,
+  select_section_end = function(self) calls.section_end = calls.section_end + 1 end,
+  copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
+  duplicate_section = function(self) calls.section_duplicate = calls.section_duplicate + 1 end,
+  delete_section = function(self) calls.section_delete = calls.section_delete + 1 end,
   paragraph_to_h1 = function(self) calls.para_h1 = calls.para_h1 + 1 end,
   paragraph_to_note = function(self) calls.para_note = calls.para_note + 1 end,
   paragraph_to_tip = function(self) calls.para_tip = calls.para_tip + 1 end,
@@ -913,7 +919,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "paragraph-dedupe", "paragraph-up", "paragraph-down",
     "paragraph-merge-next", "paragraph-merge-prev", "paragraph-merge-all",
     "paragraph-note", "paragraph-tip", "paragraph-important",
-    "paragraph-warning", "paragraph-caution", "paragraph-h1", "paragraph-h2",
+    "paragraph-warning", "paragraph-caution", "section-start", "section-end",
+    "section-copy", "section-duplicate", "section-delete", "paragraph-h1",
+    "paragraph-h2",
     "paragraph-h3", "paragraph-h4",
     "paragraph-h5", "paragraph-quote", "paragraph-bullets", "paragraph-ordered",
     "paragraph-tasks", "paragraph-plain", "paragraph-upper",
@@ -1534,6 +1542,14 @@ ui:run_palette_command("paragraph-caution")
 assert(calls.para_note == 1 and calls.para_tip == 1 and
   calls.para_important == 1 and calls.para_warning == 1 and
   calls.para_caution == 1, "palette paragraph-callout commands are miswired")
+ui:run_palette_command("section-start")
+ui:run_palette_command("section-end")
+ui:run_palette_command("section-copy")
+ui:run_palette_command("section-duplicate")
+ui:run_palette_command("section-delete")
+assert(calls.section_start == 1 and calls.section_end == 1 and
+  calls.section_copy == 1 and calls.section_duplicate == 1 and
+  calls.section_delete == 1, "palette section commands are miswired")
 ui:run_palette_command("paragraph-h1")
 ui:run_palette_command("paragraph-h2")
 ui:run_palette_command("paragraph-h3")

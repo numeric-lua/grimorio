@@ -1541,6 +1541,37 @@ function App:cursor_previous_sentence()
     "no previous sentence"
 end
 
+function App:select_section_start()
+  local changed = self:notebook():select_section_start()
+  self.status = changed and "selected section start" or "no heading section"
+end
+
+function App:select_section_end()
+  local changed = self:notebook():select_section_end()
+  self.status = changed and "selected section end" or "no heading section"
+end
+
+function App:copy_section()
+  local text = self:notebook():current_section_text()
+  if text == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local ok = copy_text(text)
+  self.status = ok and "copied section" or "clipboard is unavailable"
+  return ok
+end
+
+function App:duplicate_section()
+  local changed = self:notebook():duplicate_section()
+  self.status = changed and "duplicated section" or "no heading section"
+end
+
+function App:delete_section()
+  local changed = self:notebook():delete_section()
+  self.status = changed and "deleted section" or "no heading section"
+end
+
 function App:goto_heading_level(level, delta)
   local changed = self:notebook():goto_heading_level(level, delta)
   local direction = delta > 0 and "next" or "previous"

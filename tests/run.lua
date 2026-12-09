@@ -1129,6 +1129,35 @@ test("wraps the current word in bold, italic, code, strike, highlight", function
   eq(notebook:style_current_word("bogus"), false)
 end)
 
+test("selects, duplicates, and deletes the current heading section", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\ntext A\n## B\ntext B\n# C\ntext C"
+  local function fresh()
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = source:find("## B", 1, true)
+    return notebook, cell
+  end
+  local notebook, cell = fresh()
+  eq(notebook:current_section_text(), "## B\ntext B")
+  eq(notebook:select_section_start(), true)
+  eq(cell.cursor, source:find("## B", 1, true))
+  eq(notebook:select_section_end(), true)
+  eq(cell.cursor, source:find("text B", 1, true) + #"text B")
+  notebook, cell = fresh()
+  eq(notebook:duplicate_section(), true)
+  eq(cell.source,
+    "# A\ntext A\n## B\ntext B\n\n## B\ntext B\n# C\ntext C")
+  notebook, cell = fresh()
+  eq(notebook:delete_section(), true)
+  eq(cell.source, "# A\ntext A\n\n# C\ntext C")
+  cell.source = "plain"
+  cell.cursor = 1
+  eq(notebook:current_section_text(), nil)
+end)
+
 test("navigates to next/previous headings by level, skipping fences", function()
   local Notebook = require("notebook.model")
   local source = "# A\n## B\n### C\n# D\n```\n# fenced\n```\n# E"
