@@ -370,6 +370,11 @@
 - copy the current heading section;
 - duplicate the current heading section;
 - delete the current heading section;
+- uppercase the current heading section;
+- lowercase the current heading section;
+- title-case the current heading section;
+- sentence-case the current heading section;
+- toggle the case of the current heading section;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

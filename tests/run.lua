@@ -1129,6 +1129,35 @@ test("wraps the current word in bold, italic, code, strike, highlight", function
   eq(notebook:style_current_word("bogus"), false)
 end)
 
+test("transforms the case of the current heading section", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\nhello WORLD.\n\n## B\ntext\n# C\nend"
+  local function fresh()
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = source:find("## B", 1, true)
+    return notebook, cell
+  end
+  local notebook, cell = fresh()
+  eq(notebook:transform_current_section_case("upper"), true)
+  eq(cell.source, "# A\nhello WORLD.\n\n## B\nTEXT\n# C\nend")
+  notebook, cell = fresh()
+  eq(notebook:transform_current_section_case("lower"), true)
+  eq(cell.source, "# A\nhello WORLD.\n\n## b\ntext\n# C\nend")
+  notebook, cell = fresh()
+  eq(notebook:transform_current_section_case("title"), true)
+  eq(cell.source, "# A\nhello WORLD.\n\n## B\nText\n# C\nend")
+  notebook, cell = fresh()
+  eq(notebook:transform_current_section_case("sentence"), true)
+  eq(cell.source, "# A\nhello WORLD.\n\n## b\nText\n# C\nend")
+  notebook, cell = fresh()
+  eq(notebook:transform_current_section_case("toggle"), true)
+  eq(cell.source, "# A\nhello WORLD.\n\n## b\nTEXT\n# C\nend")
+  eq(notebook:transform_current_section_case("bogus"), false)
+end)
+
 test("selects, duplicates, and deletes the current heading section", function()
   local Notebook = require("notebook.model")
   local source = "# A\ntext A\n## B\ntext B\n# C\ntext C"

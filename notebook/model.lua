@@ -3749,6 +3749,47 @@ local function section_bounds(source, cursor)
   return current.start, end_offset
 end
 
+function Notebook:transform_current_section_case(mode)
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local start, stop = section_bounds(source, cell.cursor or 1)
+  if start == nil then return false end
+  local text = source:sub(start, stop)
+  local changed
+  if mode == "upper" then
+    changed = text:upper()
+  elseif mode == "lower" then
+    changed = text:lower()
+  elseif mode == "title" then
+    changed = text:gsub("(%a)([%w']*)", function(first, rest)
+      return first:upper() .. rest:lower()
+    end)
+  elseif mode == "sentence" then
+    changed = text:lower()
+    changed = changed:gsub("^%s*%a", function(value) return value:upper() end)
+    changed = changed:gsub("([%.%!%?]%s*%a)", function(value)
+      return value:upper()
+    end)
+    changed = changed:gsub("(\n%s*%a)", function(value)
+      return value:upper()
+    end)
+  elseif mode == "toggle" then
+    changed = text:gsub("%a", function(value)
+      if value == value:upper() then return value:lower() end
+      return value:upper()
+    end)
+  else
+    return false
+  end
+  if changed == text then return false end
+  self:push_undo("transform section case")
+  cell.source = source:sub(1, start - 1) .. changed .. source:sub(stop + 1)
+  cell.cursor = start
+  self.dirty = true
+  return true
+end
+
 function Notebook:current_section_text()
   local cell = self:selected()
   if cell == nil or cell.kind ~= "markdown" then return nil end

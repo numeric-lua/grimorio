@@ -1015,6 +1015,11 @@ function UI:palette_commands()
     { id = "paragraph-h5", label = "Convert paragraph to H5" },
     { id = "section-start", label = "Select current section start" },
     { id = "section-end", label = "Select current section end" },
+    { id = "section-upper", label = "Uppercase current section" },
+    { id = "section-lower", label = "Lowercase current section" },
+    { id = "section-title", label = "Title-case current section" },
+    { id = "section-sentence", label = "Sentence-case current section" },
+    { id = "section-toggle", label = "Toggle case of current section" },
     { id = "section-copy", label = "Copy current heading section" },
     { id = "section-duplicate", label = "Duplicate current heading section" },
     { id = "section-delete", label = "Delete current heading section" },
@@ -1624,6 +1629,11 @@ function UI:run_palette_command(id)
   elseif id == "paragraph-h5" then self.app:paragraph_to_h5()
   elseif id == "section-start" then self.app:select_section_start()
   elseif id == "section-end" then self.app:select_section_end()
+  elseif id == "section-upper" then self.app:section_upper()
+  elseif id == "section-lower" then self.app:section_lower()
+  elseif id == "section-title" then self.app:section_title()
+  elseif id == "section-sentence" then self.app:section_sentence()
+  elseif id == "section-toggle" then self.app:section_toggle()
   elseif id == "section-copy" then self.app:copy_section()
   elseif id == "section-duplicate" then self.app:duplicate_section()
   elseif id == "section-delete" then self.app:delete_section()

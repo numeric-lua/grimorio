@@ -1541,6 +1541,20 @@ function App:cursor_previous_sentence()
     "no previous sentence"
 end
 
+function App:transform_section_case(mode, label)
+  local changed = self:notebook():transform_current_section_case(mode)
+  self.status = changed and (label .. " applied to section") or
+    "section unchanged"
+end
+
+function App:section_upper() self:transform_section_case("upper", "uppercase") end
+function App:section_lower() self:transform_section_case("lower", "lowercase") end
+function App:section_title() self:transform_section_case("title", "title case") end
+function App:section_sentence()
+  self:transform_section_case("sentence", "sentence case")
+end
+function App:section_toggle() self:transform_section_case("toggle", "toggle case") end
+
 function App:select_section_start()
   local changed = self:notebook():select_section_start()
   self.status = changed and "selected section start" or "no heading section"

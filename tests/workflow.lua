@@ -47,7 +47,9 @@ local calls = {
   para_longest_text = 0, para_up = 0, para_down = 0, para_merge_next = 0,
   para_merge_prev = 0, para_merge_all = 0, para_quote = 0,
   section_start = 0, section_end = 0, section_copy = 0,
-  section_duplicate = 0, section_delete = 0, para_h1 = 0, para_h2 = 0, para_h3 = 0, para_h4 = 0, para_h5 = 0,
+  section_duplicate = 0, section_delete = 0, section_upper = 0,
+  section_lower = 0, section_title = 0, section_sentence = 0,
+  section_toggle = 0, para_h1 = 0, para_h2 = 0, para_h3 = 0, para_h4 = 0, para_h5 = 0,
   para_note = 0, para_tip = 0, para_important = 0, para_warning = 0,
   para_caution = 0,
   para_bullets = 0, para_ordered = 0, para_tasks = 0, para_plain = 0,
@@ -249,6 +251,11 @@ local app = {
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
   duplicate_section = function(self) calls.section_duplicate = calls.section_duplicate + 1 end,
   delete_section = function(self) calls.section_delete = calls.section_delete + 1 end,
+  section_upper = function(self) calls.section_upper = calls.section_upper + 1 end,
+  section_lower = function(self) calls.section_lower = calls.section_lower + 1 end,
+  section_title = function(self) calls.section_title = calls.section_title + 1 end,
+  section_sentence = function(self) calls.section_sentence = calls.section_sentence + 1 end,
+  section_toggle = function(self) calls.section_toggle = calls.section_toggle + 1 end,
   paragraph_to_h1 = function(self) calls.para_h1 = calls.para_h1 + 1 end,
   paragraph_to_note = function(self) calls.para_note = calls.para_note + 1 end,
   paragraph_to_tip = function(self) calls.para_tip = calls.para_tip + 1 end,
@@ -920,6 +927,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "paragraph-merge-next", "paragraph-merge-prev", "paragraph-merge-all",
     "paragraph-note", "paragraph-tip", "paragraph-important",
     "paragraph-warning", "paragraph-caution", "section-start", "section-end",
+    "section-upper", "section-lower", "section-title", "section-sentence",
+    "section-toggle",
     "section-copy", "section-duplicate", "section-delete", "paragraph-h1",
     "paragraph-h2",
     "paragraph-h3", "paragraph-h4",
@@ -1542,6 +1551,14 @@ ui:run_palette_command("paragraph-caution")
 assert(calls.para_note == 1 and calls.para_tip == 1 and
   calls.para_important == 1 and calls.para_warning == 1 and
   calls.para_caution == 1, "palette paragraph-callout commands are miswired")
+ui:run_palette_command("section-upper")
+ui:run_palette_command("section-lower")
+ui:run_palette_command("section-title")
+ui:run_palette_command("section-sentence")
+ui:run_palette_command("section-toggle")
+assert(calls.section_upper == 1 and calls.section_lower == 1 and
+  calls.section_title == 1 and calls.section_sentence == 1 and
+  calls.section_toggle == 1, "palette section-case commands are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
 ui:run_palette_command("section-copy")
