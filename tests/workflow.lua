@@ -51,7 +51,9 @@ local calls = {
   section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
   section_chars = 0, section_words = 0, section_lines = 0,
   section_paragraphs = 0, section_headings = 0, section_unique = 0,
-  section_longest = 0, section_avg_word = 0, section_sentences = 0,
+  section_longest = 0, section_shortest_line = 0, section_avg_line = 0,
+  section_blank_lines = 0, section_nonblank_lines = 0,
+  section_longest_line_text = 0, section_avg_word = 0, section_sentences = 0,
   section_reading = 0, section_longest_word = 0, section_shortest_word = 0,
   section_avg_sentence = 0, section_ttr = 0, section_common_word = 0,
   section_second_word = 0, section_least_word = 0, section_hapax = 0,
@@ -279,6 +281,11 @@ local app = {
   insert_section_headings = function(self) calls.section_headings = calls.section_headings + 1 end,
   insert_section_unique_words = function(self) calls.section_unique = calls.section_unique + 1 end,
   insert_section_longest_line = function(self) calls.section_longest = calls.section_longest + 1 end,
+  insert_section_shortest_line = function(self) calls.section_shortest_line = calls.section_shortest_line + 1 end,
+  insert_section_average_line = function(self) calls.section_avg_line = calls.section_avg_line + 1 end,
+  insert_section_blank_lines = function(self) calls.section_blank_lines = calls.section_blank_lines + 1 end,
+  insert_section_nonblank_lines = function(self) calls.section_nonblank_lines = calls.section_nonblank_lines + 1 end,
+  insert_section_longest_line_text = function(self) calls.section_longest_line_text = calls.section_longest_line_text + 1 end,
   insert_section_average_word_length = function(self) calls.section_avg_word = calls.section_avg_word + 1 end,
   insert_section_sentences = function(self) calls.section_sentences = calls.section_sentences + 1 end,
   insert_section_reading_time = function(self) calls.section_reading = calls.section_reading + 1 end,
@@ -1004,7 +1011,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
     "section-characters", "section-words", "section-lines",
     "section-paragraphs", "section-headings", "section-unique-words",
-    "section-longest-line", "section-average-word-length",
+    "section-longest-line", "section-shortest-line", "section-average-line",
+    "section-blank-lines", "section-nonblank-lines",
+    "section-longest-line-text", "section-average-word-length",
     "section-sentences", "section-reading-time", "section-longest-word",
     "section-shortest-word", "section-average-sentence",
     "section-type-token", "section-common-word", "section-second-word",
@@ -1684,6 +1693,15 @@ ui:run_palette_command("section-words")
 ui:run_palette_command("section-lines")
 ui:run_palette_command("section-paragraphs")
 ui:run_palette_command("section-unique-words")
+ui:run_palette_command("section-shortest-line")
+ui:run_palette_command("section-average-line")
+ui:run_palette_command("section-blank-lines")
+ui:run_palette_command("section-nonblank-lines")
+ui:run_palette_command("section-longest-line-text")
+assert(calls.section_shortest_line == 1 and calls.section_avg_line == 1 and
+  calls.section_blank_lines == 1 and calls.section_nonblank_lines == 1 and
+  calls.section_longest_line_text == 1,
+  "palette section-line-stats commands are miswired")
 ui:run_palette_command("section-longest-line")
 ui:run_palette_command("section-average-word-length")
 ui:run_palette_command("section-sentences")

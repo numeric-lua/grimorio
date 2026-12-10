@@ -468,7 +468,7 @@ cleanup, cell/line case/line transforms/prefixes/H4-H6/rule/plain/styles, typogr
 line structure/copy/indentation cleanup,
 Markdown inline/block/link
 formatting, task-list/line-task/rule/code/table/footnote/callout/context/statistics/
-cursor/line-metrics/heading-summaries/level-stats/current-heading/links/copies/sections/relations/case/styles/prefixes/callouts/copy-formats/stats/metrics/vocabulary/word-ranking/exports/wiki-link/tag/task-summaries
+cursor/line-metrics/heading-summaries/level-stats/current-heading/links/copies/sections/relations/case/styles/prefixes/callouts/copy-formats/stats/metrics/line-stats/vocabulary/word-ranking/exports/wiki-link/tag/task-summaries
 insertion and bulk
 task-state conversion, table row/column/alignment
 editing, row/column move/duplicate/sort, table delete/clear/CSV/TSV/sort/
@@ -918,7 +918,8 @@ or task list, strip Markdown prefixes, or
 copy it as JSON, inline code, numbered lines, HTML `<pre>`, or a fenced block.
 Section vocabulary exports copy frequency, top 10, alphabetical, hapax, or JSON
 forms. Section metrics insert character, word, line, paragraph, heading, unique-word,
-longest-line, average-word-length, sentence, estimated reading-time, longest/
+longest/shortest/average-line, blank/nonblank-line, longest-line-text,
+average-word-length, sentence, estimated reading-time, longest/
 shortest word, average sentence length, type-token ratio, most/second/least
 common word, hapax count, or longest/shortest word-length values. Current-heading actions insert the heading trail, text, level, parent text, anchor id, Markdown
 link, wiki link, or reference definition, and copy the anchor, Markdown link, wiki link, reference definition, heading

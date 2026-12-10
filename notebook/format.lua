@@ -2843,6 +2843,31 @@ function Format.section_vocabulary_export(text, mode)
   return nil
 end
 
+function Format.section_line_stats(text)
+  if text == nil or text == "" then
+    return { blank_lines = 0, nonblank_lines = 0, shortest_line_length = 0,
+      average_line_length = 0, longest_line_text = "" }
+  end
+  local blank_lines, nonblank_lines, total = 0, 0, 0
+  local shortest, longest
+  for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+    if line:match("^%s*$") then
+      blank_lines = blank_lines + 1
+    else
+      nonblank_lines = nonblank_lines + 1
+      total = total + #line
+      if shortest == nil or #line < #shortest then shortest = line end
+      if longest == nil or #line > #longest then longest = line end
+    end
+  end
+  return {
+    blank_lines = blank_lines, nonblank_lines = nonblank_lines,
+    shortest_line_length = shortest and #shortest or 0,
+    average_line_length = nonblank_lines > 0 and total / nonblank_lines or 0,
+    longest_line_text = longest or "",
+  }
+end
+
 function Format.section_stats(text)
   text = text or ""
   local words = select(2, text:gsub("%S+", ""))

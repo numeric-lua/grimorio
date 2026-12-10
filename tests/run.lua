@@ -484,6 +484,21 @@ test("computes heading level stats: deepest, shallowest, common", function()
   eq(common, nil)
 end)
 
+test("computes section line stats: blank, nonblank, short, average, longest", function()
+  local stats = Format.section_line_stats("## B\nsub text\n\nnext")
+  eq(stats.blank_lines, 1)
+  eq(stats.nonblank_lines, 3)
+  eq(stats.shortest_line_length, 4)
+  eq(stats.average_line_length, 16 / 3)
+  eq(stats.longest_line_text, "sub text")
+  stats = Format.section_line_stats("")
+  eq(stats.blank_lines, 0)
+  eq(stats.nonblank_lines, 0)
+  eq(stats.shortest_line_length, 0)
+  eq(stats.average_line_length, 0)
+  eq(stats.longest_line_text, "")
+end)
+
 test("exports section vocabulary by frequency, alphabet, hapax, JSON", function()
   local text = "b a b c a b"
   eq(Format.section_vocabulary_export(text, "frequency"),

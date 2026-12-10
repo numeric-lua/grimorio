@@ -407,6 +407,11 @@
 - insert the current section heading count;
 - insert the current section unique word count;
 - insert the current section longest line length;
+- insert the current section shortest line length;
+- insert the current section average line length;
+- insert the current section blank line count;
+- insert the current section nonblank line count;
+- insert the current section longest line text;
 - insert the current section average word length;
 - insert the current section sentence count;
 - insert the current section estimated reading time;
