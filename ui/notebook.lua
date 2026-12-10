@@ -1062,6 +1062,11 @@ function UI:palette_commands()
     { id = "section-shortest-word-length", label = "Insert section shortest word length" },
     { id = "section-copy", label = "Copy current heading section" },
     { id = "section-copy-json", label = "Copy section as JSON string" },
+    { id = "section-vocab-frequency", label = "Copy section vocabulary by frequency" },
+    { id = "section-vocab-top", label = "Copy section top 10 words" },
+    { id = "section-vocab-alphabetical", label = "Copy section vocabulary alphabetically" },
+    { id = "section-vocab-hapax", label = "Copy section hapax words" },
+    { id = "section-vocab-json", label = "Copy section vocabulary as JSON" },
     { id = "section-copy-code", label = "Copy section as inline code" },
     { id = "section-copy-numbered", label = "Copy section as numbered lines" },
     { id = "section-copy-html-pre", label = "Copy section as HTML <pre>" },
@@ -1734,6 +1739,13 @@ function UI:run_palette_command(id)
     self.app:insert_section_shortest_word_length()
   elseif id == "section-copy" then self.app:copy_section()
   elseif id == "section-copy-json" then self.app:copy_section_json()
+  elseif id == "section-vocab-frequency" then
+    self.app:copy_section_vocabulary_frequency()
+  elseif id == "section-vocab-top" then self.app:copy_section_vocabulary_top()
+  elseif id == "section-vocab-alphabetical" then
+    self.app:copy_section_vocabulary_alphabetical()
+  elseif id == "section-vocab-hapax" then self.app:copy_section_vocabulary_hapax()
+  elseif id == "section-vocab-json" then self.app:copy_section_vocabulary_json()
   elseif id == "section-copy-code" then self.app:copy_section_code()
   elseif id == "section-copy-numbered" then self.app:copy_section_numbered()
   elseif id == "section-copy-html-pre" then self.app:copy_section_html_pre()

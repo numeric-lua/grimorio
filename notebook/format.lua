@@ -2798,6 +2798,51 @@ function Format.heading_at(cells, cell_index, cursor)
   }
 end
 
+function Format.section_vocabulary(text)
+  local frequency = {}
+  for word in (text or ""):gmatch("%S+") do
+    local lower = word:lower()
+    frequency[lower] = (frequency[lower] or 0) + 1
+  end
+  local ranking = {}
+  for word, count in pairs(frequency) do
+    ranking[#ranking + 1] = { word = word, count = count }
+  end
+  table.sort(ranking, function(a, b)
+    if a.count ~= b.count then return a.count > b.count end
+    return a.word < b.word
+  end)
+  return ranking
+end
+
+function Format.section_vocabulary_export(text, mode)
+  local ranking = Format.section_vocabulary(text)
+  if mode == "frequency" or mode == "top" then
+    local lines, limit = {}, mode == "top" and math.min(10, #ranking) or #ranking
+    for index = 1, limit do
+      lines[#lines + 1] = ranking[index].word .. ": " .. ranking[index].count
+    end
+    return table.concat(lines, "\n")
+  elseif mode == "alphabetical" then
+    local words = {}
+    for _, item in ipairs(ranking) do words[#words + 1] = item.word end
+    table.sort(words)
+    return table.concat(words, "\n")
+  elseif mode == "hapax" then
+    local words = {}
+    for _, item in ipairs(ranking) do
+      if item.count == 1 then words[#words + 1] = item.word end
+    end
+    table.sort(words)
+    return table.concat(words, "\n")
+  elseif mode == "json" then
+    local object = {}
+    for _, item in ipairs(ranking) do object[item.word] = item.count end
+    return require("notebook.json").encode(object)
+  end
+  return nil
+end
+
 function Format.section_stats(text)
   text = text or ""
   local words = select(2, text:gsub("%S+", ""))

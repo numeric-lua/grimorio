@@ -420,6 +420,11 @@
 - insert the current section hapax count;
 - insert the current section longest word length;
 - insert the current section shortest word length;
+- copy the current section vocabulary by frequency;
+- copy the current section top 10 words;
+- copy the current section vocabulary alphabetically;
+- copy the current section hapax words;
+- copy the current section vocabulary as JSON;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

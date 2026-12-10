@@ -484,6 +484,20 @@ test("computes heading level stats: deepest, shallowest, common", function()
   eq(common, nil)
 end)
 
+test("exports section vocabulary by frequency, alphabet, hapax, JSON", function()
+  local text = "b a b c a b"
+  eq(Format.section_vocabulary_export(text, "frequency"),
+    "b: 3\na: 2\nc: 1")
+  eq(Format.section_vocabulary_export(text, "top"), "b: 3\na: 2\nc: 1")
+  eq(Format.section_vocabulary_export(text, "alphabetical"), "a\nb\nc")
+  eq(Format.section_vocabulary_export(text, "hapax"), "c")
+  local object = json.decode(Format.section_vocabulary_export(text, "json"))
+  eq(object.b, 3)
+  eq(object.a, 2)
+  eq(object.c, 1)
+  eq(Format.section_vocabulary_export(text, "bogus"), nil)
+end)
+
 test("computes section character, word, line, paragraph, heading stats", function()
   local stats = Format.section_stats("## B\nsub text\n\nnext")
   eq(stats.characters, 19)

@@ -1730,6 +1730,39 @@ function App:insert_section_shortest_word_length()
     "section shortest word length")
 end
 
+function App:copy_section_vocabulary(mode, label)
+  local text = self:notebook():current_section_text()
+  if text == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local exported = require("notebook.format").section_vocabulary_export(text, mode)
+  if exported == nil then
+    self.status = "unsupported vocabulary format"
+    return false
+  end
+  local ok = copy_text(exported)
+  self.status = ok and ("copied section vocabulary " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_vocabulary_frequency()
+  return self:copy_section_vocabulary("frequency", "by frequency")
+end
+function App:copy_section_vocabulary_top()
+  return self:copy_section_vocabulary("top", "top 10")
+end
+function App:copy_section_vocabulary_alphabetical()
+  return self:copy_section_vocabulary("alphabetical", "alphabetically")
+end
+function App:copy_section_vocabulary_hapax()
+  return self:copy_section_vocabulary("hapax", "hapax words")
+end
+function App:copy_section_vocabulary_json()
+  return self:copy_section_vocabulary("json", "as JSON")
+end
+
 function App:copy_section_format(mode, label)
   local text = self:notebook():current_section_text()
   if text == nil then

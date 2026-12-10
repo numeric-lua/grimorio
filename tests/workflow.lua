@@ -58,6 +58,8 @@ local calls = {
   section_longest_word_length = 0, section_shortest_word_length = 0,
   section_copy_json = 0, section_copy_code = 0, section_copy_numbered = 0,
   section_copy_html = 0, section_copy_fence = 0,
+  section_vocab_frequency = 0, section_vocab_top = 0,
+  section_vocab_alpha = 0, section_vocab_hapax = 0, section_vocab_json = 0,
   section_duplicate = 0, section_delete = 0, section_upper = 0,
   section_lower = 0, section_title = 0, section_sentence = 0,
   section_toggle = 0, section_bold = 0, section_italic = 0,
@@ -295,6 +297,11 @@ local app = {
   copy_section_numbered = function(self) calls.section_copy_numbered = calls.section_copy_numbered + 1 end,
   copy_section_html_pre = function(self) calls.section_copy_html = calls.section_copy_html + 1 end,
   copy_section_fence = function(self) calls.section_copy_fence = calls.section_copy_fence + 1 end,
+  copy_section_vocabulary_frequency = function(self) calls.section_vocab_frequency = calls.section_vocab_frequency + 1 end,
+  copy_section_vocabulary_top = function(self) calls.section_vocab_top = calls.section_vocab_top + 1 end,
+  copy_section_vocabulary_alphabetical = function(self) calls.section_vocab_alpha = calls.section_vocab_alpha + 1 end,
+  copy_section_vocabulary_hapax = function(self) calls.section_vocab_hapax = calls.section_vocab_hapax + 1 end,
+  copy_section_vocabulary_json = function(self) calls.section_vocab_json = calls.section_vocab_json + 1 end,
   duplicate_section = function(self) calls.section_duplicate = calls.section_duplicate + 1 end,
   delete_section = function(self) calls.section_delete = calls.section_delete + 1 end,
   section_upper = function(self) calls.section_upper = calls.section_upper + 1 end,
@@ -1005,6 +1012,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-shortest-word-length", "section-copy",
     "section-copy-json", "section-copy-code",
     "section-copy-numbered", "section-copy-html-pre", "section-copy-fence",
+    "section-vocab-frequency", "section-vocab-top",
+    "section-vocab-alphabetical", "section-vocab-hapax",
+    "section-vocab-json",
     "section-duplicate", "section-delete", "paragraph-h1",
     "paragraph-h2",
     "paragraph-h3", "paragraph-h4",
@@ -1702,6 +1712,15 @@ ui:run_palette_command("section-headings")
 assert(calls.section_chars == 1 and calls.section_words == 1 and
   calls.section_lines == 1 and calls.section_paragraphs == 1 and
   calls.section_headings == 1, "palette section-stats commands are miswired")
+ui:run_palette_command("section-vocab-frequency")
+ui:run_palette_command("section-vocab-top")
+ui:run_palette_command("section-vocab-alphabetical")
+ui:run_palette_command("section-vocab-hapax")
+ui:run_palette_command("section-vocab-json")
+assert(calls.section_vocab_frequency == 1 and calls.section_vocab_top == 1 and
+  calls.section_vocab_alpha == 1 and calls.section_vocab_hapax == 1 and
+  calls.section_vocab_json == 1,
+  "palette section-vocabulary exports are miswired")
 ui:run_palette_command("section-copy-json")
 ui:run_palette_command("section-copy-code")
 ui:run_palette_command("section-copy-numbered")
