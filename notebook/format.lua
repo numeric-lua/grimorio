@@ -2831,6 +2831,15 @@ function Format.section_stats(text)
   for line in (text .. "\n"):gmatch("(.-)\n") do
     longest_line = math.max(longest_line, #line)
   end
+  local ranking, hapax_count = {}, 0
+  for word, count in pairs(frequency) do
+    ranking[#ranking + 1] = { word = word, count = count }
+    if count == 1 then hapax_count = hapax_count + 1 end
+  end
+  table.sort(ranking, function(a, b)
+    if a.count ~= b.count then return a.count > b.count end
+    return a.word < b.word
+  end)
   sentences = select(2, text:gsub("[%.%!%?]+", ""))
   local current = false
   for line in (text .. "\n"):gmatch("(.-)\n") do
@@ -2854,6 +2863,11 @@ function Format.section_stats(text)
     average_sentence_length = sentences > 0 and words / sentences or words,
     type_token_ratio = words > 0 and unique_words / words or 0,
     most_common_word = common_word,
+    second_common_word = ranking[2] and ranking[2].word or nil,
+    least_common_word = ranking[#ranking] and ranking[#ranking].word or nil,
+    hapax_count = hapax_count,
+    longest_word_length = longest_word and #longest_word or 0,
+    shortest_word_length = shortest_word and #shortest_word or 0,
   }
 end
 

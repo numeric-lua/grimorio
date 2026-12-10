@@ -54,6 +54,8 @@ local calls = {
   section_longest = 0, section_avg_word = 0, section_sentences = 0,
   section_reading = 0, section_longest_word = 0, section_shortest_word = 0,
   section_avg_sentence = 0, section_ttr = 0, section_common_word = 0,
+  section_second_word = 0, section_least_word = 0, section_hapax = 0,
+  section_longest_word_length = 0, section_shortest_word_length = 0,
   section_copy_json = 0, section_copy_code = 0, section_copy_numbered = 0,
   section_copy_html = 0, section_copy_fence = 0,
   section_duplicate = 0, section_delete = 0, section_upper = 0,
@@ -283,6 +285,11 @@ local app = {
   insert_section_average_sentence_length = function(self) calls.section_avg_sentence = calls.section_avg_sentence + 1 end,
   insert_section_type_token_ratio = function(self) calls.section_ttr = calls.section_ttr + 1 end,
   insert_section_common_word = function(self) calls.section_common_word = calls.section_common_word + 1 end,
+  insert_section_second_common_word = function(self) calls.section_second_word = calls.section_second_word + 1 end,
+  insert_section_least_common_word = function(self) calls.section_least_word = calls.section_least_word + 1 end,
+  insert_section_hapax_count = function(self) calls.section_hapax = calls.section_hapax + 1 end,
+  insert_section_longest_word_length = function(self) calls.section_longest_word_length = calls.section_longest_word_length + 1 end,
+  insert_section_shortest_word_length = function(self) calls.section_shortest_word_length = calls.section_shortest_word_length + 1 end,
   copy_section_json = function(self) calls.section_copy_json = calls.section_copy_json + 1 end,
   copy_section_code = function(self) calls.section_copy_code = calls.section_copy_code + 1 end,
   copy_section_numbered = function(self) calls.section_copy_numbered = calls.section_copy_numbered + 1 end,
@@ -993,7 +1000,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-longest-line", "section-average-word-length",
     "section-sentences", "section-reading-time", "section-longest-word",
     "section-shortest-word", "section-average-sentence",
-    "section-type-token", "section-common-word", "section-copy",
+    "section-type-token", "section-common-word", "section-second-word",
+    "section-least-word", "section-hapax", "section-longest-word-length",
+    "section-shortest-word-length", "section-copy",
     "section-copy-json", "section-copy-code",
     "section-copy-numbered", "section-copy-html-pre", "section-copy-fence",
     "section-duplicate", "section-delete", "paragraph-h1",
@@ -1672,6 +1681,15 @@ ui:run_palette_command("section-longest-word")
 ui:run_palette_command("section-shortest-word")
 ui:run_palette_command("section-average-sentence")
 ui:run_palette_command("section-type-token")
+ui:run_palette_command("section-second-word")
+ui:run_palette_command("section-least-word")
+ui:run_palette_command("section-hapax")
+ui:run_palette_command("section-longest-word-length")
+ui:run_palette_command("section-shortest-word-length")
+assert(calls.section_second_word == 1 and calls.section_least_word == 1 and
+  calls.section_hapax == 1 and calls.section_longest_word_length == 1 and
+  calls.section_shortest_word_length == 1,
+  "palette section-word-ranking commands are miswired")
 ui:run_palette_command("section-common-word")
 assert(calls.section_longest_word == 1 and calls.section_shortest_word == 1 and
   calls.section_avg_sentence == 1 and calls.section_ttr == 1 and

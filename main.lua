@@ -1710,6 +1710,25 @@ end
 function App:insert_section_common_word()
   self:insert_section_metric("most_common_word", "section most common word")
 end
+function App:insert_section_second_common_word()
+  self:insert_section_metric("second_common_word",
+    "section second most common word")
+end
+function App:insert_section_least_common_word()
+  self:insert_section_metric("least_common_word",
+    "section least common word")
+end
+function App:insert_section_hapax_count()
+  self:insert_section_metric("hapax_count", "section hapax count")
+end
+function App:insert_section_longest_word_length()
+  self:insert_section_metric("longest_word_length",
+    "section longest word length")
+end
+function App:insert_section_shortest_word_length()
+  self:insert_section_metric("shortest_word_length",
+    "section shortest word length")
+end
 
 function App:copy_section_format(mode, label)
   local text = self:notebook():current_section_text()

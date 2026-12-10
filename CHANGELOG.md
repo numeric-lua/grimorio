@@ -415,6 +415,11 @@
 - insert the current section average sentence length;
 - insert the current section type-token ratio;
 - insert the current section most common word;
+- insert the current section second most common word;
+- insert the current section least common word;
+- insert the current section hapax count;
+- insert the current section longest word length;
+- insert the current section shortest word length;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

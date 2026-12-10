@@ -53,7 +53,7 @@
   cursor-position/cell/line metrics, heading-level
   statistics/navigation/current-heading/links/copies/sections/relations/case/
   styles/
-  prefixes/callouts/copy-formats/stats/metrics/vocabulary,
+  prefixes/callouts/copy-formats/stats/metrics/vocabulary/word-ranking,
   cursor motion across
   cells/lines/paragraphs/words/sentences/links, word
   styles/editing/naming/wrapping/occurrences/copy/metrics/paragraph
