@@ -414,6 +414,11 @@
 - insert the current section longest line text;
 - insert the current section average word length;
 - insert the current section sentence count;
+- insert the current section longest sentence length;
+- insert the current section shortest sentence length;
+- insert the current section longest sentence text;
+- insert the current section sentences per paragraph;
+- insert the current section long sentence count;
 - insert the current section estimated reading time;
 - insert the current section longest word;
 - insert the current section shortest word;

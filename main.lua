@@ -1661,6 +1661,38 @@ function App:insert_section_headings()
   self:insert_section_stat("headings", "section heading count")
 end
 
+function App:insert_section_sentence_stat(key, label, pattern)
+  local text = self:notebook():current_section_text()
+  if text == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_sentence_stats(text)[key]
+  if pattern ~= nil then value = string.format(pattern, value) end
+  self:insert_snippet(tostring(value), label)
+end
+
+function App:insert_section_longest_sentence()
+  self:insert_section_sentence_stat("longest_sentence_words",
+    "section longest sentence length")
+end
+function App:insert_section_shortest_sentence()
+  self:insert_section_sentence_stat("shortest_sentence_words",
+    "section shortest sentence length")
+end
+function App:insert_section_longest_sentence_text()
+  self:insert_section_sentence_stat("longest_sentence_text",
+    "section longest sentence text")
+end
+function App:insert_section_sentences_per_paragraph()
+  self:insert_section_sentence_stat("sentences_per_paragraph",
+    "section sentences per paragraph", "%.1f")
+end
+function App:insert_section_long_sentences()
+  self:insert_section_sentence_stat("long_sentence_count",
+    "section long sentence count")
+end
+
 function App:insert_section_line_stat(key, label, pattern)
   local text = self:notebook():current_section_text()
   if text == nil then

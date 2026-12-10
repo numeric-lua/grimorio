@@ -1054,6 +1054,11 @@ function UI:palette_commands()
     { id = "section-longest-line-text", label = "Insert section longest line text" },
     { id = "section-average-word-length", label = "Insert section average word length" },
     { id = "section-sentences", label = "Insert section sentence count" },
+    { id = "section-longest-sentence", label = "Insert section longest sentence length" },
+    { id = "section-shortest-sentence", label = "Insert section shortest sentence length" },
+    { id = "section-longest-sentence-text", label = "Insert section longest sentence text" },
+    { id = "section-sentences-per-paragraph", label = "Insert section sentences per paragraph" },
+    { id = "section-long-sentences", label = "Insert section long sentence count" },
     { id = "section-reading-time", label = "Insert section reading time" },
     { id = "section-longest-word", label = "Insert section longest word" },
     { id = "section-shortest-word", label = "Insert section shortest word" },
@@ -1731,6 +1736,16 @@ function UI:run_palette_command(id)
   elseif id == "section-average-word-length" then
     self.app:insert_section_average_word_length()
   elseif id == "section-sentences" then self.app:insert_section_sentences()
+  elseif id == "section-longest-sentence" then
+    self.app:insert_section_longest_sentence()
+  elseif id == "section-shortest-sentence" then
+    self.app:insert_section_shortest_sentence()
+  elseif id == "section-longest-sentence-text" then
+    self.app:insert_section_longest_sentence_text()
+  elseif id == "section-sentences-per-paragraph" then
+    self.app:insert_section_sentences_per_paragraph()
+  elseif id == "section-long-sentences" then
+    self.app:insert_section_long_sentences()
   elseif id == "section-reading-time" then
     self.app:insert_section_reading_time()
   elseif id == "section-longest-word" then

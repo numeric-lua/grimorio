@@ -2843,6 +2843,38 @@ function Format.section_vocabulary_export(text, mode)
   return nil
 end
 
+function Format.section_sentence_stats(text)
+  local sentences = {}
+  for part in ((text or "") .. " "):gmatch("([^%.%!%?]+)") do
+    local value = part:gsub("^%s+", ""):gsub("%s+$", "")
+    if value ~= "" then
+      sentences[#sentences + 1] = {
+        text = value,
+        words = select(2, value:gsub("%S+", "")),
+      }
+    end
+  end
+  local shortest, longest, long_sentence_count = nil, nil, 0
+  for _, sentence in ipairs(sentences) do
+    if shortest == nil or sentence.words < shortest.words then
+      shortest = sentence
+    end
+    if longest == nil or sentence.words > longest.words then
+      longest = sentence
+    end
+    if sentence.words >= 20 then long_sentence_count = long_sentence_count + 1 end
+  end
+  local paragraphs = Format.section_stats(text).paragraphs
+  return {
+    count = #sentences,
+    shortest_sentence_words = shortest and shortest.words or 0,
+    longest_sentence_words = longest and longest.words or 0,
+    longest_sentence_text = longest and longest.text or "",
+    sentences_per_paragraph = paragraphs > 0 and #sentences / paragraphs or 0,
+    long_sentence_count = long_sentence_count,
+  }
+end
+
 function Format.section_line_stats(text)
   if text == nil or text == "" then
     return { blank_lines = 0, nonblank_lines = 0, shortest_line_length = 0,
