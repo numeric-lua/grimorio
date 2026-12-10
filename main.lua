@@ -1603,6 +1603,28 @@ function App:section_sentence()
 end
 function App:section_toggle() self:transform_section_case("toggle", "toggle case") end
 
+function App:goto_related_section(relation, label)
+  local changed = self:notebook():goto_related_section(relation)
+  self.status = changed and ("selected " .. label) or
+    ("no " .. label)
+end
+
+function App:section_parent()
+  self:goto_related_section("parent", "parent section")
+end
+function App:section_next_sibling()
+  self:goto_related_section("next-sibling", "next sibling section")
+end
+function App:section_previous_sibling()
+  self:goto_related_section("previous-sibling", "previous sibling section")
+end
+function App:section_first_child()
+  self:goto_related_section("first-child", "first child section")
+end
+function App:section_last_child()
+  self:goto_related_section("last-child", "last child section")
+end
+
 function App:select_section_start()
   local changed = self:notebook():select_section_start()
   self.status = changed and "selected section start" or "no heading section"

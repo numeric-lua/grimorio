@@ -46,7 +46,9 @@ local calls = {
   para_words = 0, para_average = 0, para_longest_words = 0,
   para_longest_text = 0, para_up = 0, para_down = 0, para_merge_next = 0,
   para_merge_prev = 0, para_merge_all = 0, para_quote = 0,
-  section_start = 0, section_end = 0, section_copy = 0,
+  section_parent = 0, section_next_sibling = 0,
+  section_prev_sibling = 0, section_first_child = 0,
+  section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
   section_chars = 0, section_words = 0, section_lines = 0,
   section_paragraphs = 0, section_headings = 0, section_unique = 0,
   section_longest = 0, section_avg_word = 0, section_sentences = 0,
@@ -257,6 +259,11 @@ local app = {
   end,
   merge_all_paragraphs = function(self) calls.para_merge_all = calls.para_merge_all + 1 end,
   paragraph_to_quote = function(self) calls.para_quote = calls.para_quote + 1 end,
+  section_parent = function(self) calls.section_parent = calls.section_parent + 1 end,
+  section_next_sibling = function(self) calls.section_next_sibling = calls.section_next_sibling + 1 end,
+  section_previous_sibling = function(self) calls.section_prev_sibling = calls.section_prev_sibling + 1 end,
+  section_first_child = function(self) calls.section_first_child = calls.section_first_child + 1 end,
+  section_last_child = function(self) calls.section_last_child = calls.section_last_child + 1 end,
   select_section_start = function(self) calls.section_start = calls.section_start + 1 end,
   select_section_end = function(self) calls.section_end = calls.section_end + 1 end,
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
@@ -967,7 +974,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "paragraph-dedupe", "paragraph-up", "paragraph-down",
     "paragraph-merge-next", "paragraph-merge-prev", "paragraph-merge-all",
     "paragraph-note", "paragraph-tip", "paragraph-important",
-    "paragraph-warning", "paragraph-caution", "section-start", "section-end",
+    "paragraph-warning", "paragraph-caution", "section-parent",
+    "section-next-sibling", "section-prev-sibling", "section-first-child",
+    "section-last-child", "section-start", "section-end",
     "section-upper", "section-lower", "section-title", "section-sentence",
     "section-toggle", "section-bold", "section-italic", "section-code",
     "section-strike", "section-highlight", "section-note", "section-tip",
@@ -1633,6 +1642,14 @@ assert(calls.section_bold == 1 and calls.section_italic == 1 and
 assert(calls.section_upper == 1 and calls.section_lower == 1 and
   calls.section_title == 1 and calls.section_sentence == 1 and
   calls.section_toggle == 1, "palette section-case commands are miswired")
+ui:run_palette_command("section-parent")
+ui:run_palette_command("section-next-sibling")
+ui:run_palette_command("section-prev-sibling")
+ui:run_palette_command("section-first-child")
+ui:run_palette_command("section-last-child")
+assert(calls.section_parent == 1 and calls.section_next_sibling == 1 and
+  calls.section_prev_sibling == 1 and calls.section_first_child == 1 and
+  calls.section_last_child == 1, "palette section relations are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
 ui:run_palette_command("section-characters")

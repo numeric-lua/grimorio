@@ -1262,6 +1262,39 @@ test("transforms the case of the current heading section", function()
   eq(notebook:transform_current_section_case("bogus"), false)
 end)
 
+test("navigates to parent, sibling, and child sections", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\n## B\n### C\n## D\n# E"
+  local function fresh(heading)
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = source:find(heading, 1, true)
+    return notebook, cell
+  end
+  local notebook, cell = fresh("## B")
+  eq(notebook:goto_related_section("parent"), true)
+  eq(cell.cursor, 1)
+  notebook, cell = fresh("## B")
+  eq(notebook:goto_related_section("next-sibling"), true)
+  eq(cell.cursor, source:find("## D", 1, true))
+  notebook, cell = fresh("## D")
+  eq(notebook:goto_related_section("previous-sibling"), true)
+  eq(cell.cursor, source:find("## B", 1, true))
+  notebook, cell = fresh("## B")
+  eq(notebook:goto_related_section("first-child"), true)
+  eq(cell.cursor, source:find("### C", 1, true))
+  notebook, cell = fresh("## B")
+  eq(notebook:goto_related_section("last-child"), true)
+  eq(cell.cursor, source:find("### C", 1, true))
+  notebook, cell = fresh("# A")
+  eq(notebook:goto_related_section("parent"), false)
+  eq(notebook:goto_related_section("previous-sibling"), false)
+  eq(notebook:goto_related_section("last-child"), true)
+  eq(cell.cursor, source:find("## D", 1, true))
+end)
+
 test("selects, duplicates, and deletes the current heading section", function()
   local Notebook = require("notebook.model")
   local source = "# A\ntext A\n## B\ntext B\n# C\ntext C"

@@ -365,6 +365,11 @@
 - copy the current heading trail;
 - copy the current heading text;
 - copy the parent heading text;
+- select the parent section;
+- select the next sibling section;
+- select the previous sibling section;
+- select the first child section;
+- select the last child section;
 - select the current heading section start;
 - select the current heading section end;
 - copy the current heading section;

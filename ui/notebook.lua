@@ -1013,6 +1013,11 @@ function UI:palette_commands()
     { id = "paragraph-h3", label = "Convert paragraph to H3" },
     { id = "paragraph-h4", label = "Convert paragraph to H4" },
     { id = "paragraph-h5", label = "Convert paragraph to H5" },
+    { id = "section-parent", label = "Select parent section" },
+    { id = "section-next-sibling", label = "Select next sibling section" },
+    { id = "section-prev-sibling", label = "Select previous sibling section" },
+    { id = "section-first-child", label = "Select first child section" },
+    { id = "section-last-child", label = "Select last child section" },
     { id = "section-start", label = "Select current section start" },
     { id = "section-end", label = "Select current section end" },
     { id = "section-upper", label = "Uppercase current section" },
@@ -1657,6 +1662,11 @@ function UI:run_palette_command(id)
   elseif id == "paragraph-h3" then self.app:paragraph_to_h3()
   elseif id == "paragraph-h4" then self.app:paragraph_to_h4()
   elseif id == "paragraph-h5" then self.app:paragraph_to_h5()
+  elseif id == "section-parent" then self.app:section_parent()
+  elseif id == "section-next-sibling" then self.app:section_next_sibling()
+  elseif id == "section-prev-sibling" then self.app:section_previous_sibling()
+  elseif id == "section-first-child" then self.app:section_first_child()
+  elseif id == "section-last-child" then self.app:section_last_child()
   elseif id == "section-start" then self.app:select_section_start()
   elseif id == "section-end" then self.app:select_section_end()
   elseif id == "section-upper" then self.app:section_upper()

@@ -3937,6 +3937,60 @@ function Notebook:delete_section()
   return true
 end
 
+function Notebook:goto_related_section(relation)
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local entries = heading_line_entries(source)
+  local current
+  for index, entry in ipairs(entries) do
+    if entry.start <= (cell.cursor or 1) then current = index else break end
+  end
+  if current == nil then return false end
+  local target
+  if relation == "parent" then
+    for index = current - 1, 1, -1 do
+      if entries[index].level < entries[current].level then
+        target = entries[index]
+        break
+      end
+    end
+  elseif relation == "next-sibling" then
+    for index = current + 1, #entries do
+      if entries[index].level <= entries[current].level then
+        if entries[index].level == entries[current].level then
+          target = entries[index]
+        end
+        break
+      end
+    end
+  elseif relation == "previous-sibling" then
+    for index = current - 1, 1, -1 do
+      if entries[index].level <= entries[current].level then
+        if entries[index].level == entries[current].level then
+          target = entries[index]
+        end
+        break
+      end
+    end
+  elseif relation == "first-child" then
+    if entries[current + 1] ~= nil and
+      entries[current + 1].level > entries[current].level then
+      target = entries[current + 1]
+    end
+  elseif relation == "last-child" then
+    for index = current + 1, #entries do
+      if entries[index].level <= entries[current].level then break end
+      target = entries[index]
+    end
+  else
+    return false
+  end
+  if target == nil then return false end
+  cell.cursor = target.start
+  return true
+end
+
 function Notebook:goto_heading_level(level, delta)
   if type(level) ~= "number" or level < 1 or level > 6 then return false end
   if delta ~= 1 and delta ~= -1 then return false end

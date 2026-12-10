@@ -468,7 +468,7 @@ cleanup, cell/line case/line transforms/prefixes/H4-H6/rule/plain/styles, typogr
 line structure/copy/indentation cleanup,
 Markdown inline/block/link
 formatting, task-list/line-task/rule/code/table/footnote/callout/context/statistics/
-cursor/line-metrics/heading-summaries/level-stats/current-heading/links/copies/sections/case/styles/prefixes/callouts/copy-formats/stats/metrics/wiki-link/tag/task-summaries
+cursor/line-metrics/heading-summaries/level-stats/current-heading/links/copies/sections/relations/case/styles/prefixes/callouts/copy-formats/stats/metrics/wiki-link/tag/task-summaries
 insertion and bulk
 task-state conversion, table row/column/alignment
 editing, row/column move/duplicate/sort, table delete/clear/CSV/TSV/sort/
@@ -909,7 +909,8 @@ the selected cell's word/line counts. Current-line metrics add the first/last
 word, word count, character count, and non-space character count. Heading
 insertions add a Markdown table
 of contents, a level-prefixed outline, total and per-level heading counts, H1/H2 major-section count, deepest/
-shallowest/most-common level, and the first/last heading text. Section actions select its start/end, copy, duplicate, delete, or apply
+shallowest/most-common level, and the first/last heading text. Section actions select its parent, next/previous sibling, first/last child,
+start/end, copy, duplicate, delete, or apply
 upper/lower/title/sentence/toggle case to the current heading section, or
 toggle bold/italic/inline-code/strikethrough/highlight around it, or convert
 it to note/tip/important/warning/caution callouts, blockquote, bullet, ordered,
