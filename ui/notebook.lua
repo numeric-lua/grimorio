@@ -1035,6 +1035,11 @@ function UI:palette_commands()
     { id = "section-ordered", label = "Convert section to ordered list" },
     { id = "section-tasks", label = "Convert section to task list" },
     { id = "section-plain", label = "Remove Markdown prefixes from section" },
+    { id = "section-characters", label = "Insert section character count" },
+    { id = "section-words", label = "Insert section word count" },
+    { id = "section-lines", label = "Insert section line count" },
+    { id = "section-paragraphs", label = "Insert section paragraph count" },
+    { id = "section-headings", label = "Insert section heading count" },
     { id = "section-copy", label = "Copy current heading section" },
     { id = "section-copy-json", label = "Copy section as JSON string" },
     { id = "section-copy-code", label = "Copy section as inline code" },
@@ -1669,6 +1674,11 @@ function UI:run_palette_command(id)
   elseif id == "section-ordered" then self.app:section_to_ordered()
   elseif id == "section-tasks" then self.app:section_to_tasks()
   elseif id == "section-plain" then self.app:section_to_plain()
+  elseif id == "section-characters" then self.app:insert_section_characters()
+  elseif id == "section-words" then self.app:insert_section_words()
+  elseif id == "section-lines" then self.app:insert_section_lines()
+  elseif id == "section-paragraphs" then self.app:insert_section_paragraphs()
+  elseif id == "section-headings" then self.app:insert_section_headings()
   elseif id == "section-copy" then self.app:copy_section()
   elseif id == "section-copy-json" then self.app:copy_section_json()
   elseif id == "section-copy-code" then self.app:copy_section_code()

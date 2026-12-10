@@ -395,6 +395,11 @@
 - copy the current section as numbered lines;
 - copy the current section as an HTML `<pre>` block;
 - copy the current section as a fenced code block;
+- insert the current section character count;
+- insert the current section word count;
+- insert the current section line count;
+- insert the current section paragraph count;
+- insert the current section heading count;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

@@ -1613,6 +1613,32 @@ function App:select_section_end()
   self.status = changed and "selected section end" or "no heading section"
 end
 
+function App:insert_section_stat(key, label)
+  local text = self:notebook():current_section_text()
+  if text == nil then
+    self.status = "no heading section"
+    return
+  end
+  local stats = require("notebook.format").section_stats(text)
+  self:insert_snippet(tostring(stats[key]), label)
+end
+
+function App:insert_section_characters()
+  self:insert_section_stat("characters", "section character count")
+end
+function App:insert_section_words()
+  self:insert_section_stat("words", "section word count")
+end
+function App:insert_section_lines()
+  self:insert_section_stat("lines", "section line count")
+end
+function App:insert_section_paragraphs()
+  self:insert_section_stat("paragraphs", "section paragraph count")
+end
+function App:insert_section_headings()
+  self:insert_section_stat("headings", "section heading count")
+end
+
 function App:copy_section_format(mode, label)
   local text = self:notebook():current_section_text()
   if text == nil then

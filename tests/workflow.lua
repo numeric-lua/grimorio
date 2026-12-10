@@ -47,6 +47,8 @@ local calls = {
   para_longest_text = 0, para_up = 0, para_down = 0, para_merge_next = 0,
   para_merge_prev = 0, para_merge_all = 0, para_quote = 0,
   section_start = 0, section_end = 0, section_copy = 0,
+  section_chars = 0, section_words = 0, section_lines = 0,
+  section_paragraphs = 0, section_headings = 0,
   section_copy_json = 0, section_copy_code = 0, section_copy_numbered = 0,
   section_copy_html = 0, section_copy_fence = 0,
   section_duplicate = 0, section_delete = 0, section_upper = 0,
@@ -256,6 +258,11 @@ local app = {
   select_section_start = function(self) calls.section_start = calls.section_start + 1 end,
   select_section_end = function(self) calls.section_end = calls.section_end + 1 end,
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
+  insert_section_characters = function(self) calls.section_chars = calls.section_chars + 1 end,
+  insert_section_words = function(self) calls.section_words = calls.section_words + 1 end,
+  insert_section_lines = function(self) calls.section_lines = calls.section_lines + 1 end,
+  insert_section_paragraphs = function(self) calls.section_paragraphs = calls.section_paragraphs + 1 end,
+  insert_section_headings = function(self) calls.section_headings = calls.section_headings + 1 end,
   copy_section_json = function(self) calls.section_copy_json = calls.section_copy_json + 1 end,
   copy_section_code = function(self) calls.section_copy_code = calls.section_copy_code + 1 end,
   copy_section_numbered = function(self) calls.section_copy_numbered = calls.section_copy_numbered + 1 end,
@@ -959,7 +966,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-strike", "section-highlight", "section-note", "section-tip",
     "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
-    "section-copy", "section-copy-json", "section-copy-code",
+    "section-characters", "section-words", "section-lines",
+    "section-paragraphs", "section-headings", "section-copy",
+    "section-copy-json", "section-copy-code",
     "section-copy-numbered", "section-copy-html-pre", "section-copy-fence",
     "section-duplicate", "section-delete", "paragraph-h1",
     "paragraph-h2",
@@ -1617,6 +1626,14 @@ assert(calls.section_upper == 1 and calls.section_lower == 1 and
   calls.section_toggle == 1, "palette section-case commands are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
+ui:run_palette_command("section-characters")
+ui:run_palette_command("section-words")
+ui:run_palette_command("section-lines")
+ui:run_palette_command("section-paragraphs")
+ui:run_palette_command("section-headings")
+assert(calls.section_chars == 1 and calls.section_words == 1 and
+  calls.section_lines == 1 and calls.section_paragraphs == 1 and
+  calls.section_headings == 1, "palette section-stats commands are miswired")
 ui:run_palette_command("section-copy-json")
 ui:run_palette_command("section-copy-code")
 ui:run_palette_command("section-copy-numbered")

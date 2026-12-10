@@ -2798,6 +2798,27 @@ function Format.heading_at(cells, cell_index, cursor)
   }
 end
 
+function Format.section_stats(text)
+  text = text or ""
+  local words = select(2, text:gsub("%S+", ""))
+  local lines = select(2, text:gsub("\n", "")) + (text == "" and 0 or 1)
+  local paragraphs, headings = 0, 0
+  local current = false
+  for line in (text .. "\n"):gmatch("(.-)\n") do
+    if line:match("^%s*$") then
+      current = false
+    else
+      if not current then paragraphs = paragraphs + 1 end
+      current = true
+      if line:match("^%s*#+%s+") then headings = headings + 1 end
+    end
+  end
+  return {
+    characters = #text, words = words, lines = lines,
+    paragraphs = paragraphs, headings = headings,
+  }
+end
+
 function Format.heading_link(heading, mode)
   if heading == nil then return nil end
   if mode == "markdown" then
