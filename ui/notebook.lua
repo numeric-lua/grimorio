@@ -1044,6 +1044,11 @@ function UI:palette_commands()
     { id = "section-words", label = "Insert section word count" },
     { id = "section-lines", label = "Insert section line count" },
     { id = "section-paragraphs", label = "Insert section paragraph count" },
+    { id = "section-longest-paragraph", label = "Insert section longest paragraph length" },
+    { id = "section-shortest-paragraph", label = "Insert section shortest paragraph length" },
+    { id = "section-average-paragraph", label = "Insert section average paragraph length" },
+    { id = "section-longest-paragraph-text", label = "Insert section longest paragraph text" },
+    { id = "section-paragraphs-per-heading", label = "Insert section paragraphs per heading" },
     { id = "section-headings", label = "Insert section heading count" },
     { id = "section-unique-words", label = "Insert section unique word count" },
     { id = "section-longest-line", label = "Insert section longest line length" },
@@ -1718,6 +1723,16 @@ function UI:run_palette_command(id)
   elseif id == "section-words" then self.app:insert_section_words()
   elseif id == "section-lines" then self.app:insert_section_lines()
   elseif id == "section-paragraphs" then self.app:insert_section_paragraphs()
+  elseif id == "section-longest-paragraph" then
+    self.app:insert_section_longest_paragraph()
+  elseif id == "section-shortest-paragraph" then
+    self.app:insert_section_shortest_paragraph()
+  elseif id == "section-average-paragraph" then
+    self.app:insert_section_average_paragraph()
+  elseif id == "section-longest-paragraph-text" then
+    self.app:insert_section_longest_paragraph_text()
+  elseif id == "section-paragraphs-per-heading" then
+    self.app:insert_section_paragraphs_per_heading()
   elseif id == "section-headings" then self.app:insert_section_headings()
   elseif id == "section-unique-words" then
     self.app:insert_section_unique_words()

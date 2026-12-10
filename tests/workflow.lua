@@ -50,7 +50,10 @@ local calls = {
   section_prev_sibling = 0, section_first_child = 0,
   section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
   section_chars = 0, section_words = 0, section_lines = 0,
-  section_paragraphs = 0, section_headings = 0, section_unique = 0,
+  section_paragraphs = 0, section_longest_para = 0,
+  section_shortest_para = 0, section_avg_para = 0,
+  section_longest_para_text = 0, section_paras_per_heading = 0,
+  section_headings = 0, section_unique = 0,
   section_longest = 0, section_shortest_line = 0,
   section_longest_sentence = 0, section_shortest_sentence = 0,
   section_longest_sentence_text = 0, section_sentences_per_para = 0,
@@ -281,6 +284,11 @@ local app = {
   insert_section_words = function(self) calls.section_words = calls.section_words + 1 end,
   insert_section_lines = function(self) calls.section_lines = calls.section_lines + 1 end,
   insert_section_paragraphs = function(self) calls.section_paragraphs = calls.section_paragraphs + 1 end,
+  insert_section_longest_paragraph = function(self) calls.section_longest_para = calls.section_longest_para + 1 end,
+  insert_section_shortest_paragraph = function(self) calls.section_shortest_para = calls.section_shortest_para + 1 end,
+  insert_section_average_paragraph = function(self) calls.section_avg_para = calls.section_avg_para + 1 end,
+  insert_section_longest_paragraph_text = function(self) calls.section_longest_para_text = calls.section_longest_para_text + 1 end,
+  insert_section_paragraphs_per_heading = function(self) calls.section_paras_per_heading = calls.section_paras_per_heading + 1 end,
   insert_section_headings = function(self) calls.section_headings = calls.section_headings + 1 end,
   insert_section_unique_words = function(self) calls.section_unique = calls.section_unique + 1 end,
   insert_section_longest_line = function(self) calls.section_longest = calls.section_longest + 1 end,
@@ -1018,7 +1026,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
     "section-characters", "section-words", "section-lines",
-    "section-paragraphs", "section-headings", "section-unique-words",
+    "section-paragraphs", "section-longest-paragraph",
+    "section-shortest-paragraph", "section-average-paragraph",
+    "section-longest-paragraph-text", "section-paragraphs-per-heading",
+    "section-headings", "section-unique-words",
     "section-longest-line", "section-shortest-line", "section-average-line",
     "section-blank-lines", "section-nonblank-lines",
     "section-longest-line-text", "section-average-word-length",
@@ -1702,6 +1713,15 @@ ui:run_palette_command("section-end")
 ui:run_palette_command("section-characters")
 ui:run_palette_command("section-words")
 ui:run_palette_command("section-lines")
+ui:run_palette_command("section-longest-paragraph")
+ui:run_palette_command("section-shortest-paragraph")
+ui:run_palette_command("section-average-paragraph")
+ui:run_palette_command("section-longest-paragraph-text")
+ui:run_palette_command("section-paragraphs-per-heading")
+assert(calls.section_longest_para == 1 and calls.section_shortest_para == 1 and
+  calls.section_avg_para == 1 and calls.section_longest_para_text == 1 and
+  calls.section_paras_per_heading == 1,
+  "palette section-paragraph-stats commands are miswired")
 ui:run_palette_command("section-paragraphs")
 ui:run_palette_command("section-unique-words")
 ui:run_palette_command("section-shortest-line")

@@ -2843,6 +2843,41 @@ function Format.section_vocabulary_export(text, mode)
   return nil
 end
 
+function Format.section_paragraph_stats(text)
+  local paragraphs, current = {}, {}
+  for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+    if line:match("^%s*$") then
+      if #current > 0 then
+        paragraphs[#paragraphs + 1] = table.concat(current, "\n")
+        current = {}
+      end
+    else
+      current[#current + 1] = line
+    end
+  end
+  if #current > 0 then paragraphs[#paragraphs + 1] = table.concat(current, "\n") end
+  local shortest, longest, total = nil, nil, 0
+  for _, paragraph in ipairs(paragraphs) do
+    local words = select(2, paragraph:gsub("%S+", ""))
+    total = total + words
+    if shortest == nil or words < shortest.words then
+      shortest = { text = paragraph, words = words }
+    end
+    if longest == nil or words > longest.words then
+      longest = { text = paragraph, words = words }
+    end
+  end
+  local headings = Format.section_stats(text).headings
+  return {
+    count = #paragraphs,
+    shortest_paragraph_words = shortest and shortest.words or 0,
+    longest_paragraph_words = longest and longest.words or 0,
+    average_paragraph_words = #paragraphs > 0 and total / #paragraphs or 0,
+    longest_paragraph_text = longest and longest.text or "",
+    paragraphs_per_heading = headings > 0 and #paragraphs / headings or 0,
+  }
+end
+
 function Format.section_sentence_stats(text)
   local sentences = {}
   for part in ((text or "") .. " "):gmatch("([^%.%!%?]+)") do

@@ -404,6 +404,11 @@
 - insert the current section word count;
 - insert the current section line count;
 - insert the current section paragraph count;
+- insert the current section longest paragraph length;
+- insert the current section shortest paragraph length;
+- insert the current section average paragraph length;
+- insert the current section longest paragraph text;
+- insert the current section paragraphs per heading;
 - insert the current section heading count;
 - insert the current section unique word count;
 - insert the current section longest line length;
