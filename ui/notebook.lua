@@ -1040,6 +1040,11 @@ function UI:palette_commands()
     { id = "section-ordered", label = "Convert section to ordered list" },
     { id = "section-tasks", label = "Convert section to task list" },
     { id = "section-plain", label = "Remove Markdown prefixes from section" },
+    { id = "section-markdown-links", label = "Insert section Markdown link count" },
+    { id = "section-wiki-links", label = "Insert section wiki link count" },
+    { id = "section-tags", label = "Insert section tag count" },
+    { id = "section-code-fences", label = "Insert section code fence count" },
+    { id = "section-table-rows", label = "Insert section table row count" },
     { id = "section-characters", label = "Insert section character count" },
     { id = "section-words", label = "Insert section word count" },
     { id = "section-lines", label = "Insert section line count" },
@@ -1719,6 +1724,12 @@ function UI:run_palette_command(id)
   elseif id == "section-ordered" then self.app:section_to_ordered()
   elseif id == "section-tasks" then self.app:section_to_tasks()
   elseif id == "section-plain" then self.app:section_to_plain()
+  elseif id == "section-markdown-links" then
+    self.app:insert_section_markdown_links()
+  elseif id == "section-wiki-links" then self.app:insert_section_wiki_links()
+  elseif id == "section-tags" then self.app:insert_section_tags()
+  elseif id == "section-code-fences" then self.app:insert_section_code_fences()
+  elseif id == "section-table-rows" then self.app:insert_section_table_rows()
   elseif id == "section-characters" then self.app:insert_section_characters()
   elseif id == "section-words" then self.app:insert_section_words()
   elseif id == "section-lines" then self.app:insert_section_lines()

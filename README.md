@@ -468,7 +468,7 @@ cleanup, cell/line case/line transforms/prefixes/H4-H6/rule/plain/styles, typogr
 line structure/copy/indentation cleanup,
 Markdown inline/block/link
 formatting, task-list/line-task/rule/code/table/footnote/callout/context/statistics/
-cursor/line-metrics/heading-summaries/level-stats/current-heading/links/copies/sections/relations/case/styles/prefixes/callouts/copy-formats/stats/metrics/line-stats/paragraph-stats/sentence-stats/vocabulary/word-ranking/exports/wiki-link/tag/task-summaries
+cursor/line-metrics/heading-summaries/level-stats/current-heading/links/copies/sections/relations/case/styles/prefixes/callouts/copy-formats/stats/metrics/markup-stats/line-stats/paragraph-stats/sentence-stats/vocabulary/word-ranking/exports/wiki-link/tag/task-summaries
 insertion and bulk
 task-state conversion, table row/column/alignment
 editing, row/column move/duplicate/sort, table delete/clear/CSV/TSV/sort/
@@ -917,7 +917,8 @@ it to note/tip/important/warning/caution callouts, blockquote, bullet, ordered,
 or task list, strip Markdown prefixes, or
 copy it as JSON, inline code, numbered lines, HTML `<pre>`, or a fenced block.
 Section vocabulary exports copy frequency, top 10, alphabetical, hapax, or JSON
-forms. Section metrics insert character, word, line, paragraph, heading, unique-word,
+forms. Section metrics insert Markdown-link, wiki-link, tag, code-fence, table-row,
+character, word, line, paragraph, heading, unique-word,
 longest/shortest/average-line, blank/nonblank-line, longest-line-text,
 average-word-length, longest/shortest/average-paragraph, longest-paragraph-text,
 paragraphs-per-heading, longest/shortest-sentence, longest-sentence-text,

@@ -484,6 +484,22 @@ test("computes heading level stats: deepest, shallowest, common", function()
   eq(common, nil)
 end)
 
+test("counts section markup: links, wiki, tags, fences, table rows", function()
+  local text = "# A\n[[Wiki]] [link](url) #tag\n```\ncode\n```\n| a | b |"
+  local stats = Format.section_markup_stats(text)
+  eq(stats.markdown_links, 1)
+  eq(stats.wiki_links, 1)
+  eq(stats.tags, 1)
+  eq(stats.code_fences, 1)
+  eq(stats.table_rows, 1)
+  stats = Format.section_markup_stats("")
+  eq(stats.markdown_links, 0)
+  eq(stats.wiki_links, 0)
+  eq(stats.tags, 0)
+  eq(stats.code_fences, 0)
+  eq(stats.table_rows, 0)
+end)
+
 test("computes section paragraph stats: short, long, average, density", function()
   local text = "## B\nsub text\n\nnext para here"
   local stats = Format.section_paragraph_stats(text)

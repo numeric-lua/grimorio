@@ -2843,6 +2843,27 @@ function Format.section_vocabulary_export(text, mode)
   return nil
 end
 
+function Format.section_markup_stats(text)
+  text = text or ""
+  local markdown_links = select(2, text:gsub("%[[^%]]*%]%([^%)]*%)", ""))
+  local wiki_links = select(2, text:gsub("%[%[.-%]%]", ""))
+  local tags = select(2, text:gsub("%s#[%w%-_]+", " "))
+  local fences, tables = 0, 0
+  for line in (text .. "\n"):gmatch("(.-)\n") do
+    if line:match("^%s*```") or line:match("^%s*~~~") then
+      fences = fences + 1
+    end
+    if line:find("|", 1, true) ~= nil then tables = tables + 1 end
+  end
+  return {
+    markdown_links = markdown_links,
+    wiki_links = wiki_links,
+    tags = tags,
+    code_fences = math.floor(fences / 2),
+    table_rows = tables,
+  }
+end
+
 function Format.section_paragraph_stats(text)
   local paragraphs, current = {}, {}
   for line in ((text or "") .. "\n"):gmatch("(.-)\n") do

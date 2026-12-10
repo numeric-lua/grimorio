@@ -1661,6 +1661,33 @@ function App:insert_section_headings()
   self:insert_section_stat("headings", "section heading count")
 end
 
+function App:insert_section_markup_stat(key, label)
+  local text = self:notebook():current_section_text()
+  if text == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_markup_stats(text)[key]
+  self:insert_snippet(tostring(value), label)
+end
+
+function App:insert_section_markdown_links()
+  self:insert_section_markup_stat("markdown_links",
+    "section Markdown link count")
+end
+function App:insert_section_wiki_links()
+  self:insert_section_markup_stat("wiki_links", "section wiki link count")
+end
+function App:insert_section_tags()
+  self:insert_section_markup_stat("tags", "section tag count")
+end
+function App:insert_section_code_fences()
+  self:insert_section_markup_stat("code_fences", "section code fence count")
+end
+function App:insert_section_table_rows()
+  self:insert_section_markup_stat("table_rows", "section table row count")
+end
+
 function App:insert_section_paragraph_stat(key, label, pattern)
   local text = self:notebook():current_section_text()
   if text == nil then

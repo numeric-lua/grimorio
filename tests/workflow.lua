@@ -49,7 +49,9 @@ local calls = {
   section_parent = 0, section_next_sibling = 0,
   section_prev_sibling = 0, section_first_child = 0,
   section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
-  section_chars = 0, section_words = 0, section_lines = 0,
+  section_chars = 0, section_md_links = 0, section_wiki_links = 0,
+  section_tags = 0, section_code_fences = 0, section_table_rows = 0,
+  section_words = 0, section_lines = 0,
   section_paragraphs = 0, section_longest_para = 0,
   section_shortest_para = 0, section_avg_para = 0,
   section_longest_para_text = 0, section_paras_per_heading = 0,
@@ -281,6 +283,11 @@ local app = {
   select_section_end = function(self) calls.section_end = calls.section_end + 1 end,
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
   insert_section_characters = function(self) calls.section_chars = calls.section_chars + 1 end,
+  insert_section_markdown_links = function(self) calls.section_md_links = calls.section_md_links + 1 end,
+  insert_section_wiki_links = function(self) calls.section_wiki_links = calls.section_wiki_links + 1 end,
+  insert_section_tags = function(self) calls.section_tags = calls.section_tags + 1 end,
+  insert_section_code_fences = function(self) calls.section_code_fences = calls.section_code_fences + 1 end,
+  insert_section_table_rows = function(self) calls.section_table_rows = calls.section_table_rows + 1 end,
   insert_section_words = function(self) calls.section_words = calls.section_words + 1 end,
   insert_section_lines = function(self) calls.section_lines = calls.section_lines + 1 end,
   insert_section_paragraphs = function(self) calls.section_paragraphs = calls.section_paragraphs + 1 end,
@@ -1025,7 +1032,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-strike", "section-highlight", "section-note", "section-tip",
     "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
-    "section-characters", "section-words", "section-lines",
+    "section-markdown-links", "section-wiki-links", "section-tags",
+    "section-code-fences", "section-table-rows", "section-characters",
+    "section-words", "section-lines",
     "section-paragraphs", "section-longest-paragraph",
     "section-shortest-paragraph", "section-average-paragraph",
     "section-longest-paragraph-text", "section-paragraphs-per-heading",
@@ -1710,6 +1719,14 @@ assert(calls.section_parent == 1 and calls.section_next_sibling == 1 and
   calls.section_last_child == 1, "palette section relations are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
+ui:run_palette_command("section-markdown-links")
+ui:run_palette_command("section-wiki-links")
+ui:run_palette_command("section-tags")
+ui:run_palette_command("section-code-fences")
+ui:run_palette_command("section-table-rows")
+assert(calls.section_md_links == 1 and calls.section_wiki_links == 1 and
+  calls.section_tags == 1 and calls.section_code_fences == 1 and
+  calls.section_table_rows == 1, "palette section-markup stats are miswired")
 ui:run_palette_command("section-characters")
 ui:run_palette_command("section-words")
 ui:run_palette_command("section-lines")
