@@ -52,7 +52,8 @@ local calls = {
   section_chars = 0, section_words = 0, section_lines = 0,
   section_paragraphs = 0, section_headings = 0, section_unique = 0,
   section_longest = 0, section_avg_word = 0, section_sentences = 0,
-  section_reading = 0,
+  section_reading = 0, section_longest_word = 0, section_shortest_word = 0,
+  section_avg_sentence = 0, section_ttr = 0, section_common_word = 0,
   section_copy_json = 0, section_copy_code = 0, section_copy_numbered = 0,
   section_copy_html = 0, section_copy_fence = 0,
   section_duplicate = 0, section_delete = 0, section_upper = 0,
@@ -277,6 +278,11 @@ local app = {
   insert_section_average_word_length = function(self) calls.section_avg_word = calls.section_avg_word + 1 end,
   insert_section_sentences = function(self) calls.section_sentences = calls.section_sentences + 1 end,
   insert_section_reading_time = function(self) calls.section_reading = calls.section_reading + 1 end,
+  insert_section_longest_word = function(self) calls.section_longest_word = calls.section_longest_word + 1 end,
+  insert_section_shortest_word = function(self) calls.section_shortest_word = calls.section_shortest_word + 1 end,
+  insert_section_average_sentence_length = function(self) calls.section_avg_sentence = calls.section_avg_sentence + 1 end,
+  insert_section_type_token_ratio = function(self) calls.section_ttr = calls.section_ttr + 1 end,
+  insert_section_common_word = function(self) calls.section_common_word = calls.section_common_word + 1 end,
   copy_section_json = function(self) calls.section_copy_json = calls.section_copy_json + 1 end,
   copy_section_code = function(self) calls.section_copy_code = calls.section_copy_code + 1 end,
   copy_section_numbered = function(self) calls.section_copy_numbered = calls.section_copy_numbered + 1 end,
@@ -985,7 +991,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-characters", "section-words", "section-lines",
     "section-paragraphs", "section-headings", "section-unique-words",
     "section-longest-line", "section-average-word-length",
-    "section-sentences", "section-reading-time", "section-copy",
+    "section-sentences", "section-reading-time", "section-longest-word",
+    "section-shortest-word", "section-average-sentence",
+    "section-type-token", "section-common-word", "section-copy",
     "section-copy-json", "section-copy-code",
     "section-copy-numbered", "section-copy-html-pre", "section-copy-fence",
     "section-duplicate", "section-delete", "paragraph-h1",
@@ -1660,6 +1668,14 @@ ui:run_palette_command("section-unique-words")
 ui:run_palette_command("section-longest-line")
 ui:run_palette_command("section-average-word-length")
 ui:run_palette_command("section-sentences")
+ui:run_palette_command("section-longest-word")
+ui:run_palette_command("section-shortest-word")
+ui:run_palette_command("section-average-sentence")
+ui:run_palette_command("section-type-token")
+ui:run_palette_command("section-common-word")
+assert(calls.section_longest_word == 1 and calls.section_shortest_word == 1 and
+  calls.section_avg_sentence == 1 and calls.section_ttr == 1 and
+  calls.section_common_word == 1, "palette section-vocabulary commands are miswired")
 ui:run_palette_command("section-reading-time")
 assert(calls.section_unique == 1 and calls.section_longest == 1 and
   calls.section_avg_word == 1 and calls.section_sentences == 1 and

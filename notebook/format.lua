@@ -2804,9 +2804,26 @@ function Format.section_stats(text)
   local lines = select(2, text:gsub("\n", "")) + (text == "" and 0 or 1)
   local paragraphs, headings, sentences = 0, 0, 0
   local unique, letters = {}, 0
+  local longest_word, shortest_word
+  local frequency, common_word, common_count = {}, nil, 0
   for word in text:gmatch("%S+") do
-    unique[word:lower()] = true
+    local lower = word:lower()
+    unique[lower] = true
     letters = letters + #word
+    if longest_word == nil or #word > #longest_word or
+      (#word == #longest_word and word < longest_word) then
+      longest_word = word
+    end
+    if shortest_word == nil or #word < #shortest_word or
+      (#word == #shortest_word and word < shortest_word) then
+      shortest_word = word
+    end
+    frequency[lower] = (frequency[lower] or 0) + 1
+    if frequency[lower] > common_count or
+      (frequency[lower] == common_count and
+        (common_word == nil or lower < common_word)) then
+      common_word, common_count = lower, frequency[lower]
+    end
   end
   local unique_words = 0
   for _ in pairs(unique) do unique_words = unique_words + 1 end
@@ -2832,6 +2849,11 @@ function Format.section_stats(text)
     average_word_length = words > 0 and letters / words or 0,
     sentences = sentences,
     reading_minutes = words / 200,
+    longest_word = longest_word,
+    shortest_word = shortest_word,
+    average_sentence_length = sentences > 0 and words / sentences or words,
+    type_token_ratio = words > 0 and unique_words / words or 0,
+    most_common_word = common_word,
   }
 end
 

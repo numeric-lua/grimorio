@@ -1668,6 +1668,10 @@ function App:insert_section_metric(key, label, pattern)
     return
   end
   local value = require("notebook.format").section_stats(text)[key]
+  if value == nil then
+    self.status = "section has no words"
+    return
+  end
   if pattern ~= nil then value = string.format(pattern, value) end
   self:insert_snippet(tostring(value), label)
 end
@@ -1688,6 +1692,23 @@ end
 function App:insert_section_reading_time()
   self:insert_section_metric("reading_minutes",
     "section reading time", "%.1f min")
+end
+function App:insert_section_longest_word()
+  self:insert_section_metric("longest_word", "section longest word")
+end
+function App:insert_section_shortest_word()
+  self:insert_section_metric("shortest_word", "section shortest word")
+end
+function App:insert_section_average_sentence_length()
+  self:insert_section_metric("average_sentence_length",
+    "section average sentence length", "%.1f")
+end
+function App:insert_section_type_token_ratio()
+  self:insert_section_metric("type_token_ratio",
+    "section type-token ratio", "%.2f")
+end
+function App:insert_section_common_word()
+  self:insert_section_metric("most_common_word", "section most common word")
 end
 
 function App:copy_section_format(mode, label)

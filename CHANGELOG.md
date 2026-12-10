@@ -410,6 +410,11 @@
 - insert the current section average word length;
 - insert the current section sentence count;
 - insert the current section estimated reading time;
+- insert the current section longest word;
+- insert the current section shortest word;
+- insert the current section average sentence length;
+- insert the current section type-token ratio;
+- insert the current section most common word;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

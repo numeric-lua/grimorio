@@ -1050,6 +1050,11 @@ function UI:palette_commands()
     { id = "section-average-word-length", label = "Insert section average word length" },
     { id = "section-sentences", label = "Insert section sentence count" },
     { id = "section-reading-time", label = "Insert section reading time" },
+    { id = "section-longest-word", label = "Insert section longest word" },
+    { id = "section-shortest-word", label = "Insert section shortest word" },
+    { id = "section-average-sentence", label = "Insert section average sentence length" },
+    { id = "section-type-token", label = "Insert section type-token ratio" },
+    { id = "section-common-word", label = "Insert section most common word" },
     { id = "section-copy", label = "Copy current heading section" },
     { id = "section-copy-json", label = "Copy section as JSON string" },
     { id = "section-copy-code", label = "Copy section as inline code" },
@@ -1703,6 +1708,16 @@ function UI:run_palette_command(id)
   elseif id == "section-sentences" then self.app:insert_section_sentences()
   elseif id == "section-reading-time" then
     self.app:insert_section_reading_time()
+  elseif id == "section-longest-word" then
+    self.app:insert_section_longest_word()
+  elseif id == "section-shortest-word" then
+    self.app:insert_section_shortest_word()
+  elseif id == "section-average-sentence" then
+    self.app:insert_section_average_sentence_length()
+  elseif id == "section-type-token" then
+    self.app:insert_section_type_token_ratio()
+  elseif id == "section-common-word" then
+    self.app:insert_section_common_word()
   elseif id == "section-copy" then self.app:copy_section()
   elseif id == "section-copy-json" then self.app:copy_section_json()
   elseif id == "section-copy-code" then self.app:copy_section_code()
