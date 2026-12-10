@@ -468,7 +468,7 @@ cleanup, cell/line case/line transforms/prefixes/H4-H6/rule/plain/styles, typogr
 line structure/copy/indentation cleanup,
 Markdown inline/block/link
 formatting, task-list/line-task/rule/code/table/footnote/callout/context/statistics/
-cursor/line-metrics/heading-summaries/level-stats/current-heading/links/copies/sections/case/styles/prefixes/callouts/copy-formats/stats/wiki-link/tag/task-summaries
+cursor/line-metrics/heading-summaries/level-stats/current-heading/links/copies/sections/case/styles/prefixes/callouts/copy-formats/stats/metrics/wiki-link/tag/task-summaries
 insertion and bulk
 task-state conversion, table row/column/alignment
 editing, row/column move/duplicate/sort, table delete/clear/CSV/TSV/sort/
@@ -915,7 +915,8 @@ toggle bold/italic/inline-code/strikethrough/highlight around it, or convert
 it to note/tip/important/warning/caution callouts, blockquote, bullet, ordered,
 or task list, strip Markdown prefixes, or
 copy it as JSON, inline code, numbered lines, HTML `<pre>`, or a fenced block.
-Section metrics insert character, word, line, paragraph, or heading counts. Current-heading actions insert the heading trail, text, level, parent text, anchor id, Markdown
+Section metrics insert character, word, line, paragraph, heading, unique-word,
+longest-line, average-word-length, sentence, or estimated reading-time values. Current-heading actions insert the heading trail, text, level, parent text, anchor id, Markdown
 link, wiki link, or reference definition, and copy the anchor, Markdown link, wiki link, reference definition, heading
 trail, heading text, or parent heading text. Wiki-link insertions add unique links as a bullet list, inline,
 the link count, and the first/last link. Tag insertions add tags as a bullet

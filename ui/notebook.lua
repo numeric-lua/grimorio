@@ -1040,6 +1040,11 @@ function UI:palette_commands()
     { id = "section-lines", label = "Insert section line count" },
     { id = "section-paragraphs", label = "Insert section paragraph count" },
     { id = "section-headings", label = "Insert section heading count" },
+    { id = "section-unique-words", label = "Insert section unique word count" },
+    { id = "section-longest-line", label = "Insert section longest line length" },
+    { id = "section-average-word-length", label = "Insert section average word length" },
+    { id = "section-sentences", label = "Insert section sentence count" },
+    { id = "section-reading-time", label = "Insert section reading time" },
     { id = "section-copy", label = "Copy current heading section" },
     { id = "section-copy-json", label = "Copy section as JSON string" },
     { id = "section-copy-code", label = "Copy section as inline code" },
@@ -1679,6 +1684,15 @@ function UI:run_palette_command(id)
   elseif id == "section-lines" then self.app:insert_section_lines()
   elseif id == "section-paragraphs" then self.app:insert_section_paragraphs()
   elseif id == "section-headings" then self.app:insert_section_headings()
+  elseif id == "section-unique-words" then
+    self.app:insert_section_unique_words()
+  elseif id == "section-longest-line" then
+    self.app:insert_section_longest_line()
+  elseif id == "section-average-word-length" then
+    self.app:insert_section_average_word_length()
+  elseif id == "section-sentences" then self.app:insert_section_sentences()
+  elseif id == "section-reading-time" then
+    self.app:insert_section_reading_time()
   elseif id == "section-copy" then self.app:copy_section()
   elseif id == "section-copy-json" then self.app:copy_section_json()
   elseif id == "section-copy-code" then self.app:copy_section_code()

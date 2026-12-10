@@ -400,6 +400,11 @@
 - insert the current section line count;
 - insert the current section paragraph count;
 - insert the current section heading count;
+- insert the current section unique word count;
+- insert the current section longest line length;
+- insert the current section average word length;
+- insert the current section sentence count;
+- insert the current section estimated reading time;
 - insert unique wiki links as a Markdown bullet list;
 - insert unique wiki links inline, comma-separated;
 - insert the unique wiki-link count;

@@ -2802,7 +2802,19 @@ function Format.section_stats(text)
   text = text or ""
   local words = select(2, text:gsub("%S+", ""))
   local lines = select(2, text:gsub("\n", "")) + (text == "" and 0 or 1)
-  local paragraphs, headings = 0, 0
+  local paragraphs, headings, sentences = 0, 0, 0
+  local unique, letters = {}, 0
+  for word in text:gmatch("%S+") do
+    unique[word:lower()] = true
+    letters = letters + #word
+  end
+  local unique_words = 0
+  for _ in pairs(unique) do unique_words = unique_words + 1 end
+  local longest_line = 0
+  for line in (text .. "\n"):gmatch("(.-)\n") do
+    longest_line = math.max(longest_line, #line)
+  end
+  sentences = select(2, text:gsub("[%.%!%?]+", ""))
   local current = false
   for line in (text .. "\n"):gmatch("(.-)\n") do
     if line:match("^%s*$") then
@@ -2816,6 +2828,10 @@ function Format.section_stats(text)
   return {
     characters = #text, words = words, lines = lines,
     paragraphs = paragraphs, headings = headings,
+    unique_words = unique_words, longest_line = longest_line,
+    average_word_length = words > 0 and letters / words or 0,
+    sentences = sentences,
+    reading_minutes = words / 200,
   }
 end
 

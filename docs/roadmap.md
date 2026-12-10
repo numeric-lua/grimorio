@@ -52,7 +52,7 @@
   numeric)/reversal, dedupe, cell split/join by cursor/heading/rule/block,
   cursor-position/cell/line metrics, heading-level
   statistics/navigation/current-heading/links/copies/sections/case/styles/
-  prefixes/callouts/copy-formats/stats,
+  prefixes/callouts/copy-formats/stats/metrics,
   cursor motion across
   cells/lines/paragraphs/words/sentences/links, word
   styles/editing/naming/wrapping/occurrences/copy/metrics/paragraph
