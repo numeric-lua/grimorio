@@ -3833,6 +3833,21 @@ function Notebook:style_current_section(style)
   return true
 end
 
+function Notebook:replace_current_section(text)
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local start, stop = section_bounds(source, cell.cursor or 1)
+  if start == nil or text == nil then return false end
+  local current = source:sub(start, stop)
+  if current == text then return false end
+  self:push_undo("replace section")
+  cell.source = source:sub(1, start - 1) .. text .. source:sub(stop + 1)
+  cell.cursor = start
+  self.dirty = true
+  return true
+end
+
 function Notebook:transform_current_section_case(mode)
   local cell = self:selected()
   if cell == nil or cell.kind ~= "markdown" then return false end

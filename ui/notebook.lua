@@ -1040,6 +1040,11 @@ function UI:palette_commands()
     { id = "section-ordered", label = "Convert section to ordered list" },
     { id = "section-tasks", label = "Convert section to task list" },
     { id = "section-plain", label = "Remove Markdown prefixes from section" },
+    { id = "section-strip-links", label = "Strip Markdown links from section" },
+    { id = "section-strip-wiki", label = "Strip wiki links from section" },
+    { id = "section-strip-tags", label = "Strip tags from section" },
+    { id = "section-strip-emphasis", label = "Strip emphasis from section" },
+    { id = "section-strip-code", label = "Strip inline code from section" },
     { id = "section-copy-markdown-links", label = "Copy section Markdown links" },
     { id = "section-copy-wiki-links", label = "Copy section wiki links" },
     { id = "section-copy-tags", label = "Copy section tags" },
@@ -1729,6 +1734,11 @@ function UI:run_palette_command(id)
   elseif id == "section-ordered" then self.app:section_to_ordered()
   elseif id == "section-tasks" then self.app:section_to_tasks()
   elseif id == "section-plain" then self.app:section_to_plain()
+  elseif id == "section-strip-links" then self.app:strip_section_links()
+  elseif id == "section-strip-wiki" then self.app:strip_section_wiki_links()
+  elseif id == "section-strip-tags" then self.app:strip_section_tags()
+  elseif id == "section-strip-emphasis" then self.app:strip_section_emphasis()
+  elseif id == "section-strip-code" then self.app:strip_section_code()
   elseif id == "section-copy-markdown-links" then
     self.app:copy_section_markdown_links()
   elseif id == "section-copy-wiki-links" then

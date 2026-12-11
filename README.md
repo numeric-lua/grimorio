@@ -468,7 +468,7 @@ cleanup, cell/line case/line transforms/prefixes/H4-H6/rule/plain/styles, typogr
 line structure/copy/indentation cleanup,
 Markdown inline/block/link
 formatting, task-list/line-task/rule/code/table/footnote/callout/context/statistics/
-cursor/line-metrics/heading-summaries/level-stats/current-heading/links/copies/sections/relations/case/styles/prefixes/callouts/copy-formats/stats/metrics/markup-stats/markup-exports/line-stats/paragraph-stats/sentence-stats/vocabulary/word-ranking/exports/wiki-link/tag/task-summaries
+cursor/line-metrics/heading-summaries/level-stats/current-heading/links/copies/sections/relations/case/styles/prefixes/callouts/copy-formats/stats/metrics/markup-stats/markup-strips/markup-exports/line-stats/paragraph-stats/sentence-stats/vocabulary/word-ranking/exports/wiki-link/tag/task-summaries
 insertion and bulk
 task-state conversion, table row/column/alignment
 editing, row/column move/duplicate/sort, table delete/clear/CSV/TSV/sort/
@@ -916,7 +916,8 @@ toggle bold/italic/inline-code/strikethrough/highlight around it, or convert
 it to note/tip/important/warning/caution callouts, blockquote, bullet, ordered,
 or task list, strip Markdown prefixes, or
 copy it as JSON, inline code, numbered lines, HTML `<pre>`, or a fenced block.
-Section markup exports copy Markdown links, wiki links, tags, code blocks, or
+Section strip actions remove Markdown links, wiki-link brackets, tags,
+emphasis markers, or inline-code backticks. Section markup exports copy Markdown links, wiki links, tags, code blocks, or
 table rows. Section vocabulary exports copy frequency, top 10, alphabetical, hapax, or JSON
 forms. Section metrics insert Markdown-link, wiki-link, tag, code-fence, table-row,
 character, word, line, paragraph, heading, unique-word,

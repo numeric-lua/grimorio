@@ -2843,6 +2843,25 @@ function Format.section_vocabulary_export(text, mode)
   return nil
 end
 
+function Format.section_strip(text, mode)
+  if mode == "links" then
+    return (text or ""):gsub("%[([^%]]*)%]%([^%)]*%)", "%1")
+  elseif mode == "wiki" then
+    return (text or ""):gsub("%[%[([^%]]*)%]%]", "%1")
+  elseif mode == "tags" then
+    return ((text or ""):gsub("%s#[%w%-_]+", ""))
+  elseif mode == "emphasis" then
+    local value = (text or ""):gsub("%*%*(.-)%*%*", "%1")
+    value = value:gsub("~~(.-)~~", "%1")
+    value = value:gsub("==(.-)==", "%1")
+    value = value:gsub("%*(.-)%*", "%1")
+    return value
+  elseif mode == "code" then
+    return ((text or ""):gsub("`([^`]*)`", "%1"))
+  end
+  return nil
+end
+
 function Format.section_markup_export(text, mode)
   text = text or ""
   if mode == "markdown-links" then

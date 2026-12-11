@@ -400,6 +400,11 @@
 - copy the current section as numbered lines;
 - copy the current section as an HTML `<pre>` block;
 - copy the current section as a fenced code block;
+- strip Markdown links from the current section;
+- strip wiki-link brackets from the current section;
+- strip tags from the current section;
+- strip emphasis markers from the current section;
+- strip inline-code backticks from the current section;
 - copy the current section Markdown links;
 - copy the current section wiki links;
 - copy the current section tags;

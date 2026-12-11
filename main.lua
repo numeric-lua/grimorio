@@ -1852,6 +1852,34 @@ function App:insert_section_shortest_word_length()
     "section shortest word length")
 end
 
+function App:strip_section_markup(mode, label)
+  local text = self:notebook():current_section_text()
+  if text == nil then
+    self.status = "no heading section"
+    return
+  end
+  local stripped = require("notebook.format").section_strip(text, mode)
+  local changed = self:notebook():replace_current_section(stripped)
+  self.status = changed and ("stripped section " .. label) or
+    "section unchanged"
+end
+
+function App:strip_section_links()
+  self:strip_section_markup("links", "Markdown links")
+end
+function App:strip_section_wiki_links()
+  self:strip_section_markup("wiki", "wiki links")
+end
+function App:strip_section_tags()
+  self:strip_section_markup("tags", "tags")
+end
+function App:strip_section_emphasis()
+  self:strip_section_markup("emphasis", "emphasis")
+end
+function App:strip_section_code()
+  self:strip_section_markup("code", "inline code")
+end
+
 function App:copy_section_markup(mode, label)
   local text = self:notebook():current_section_text()
   if text == nil then

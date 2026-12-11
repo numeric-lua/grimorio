@@ -484,6 +484,30 @@ test("computes heading level stats: deepest, shallowest, common", function()
   eq(common, nil)
 end)
 
+test("strips section markup and replaces the current section", function()
+  local text = "[label](url) [[Wiki]] #tag **bold** *italic* ~~strike~~ ==hl== `code`"
+  eq(Format.section_strip(text, "links"),
+    "label [[Wiki]] #tag **bold** *italic* ~~strike~~ ==hl== `code`")
+  eq(Format.section_strip(text, "wiki"),
+    "[label](url) Wiki #tag **bold** *italic* ~~strike~~ ==hl== `code`")
+  eq(Format.section_strip(text, "tags"),
+    "[label](url) [[Wiki]] **bold** *italic* ~~strike~~ ==hl== `code`")
+  eq(Format.section_strip(text, "emphasis"),
+    "[label](url) [[Wiki]] #tag bold italic strike hl `code`")
+  eq(Format.section_strip(text, "code"),
+    "[label](url) [[Wiki]] #tag **bold** *italic* ~~strike~~ ==hl== code")
+  eq(Format.section_strip(text, "bogus"), nil)
+  local Notebook = require("notebook.model")
+  local source = "# A\ntext\n## B\n**bold**\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:replace_current_section("## B\nplain"), true)
+  eq(cell.source, "# A\ntext\n## B\nplain\n# C\nend")
+end)
+
 test("exports section markup lists for links, tags, fences, tables", function()
   local text = "# A\n[[Wiki]] [link](url) #tag #tag2\n```\ncode\n```\n| a | b |"
   eq(Format.section_markup_export(text, "markdown-links"), "- [link](url)")

@@ -50,6 +50,8 @@ local calls = {
   section_prev_sibling = 0, section_first_child = 0,
   section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
   section_chars = 0, section_md_links = 0, section_wiki_links = 0,
+  section_strip_links = 0, section_strip_wiki = 0, section_strip_tags = 0,
+  section_strip_emphasis = 0, section_strip_code = 0,
   section_copy_md_links = 0, section_copy_wiki_links = 0,
   section_copy_tags = 0, section_copy_fences = 0, section_copy_tables = 0,
   section_tags = 0, section_code_fences = 0, section_table_rows = 0,
@@ -286,6 +288,11 @@ local app = {
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
   insert_section_characters = function(self) calls.section_chars = calls.section_chars + 1 end,
   insert_section_markdown_links = function(self) calls.section_md_links = calls.section_md_links + 1 end,
+  strip_section_links = function(self) calls.section_strip_links = calls.section_strip_links + 1 end,
+  strip_section_wiki_links = function(self) calls.section_strip_wiki = calls.section_strip_wiki + 1 end,
+  strip_section_tags = function(self) calls.section_strip_tags = calls.section_strip_tags + 1 end,
+  strip_section_emphasis = function(self) calls.section_strip_emphasis = calls.section_strip_emphasis + 1 end,
+  strip_section_code = function(self) calls.section_strip_code = calls.section_strip_code + 1 end,
   copy_section_markdown_links = function(self) calls.section_copy_md_links = calls.section_copy_md_links + 1 end,
   copy_section_wiki_links = function(self) calls.section_copy_wiki_links = calls.section_copy_wiki_links + 1 end,
   copy_section_tags = function(self) calls.section_copy_tags = calls.section_copy_tags + 1 end,
@@ -1039,6 +1046,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-strike", "section-highlight", "section-note", "section-tip",
     "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
+    "section-strip-links", "section-strip-wiki", "section-strip-tags",
+    "section-strip-emphasis", "section-strip-code",
     "section-copy-markdown-links", "section-copy-wiki-links",
     "section-copy-tags", "section-copy-fences", "section-copy-tables",
     "section-markdown-links", "section-wiki-links", "section-tags",
@@ -1728,6 +1737,14 @@ assert(calls.section_parent == 1 and calls.section_next_sibling == 1 and
   calls.section_last_child == 1, "palette section relations are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
+ui:run_palette_command("section-strip-links")
+ui:run_palette_command("section-strip-wiki")
+ui:run_palette_command("section-strip-tags")
+ui:run_palette_command("section-strip-emphasis")
+ui:run_palette_command("section-strip-code")
+assert(calls.section_strip_links == 1 and calls.section_strip_wiki == 1 and
+  calls.section_strip_tags == 1 and calls.section_strip_emphasis == 1 and
+  calls.section_strip_code == 1, "palette section-strip commands are miswired")
 ui:run_palette_command("section-copy-markdown-links")
 ui:run_palette_command("section-copy-wiki-links")
 ui:run_palette_command("section-copy-tags")
