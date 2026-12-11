@@ -1852,6 +1852,35 @@ function App:insert_section_shortest_word_length()
     "section shortest word length")
 end
 
+function App:copy_section_markup(mode, label)
+  local text = self:notebook():current_section_text()
+  if text == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local exported = require("notebook.format").section_markup_export(text, mode)
+  local ok = copy_text(exported)
+  self.status = ok and ("copied section " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_markdown_links()
+  return self:copy_section_markup("markdown-links", "Markdown links")
+end
+function App:copy_section_wiki_links()
+  return self:copy_section_markup("wiki-links", "wiki links")
+end
+function App:copy_section_tags()
+  return self:copy_section_markup("tags", "tags")
+end
+function App:copy_section_code_fences()
+  return self:copy_section_markup("fences", "code blocks")
+end
+function App:copy_section_tables()
+  return self:copy_section_markup("tables", "table rows")
+end
+
 function App:copy_section_vocabulary(mode, label)
   local text = self:notebook():current_section_text()
   if text == nil then

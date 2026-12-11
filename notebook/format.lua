@@ -2843,6 +2843,53 @@ function Format.section_vocabulary_export(text, mode)
   return nil
 end
 
+function Format.section_markup_export(text, mode)
+  text = text or ""
+  if mode == "markdown-links" then
+    local links = {}
+    for label, target in text:gmatch("%[([^%]]*)%]%(([^%)]*)%)") do
+      links[#links + 1] = "- [" .. label .. "](" .. target .. ")"
+    end
+    return table.concat(links, "\n")
+  elseif mode == "wiki-links" then
+    local links = {}
+    for link in text:gmatch("%[%[.-%]%]") do links[#links + 1] = "- " .. link end
+    return table.concat(links, "\n")
+  elseif mode == "tags" then
+    local tags, seen = {}, {}
+    for tag in text:gmatch("%s(#[%w%-_]+)") do
+      if not seen[tag] then
+        seen[tag] = true
+        tags[#tags + 1] = tag
+      end
+    end
+    table.sort(tags)
+    return table.concat(tags, "\n")
+  elseif mode == "fences" then
+    local blocks, current, fenced = {}, nil, false
+    for line in (text .. "\n"):gmatch("(.-)\n") do
+      if line:match("^%s*```") or line:match("^%s*~~~") then
+        if fenced then
+          blocks[#blocks + 1] = table.concat(current, "\n")
+          current, fenced = nil, false
+        else
+          current, fenced = {}, true
+        end
+      elseif fenced then
+        current[#current + 1] = line
+      end
+    end
+    return table.concat(blocks, "\n\n")
+  elseif mode == "tables" then
+    local rows = {}
+    for line in (text .. "\n"):gmatch("(.-)\n") do
+      if line:find("|", 1, true) ~= nil then rows[#rows + 1] = line end
+    end
+    return table.concat(rows, "\n")
+  end
+  return nil
+end
+
 function Format.section_markup_stats(text)
   text = text or ""
   local markdown_links = select(2, text:gsub("%[[^%]]*%]%([^%)]*%)", ""))

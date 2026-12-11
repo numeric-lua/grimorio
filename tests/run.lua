@@ -484,6 +484,16 @@ test("computes heading level stats: deepest, shallowest, common", function()
   eq(common, nil)
 end)
 
+test("exports section markup lists for links, tags, fences, tables", function()
+  local text = "# A\n[[Wiki]] [link](url) #tag #tag2\n```\ncode\n```\n| a | b |"
+  eq(Format.section_markup_export(text, "markdown-links"), "- [link](url)")
+  eq(Format.section_markup_export(text, "wiki-links"), "- [[Wiki]]")
+  eq(Format.section_markup_export(text, "tags"), "#tag\n#tag2")
+  eq(Format.section_markup_export(text, "fences"), "code")
+  eq(Format.section_markup_export(text, "tables"), "| a | b |")
+  eq(Format.section_markup_export(text, "bogus"), nil)
+end)
+
 test("counts section markup: links, wiki, tags, fences, table rows", function()
   local text = "# A\n[[Wiki]] [link](url) #tag\n```\ncode\n```\n| a | b |"
   local stats = Format.section_markup_stats(text)

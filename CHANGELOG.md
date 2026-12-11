@@ -400,6 +400,11 @@
 - copy the current section as numbered lines;
 - copy the current section as an HTML `<pre>` block;
 - copy the current section as a fenced code block;
+- copy the current section Markdown links;
+- copy the current section wiki links;
+- copy the current section tags;
+- copy the current section code blocks;
+- copy the current section table rows;
 - insert the current section Markdown link count;
 - insert the current section wiki link count;
 - insert the current section tag count;

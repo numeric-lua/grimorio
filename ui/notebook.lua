@@ -1040,6 +1040,11 @@ function UI:palette_commands()
     { id = "section-ordered", label = "Convert section to ordered list" },
     { id = "section-tasks", label = "Convert section to task list" },
     { id = "section-plain", label = "Remove Markdown prefixes from section" },
+    { id = "section-copy-markdown-links", label = "Copy section Markdown links" },
+    { id = "section-copy-wiki-links", label = "Copy section wiki links" },
+    { id = "section-copy-tags", label = "Copy section tags" },
+    { id = "section-copy-fences", label = "Copy section code blocks" },
+    { id = "section-copy-tables", label = "Copy section table rows" },
     { id = "section-markdown-links", label = "Insert section Markdown link count" },
     { id = "section-wiki-links", label = "Insert section wiki link count" },
     { id = "section-tags", label = "Insert section tag count" },
@@ -1724,6 +1729,13 @@ function UI:run_palette_command(id)
   elseif id == "section-ordered" then self.app:section_to_ordered()
   elseif id == "section-tasks" then self.app:section_to_tasks()
   elseif id == "section-plain" then self.app:section_to_plain()
+  elseif id == "section-copy-markdown-links" then
+    self.app:copy_section_markdown_links()
+  elseif id == "section-copy-wiki-links" then
+    self.app:copy_section_wiki_links()
+  elseif id == "section-copy-tags" then self.app:copy_section_tags()
+  elseif id == "section-copy-fences" then self.app:copy_section_code_fences()
+  elseif id == "section-copy-tables" then self.app:copy_section_tables()
   elseif id == "section-markdown-links" then
     self.app:insert_section_markdown_links()
   elseif id == "section-wiki-links" then self.app:insert_section_wiki_links()
