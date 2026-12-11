@@ -1852,6 +1852,24 @@ function App:insert_section_shortest_word_length()
     "section shortest word length")
 end
 
+function App:section_body_callout(kind, label)
+  local changed = self:notebook():set_current_section_body_callout(kind)
+  self.status = changed and ("section body converted to " .. label .. " callout") or
+    "section body unchanged"
+end
+
+function App:section_body_note() self:section_body_callout("note", "note") end
+function App:section_body_tip() self:section_body_callout("tip", "tip") end
+function App:section_body_important()
+  self:section_body_callout("important", "important")
+end
+function App:section_body_warning()
+  self:section_body_callout("warning", "warning")
+end
+function App:section_body_caution()
+  self:section_body_callout("caution", "caution")
+end
+
 function App:set_section_body_prefix(mode, label)
   local changed = self:notebook():set_current_section_body_prefix(mode)
   self.status = changed and ("section body converted to " .. label) or

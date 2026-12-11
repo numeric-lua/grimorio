@@ -54,7 +54,7 @@
   statistics/navigation/current-heading/links/copies/sections/relations/case/
   styles/
   prefixes/callouts/copy-formats/stats/metrics/markup-stats/body-case/
-  body-styles/body-prefixes/
+  body-styles/body-callouts/body-prefixes/
   arrange/
   markup-strips/
   markup-exports/

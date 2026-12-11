@@ -3833,6 +3833,32 @@ function Notebook:style_current_section(style)
   return true
 end
 
+function Notebook:set_current_section_body_callout(kind)
+  local labels = { note = "NOTE", tip = "TIP", important = "IMPORTANT",
+    warning = "WARNING", caution = "CAUTION" }
+  local label = labels[kind]
+  if label == nil then return false end
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local start, stop = section_bounds(source, cell.cursor or 1)
+  if start == nil then return false end
+  local text = source:sub(start, stop)
+  local heading, body = text:match("^(.-)\n(.*)$")
+  if heading == nil or not heading:match("^%s*#+%s+") then
+    heading, body = "", text
+  end
+  if body == "" then return false end
+  local lines = {}
+  for line in (body .. "\n"):gmatch("(.-)\n") do
+    lines[#lines + 1] = "> " .. line
+  end
+  if #lines > 0 and lines[#lines] == "> " then table.remove(lines) end
+  local callout = "> [!" .. label .. "]\n" .. table.concat(lines, "\n")
+  local changed = heading ~= "" and heading .. "\n" .. callout or callout
+  return self:replace_current_section(changed)
+end
+
 function Notebook:set_current_section_body_prefix(mode)
   local cell = self:selected()
   if cell == nil or cell.kind ~= "markdown" then return false end

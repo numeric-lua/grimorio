@@ -484,6 +484,29 @@ test("computes heading level stats: deepest, shallowest, common", function()
   eq(common, nil)
 end)
 
+test("converts section body to five callouts preserving heading", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\ntext\n## B\none\ntwo\n# C\nend"
+  local labels = {
+    { "note", "NOTE" }, { "tip", "TIP" }, { "important", "IMPORTANT" },
+    { "warning", "WARNING" }, { "caution", "CAUTION" },
+  }
+  for _, entry in ipairs(labels) do
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = source:find("## B", 1, true)
+    eq(notebook:set_current_section_body_callout(entry[1]), true)
+    eq(cell.source, "# A\ntext\n## B\n> [!" .. entry[2] ..
+      "]\n> one\n> two\n# C\nend")
+  end
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  eq(notebook:set_current_section_body_callout("bogus"), false)
+end)
+
 test("prefixes section body while preserving its heading", function()
   local Notebook = require("notebook.model")
   local source = "# A\ntext\n## B\none\ntwo\n# C\nend"

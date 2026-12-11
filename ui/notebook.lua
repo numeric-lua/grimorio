@@ -1040,6 +1040,11 @@ function UI:palette_commands()
     { id = "section-ordered", label = "Convert section to ordered list" },
     { id = "section-tasks", label = "Convert section to task list" },
     { id = "section-plain", label = "Remove Markdown prefixes from section" },
+    { id = "section-body-note", label = "Convert section body to note callout" },
+    { id = "section-body-tip", label = "Convert section body to tip callout" },
+    { id = "section-body-important", label = "Convert section body to important callout" },
+    { id = "section-body-warning", label = "Convert section body to warning callout" },
+    { id = "section-body-caution", label = "Convert section body to caution callout" },
     { id = "section-body-quote", label = "Convert section body to blockquote" },
     { id = "section-body-bullets", label = "Convert section body to bullet list" },
     { id = "section-body-ordered", label = "Convert section body to ordered list" },
@@ -1754,6 +1759,11 @@ function UI:run_palette_command(id)
   elseif id == "section-ordered" then self.app:section_to_ordered()
   elseif id == "section-tasks" then self.app:section_to_tasks()
   elseif id == "section-plain" then self.app:section_to_plain()
+  elseif id == "section-body-note" then self.app:section_body_note()
+  elseif id == "section-body-tip" then self.app:section_body_tip()
+  elseif id == "section-body-important" then self.app:section_body_important()
+  elseif id == "section-body-warning" then self.app:section_body_warning()
+  elseif id == "section-body-caution" then self.app:section_body_caution()
   elseif id == "section-body-quote" then self.app:section_body_quote()
   elseif id == "section-body-bullets" then self.app:section_body_bullets()
   elseif id == "section-body-ordered" then self.app:section_body_ordered()
