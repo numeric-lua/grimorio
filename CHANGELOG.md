@@ -400,6 +400,11 @@
 - copy the current section as numbered lines;
 - copy the current section as an HTML `<pre>` block;
 - copy the current section as a fenced code block;
+- convert the current section body to a blockquote;
+- convert the current section body to a bullet list;
+- convert the current section body to an ordered list;
+- convert the current section body to a task list;
+- strip prefixes from the current section body;
 - toggle bold on the current section body;
 - toggle italic on the current section body;
 - toggle inline code on the current section body;

@@ -1852,6 +1852,28 @@ function App:insert_section_shortest_word_length()
     "section shortest word length")
 end
 
+function App:set_section_body_prefix(mode, label)
+  local changed = self:notebook():set_current_section_body_prefix(mode)
+  self.status = changed and ("section body converted to " .. label) or
+    "section body unchanged"
+end
+
+function App:section_body_quote()
+  self:set_section_body_prefix("quote", "blockquote")
+end
+function App:section_body_bullets()
+  self:set_section_body_prefix("bullet", "bullet list")
+end
+function App:section_body_ordered()
+  self:set_section_body_prefix("ordered", "ordered list")
+end
+function App:section_body_tasks()
+  self:set_section_body_prefix("task", "task list")
+end
+function App:section_body_plain()
+  self:set_section_body_prefix("plain", "plain text")
+end
+
 function App:style_section_body(style, label)
   local changed = self:notebook():style_current_section_body(style)
   self.status = changed and ("section body styled as " .. label) or

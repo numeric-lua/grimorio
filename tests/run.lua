@@ -484,6 +484,33 @@ test("computes heading level stats: deepest, shallowest, common", function()
   eq(common, nil)
 end)
 
+test("prefixes section body while preserving its heading", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\ntext\n## B\none\ntwo\n# C\nend"
+  local function fresh(text)
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = text },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = text:find("## B", 1, true)
+    return notebook, cell
+  end
+  local cases = {
+    { "quote", "> one\n> two" }, { "bullet", "- one\n- two" },
+    { "ordered", "1. one\n2. two" }, { "task", "- [ ] one\n- [ ] two" },
+  }
+  for _, case in ipairs(cases) do
+    local notebook, cell = fresh(source)
+    eq(notebook:set_current_section_body_prefix(case[1]), true)
+    eq(cell.source, "# A\ntext\n## B\n" .. case[2] .. "\n# C\nend")
+  end
+  local quoted = "# A\ntext\n## B\n> one\n> two\n# C\nend"
+  local notebook, cell = fresh(quoted)
+  eq(notebook:set_current_section_body_prefix("plain"), true)
+  eq(cell.source, "# A\ntext\n## B\none\ntwo\n# C\nend")
+  eq(notebook:set_current_section_body_prefix("bogus"), false)
+end)
+
 test("wraps section body in five styles while preserving heading", function()
   local Notebook = require("notebook.model")
   local source = "# A\ntext\n## B\nbody\n# C\nend"

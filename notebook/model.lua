@@ -3833,6 +3833,40 @@ function Notebook:style_current_section(style)
   return true
 end
 
+function Notebook:set_current_section_body_prefix(mode)
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local start, stop = section_bounds(source, cell.cursor or 1)
+  if start == nil then return false end
+  local text = source:sub(start, stop)
+  local heading, body = text:match("^(.-)\n(.*)$")
+  if heading == nil or not heading:match("^%s*#+%s+") then
+    heading, body = "", text
+  end
+  if body == "" then return false end
+  local lines, count = {}, 0
+  for line in (body .. "\n"):gmatch("(.-)\n") do
+    local indent, rest = line:match("^(%s*)(.*)$")
+    rest = rest:gsub("^>%s?", ""):gsub("^[-*+]%s+", "")
+      :gsub("^%d+[%.%)]%s+", ""):gsub("^%[%s*%]%s*", "")
+    local prefix
+    if mode == "quote" then prefix = "> "
+    elseif mode == "bullet" then prefix = "- "
+    elseif mode == "ordered" then
+      count = count + 1
+      prefix = count .. ". "
+    elseif mode == "task" then prefix = "- [ ] "
+    elseif mode == "plain" then prefix = ""
+    else return false end
+    lines[#lines + 1] = indent .. prefix .. rest
+  end
+  if #lines > 0 and lines[#lines] == "" then table.remove(lines) end
+  local changed = table.concat(lines, "\n")
+  if heading ~= "" then changed = heading .. "\n" .. changed end
+  return self:replace_current_section(changed)
+end
+
 function Notebook:style_current_section_body(style)
   local cell = self:selected()
   if cell == nil or cell.kind ~= "markdown" then return false end

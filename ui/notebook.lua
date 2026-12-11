@@ -1040,6 +1040,11 @@ function UI:palette_commands()
     { id = "section-ordered", label = "Convert section to ordered list" },
     { id = "section-tasks", label = "Convert section to task list" },
     { id = "section-plain", label = "Remove Markdown prefixes from section" },
+    { id = "section-body-quote", label = "Convert section body to blockquote" },
+    { id = "section-body-bullets", label = "Convert section body to bullet list" },
+    { id = "section-body-ordered", label = "Convert section body to ordered list" },
+    { id = "section-body-tasks", label = "Convert section body to task list" },
+    { id = "section-body-plain", label = "Strip section body prefixes" },
     { id = "section-body-bold", label = "Toggle bold on section body" },
     { id = "section-body-italic", label = "Toggle italic on section body" },
     { id = "section-body-code", label = "Toggle inline code on section body" },
@@ -1749,6 +1754,11 @@ function UI:run_palette_command(id)
   elseif id == "section-ordered" then self.app:section_to_ordered()
   elseif id == "section-tasks" then self.app:section_to_tasks()
   elseif id == "section-plain" then self.app:section_to_plain()
+  elseif id == "section-body-quote" then self.app:section_body_quote()
+  elseif id == "section-body-bullets" then self.app:section_body_bullets()
+  elseif id == "section-body-ordered" then self.app:section_body_ordered()
+  elseif id == "section-body-tasks" then self.app:section_body_tasks()
+  elseif id == "section-body-plain" then self.app:section_body_plain()
   elseif id == "section-body-bold" then self.app:section_body_bold()
   elseif id == "section-body-italic" then self.app:section_body_italic()
   elseif id == "section-body-code" then self.app:section_body_code()
