@@ -4105,6 +4105,14 @@ function Notebook:transform_current_section_case(mode)
   return true
 end
 
+function Notebook:current_section_body()
+  local text = self:current_section_text()
+  if text == nil then return nil end
+  local heading, body = text:match("^(.-)\n(.*)$")
+  if heading == nil or not heading:match("^%s*#+%s+") then return text end
+  return body
+end
+
 function Notebook:current_section_text()
   local cell = self:selected()
   if cell == nil or cell.kind ~= "markdown" then return nil end

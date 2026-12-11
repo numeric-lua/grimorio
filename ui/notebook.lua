@@ -1040,6 +1040,11 @@ function UI:palette_commands()
     { id = "section-ordered", label = "Convert section to ordered list" },
     { id = "section-tasks", label = "Convert section to task list" },
     { id = "section-plain", label = "Remove Markdown prefixes from section" },
+    { id = "section-body-characters", label = "Insert section body character count" },
+    { id = "section-body-words", label = "Insert section body word count" },
+    { id = "section-body-lines", label = "Insert section body line count" },
+    { id = "section-body-paragraphs", label = "Insert section body paragraph count" },
+    { id = "section-body-headings", label = "Insert section body heading count" },
     { id = "section-body-strip-links", label = "Strip Markdown links from section body" },
     { id = "section-body-strip-wiki", label = "Strip wiki links from section body" },
     { id = "section-body-strip-tags", label = "Strip tags from section body" },
@@ -1764,6 +1769,14 @@ function UI:run_palette_command(id)
   elseif id == "section-ordered" then self.app:section_to_ordered()
   elseif id == "section-tasks" then self.app:section_to_tasks()
   elseif id == "section-plain" then self.app:section_to_plain()
+  elseif id == "section-body-characters" then
+    self.app:insert_section_body_characters()
+  elseif id == "section-body-words" then self.app:insert_section_body_words()
+  elseif id == "section-body-lines" then self.app:insert_section_body_lines()
+  elseif id == "section-body-paragraphs" then
+    self.app:insert_section_body_paragraphs()
+  elseif id == "section-body-headings" then
+    self.app:insert_section_body_headings()
   elseif id == "section-body-strip-links" then
     self.app:strip_section_body_links()
   elseif id == "section-body-strip-wiki" then

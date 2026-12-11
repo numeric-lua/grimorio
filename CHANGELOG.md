@@ -400,6 +400,11 @@
 - copy the current section as numbered lines;
 - copy the current section as an HTML `<pre>` block;
 - copy the current section as a fenced code block;
+- insert the current section body character count;
+- insert the current section body word count;
+- insert the current section body line count;
+- insert the current section body paragraph count;
+- insert the current section body heading count;
 - strip Markdown links from the current section body;
 - strip wiki-link brackets from the current section body;
 - strip tags from the current section body;

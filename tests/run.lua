@@ -484,6 +484,19 @@ test("computes heading level stats: deepest, shallowest, common", function()
   eq(common, nil)
 end)
 
+test("returns the current section body without its heading", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\ntext\n## B\none\ntwo\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:current_section_body(), "one\ntwo")
+  cell.cursor = 1
+  eq(notebook:current_section_body(), "text\n## B\none\ntwo")
+end)
+
 test("strips section body markup while preserving its heading", function()
   local Notebook = require("notebook.model")
   local source = "# A\ntext\n## B\n[link](url) [[Wiki]] #tag **bold** `code`\n# C\nend"

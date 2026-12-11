@@ -50,6 +50,8 @@ local calls = {
   section_prev_sibling = 0, section_first_child = 0,
   section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
   section_chars = 0, section_md_links = 0, section_wiki_links = 0,
+  section_body_chars = 0, section_body_words = 0, section_body_lines = 0,
+  section_body_paragraphs = 0, section_body_headings = 0,
   section_body_strip_links = 0, section_body_strip_wiki = 0,
   section_body_strip_tags = 0, section_body_strip_emphasis = 0,
   section_body_strip_code = 0, section_body_note = 0,
@@ -301,6 +303,11 @@ local app = {
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
   insert_section_characters = function(self) calls.section_chars = calls.section_chars + 1 end,
   insert_section_markdown_links = function(self) calls.section_md_links = calls.section_md_links + 1 end,
+  insert_section_body_characters = function(self) calls.section_body_chars = calls.section_body_chars + 1 end,
+  insert_section_body_words = function(self) calls.section_body_words = calls.section_body_words + 1 end,
+  insert_section_body_lines = function(self) calls.section_body_lines = calls.section_body_lines + 1 end,
+  insert_section_body_paragraphs = function(self) calls.section_body_paragraphs = calls.section_body_paragraphs + 1 end,
+  insert_section_body_headings = function(self) calls.section_body_headings = calls.section_body_headings + 1 end,
   strip_section_body_links = function(self) calls.section_body_strip_links = calls.section_body_strip_links + 1 end,
   strip_section_body_wiki_links = function(self) calls.section_body_strip_wiki = calls.section_body_strip_wiki + 1 end,
   strip_section_body_tags = function(self) calls.section_body_strip_tags = calls.section_body_strip_tags + 1 end,
@@ -1089,6 +1096,8 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-strike", "section-highlight", "section-note", "section-tip",
     "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
+    "section-body-characters", "section-body-words", "section-body-lines",
+    "section-body-paragraphs", "section-body-headings",
     "section-body-strip-links", "section-body-strip-wiki",
     "section-body-strip-tags", "section-body-strip-emphasis",
     "section-body-strip-code", "section-body-note", "section-body-tip",
@@ -1793,6 +1802,15 @@ assert(calls.section_parent == 1 and calls.section_next_sibling == 1 and
   calls.section_last_child == 1, "palette section relations are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
+ui:run_palette_command("section-body-characters")
+ui:run_palette_command("section-body-words")
+ui:run_palette_command("section-body-lines")
+ui:run_palette_command("section-body-paragraphs")
+ui:run_palette_command("section-body-headings")
+assert(calls.section_body_chars == 1 and calls.section_body_words == 1 and
+  calls.section_body_lines == 1 and calls.section_body_paragraphs == 1 and
+  calls.section_body_headings == 1,
+  "palette section-body-stats commands are miswired")
 ui:run_palette_command("section-body-strip-links")
 ui:run_palette_command("section-body-strip-wiki")
 ui:run_palette_command("section-body-strip-tags")

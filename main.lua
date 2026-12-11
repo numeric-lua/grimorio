@@ -1874,6 +1874,32 @@ function App:strip_section_body_code()
   self:strip_section_body_markup("code", "inline code")
 end
 
+function App:insert_section_body_stat(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_stats(body)[key]
+  self:insert_snippet(tostring(value), label)
+end
+
+function App:insert_section_body_characters()
+  self:insert_section_body_stat("characters", "section body character count")
+end
+function App:insert_section_body_words()
+  self:insert_section_body_stat("words", "section body word count")
+end
+function App:insert_section_body_lines()
+  self:insert_section_body_stat("lines", "section body line count")
+end
+function App:insert_section_body_paragraphs()
+  self:insert_section_body_stat("paragraphs", "section body paragraph count")
+end
+function App:insert_section_body_headings()
+  self:insert_section_body_stat("headings", "section body heading count")
+end
+
 function App:section_body_callout(kind, label)
   local changed = self:notebook():set_current_section_body_callout(kind)
   self.status = changed and ("section body converted to " .. label .. " callout") or
