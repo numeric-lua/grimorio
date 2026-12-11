@@ -1040,6 +1040,11 @@ function UI:palette_commands()
     { id = "section-ordered", label = "Convert section to ordered list" },
     { id = "section-tasks", label = "Convert section to task list" },
     { id = "section-plain", label = "Remove Markdown prefixes from section" },
+    { id = "section-body-upper", label = "Uppercase section body" },
+    { id = "section-body-lower", label = "Lowercase section body" },
+    { id = "section-body-title", label = "Title-case section body" },
+    { id = "section-body-sentence", label = "Sentence-case section body" },
+    { id = "section-body-toggle", label = "Toggle case of section body" },
     { id = "section-sort-alpha", label = "Sort section paragraphs alphabetically" },
     { id = "section-sort-reverse", label = "Reverse section paragraphs" },
     { id = "section-sort-length", label = "Sort section paragraphs by length" },
@@ -1739,6 +1744,11 @@ function UI:run_palette_command(id)
   elseif id == "section-ordered" then self.app:section_to_ordered()
   elseif id == "section-tasks" then self.app:section_to_tasks()
   elseif id == "section-plain" then self.app:section_to_plain()
+  elseif id == "section-body-upper" then self.app:section_body_upper()
+  elseif id == "section-body-lower" then self.app:section_body_lower()
+  elseif id == "section-body-title" then self.app:section_body_title()
+  elseif id == "section-body-sentence" then self.app:section_body_sentence()
+  elseif id == "section-body-toggle" then self.app:section_body_toggle()
   elseif id == "section-sort-alpha" then self.app:arrange_section_alpha()
   elseif id == "section-sort-reverse" then self.app:arrange_section_reverse()
   elseif id == "section-sort-length" then self.app:arrange_section_length()

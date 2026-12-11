@@ -1852,6 +1852,28 @@ function App:insert_section_shortest_word_length()
     "section shortest word length")
 end
 
+function App:transform_section_body_case(mode, label)
+  local changed = self:notebook():transform_current_section_body_case(mode)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:section_body_upper()
+  self:transform_section_body_case("upper", "uppercased")
+end
+function App:section_body_lower()
+  self:transform_section_body_case("lower", "lowercased")
+end
+function App:section_body_title()
+  self:transform_section_body_case("title", "title-cased")
+end
+function App:section_body_sentence()
+  self:transform_section_body_case("sentence", "sentence-cased")
+end
+function App:section_body_toggle()
+  self:transform_section_body_case("toggle", "case toggled")
+end
+
 function App:arrange_section(mode, label)
   local changed = self:notebook():arrange_section_paragraphs(mode)
   self.status = changed and ("section paragraphs " .. label) or

@@ -484,6 +484,33 @@ test("computes heading level stats: deepest, shallowest, common", function()
   eq(common, nil)
 end)
 
+test("transforms section body case while preserving its heading", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\ntext\n## B\nhello WORLD.\n# C\nend"
+  local function fresh()
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = source:find("## B", 1, true)
+    return notebook, cell
+  end
+  local cases = {
+    { "upper", "HELLO WORLD." }, { "lower", "hello world." },
+    { "title", "Hello World." }, { "sentence", "Hello world." },
+    { "toggle", "HELLO world." },
+  }
+  for _, case in ipairs(cases) do
+    local notebook, cell = fresh()
+    eq(notebook:transform_current_section_body_case(case[1]), true)
+    eq(cell.source, "# A\ntext\n## B\n" .. case[2] .. "\n# C\nend")
+  end
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  eq(notebook:transform_current_section_body_case("bogus"), false)
+end)
+
 test("sorts, reverses, and dedupes section body paragraphs", function()
   local Notebook = require("notebook.model")
   local function arrange(source, mode)

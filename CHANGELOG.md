@@ -400,6 +400,11 @@
 - copy the current section as numbered lines;
 - copy the current section as an HTML `<pre>` block;
 - copy the current section as a fenced code block;
+- uppercase the current section body;
+- lowercase the current section body;
+- title-case the current section body;
+- sentence-case the current section body;
+- toggle the case of the current section body;
 - sort current section body paragraphs alphabetically;
 - reverse current section body paragraphs;
 - sort current section body paragraphs by length;

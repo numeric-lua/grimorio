@@ -50,6 +50,8 @@ local calls = {
   section_prev_sibling = 0, section_first_child = 0,
   section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
   section_chars = 0, section_md_links = 0, section_wiki_links = 0,
+  section_body_upper = 0, section_body_lower = 0, section_body_title = 0,
+  section_body_sentence = 0, section_body_toggle = 0,
   section_sort_alpha = 0, section_sort_reverse = 0,
   section_sort_length = 0, section_sort_words = 0, section_dedupe = 0,
   section_strip_links = 0, section_strip_wiki = 0, section_strip_tags = 0,
@@ -290,6 +292,11 @@ local app = {
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
   insert_section_characters = function(self) calls.section_chars = calls.section_chars + 1 end,
   insert_section_markdown_links = function(self) calls.section_md_links = calls.section_md_links + 1 end,
+  section_body_upper = function(self) calls.section_body_upper = calls.section_body_upper + 1 end,
+  section_body_lower = function(self) calls.section_body_lower = calls.section_body_lower + 1 end,
+  section_body_title = function(self) calls.section_body_title = calls.section_body_title + 1 end,
+  section_body_sentence = function(self) calls.section_body_sentence = calls.section_body_sentence + 1 end,
+  section_body_toggle = function(self) calls.section_body_toggle = calls.section_body_toggle + 1 end,
   arrange_section_alpha = function(self) calls.section_sort_alpha = calls.section_sort_alpha + 1 end,
   arrange_section_reverse = function(self) calls.section_sort_reverse = calls.section_sort_reverse + 1 end,
   arrange_section_length = function(self) calls.section_sort_length = calls.section_sort_length + 1 end,
@@ -1053,7 +1060,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-strike", "section-highlight", "section-note", "section-tip",
     "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
-    "section-sort-alpha", "section-sort-reverse", "section-sort-length",
+    "section-body-upper", "section-body-lower", "section-body-title",
+    "section-body-sentence", "section-body-toggle", "section-sort-alpha",
+    "section-sort-reverse", "section-sort-length",
     "section-sort-words", "section-dedupe", "section-strip-links",
     "section-strip-wiki", "section-strip-tags",
     "section-strip-emphasis", "section-strip-code",
@@ -1746,6 +1755,14 @@ assert(calls.section_parent == 1 and calls.section_next_sibling == 1 and
   calls.section_last_child == 1, "palette section relations are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
+ui:run_palette_command("section-body-upper")
+ui:run_palette_command("section-body-lower")
+ui:run_palette_command("section-body-title")
+ui:run_palette_command("section-body-sentence")
+ui:run_palette_command("section-body-toggle")
+assert(calls.section_body_upper == 1 and calls.section_body_lower == 1 and
+  calls.section_body_title == 1 and calls.section_body_sentence == 1 and
+  calls.section_body_toggle == 1, "palette section-body-case commands are miswired")
 ui:run_palette_command("section-sort-alpha")
 ui:run_palette_command("section-sort-reverse")
 ui:run_palette_command("section-sort-length")
