@@ -1040,6 +1040,11 @@ function UI:palette_commands()
     { id = "section-ordered", label = "Convert section to ordered list" },
     { id = "section-tasks", label = "Convert section to task list" },
     { id = "section-plain", label = "Remove Markdown prefixes from section" },
+    { id = "section-sort-alpha", label = "Sort section paragraphs alphabetically" },
+    { id = "section-sort-reverse", label = "Reverse section paragraphs" },
+    { id = "section-sort-length", label = "Sort section paragraphs by length" },
+    { id = "section-sort-words", label = "Sort section paragraphs by word count" },
+    { id = "section-dedupe", label = "Dedupe section paragraphs" },
     { id = "section-strip-links", label = "Strip Markdown links from section" },
     { id = "section-strip-wiki", label = "Strip wiki links from section" },
     { id = "section-strip-tags", label = "Strip tags from section" },
@@ -1734,6 +1739,11 @@ function UI:run_palette_command(id)
   elseif id == "section-ordered" then self.app:section_to_ordered()
   elseif id == "section-tasks" then self.app:section_to_tasks()
   elseif id == "section-plain" then self.app:section_to_plain()
+  elseif id == "section-sort-alpha" then self.app:arrange_section_alpha()
+  elseif id == "section-sort-reverse" then self.app:arrange_section_reverse()
+  elseif id == "section-sort-length" then self.app:arrange_section_length()
+  elseif id == "section-sort-words" then self.app:arrange_section_words()
+  elseif id == "section-dedupe" then self.app:arrange_section_dedupe()
   elseif id == "section-strip-links" then self.app:strip_section_links()
   elseif id == "section-strip-wiki" then self.app:strip_section_wiki_links()
   elseif id == "section-strip-tags" then self.app:strip_section_tags()

@@ -484,6 +484,29 @@ test("computes heading level stats: deepest, shallowest, common", function()
   eq(common, nil)
 end)
 
+test("sorts, reverses, and dedupes section body paragraphs", function()
+  local Notebook = require("notebook.model")
+  local function arrange(source, mode)
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local ok = notebook:arrange_section_paragraphs(mode)
+    return ok, notebook.cells[1].source
+  end
+  local ok, source = arrange("# A\nb\n\na\n\nc", "alpha")
+  eq(ok, true)
+  eq(source, "# A\na\n\nb\n\nc")
+  ok, source = arrange("# A\nb\n\na\n\nc", "reverse")
+  eq(source, "# A\nc\n\na\n\nb")
+  ok, source = arrange("# A\nbbb\n\na\n\ncc", "length")
+  eq(source, "# A\na\n\ncc\n\nbbb")
+  ok, source = arrange("# A\na b c\n\none\n\ntwo three", "words")
+  eq(source, "# A\none\n\ntwo three\n\na b c")
+  ok, source = arrange("# A\nb\n\na\n\nb", "dedupe")
+  eq(source, "# A\nb\n\na")
+  eq(arrange("# A", "alpha"), false)
+end)
+
 test("strips section markup and replaces the current section", function()
   local text = "[label](url) [[Wiki]] #tag **bold** *italic* ~~strike~~ ==hl== `code`"
   eq(Format.section_strip(text, "links"),

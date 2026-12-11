@@ -400,6 +400,11 @@
 - copy the current section as numbered lines;
 - copy the current section as an HTML `<pre>` block;
 - copy the current section as a fenced code block;
+- sort current section body paragraphs alphabetically;
+- reverse current section body paragraphs;
+- sort current section body paragraphs by length;
+- sort current section body paragraphs by word count;
+- deduplicate current section body paragraphs;
 - strip Markdown links from the current section;
 - strip wiki-link brackets from the current section;
 - strip tags from the current section;

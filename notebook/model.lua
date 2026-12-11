@@ -3833,6 +3833,57 @@ function Notebook:style_current_section(style)
   return true
 end
 
+function Notebook:arrange_section_paragraphs(mode)
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local start, stop = section_bounds(source, cell.cursor or 1)
+  if start == nil then return false end
+  local text = source:sub(start, stop)
+  local heading, body = text:match("^(.-)\n(.*)$")
+  if heading == nil or not heading:match("^%s*#+%s+") then
+    heading, body = "", text
+  end
+  local paragraphs = {}
+  for block in (body .. "\n\n"):gmatch("(.-)\n\n") do
+    if block:match("%S") then paragraphs[#paragraphs + 1] = block end
+  end
+  if #paragraphs < 2 then return false end
+  local function words(value) return select(2, value:gsub("%S+", "")) end
+  if mode == "alpha" then
+    table.sort(paragraphs)
+  elseif mode == "reverse" then
+    local reversed = {}
+    for index = #paragraphs, 1, -1 do reversed[#reversed + 1] = paragraphs[index] end
+    paragraphs = reversed
+  elseif mode == "length" then
+    table.sort(paragraphs, function(a, b)
+      if #a == #b then return a < b end
+      return #a < #b
+    end)
+  elseif mode == "words" then
+    table.sort(paragraphs, function(a, b)
+      local left, right = words(a), words(b)
+      if left == right then return a < b end
+      return left < right
+    end)
+  elseif mode == "dedupe" then
+    local seen, unique = {}, {}
+    for _, paragraph in ipairs(paragraphs) do
+      if not seen[paragraph] then
+        seen[paragraph] = true
+        unique[#unique + 1] = paragraph
+      end
+    end
+    paragraphs = unique
+  else
+    return false
+  end
+  local arranged = table.concat(paragraphs, "\n\n")
+  if heading ~= "" then arranged = heading .. "\n" .. arranged end
+  return self:replace_current_section(arranged)
+end
+
 function Notebook:replace_current_section(text)
   local cell = self:selected()
   if cell == nil or cell.kind ~= "markdown" then return false end

@@ -1852,6 +1852,28 @@ function App:insert_section_shortest_word_length()
     "section shortest word length")
 end
 
+function App:arrange_section(mode, label)
+  local changed = self:notebook():arrange_section_paragraphs(mode)
+  self.status = changed and ("section paragraphs " .. label) or
+    "section unchanged"
+end
+
+function App:arrange_section_alpha()
+  self:arrange_section("alpha", "sorted alphabetically")
+end
+function App:arrange_section_reverse()
+  self:arrange_section("reverse", "reversed")
+end
+function App:arrange_section_length()
+  self:arrange_section("length", "sorted by length")
+end
+function App:arrange_section_words()
+  self:arrange_section("words", "sorted by word count")
+end
+function App:arrange_section_dedupe()
+  self:arrange_section("dedupe", "deduplicated")
+end
+
 function App:strip_section_markup(mode, label)
   local text = self:notebook():current_section_text()
   if text == nil then
