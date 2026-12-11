@@ -3833,6 +3833,36 @@ function Notebook:style_current_section(style)
   return true
 end
 
+function Notebook:style_current_section_body(style)
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local start, stop = section_bounds(source, cell.cursor or 1)
+  if start == nil then return false end
+  local text = source:sub(start, stop)
+  local heading, body = text:match("^(.-)\n(.*)$")
+  if heading == nil or not heading:match("^%s*#+%s+") then
+    heading, body = "", text
+  end
+  if body == "" then return false end
+  local marker
+  if style == "bold" then marker = "**"
+  elseif style == "italic" then marker = "*"
+  elseif style == "code" then marker = "`"
+  elseif style == "strike" then marker = "~~"
+  elseif style == "highlight" then marker = "=="
+  else return false end
+  local length = #marker
+  if body:sub(1, length) == marker and body:sub(-length) == marker and
+    #body > length * 2 then
+    body = body:sub(length + 1, -length - 1)
+  else
+    body = marker .. body .. marker
+  end
+  local changed = heading ~= "" and heading .. "\n" .. body or body
+  return self:replace_current_section(changed)
+end
+
 function Notebook:transform_current_section_body_case(mode)
   local cell = self:selected()
   if cell == nil or cell.kind ~= "markdown" then return false end

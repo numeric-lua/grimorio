@@ -1852,6 +1852,22 @@ function App:insert_section_shortest_word_length()
     "section shortest word length")
 end
 
+function App:style_section_body(style, label)
+  local changed = self:notebook():style_current_section_body(style)
+  self.status = changed and ("section body styled as " .. label) or
+    "section body unchanged"
+end
+
+function App:section_body_bold() self:style_section_body("bold", "bold") end
+function App:section_body_italic() self:style_section_body("italic", "italic") end
+function App:section_body_code() self:style_section_body("code", "inline code") end
+function App:section_body_strike()
+  self:style_section_body("strike", "strikethrough")
+end
+function App:section_body_highlight()
+  self:style_section_body("highlight", "highlight")
+end
+
 function App:transform_section_body_case(mode, label)
   local changed = self:notebook():transform_current_section_body_case(mode)
   self.status = changed and ("section body " .. label) or

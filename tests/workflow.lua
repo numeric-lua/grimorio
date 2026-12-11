@@ -50,6 +50,8 @@ local calls = {
   section_prev_sibling = 0, section_first_child = 0,
   section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
   section_chars = 0, section_md_links = 0, section_wiki_links = 0,
+  section_body_bold = 0, section_body_italic = 0, section_body_code = 0,
+  section_body_strike = 0, section_body_highlight = 0,
   section_body_upper = 0, section_body_lower = 0, section_body_title = 0,
   section_body_sentence = 0, section_body_toggle = 0,
   section_sort_alpha = 0, section_sort_reverse = 0,
@@ -292,6 +294,11 @@ local app = {
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
   insert_section_characters = function(self) calls.section_chars = calls.section_chars + 1 end,
   insert_section_markdown_links = function(self) calls.section_md_links = calls.section_md_links + 1 end,
+  section_body_bold = function(self) calls.section_body_bold = calls.section_body_bold + 1 end,
+  section_body_italic = function(self) calls.section_body_italic = calls.section_body_italic + 1 end,
+  section_body_code = function(self) calls.section_body_code = calls.section_body_code + 1 end,
+  section_body_strike = function(self) calls.section_body_strike = calls.section_body_strike + 1 end,
+  section_body_highlight = function(self) calls.section_body_highlight = calls.section_body_highlight + 1 end,
   section_body_upper = function(self) calls.section_body_upper = calls.section_body_upper + 1 end,
   section_body_lower = function(self) calls.section_body_lower = calls.section_body_lower + 1 end,
   section_body_title = function(self) calls.section_body_title = calls.section_body_title + 1 end,
@@ -1060,7 +1067,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-strike", "section-highlight", "section-note", "section-tip",
     "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
-    "section-body-upper", "section-body-lower", "section-body-title",
+    "section-body-bold", "section-body-italic", "section-body-code",
+    "section-body-strike", "section-body-highlight", "section-body-upper",
+    "section-body-lower", "section-body-title",
     "section-body-sentence", "section-body-toggle", "section-sort-alpha",
     "section-sort-reverse", "section-sort-length",
     "section-sort-words", "section-dedupe", "section-strip-links",
@@ -1755,6 +1764,14 @@ assert(calls.section_parent == 1 and calls.section_next_sibling == 1 and
   calls.section_last_child == 1, "palette section relations are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
+ui:run_palette_command("section-body-bold")
+ui:run_palette_command("section-body-italic")
+ui:run_palette_command("section-body-code")
+ui:run_palette_command("section-body-strike")
+ui:run_palette_command("section-body-highlight")
+assert(calls.section_body_bold == 1 and calls.section_body_italic == 1 and
+  calls.section_body_code == 1 and calls.section_body_strike == 1 and
+  calls.section_body_highlight == 1, "palette section-body-style commands are miswired")
 ui:run_palette_command("section-body-upper")
 ui:run_palette_command("section-body-lower")
 ui:run_palette_command("section-body-title")

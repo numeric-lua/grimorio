@@ -400,6 +400,11 @@
 - copy the current section as numbered lines;
 - copy the current section as an HTML `<pre>` block;
 - copy the current section as a fenced code block;
+- toggle bold on the current section body;
+- toggle italic on the current section body;
+- toggle inline code on the current section body;
+- toggle strikethrough on the current section body;
+- toggle highlight on the current section body;
 - uppercase the current section body;
 - lowercase the current section body;
 - title-case the current section body;
