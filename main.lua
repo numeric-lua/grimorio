@@ -1852,6 +1852,28 @@ function App:insert_section_shortest_word_length()
     "section shortest word length")
 end
 
+function App:strip_section_body_markup(mode, label)
+  local changed = self:notebook():strip_current_section_body(mode)
+  self.status = changed and ("stripped section body " .. label) or
+    "section body unchanged"
+end
+
+function App:strip_section_body_links()
+  self:strip_section_body_markup("links", "Markdown links")
+end
+function App:strip_section_body_wiki_links()
+  self:strip_section_body_markup("wiki", "wiki links")
+end
+function App:strip_section_body_tags()
+  self:strip_section_body_markup("tags", "tags")
+end
+function App:strip_section_body_emphasis()
+  self:strip_section_body_markup("emphasis", "emphasis")
+end
+function App:strip_section_body_code()
+  self:strip_section_body_markup("code", "inline code")
+end
+
 function App:section_body_callout(kind, label)
   local changed = self:notebook():set_current_section_body_callout(kind)
   self.status = changed and ("section body converted to " .. label .. " callout") or

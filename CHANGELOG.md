@@ -400,6 +400,11 @@
 - copy the current section as numbered lines;
 - copy the current section as an HTML `<pre>` block;
 - copy the current section as a fenced code block;
+- strip Markdown links from the current section body;
+- strip wiki-link brackets from the current section body;
+- strip tags from the current section body;
+- strip emphasis markers from the current section body;
+- strip inline-code backticks from the current section body;
 - convert the current section body to a note callout;
 - convert the current section body to a tip callout;
 - convert the current section body to an important callout;

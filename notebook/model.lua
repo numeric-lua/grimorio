@@ -3833,6 +3833,39 @@ function Notebook:style_current_section(style)
   return true
 end
 
+function Notebook:strip_current_section_body(mode)
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local start, stop = section_bounds(source, cell.cursor or 1)
+  if start == nil then return false end
+  local text = source:sub(start, stop)
+  local heading, body = text:match("^(.-)\n(.*)$")
+  if heading == nil or not heading:match("^%s*#+%s+") then
+    heading, body = "", text
+  end
+  local changed
+  if mode == "links" then
+    changed = body:gsub("%[([^%]]*)%]%([^%)]*%)", "%1")
+  elseif mode == "wiki" then
+    changed = body:gsub("%[%[([^%]]*)%]%]", "%1")
+  elseif mode == "tags" then
+    changed = body:gsub("%s#[%w%-_]+", "")
+  elseif mode == "emphasis" then
+    changed = body:gsub("%*%*(.-)%*%*", "%1")
+    changed = changed:gsub("~~(.-)~~", "%1")
+    changed = changed:gsub("==(.-)==", "%1")
+    changed = changed:gsub("%*(.-)%*", "%1")
+  elseif mode == "code" then
+    changed = body:gsub("`([^`]*)`", "%1")
+  else
+    return false
+  end
+  if changed == body then return false end
+  if heading ~= "" then changed = heading .. "\n" .. changed end
+  return self:replace_current_section(changed)
+end
+
 function Notebook:set_current_section_body_callout(kind)
   local labels = { note = "NOTE", tip = "TIP", important = "IMPORTANT",
     warning = "WARNING", caution = "CAUTION" }

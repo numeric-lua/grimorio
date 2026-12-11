@@ -484,6 +484,35 @@ test("computes heading level stats: deepest, shallowest, common", function()
   eq(common, nil)
 end)
 
+test("strips section body markup while preserving its heading", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\ntext\n## B\n[link](url) [[Wiki]] #tag **bold** `code`\n# C\nend"
+  local function fresh()
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = source:find("## B", 1, true)
+    return notebook, cell
+  end
+  local cases = {
+    { "links", "link [[Wiki]] #tag **bold** `code`" },
+    { "wiki", "[link](url) Wiki #tag **bold** `code`" },
+    { "tags", "[link](url) [[Wiki]] **bold** `code`" },
+    { "emphasis", "[link](url) [[Wiki]] #tag bold `code`" },
+    { "code", "[link](url) [[Wiki]] #tag **bold** code" },
+  }
+  for _, case in ipairs(cases) do
+    local notebook, cell = fresh()
+    eq(notebook:strip_current_section_body(case[1]), true)
+    eq(cell.source, "# A\ntext\n## B\n" .. case[2] .. "\n# C\nend")
+  end
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  eq(notebook:strip_current_section_body("bogus"), false)
+end)
+
 test("converts section body to five callouts preserving heading", function()
   local Notebook = require("notebook.model")
   local source = "# A\ntext\n## B\none\ntwo\n# C\nend"
