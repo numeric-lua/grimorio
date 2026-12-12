@@ -9,6 +9,11 @@
 - insert the current section body tag count;
 - insert the current section body code fence count;
 - insert the current section body table row count;
+- copy the current section body Markdown links;
+- copy the current section body wiki links;
+- copy the current section body tags;
+- copy the current section body code blocks;
+- copy the current section body table rows;
 
 ## [2.1.0] — 2026-12-11
 

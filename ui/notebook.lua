@@ -1040,6 +1040,11 @@ function UI:palette_commands()
     { id = "section-ordered", label = "Convert section to ordered list" },
     { id = "section-tasks", label = "Convert section to task list" },
     { id = "section-plain", label = "Remove Markdown prefixes from section" },
+    { id = "section-body-copy-markdown-links", label = "Copy section body Markdown links" },
+    { id = "section-body-copy-wiki-links", label = "Copy section body wiki links" },
+    { id = "section-body-copy-tags", label = "Copy section body tags" },
+    { id = "section-body-copy-code", label = "Copy section body code blocks" },
+    { id = "section-body-copy-tables", label = "Copy section body table rows" },
     { id = "section-body-markdown-links", label = "Insert section body Markdown link count" },
     { id = "section-body-wiki-links", label = "Insert section body wiki link count" },
     { id = "section-body-tags", label = "Insert section body tag count" },
@@ -1774,6 +1779,16 @@ function UI:run_palette_command(id)
   elseif id == "section-ordered" then self.app:section_to_ordered()
   elseif id == "section-tasks" then self.app:section_to_tasks()
   elseif id == "section-plain" then self.app:section_to_plain()
+  elseif id == "section-body-copy-markdown-links" then
+    self.app:copy_section_body_markdown_links()
+  elseif id == "section-body-copy-wiki-links" then
+    self.app:copy_section_body_wiki_links()
+  elseif id == "section-body-copy-tags" then
+    self.app:copy_section_body_tags()
+  elseif id == "section-body-copy-code" then
+    self.app:copy_section_body_code_fences()
+  elseif id == "section-body-copy-tables" then
+    self.app:copy_section_body_tables()
   elseif id == "section-body-markdown-links" then
     self.app:insert_section_body_markdown_links()
   elseif id == "section-body-wiki-links" then

@@ -50,6 +50,9 @@ local calls = {
   section_prev_sibling = 0, section_first_child = 0,
   section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
   section_chars = 0, section_md_links = 0, section_wiki_links = 0,
+  section_body_copy_md_links = 0, section_body_copy_wiki_links = 0,
+  section_body_copy_tags = 0, section_body_copy_code = 0,
+  section_body_copy_tables = 0,
   section_body_md_links = 0, section_body_wiki_links = 0,
   section_body_tags = 0, section_body_fences = 0, section_body_tables = 0,
   section_body_chars = 0, section_body_words = 0, section_body_lines = 0,
@@ -305,6 +308,11 @@ local app = {
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
   insert_section_characters = function(self) calls.section_chars = calls.section_chars + 1 end,
   insert_section_markdown_links = function(self) calls.section_md_links = calls.section_md_links + 1 end,
+  copy_section_body_markdown_links = function(self) calls.section_body_copy_md_links = calls.section_body_copy_md_links + 1 end,
+  copy_section_body_wiki_links = function(self) calls.section_body_copy_wiki_links = calls.section_body_copy_wiki_links + 1 end,
+  copy_section_body_tags = function(self) calls.section_body_copy_tags = calls.section_body_copy_tags + 1 end,
+  copy_section_body_code_fences = function(self) calls.section_body_copy_code = calls.section_body_copy_code + 1 end,
+  copy_section_body_tables = function(self) calls.section_body_copy_tables = calls.section_body_copy_tables + 1 end,
   insert_section_body_markdown_links = function(self) calls.section_body_md_links = calls.section_body_md_links + 1 end,
   insert_section_body_wiki_links = function(self) calls.section_body_wiki_links = calls.section_body_wiki_links + 1 end,
   insert_section_body_tags = function(self) calls.section_body_tags = calls.section_body_tags + 1 end,
@@ -1103,7 +1111,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-strike", "section-highlight", "section-note", "section-tip",
     "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
-    "section-body-markdown-links", "section-body-wiki-links",
+    "section-body-copy-markdown-links", "section-body-copy-wiki-links",
+    "section-body-copy-tags", "section-body-copy-code",
+    "section-body-copy-tables", "section-body-markdown-links",
+    "section-body-wiki-links",
     "section-body-tags", "section-body-code-fences",
     "section-body-table-rows", "section-body-characters",
     "section-body-words", "section-body-lines",
@@ -1812,6 +1823,16 @@ assert(calls.section_parent == 1 and calls.section_next_sibling == 1 and
   calls.section_last_child == 1, "palette section relations are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
+ui:run_palette_command("section-body-copy-markdown-links")
+ui:run_palette_command("section-body-copy-wiki-links")
+ui:run_palette_command("section-body-copy-tags")
+ui:run_palette_command("section-body-copy-code")
+ui:run_palette_command("section-body-copy-tables")
+assert(calls.section_body_copy_md_links == 1 and
+  calls.section_body_copy_wiki_links == 1 and
+  calls.section_body_copy_tags == 1 and calls.section_body_copy_code == 1 and
+  calls.section_body_copy_tables == 1,
+  "palette section-body-markup exports are miswired")
 ui:run_palette_command("section-body-markdown-links")
 ui:run_palette_command("section-body-wiki-links")
 ui:run_palette_command("section-body-tags")

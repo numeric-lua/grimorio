@@ -1874,6 +1874,35 @@ function App:strip_section_body_code()
   self:strip_section_body_markup("code", "inline code")
 end
 
+function App:copy_section_body_markup(mode, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local exported = require("notebook.format").section_markup_export(body, mode)
+  local ok = copy_text(exported)
+  self.status = ok and ("copied section body " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_body_markdown_links()
+  return self:copy_section_body_markup("markdown-links", "Markdown links")
+end
+function App:copy_section_body_wiki_links()
+  return self:copy_section_body_markup("wiki-links", "wiki links")
+end
+function App:copy_section_body_tags()
+  return self:copy_section_body_markup("tags", "tags")
+end
+function App:copy_section_body_code_fences()
+  return self:copy_section_body_markup("fences", "code blocks")
+end
+function App:copy_section_body_tables()
+  return self:copy_section_body_markup("tables", "table rows")
+end
+
 function App:insert_section_body_markup_stat(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
