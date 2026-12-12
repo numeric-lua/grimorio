@@ -1903,6 +1903,40 @@ function App:copy_section_body_tables()
   return self:copy_section_body_markup("tables", "table rows")
 end
 
+function App:copy_section_body_vocabulary(mode, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local exported = require("notebook.format").section_vocabulary_export(
+    body, mode)
+  if exported == nil then
+    self.status = "unsupported vocabulary format"
+    return false
+  end
+  local ok = copy_text(exported)
+  self.status = ok and ("copied section body vocabulary " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_body_vocabulary_frequency()
+  return self:copy_section_body_vocabulary("frequency", "by frequency")
+end
+function App:copy_section_body_vocabulary_top()
+  return self:copy_section_body_vocabulary("top", "top 10")
+end
+function App:copy_section_body_vocabulary_alphabetical()
+  return self:copy_section_body_vocabulary("alphabetical", "alphabetically")
+end
+function App:copy_section_body_vocabulary_hapax()
+  return self:copy_section_body_vocabulary("hapax", "hapax words")
+end
+function App:copy_section_body_vocabulary_json()
+  return self:copy_section_body_vocabulary("json", "as JSON")
+end
+
 function App:insert_section_body_metric(key, label, pattern)
   local body = self:notebook():current_section_body()
   if body == nil then

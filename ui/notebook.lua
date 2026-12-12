@@ -1045,6 +1045,11 @@ function UI:palette_commands()
     { id = "section-body-copy-tags", label = "Copy section body tags" },
     { id = "section-body-copy-code", label = "Copy section body code blocks" },
     { id = "section-body-copy-tables", label = "Copy section body table rows" },
+    { id = "section-body-vocab-frequency", label = "Copy section body vocabulary by frequency" },
+    { id = "section-body-vocab-top", label = "Copy section body top 10 words" },
+    { id = "section-body-vocab-alphabetical", label = "Copy section body vocabulary alphabetically" },
+    { id = "section-body-vocab-hapax", label = "Copy section body hapax words" },
+    { id = "section-body-vocab-json", label = "Copy section body vocabulary as JSON" },
     { id = "section-body-unique-words", label = "Insert section body unique word count" },
     { id = "section-body-longest-line", label = "Insert section body longest line length" },
     { id = "section-body-average-word-length", label = "Insert section body average word length" },
@@ -1794,6 +1799,16 @@ function UI:run_palette_command(id)
     self.app:copy_section_body_code_fences()
   elseif id == "section-body-copy-tables" then
     self.app:copy_section_body_tables()
+  elseif id == "section-body-vocab-frequency" then
+    self.app:copy_section_body_vocabulary_frequency()
+  elseif id == "section-body-vocab-top" then
+    self.app:copy_section_body_vocabulary_top()
+  elseif id == "section-body-vocab-alphabetical" then
+    self.app:copy_section_body_vocabulary_alphabetical()
+  elseif id == "section-body-vocab-hapax" then
+    self.app:copy_section_body_vocabulary_hapax()
+  elseif id == "section-body-vocab-json" then
+    self.app:copy_section_body_vocabulary_json()
   elseif id == "section-body-unique-words" then
     self.app:insert_section_body_unique_words()
   elseif id == "section-body-longest-line" then

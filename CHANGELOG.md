@@ -19,6 +19,11 @@
 - insert the current section body average word length;
 - insert the current section body sentence count;
 - insert the current section body estimated reading time;
+- copy the current section body vocabulary by frequency;
+- copy the current section body top 10 words;
+- copy the current section body vocabulary alphabetically;
+- copy the current section body hapax words;
+- copy the current section body vocabulary as JSON;
 
 ## [2.1.0] — 2026-12-11
 

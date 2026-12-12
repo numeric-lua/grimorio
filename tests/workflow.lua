@@ -50,6 +50,9 @@ local calls = {
   section_prev_sibling = 0, section_first_child = 0,
   section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
   section_chars = 0, section_md_links = 0, section_wiki_links = 0,
+  section_body_vocab_freq = 0, section_body_vocab_top = 0,
+  section_body_vocab_alpha = 0, section_body_vocab_hapax = 0,
+  section_body_vocab_json = 0,
   section_body_unique = 0, section_body_longest_line = 0,
   section_body_avg_word = 0, section_body_sentences = 0,
   section_body_reading = 0,
@@ -311,6 +314,11 @@ local app = {
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
   insert_section_characters = function(self) calls.section_chars = calls.section_chars + 1 end,
   insert_section_markdown_links = function(self) calls.section_md_links = calls.section_md_links + 1 end,
+  copy_section_body_vocabulary_frequency = function(self) calls.section_body_vocab_freq = calls.section_body_vocab_freq + 1 end,
+  copy_section_body_vocabulary_top = function(self) calls.section_body_vocab_top = calls.section_body_vocab_top + 1 end,
+  copy_section_body_vocabulary_alphabetical = function(self) calls.section_body_vocab_alpha = calls.section_body_vocab_alpha + 1 end,
+  copy_section_body_vocabulary_hapax = function(self) calls.section_body_vocab_hapax = calls.section_body_vocab_hapax + 1 end,
+  copy_section_body_vocabulary_json = function(self) calls.section_body_vocab_json = calls.section_body_vocab_json + 1 end,
   insert_section_body_unique_words = function(self) calls.section_body_unique = calls.section_body_unique + 1 end,
   insert_section_body_longest_line = function(self) calls.section_body_longest_line = calls.section_body_longest_line + 1 end,
   insert_section_body_average_word_length = function(self) calls.section_body_avg_word = calls.section_body_avg_word + 1 end,
@@ -1119,7 +1127,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-strike", "section-highlight", "section-note", "section-tip",
     "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
-    "section-body-unique-words", "section-body-longest-line",
+    "section-body-vocab-frequency", "section-body-vocab-top",
+    "section-body-vocab-alphabetical", "section-body-vocab-hapax",
+    "section-body-vocab-json", "section-body-unique-words",
+    "section-body-longest-line",
     "section-body-average-word-length", "section-body-sentences",
     "section-body-reading-time", "section-body-copy-markdown-links",
     "section-body-copy-wiki-links",
@@ -1834,6 +1845,15 @@ assert(calls.section_parent == 1 and calls.section_next_sibling == 1 and
   calls.section_last_child == 1, "palette section relations are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
+ui:run_palette_command("section-body-vocab-frequency")
+ui:run_palette_command("section-body-vocab-top")
+ui:run_palette_command("section-body-vocab-alphabetical")
+ui:run_palette_command("section-body-vocab-hapax")
+ui:run_palette_command("section-body-vocab-json")
+assert(calls.section_body_vocab_freq == 1 and calls.section_body_vocab_top == 1 and
+  calls.section_body_vocab_alpha == 1 and calls.section_body_vocab_hapax == 1 and
+  calls.section_body_vocab_json == 1,
+  "palette section-body-vocabulary exports are miswired")
 ui:run_palette_command("section-body-unique-words")
 ui:run_palette_command("section-body-longest-line")
 ui:run_palette_command("section-body-average-word-length")
