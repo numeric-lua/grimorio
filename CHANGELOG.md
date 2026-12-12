@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- insert the current section body Markdown link count;
+- insert the current section body wiki link count;
+- insert the current section body tag count;
+- insert the current section body code fence count;
+- insert the current section body table row count;
+
 ## [2.1.0] — 2026-12-11
 
 ### Added

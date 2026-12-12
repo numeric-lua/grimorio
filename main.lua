@@ -1874,6 +1874,36 @@ function App:strip_section_body_code()
   self:strip_section_body_markup("code", "inline code")
 end
 
+function App:insert_section_body_markup_stat(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_markup_stats(body)[key]
+  self:insert_snippet(tostring(value), label)
+end
+
+function App:insert_section_body_markdown_links()
+  self:insert_section_body_markup_stat("markdown_links",
+    "section body Markdown link count")
+end
+function App:insert_section_body_wiki_links()
+  self:insert_section_body_markup_stat("wiki_links",
+    "section body wiki link count")
+end
+function App:insert_section_body_tags()
+  self:insert_section_body_markup_stat("tags", "section body tag count")
+end
+function App:insert_section_body_code_fences()
+  self:insert_section_body_markup_stat("code_fences",
+    "section body code fence count")
+end
+function App:insert_section_body_table_rows()
+  self:insert_section_body_markup_stat("table_rows",
+    "section body table row count")
+end
+
 function App:insert_section_body_stat(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
