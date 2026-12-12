@@ -29,6 +29,11 @@
 - insert the current section body hapax count;
 - insert the current section body longest word length;
 - insert the current section body shortest word length;
+- insert the current section body shortest line length;
+- insert the current section body average line length;
+- insert the current section body blank line count;
+- insert the current section body nonblank line count;
+- insert the current section body longest line text;
 
 ## [2.1.0] — 2026-12-11
 

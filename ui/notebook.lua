@@ -1045,6 +1045,11 @@ function UI:palette_commands()
     { id = "section-body-copy-tags", label = "Copy section body tags" },
     { id = "section-body-copy-code", label = "Copy section body code blocks" },
     { id = "section-body-copy-tables", label = "Copy section body table rows" },
+    { id = "section-body-shortest-line", label = "Insert section body shortest line length" },
+    { id = "section-body-average-line", label = "Insert section body average line length" },
+    { id = "section-body-blank-lines", label = "Insert section body blank line count" },
+    { id = "section-body-nonblank-lines", label = "Insert section body nonblank line count" },
+    { id = "section-body-longest-line-text", label = "Insert section body longest line text" },
     { id = "section-body-second-word", label = "Insert section body second most common word" },
     { id = "section-body-least-word", label = "Insert section body least common word" },
     { id = "section-body-hapax", label = "Insert section body hapax count" },
@@ -1804,6 +1809,16 @@ function UI:run_palette_command(id)
     self.app:copy_section_body_code_fences()
   elseif id == "section-body-copy-tables" then
     self.app:copy_section_body_tables()
+  elseif id == "section-body-shortest-line" then
+    self.app:insert_section_body_shortest_line()
+  elseif id == "section-body-average-line" then
+    self.app:insert_section_body_average_line()
+  elseif id == "section-body-blank-lines" then
+    self.app:insert_section_body_blank_lines()
+  elseif id == "section-body-nonblank-lines" then
+    self.app:insert_section_body_nonblank_lines()
+  elseif id == "section-body-longest-line-text" then
+    self.app:insert_section_body_longest_line_text()
   elseif id == "section-body-second-word" then
     self.app:insert_section_body_second_common_word()
   elseif id == "section-body-least-word" then

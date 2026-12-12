@@ -1903,6 +1903,38 @@ function App:copy_section_body_tables()
   return self:copy_section_body_markup("tables", "table rows")
 end
 
+function App:insert_section_body_line_stat(key, label, pattern)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_line_stats(body)[key]
+  if pattern ~= nil then value = string.format(pattern, value) end
+  self:insert_snippet(tostring(value), label)
+end
+
+function App:insert_section_body_shortest_line()
+  self:insert_section_body_line_stat("shortest_line_length",
+    "section body shortest line length")
+end
+function App:insert_section_body_average_line()
+  self:insert_section_body_line_stat("average_line_length",
+    "section body average line length", "%.1f")
+end
+function App:insert_section_body_blank_lines()
+  self:insert_section_body_line_stat("blank_lines",
+    "section body blank line count")
+end
+function App:insert_section_body_nonblank_lines()
+  self:insert_section_body_line_stat("nonblank_lines",
+    "section body nonblank line count")
+end
+function App:insert_section_body_longest_line_text()
+  self:insert_section_body_line_stat("longest_line_text",
+    "section body longest line text")
+end
+
 function App:insert_section_body_word_ranking(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
