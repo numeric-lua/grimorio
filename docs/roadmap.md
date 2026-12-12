@@ -56,6 +56,7 @@
   prefixes/callouts/copy-formats/stats/metrics/markup-stats/body-case/
   body-styles/body-callouts/body-prefixes/body-strips/body-metrics/body-markup/
   body-markup-exports/body-analysis/body-vocabulary/body-word-ranking/body-lines/
+  body-sentences/
   arrange/
   markup-strips/
   markup-exports/

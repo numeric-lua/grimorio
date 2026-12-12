@@ -50,6 +50,9 @@ local calls = {
   section_prev_sibling = 0, section_first_child = 0,
   section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
   section_chars = 0, section_md_links = 0, section_wiki_links = 0,
+  section_body_longest_sentence = 0, section_body_shortest_sentence = 0,
+  section_body_longest_sentence_text = 0, section_body_sentences_per_para = 0,
+  section_body_long_sentences = 0,
   section_body_shortest_line = 0, section_body_avg_line = 0,
   section_body_blank_lines = 0, section_body_nonblank_lines = 0,
   section_body_longest_line_text = 0,
@@ -320,6 +323,11 @@ local app = {
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
   insert_section_characters = function(self) calls.section_chars = calls.section_chars + 1 end,
   insert_section_markdown_links = function(self) calls.section_md_links = calls.section_md_links + 1 end,
+  insert_section_body_longest_sentence = function(self) calls.section_body_longest_sentence = calls.section_body_longest_sentence + 1 end,
+  insert_section_body_shortest_sentence = function(self) calls.section_body_shortest_sentence = calls.section_body_shortest_sentence + 1 end,
+  insert_section_body_longest_sentence_text = function(self) calls.section_body_longest_sentence_text = calls.section_body_longest_sentence_text + 1 end,
+  insert_section_body_sentences_per_paragraph = function(self) calls.section_body_sentences_per_para = calls.section_body_sentences_per_para + 1 end,
+  insert_section_body_long_sentences = function(self) calls.section_body_long_sentences = calls.section_body_long_sentences + 1 end,
   insert_section_body_shortest_line = function(self) calls.section_body_shortest_line = calls.section_body_shortest_line + 1 end,
   insert_section_body_average_line = function(self) calls.section_body_avg_line = calls.section_body_avg_line + 1 end,
   insert_section_body_blank_lines = function(self) calls.section_body_blank_lines = calls.section_body_blank_lines + 1 end,
@@ -1143,6 +1151,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-strike", "section-highlight", "section-note", "section-tip",
     "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
+    "section-body-longest-sentence", "section-body-shortest-sentence",
+    "section-body-longest-sentence-text",
+    "section-body-sentences-per-paragraph", "section-body-long-sentences",
     "section-body-shortest-line", "section-body-average-line",
     "section-body-blank-lines", "section-body-nonblank-lines",
     "section-body-longest-line-text", "section-body-second-word",
@@ -1867,6 +1878,17 @@ assert(calls.section_parent == 1 and calls.section_next_sibling == 1 and
   calls.section_last_child == 1, "palette section relations are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
+ui:run_palette_command("section-body-longest-sentence")
+ui:run_palette_command("section-body-shortest-sentence")
+ui:run_palette_command("section-body-longest-sentence-text")
+ui:run_palette_command("section-body-sentences-per-paragraph")
+ui:run_palette_command("section-body-long-sentences")
+assert(calls.section_body_longest_sentence == 1 and
+  calls.section_body_shortest_sentence == 1 and
+  calls.section_body_longest_sentence_text == 1 and
+  calls.section_body_sentences_per_para == 1 and
+  calls.section_body_long_sentences == 1,
+  "palette section-body-sentence-stats commands are miswired")
 ui:run_palette_command("section-body-shortest-line")
 ui:run_palette_command("section-body-average-line")
 ui:run_palette_command("section-body-blank-lines")

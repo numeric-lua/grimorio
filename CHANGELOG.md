@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- insert the current section body longest sentence length;
+- insert the current section body shortest sentence length;
+- insert the current section body longest sentence text;
+- insert the current section body sentences per paragraph;
+- insert the current section body long sentence count;
 
 ## [2.1.0] — 2026-12-11
 
