@@ -1903,6 +1903,41 @@ function App:copy_section_body_tables()
   return self:copy_section_body_markup("tables", "table rows")
 end
 
+function App:insert_section_body_metric(key, label, pattern)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_stats(body)[key]
+  if value == nil then
+    self.status = "section body has no words"
+    return
+  end
+  if pattern ~= nil then value = string.format(pattern, value) end
+  self:insert_snippet(tostring(value), label)
+end
+
+function App:insert_section_body_unique_words()
+  self:insert_section_body_metric("unique_words",
+    "section body unique word count")
+end
+function App:insert_section_body_longest_line()
+  self:insert_section_body_metric("longest_line",
+    "section body longest line length")
+end
+function App:insert_section_body_average_word_length()
+  self:insert_section_body_metric("average_word_length",
+    "section body average word length", "%.1f")
+end
+function App:insert_section_body_sentences()
+  self:insert_section_body_metric("sentences", "section body sentence count")
+end
+function App:insert_section_body_reading_time()
+  self:insert_section_body_metric("reading_minutes",
+    "section body reading time", "%.1f min")
+end
+
 function App:insert_section_body_markup_stat(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

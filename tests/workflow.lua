@@ -50,6 +50,9 @@ local calls = {
   section_prev_sibling = 0, section_first_child = 0,
   section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
   section_chars = 0, section_md_links = 0, section_wiki_links = 0,
+  section_body_unique = 0, section_body_longest_line = 0,
+  section_body_avg_word = 0, section_body_sentences = 0,
+  section_body_reading = 0,
   section_body_copy_md_links = 0, section_body_copy_wiki_links = 0,
   section_body_copy_tags = 0, section_body_copy_code = 0,
   section_body_copy_tables = 0,
@@ -308,6 +311,11 @@ local app = {
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
   insert_section_characters = function(self) calls.section_chars = calls.section_chars + 1 end,
   insert_section_markdown_links = function(self) calls.section_md_links = calls.section_md_links + 1 end,
+  insert_section_body_unique_words = function(self) calls.section_body_unique = calls.section_body_unique + 1 end,
+  insert_section_body_longest_line = function(self) calls.section_body_longest_line = calls.section_body_longest_line + 1 end,
+  insert_section_body_average_word_length = function(self) calls.section_body_avg_word = calls.section_body_avg_word + 1 end,
+  insert_section_body_sentences = function(self) calls.section_body_sentences = calls.section_body_sentences + 1 end,
+  insert_section_body_reading_time = function(self) calls.section_body_reading = calls.section_body_reading + 1 end,
   copy_section_body_markdown_links = function(self) calls.section_body_copy_md_links = calls.section_body_copy_md_links + 1 end,
   copy_section_body_wiki_links = function(self) calls.section_body_copy_wiki_links = calls.section_body_copy_wiki_links + 1 end,
   copy_section_body_tags = function(self) calls.section_body_copy_tags = calls.section_body_copy_tags + 1 end,
@@ -1111,7 +1119,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-strike", "section-highlight", "section-note", "section-tip",
     "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
-    "section-body-copy-markdown-links", "section-body-copy-wiki-links",
+    "section-body-unique-words", "section-body-longest-line",
+    "section-body-average-word-length", "section-body-sentences",
+    "section-body-reading-time", "section-body-copy-markdown-links",
+    "section-body-copy-wiki-links",
     "section-body-copy-tags", "section-body-copy-code",
     "section-body-copy-tables", "section-body-markdown-links",
     "section-body-wiki-links",
@@ -1823,6 +1834,15 @@ assert(calls.section_parent == 1 and calls.section_next_sibling == 1 and
   calls.section_last_child == 1, "palette section relations are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
+ui:run_palette_command("section-body-unique-words")
+ui:run_palette_command("section-body-longest-line")
+ui:run_palette_command("section-body-average-word-length")
+ui:run_palette_command("section-body-sentences")
+ui:run_palette_command("section-body-reading-time")
+assert(calls.section_body_unique == 1 and calls.section_body_longest_line == 1 and
+  calls.section_body_avg_word == 1 and calls.section_body_sentences == 1 and
+  calls.section_body_reading == 1,
+  "palette section-body-metric commands are miswired")
 ui:run_palette_command("section-body-copy-markdown-links")
 ui:run_palette_command("section-body-copy-wiki-links")
 ui:run_palette_command("section-body-copy-tags")

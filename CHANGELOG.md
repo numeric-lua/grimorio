@@ -14,6 +14,11 @@
 - copy the current section body tags;
 - copy the current section body code blocks;
 - copy the current section body table rows;
+- insert the current section body unique word count;
+- insert the current section body longest line length;
+- insert the current section body average word length;
+- insert the current section body sentence count;
+- insert the current section body estimated reading time;
 
 ## [2.1.0] — 2026-12-11
 

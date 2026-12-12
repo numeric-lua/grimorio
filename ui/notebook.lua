@@ -1045,6 +1045,11 @@ function UI:palette_commands()
     { id = "section-body-copy-tags", label = "Copy section body tags" },
     { id = "section-body-copy-code", label = "Copy section body code blocks" },
     { id = "section-body-copy-tables", label = "Copy section body table rows" },
+    { id = "section-body-unique-words", label = "Insert section body unique word count" },
+    { id = "section-body-longest-line", label = "Insert section body longest line length" },
+    { id = "section-body-average-word-length", label = "Insert section body average word length" },
+    { id = "section-body-sentences", label = "Insert section body sentence count" },
+    { id = "section-body-reading-time", label = "Insert section body reading time" },
     { id = "section-body-markdown-links", label = "Insert section body Markdown link count" },
     { id = "section-body-wiki-links", label = "Insert section body wiki link count" },
     { id = "section-body-tags", label = "Insert section body tag count" },
@@ -1789,6 +1794,16 @@ function UI:run_palette_command(id)
     self.app:copy_section_body_code_fences()
   elseif id == "section-body-copy-tables" then
     self.app:copy_section_body_tables()
+  elseif id == "section-body-unique-words" then
+    self.app:insert_section_body_unique_words()
+  elseif id == "section-body-longest-line" then
+    self.app:insert_section_body_longest_line()
+  elseif id == "section-body-average-word-length" then
+    self.app:insert_section_body_average_word_length()
+  elseif id == "section-body-sentences" then
+    self.app:insert_section_body_sentences()
+  elseif id == "section-body-reading-time" then
+    self.app:insert_section_body_reading_time()
   elseif id == "section-body-markdown-links" then
     self.app:insert_section_body_markdown_links()
   elseif id == "section-body-wiki-links" then
