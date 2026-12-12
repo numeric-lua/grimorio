@@ -1903,6 +1903,41 @@ function App:copy_section_body_tables()
   return self:copy_section_body_markup("tables", "table rows")
 end
 
+function App:insert_section_body_word_ranking(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_stats(body)[key]
+  if value == nil then
+    self.status = "section body has no words"
+    return
+  end
+  self:insert_snippet(tostring(value), label)
+end
+
+function App:insert_section_body_second_common_word()
+  self:insert_section_body_word_ranking("second_common_word",
+    "section body second most common word")
+end
+function App:insert_section_body_least_common_word()
+  self:insert_section_body_word_ranking("least_common_word",
+    "section body least common word")
+end
+function App:insert_section_body_hapax_count()
+  self:insert_section_body_word_ranking("hapax_count",
+    "section body hapax count")
+end
+function App:insert_section_body_longest_word_length()
+  self:insert_section_body_word_ranking("longest_word_length",
+    "section body longest word length")
+end
+function App:insert_section_body_shortest_word_length()
+  self:insert_section_body_word_ranking("shortest_word_length",
+    "section body shortest word length")
+end
+
 function App:copy_section_body_vocabulary(mode, label)
   local body = self:notebook():current_section_body()
   if body == nil then

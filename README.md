@@ -468,7 +468,7 @@ cleanup, cell/line case/line transforms/prefixes/H4-H6/rule/plain/styles, typogr
 line structure/copy/indentation cleanup,
 Markdown inline/block/link
 formatting, task-list/line-task/rule/code/table/footnote/callout/context/statistics/
-cursor/line-metrics/heading-summaries/level-stats/current-heading/links/copies/sections/relations/case/styles/prefixes/callouts/copy-formats/stats/metrics/markup-stats/body-case/body-styles/body-callouts/body-prefixes/body-strips/body-metrics/body-markup/body-markup-exports/body-analysis/body-vocabulary/arrange/markup-strips/markup-exports/line-stats/paragraph-stats/sentence-stats/vocabulary/word-ranking/exports/wiki-link/tag/task-summaries
+cursor/line-metrics/heading-summaries/level-stats/current-heading/links/copies/sections/relations/case/styles/prefixes/callouts/copy-formats/stats/metrics/markup-stats/body-case/body-styles/body-callouts/body-prefixes/body-strips/body-metrics/body-markup/body-markup-exports/body-analysis/body-vocabulary/body-word-ranking/arrange/markup-strips/markup-exports/line-stats/paragraph-stats/sentence-stats/vocabulary/word-ranking/exports/wiki-link/tag/task-summaries
 insertion and bulk
 task-state conversion, table row/column/alignment
 editing, row/column move/duplicate/sort, table delete/clear/CSV/TSV/sort/
@@ -923,7 +923,8 @@ without changing the heading. Body vocabulary exports copy frequency, top 10, al
 forms. Body markup exports copy Markdown links, wiki links, tags, code blocks, or
 table rows. Body metrics insert Markdown-link, wiki-link, tag, code-fence, table-row,
 character, word, line, paragraph, heading, unique-word, longest-line,
-average-word-length, sentence, or reading-time values for the body alone. Body strip actions remove Markdown links,
+average-word-length, sentence, reading-time, second/least-common-word, hapax,
+or longest/shortest word-length values for the body alone. Body strip actions remove Markdown links,
 wiki-link brackets, tags, emphasis markers, or inline-code backticks. Section arrange actions sort body paragraphs alphabetically, by length, or by
 word count, reverse them, or remove duplicates. Section strip actions remove Markdown links, wiki-link brackets, tags,
 emphasis markers, or inline-code backticks. Section markup exports copy Markdown links, wiki links, tags, code blocks, or

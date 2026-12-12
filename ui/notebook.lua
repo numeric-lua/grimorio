@@ -1045,6 +1045,11 @@ function UI:palette_commands()
     { id = "section-body-copy-tags", label = "Copy section body tags" },
     { id = "section-body-copy-code", label = "Copy section body code blocks" },
     { id = "section-body-copy-tables", label = "Copy section body table rows" },
+    { id = "section-body-second-word", label = "Insert section body second most common word" },
+    { id = "section-body-least-word", label = "Insert section body least common word" },
+    { id = "section-body-hapax", label = "Insert section body hapax count" },
+    { id = "section-body-longest-word-length", label = "Insert section body longest word length" },
+    { id = "section-body-shortest-word-length", label = "Insert section body shortest word length" },
     { id = "section-body-vocab-frequency", label = "Copy section body vocabulary by frequency" },
     { id = "section-body-vocab-top", label = "Copy section body top 10 words" },
     { id = "section-body-vocab-alphabetical", label = "Copy section body vocabulary alphabetically" },
@@ -1799,6 +1804,16 @@ function UI:run_palette_command(id)
     self.app:copy_section_body_code_fences()
   elseif id == "section-body-copy-tables" then
     self.app:copy_section_body_tables()
+  elseif id == "section-body-second-word" then
+    self.app:insert_section_body_second_common_word()
+  elseif id == "section-body-least-word" then
+    self.app:insert_section_body_least_common_word()
+  elseif id == "section-body-hapax" then
+    self.app:insert_section_body_hapax_count()
+  elseif id == "section-body-longest-word-length" then
+    self.app:insert_section_body_longest_word_length()
+  elseif id == "section-body-shortest-word-length" then
+    self.app:insert_section_body_shortest_word_length()
   elseif id == "section-body-vocab-frequency" then
     self.app:copy_section_body_vocabulary_frequency()
   elseif id == "section-body-vocab-top" then

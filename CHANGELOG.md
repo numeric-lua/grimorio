@@ -24,6 +24,11 @@
 - copy the current section body vocabulary alphabetically;
 - copy the current section body hapax words;
 - copy the current section body vocabulary as JSON;
+- insert the current section body second most common word;
+- insert the current section body least common word;
+- insert the current section body hapax count;
+- insert the current section body longest word length;
+- insert the current section body shortest word length;
 
 ## [2.1.0] — 2026-12-11
 
