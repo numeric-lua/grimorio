@@ -1,3 +1,29 @@
+# Grimório 2.1.0
+
+This release adds heading-scoped editing to the notebook editor. Every
+command works on the cell under the cursor and is wired into the palette and
+keymap; notebook files and existing APIs are unchanged.
+
+- **Paragraph editing.** Case conversion, line joining, whitespace
+  normalisation, wrapping, inline-markup toggles, sorting, heading-level
+  conversion, callout conversion, and copy-as-JSON/code/HTML forms.
+- **Heading commands.** Level counts and deepest/shallowest/most-common
+  level statistics, level selection, heading trail/anchors, Markdown, wiki
+  and reference-style link insertion, and parent/child/sibling section
+  selection.
+- **Section operations.** Section start/end selection, copy/duplicate/delete,
+  case and inline-markup toggles, callout/blockquote/list conversion, Markdown
+  prefix stripping, and copy-as-JSON/code/HTML forms.
+- **Section body commands.** Character, word, line, paragraph and heading
+  counts, markup stripping, callout and list conversion, case and markup
+  toggles, and paragraph sorting, reversing and deduplication.
+- **Section statistics.** Link, tag, code-fence and table-row counts,
+  character/word/line/paragraph counts, longest and shortest paragraphs,
+  lines, sentences and words, unique words, blank lines, reading time, and
+  type-token ratio.
+- **Section text analysis.** Vocabulary by frequency, top-10 words,
+  alphabetical vocabulary, hapax words, and JSON vocabulary export.
+
 # Grimório 2.0.0
 
 Lua Notebooks is now **Grimório** — a magical notebook for Lua, LÖVR and

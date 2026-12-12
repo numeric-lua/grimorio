@@ -3,7 +3,7 @@
 **Um caderno mágico para Lua, LÖVR e shaders.** A LÖVR-hosted notebook
 environment for interactive science, visualization, and game development.
 
-This is the **Grimório 2.0.0** rebranding milestone. It is still not a
+This is the **Grimório 2.1.0** release. It is still not a
 JupyterLab replacement; the goal is a native notebook that treats a real-time
 scene as a first-class output.
 
@@ -520,7 +520,7 @@ compositor and window stacking.
 ## LuaRocks
 
 ```sh
-luarocks make grimorio-2.0.0-1.rockspec
+luarocks make grimorio-2.1.0-1.rockspec
 grimorio
 ```
 
@@ -529,7 +529,7 @@ The rockspec installs the app source under the LuaRocks share tree and a
 
 ```sh
 make rock
-luarocks install grimorio-2.0.0-1.src.rock
+luarocks install grimorio-2.1.0-1.src.rock
 ```
 
 Publishing to a remote rock server is intentionally not automated.

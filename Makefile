@@ -93,8 +93,8 @@ install-desktop:
 	INSTALL_DESKTOP=1 ./scripts/install.sh
 
 rock:
-	luarocks lint grimorio-2.0.0-1.rockspec
-	luarocks pack grimorio-2.0.0-1.rockspec
+	luarocks lint grimorio-2.1.0-1.rockspec
+	luarocks pack grimorio-2.1.0-1.rockspec
 
 clean:
 	rm -rf .lovrshadercache dist *.src.rock

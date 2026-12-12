@@ -140,5 +140,5 @@ LUANB_SMOKE_WORKFLOW=1 lovr . # shortcut and restart/run-all smoke
 ./scripts/input-smoke.sh   # needs a seat and /dev/uinput
 ./scripts/visual-smoke.sh  # needs a display
 ./scripts/scene-qa.sh      # needs chromium
-luarocks make grimorio-2.0.0-1.rockspec --tree=/tmp/luanb-rocks
+luarocks make grimorio-2.1.0-1.rockspec --tree=/tmp/luanb-rocks
 ```
