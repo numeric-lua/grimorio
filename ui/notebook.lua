@@ -1045,6 +1045,11 @@ function UI:palette_commands()
     { id = "section-body-copy-tags", label = "Copy section body tags" },
     { id = "section-body-copy-code", label = "Copy section body code blocks" },
     { id = "section-body-copy-tables", label = "Copy section body table rows" },
+    { id = "section-body-lines-alpha", label = "Sort section body lines alphabetically" },
+    { id = "section-body-lines-reverse", label = "Reverse section body lines" },
+    { id = "section-body-lines-length", label = "Sort section body lines by length" },
+    { id = "section-body-lines-dedupe", label = "Dedupe section body lines" },
+    { id = "section-body-lines-number", label = "Number section body lines" },
     { id = "section-body-longest-paragraph", label = "Insert section body longest paragraph length" },
     { id = "section-body-shortest-paragraph", label = "Insert section body shortest paragraph length" },
     { id = "section-body-average-paragraph", label = "Insert section body average paragraph length" },
@@ -1819,6 +1824,16 @@ function UI:run_palette_command(id)
     self.app:copy_section_body_code_fences()
   elseif id == "section-body-copy-tables" then
     self.app:copy_section_body_tables()
+  elseif id == "section-body-lines-alpha" then
+    self.app:arrange_section_body_lines_alpha()
+  elseif id == "section-body-lines-reverse" then
+    self.app:arrange_section_body_lines_reverse()
+  elseif id == "section-body-lines-length" then
+    self.app:arrange_section_body_lines_length()
+  elseif id == "section-body-lines-dedupe" then
+    self.app:arrange_section_body_lines_dedupe()
+  elseif id == "section-body-lines-number" then
+    self.app:arrange_section_body_lines_number()
   elseif id == "section-body-longest-paragraph" then
     self.app:insert_section_body_longest_paragraph()
   elseif id == "section-body-shortest-paragraph" then

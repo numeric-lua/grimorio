@@ -3833,6 +3833,54 @@ function Notebook:style_current_section(style)
   return true
 end
 
+function Notebook:arrange_current_section_body_lines(mode)
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local start, stop = section_bounds(source, cell.cursor or 1)
+  if start == nil then return false end
+  local text = source:sub(start, stop)
+  local heading, body = text:match("^(.-)\n(.*)$")
+  if heading == nil or not heading:match("^%s*#+%s+") then
+    heading, body = "", text
+  end
+  local lines = {}
+  for line in (body .. "\n"):gmatch("(.-)\n") do
+    if line:match("%S") then lines[#lines + 1] = line end
+  end
+  if #lines < 2 then return false end
+  if mode == "alpha" then
+    table.sort(lines)
+  elseif mode == "reverse" then
+    local reversed = {}
+    for index = #lines, 1, -1 do reversed[#reversed + 1] = lines[index] end
+    lines = reversed
+  elseif mode == "length" then
+    table.sort(lines, function(a, b)
+      if #a == #b then return a < b end
+      return #a < #b
+    end)
+  elseif mode == "dedupe" then
+    local seen, unique = {}, {}
+    for _, line in ipairs(lines) do
+      if not seen[line] then
+        seen[line] = true
+        unique[#unique + 1] = line
+      end
+    end
+    lines = unique
+  elseif mode == "number" then
+    for index, line in ipairs(lines) do
+      lines[index] = index .. ". " .. line:gsub("^%s*%d+[%.%)]%s*", "")
+    end
+  else
+    return false
+  end
+  local changed = table.concat(lines, "\n")
+  if heading ~= "" then changed = heading .. "\n" .. changed end
+  return self:replace_current_section(changed)
+end
+
 function Notebook:strip_current_section_body(mode)
   local cell = self:selected()
   if cell == nil or cell.kind ~= "markdown" then return false end

@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- sort current section body lines alphabetically;
+- reverse current section body lines;
+- sort current section body lines by length;
+- deduplicate current section body lines;
+- number current section body lines;
 - insert the current section body longest paragraph length;
 - insert the current section body shortest paragraph length;
 - insert the current section body average paragraph length;

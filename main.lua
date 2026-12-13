@@ -1903,6 +1903,28 @@ function App:copy_section_body_tables()
   return self:copy_section_body_markup("tables", "table rows")
 end
 
+function App:arrange_section_body_lines(mode, label)
+  local changed = self:notebook():arrange_current_section_body_lines(mode)
+  self.status = changed and ("section body lines " .. label) or
+    "section body unchanged"
+end
+
+function App:arrange_section_body_lines_alpha()
+  self:arrange_section_body_lines("alpha", "sorted alphabetically")
+end
+function App:arrange_section_body_lines_reverse()
+  self:arrange_section_body_lines("reverse", "reversed")
+end
+function App:arrange_section_body_lines_length()
+  self:arrange_section_body_lines("length", "sorted by length")
+end
+function App:arrange_section_body_lines_dedupe()
+  self:arrange_section_body_lines("dedupe", "deduplicated")
+end
+function App:arrange_section_body_lines_number()
+  self:arrange_section_body_lines("number", "numbered")
+end
+
 function App:insert_section_body_paragraph_stat(key, label, pattern)
   local body = self:notebook():current_section_body()
   if body == nil then

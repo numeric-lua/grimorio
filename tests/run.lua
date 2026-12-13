@@ -497,6 +497,35 @@ test("returns the current section body without its heading", function()
   eq(notebook:current_section_body(), "text\n## B\none\ntwo")
 end)
 
+test("sorts, reverses, dedupes, and numbers section body lines", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\ntext\n## B\nb\na\nc\n# C\nend"
+  local function fresh(text)
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = text or source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = (text or source):find("## B", 1, true)
+    return notebook, cell
+  end
+  local cases = {
+    { "alpha", "a\nb\nc" }, { "reverse", "c\na\nb" },
+    { "length", "a\nb\nc" },
+  }
+  for _, case in ipairs(cases) do
+    local notebook, cell = fresh()
+    eq(notebook:arrange_current_section_body_lines(case[1]), true)
+    eq(cell.source, "# A\ntext\n## B\n" .. case[2] .. "\n# C\nend")
+  end
+  local notebook, cell = fresh("# A\ntext\n## B\nb\na\nb\n# C\nend")
+  eq(notebook:arrange_current_section_body_lines("dedupe"), true)
+  eq(cell.source, "# A\ntext\n## B\nb\na\n# C\nend")
+  notebook, cell = fresh()
+  eq(notebook:arrange_current_section_body_lines("number"), true)
+  eq(cell.source, "# A\ntext\n## B\n1. b\n2. a\n3. c\n# C\nend")
+  eq(notebook:arrange_current_section_body_lines("bogus"), false)
+end)
+
 test("strips section body markup while preserving its heading", function()
   local Notebook = require("notebook.model")
   local source = "# A\ntext\n## B\n[link](url) [[Wiki]] #tag **bold** `code`\n# C\nend"
