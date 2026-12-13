@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- copy the current section body as a JSON string;
+- copy the current section body as inline code;
+- copy the current section body as numbered lines;
+- copy the current section body as an HTML `<pre>` block;
+- copy the current section body as a fenced code block;
 - join current section body lines;
 - normalize spaces in the current section body;
 - split the current section body into sentences;

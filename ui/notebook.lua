@@ -1050,6 +1050,11 @@ function UI:palette_commands()
     { id = "section-body-split-sentences", label = "Split section body into sentences" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-copy-json", label = "Copy section body as JSON string" },
+    { id = "section-body-copy-inline-code", label = "Copy section body as inline code" },
+    { id = "section-body-copy-numbered", label = "Copy section body as numbered lines" },
+    { id = "section-body-copy-html-pre", label = "Copy section body as HTML <pre>" },
+    { id = "section-body-copy-fence", label = "Copy section body as fenced block" },
     { id = "section-body-lines-alpha", label = "Sort section body lines alphabetically" },
     { id = "section-body-lines-reverse", label = "Reverse section body lines" },
     { id = "section-body-lines-length", label = "Sort section body lines by length" },
@@ -1834,6 +1839,16 @@ function UI:run_palette_command(id)
   elseif id == "section-body-split-sentences" then self.app:section_body_sentences()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-copy-json" then
+    self.app:copy_section_body_json()
+  elseif id == "section-body-copy-inline-code" then
+    self.app:copy_section_body_code()
+  elseif id == "section-body-copy-numbered" then
+    self.app:copy_section_body_numbered()
+  elseif id == "section-body-copy-html-pre" then
+    self.app:copy_section_body_html_pre()
+  elseif id == "section-body-copy-fence" then
+    self.app:copy_section_body_fence()
   elseif id == "section-body-lines-alpha" then
     self.app:arrange_section_body_lines_alpha()
   elseif id == "section-body-lines-reverse" then
