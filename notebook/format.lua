@@ -2930,6 +2930,55 @@ function Format.section_markup_stats(text)
   }
 end
 
+function Format.section_paragraph_export(text, mode)
+  local paragraphs, current = {}, {}
+  for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+    if line:match("^%s*$") then
+      if #current > 0 then
+        paragraphs[#paragraphs + 1] = table.concat(current, "\n")
+        current = {}
+      end
+    else
+      current[#current + 1] = line
+    end
+  end
+  if #current > 0 then paragraphs[#paragraphs + 1] = table.concat(current, "\n") end
+  if mode == "list" then
+    return table.concat(paragraphs, "\n\n")
+  elseif mode == "numbered" then
+    local lines = {}
+    for index, paragraph in ipairs(paragraphs) do
+      lines[#lines + 1] = index .. ". " .. paragraph
+    end
+    return table.concat(lines, "\n\n")
+  elseif mode == "unique" then
+    local seen, unique = {}, {}
+    for _, paragraph in ipairs(paragraphs) do
+      if not seen[paragraph] then
+        seen[paragraph] = true
+        unique[#unique + 1] = paragraph
+      end
+    end
+    return table.concat(unique, "\n\n")
+  elseif mode == "long" then
+    local long = {}
+    for _, paragraph in ipairs(paragraphs) do
+      if select(2, paragraph:gsub("%S+", "")) >= 20 then
+        long[#long + 1] = paragraph
+      end
+    end
+    return table.concat(long, "\n\n")
+  elseif mode == "counts" then
+    local lines = {}
+    for _, paragraph in ipairs(paragraphs) do
+      local words = select(2, paragraph:gsub("%S+", ""))
+      lines[#lines + 1] = words .. " words: " .. paragraph
+    end
+    return table.concat(lines, "\n\n")
+  end
+  return nil
+end
+
 function Format.section_paragraph_stats(text)
   local paragraphs, current = {}, {}
   for line in ((text or "") .. "\n"):gmatch("(.-)\n") do

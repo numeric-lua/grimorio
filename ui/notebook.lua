@@ -1050,6 +1050,11 @@ function UI:palette_commands()
     { id = "section-body-split-sentences", label = "Split section body into sentences" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-paragraphs-list", label = "Copy section body paragraphs" },
+    { id = "section-body-paragraphs-numbered", label = "Copy section body paragraphs numbered" },
+    { id = "section-body-paragraphs-unique", label = "Copy unique section body paragraphs" },
+    { id = "section-body-paragraphs-long", label = "Copy long section body paragraphs" },
+    { id = "section-body-paragraphs-counts", label = "Copy section body paragraphs with word counts" },
     { id = "section-body-sentences-list", label = "Copy section body sentences" },
     { id = "section-body-sentences-numbered", label = "Copy section body sentences numbered" },
     { id = "section-body-sentences-unique", label = "Copy unique section body sentences" },
@@ -1844,6 +1849,16 @@ function UI:run_palette_command(id)
   elseif id == "section-body-split-sentences" then self.app:section_body_sentences()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-paragraphs-list" then
+    self.app:copy_section_body_paragraphs_list()
+  elseif id == "section-body-paragraphs-numbered" then
+    self.app:copy_section_body_paragraphs_numbered()
+  elseif id == "section-body-paragraphs-unique" then
+    self.app:copy_section_body_paragraphs_unique()
+  elseif id == "section-body-paragraphs-long" then
+    self.app:copy_section_body_paragraphs_long()
+  elseif id == "section-body-paragraphs-counts" then
+    self.app:copy_section_body_paragraphs_counts()
   elseif id == "section-body-sentences-list" then
     self.app:copy_section_body_sentences_list()
   elseif id == "section-body-sentences-numbered" then

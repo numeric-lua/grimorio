@@ -759,6 +759,19 @@ test("counts section markup: links, wiki, tags, fences, table rows", function()
   eq(stats.table_rows, 0)
 end)
 
+test("exports section paragraphs as list, numbered, unique, counts", function()
+  local text = "One paragraph. Two\n\nShort\n\nOne paragraph. Two"
+  eq(Format.section_paragraph_export(text, "list"), text)
+  eq(Format.section_paragraph_export(text, "numbered"),
+    "1. One paragraph. Two\n\n2. Short\n\n3. One paragraph. Two")
+  eq(Format.section_paragraph_export(text, "unique"),
+    "One paragraph. Two\n\nShort")
+  eq(Format.section_paragraph_export(text, "counts"),
+    "3 words: One paragraph. Two\n\n1 words: Short\n\n3 words: One paragraph. Two")
+  eq(Format.section_paragraph_export(text, "long"), "")
+  eq(Format.section_paragraph_export(text, "bogus"), nil)
+end)
+
 test("computes section paragraph stats: short, long, average, density", function()
   local text = "## B\nsub text\n\nnext para here"
   local stats = Format.section_paragraph_stats(text)

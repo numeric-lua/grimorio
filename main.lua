@@ -1945,6 +1945,40 @@ function App:arrange_section_body_lines_number()
   self:arrange_section_body_lines("number", "numbered")
 end
 
+function App:copy_section_body_paragraphs(mode, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local exported = require("notebook.format").section_paragraph_export(
+    body, mode)
+  if exported == nil then
+    self.status = "unsupported paragraph format"
+    return false
+  end
+  local ok = copy_text(exported)
+  self.status = ok and ("copied section body paragraphs " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_body_paragraphs_list()
+  return self:copy_section_body_paragraphs("list", "as list")
+end
+function App:copy_section_body_paragraphs_numbered()
+  return self:copy_section_body_paragraphs("numbered", "numbered")
+end
+function App:copy_section_body_paragraphs_unique()
+  return self:copy_section_body_paragraphs("unique", "unique")
+end
+function App:copy_section_body_paragraphs_long()
+  return self:copy_section_body_paragraphs("long", "long")
+end
+function App:copy_section_body_paragraphs_counts()
+  return self:copy_section_body_paragraphs("counts", "with word counts")
+end
+
 function App:copy_section_body_sentences(mode, label)
   local body = self:notebook():current_section_body()
   if body == nil then
