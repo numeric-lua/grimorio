@@ -1903,6 +1903,38 @@ function App:copy_section_body_tables()
   return self:copy_section_body_markup("tables", "table rows")
 end
 
+function App:insert_section_body_paragraph_stat(key, label, pattern)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_paragraph_stats(body)[key]
+  if pattern ~= nil then value = string.format(pattern, value) end
+  self:insert_snippet(tostring(value), label)
+end
+
+function App:insert_section_body_longest_paragraph()
+  self:insert_section_body_paragraph_stat("longest_paragraph_words",
+    "section body longest paragraph length")
+end
+function App:insert_section_body_shortest_paragraph()
+  self:insert_section_body_paragraph_stat("shortest_paragraph_words",
+    "section body shortest paragraph length")
+end
+function App:insert_section_body_average_paragraph()
+  self:insert_section_body_paragraph_stat("average_paragraph_words",
+    "section body average paragraph length", "%.1f")
+end
+function App:insert_section_body_longest_paragraph_text()
+  self:insert_section_body_paragraph_stat("longest_paragraph_text",
+    "section body longest paragraph text")
+end
+function App:insert_section_body_paragraphs_per_heading()
+  self:insert_section_body_paragraph_stat("paragraphs_per_heading",
+    "section body paragraphs per heading", "%.1f")
+end
+
 function App:insert_section_body_sentence_stat(key, label, pattern)
   local body = self:notebook():current_section_body()
   if body == nil then

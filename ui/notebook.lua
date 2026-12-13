@@ -1045,6 +1045,11 @@ function UI:palette_commands()
     { id = "section-body-copy-tags", label = "Copy section body tags" },
     { id = "section-body-copy-code", label = "Copy section body code blocks" },
     { id = "section-body-copy-tables", label = "Copy section body table rows" },
+    { id = "section-body-longest-paragraph", label = "Insert section body longest paragraph length" },
+    { id = "section-body-shortest-paragraph", label = "Insert section body shortest paragraph length" },
+    { id = "section-body-average-paragraph", label = "Insert section body average paragraph length" },
+    { id = "section-body-longest-paragraph-text", label = "Insert section body longest paragraph text" },
+    { id = "section-body-paragraphs-per-heading", label = "Insert section body paragraphs per heading" },
     { id = "section-body-longest-sentence", label = "Insert section body longest sentence length" },
     { id = "section-body-shortest-sentence", label = "Insert section body shortest sentence length" },
     { id = "section-body-longest-sentence-text", label = "Insert section body longest sentence text" },
@@ -1814,6 +1819,16 @@ function UI:run_palette_command(id)
     self.app:copy_section_body_code_fences()
   elseif id == "section-body-copy-tables" then
     self.app:copy_section_body_tables()
+  elseif id == "section-body-longest-paragraph" then
+    self.app:insert_section_body_longest_paragraph()
+  elseif id == "section-body-shortest-paragraph" then
+    self.app:insert_section_body_shortest_paragraph()
+  elseif id == "section-body-average-paragraph" then
+    self.app:insert_section_body_average_paragraph()
+  elseif id == "section-body-longest-paragraph-text" then
+    self.app:insert_section_body_longest_paragraph_text()
+  elseif id == "section-body-paragraphs-per-heading" then
+    self.app:insert_section_body_paragraphs_per_heading()
   elseif id == "section-body-longest-sentence" then
     self.app:insert_section_body_longest_sentence()
   elseif id == "section-body-shortest-sentence" then
