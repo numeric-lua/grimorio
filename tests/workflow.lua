@@ -50,6 +50,9 @@ local calls = {
   section_prev_sibling = 0, section_first_child = 0,
   section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
   section_chars = 0, section_md_links = 0, section_wiki_links = 0,
+  section_body_copy_first_para = 0, section_body_copy_last_para = 0,
+  section_body_copy_short_para = 0, section_body_copy_long_para = 0,
+  section_body_copy_mid_para = 0,
   section_body_copy_first_sent = 0, section_body_copy_last_sent = 0,
   section_body_copy_short_sent = 0, section_body_copy_long_sent = 0,
   section_body_copy_mid_sent = 0,
@@ -347,6 +350,11 @@ local app = {
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
   insert_section_characters = function(self) calls.section_chars = calls.section_chars + 1 end,
   insert_section_markdown_links = function(self) calls.section_md_links = calls.section_md_links + 1 end,
+  copy_section_body_first_paragraph = function(self) calls.section_body_copy_first_para = calls.section_body_copy_first_para + 1 end,
+  copy_section_body_last_paragraph = function(self) calls.section_body_copy_last_para = calls.section_body_copy_last_para + 1 end,
+  copy_section_body_shortest_paragraph = function(self) calls.section_body_copy_short_para = calls.section_body_copy_short_para + 1 end,
+  copy_section_body_longest_paragraph = function(self) calls.section_body_copy_long_para = calls.section_body_copy_long_para + 1 end,
+  copy_section_body_middle_paragraph = function(self) calls.section_body_copy_mid_para = calls.section_body_copy_mid_para + 1 end,
   copy_section_body_first_sentence = function(self) calls.section_body_copy_first_sent = calls.section_body_copy_first_sent + 1 end,
   copy_section_body_last_sentence = function(self) calls.section_body_copy_last_sent = calls.section_body_copy_last_sent + 1 end,
   copy_section_body_shortest_sentence = function(self) calls.section_body_copy_short_sent = calls.section_body_copy_short_sent + 1 end,
@@ -1215,7 +1223,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-strike", "section-highlight", "section-note", "section-tip",
     "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
-    "section-body-copy-first-sentence", "section-body-copy-last-sentence",
+    "section-body-copy-first-paragraph", "section-body-copy-last-paragraph",
+    "section-body-copy-shortest-paragraph",
+    "section-body-copy-longest-paragraph",
+    "section-body-copy-middle-paragraph", "section-body-copy-first-sentence",
+    "section-body-copy-last-sentence",
     "section-body-copy-shortest-sentence", "section-body-copy-longest-sentence",
     "section-body-copy-middle-sentence", "section-body-first-word",
     "section-body-last-word",
@@ -1966,6 +1978,17 @@ assert(calls.section_parent == 1 and calls.section_next_sibling == 1 and
   calls.section_last_child == 1, "palette section relations are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
+ui:run_palette_command("section-body-copy-first-paragraph")
+ui:run_palette_command("section-body-copy-last-paragraph")
+ui:run_palette_command("section-body-copy-shortest-paragraph")
+ui:run_palette_command("section-body-copy-longest-paragraph")
+ui:run_palette_command("section-body-copy-middle-paragraph")
+assert(calls.section_body_copy_first_para == 1 and
+  calls.section_body_copy_last_para == 1 and
+  calls.section_body_copy_short_para == 1 and
+  calls.section_body_copy_long_para == 1 and
+  calls.section_body_copy_mid_para == 1,
+  "palette section-body-paragraph copies are miswired")
 ui:run_palette_command("section-body-copy-first-sentence")
 ui:run_palette_command("section-body-copy-last-sentence")
 ui:run_palette_command("section-body-copy-shortest-sentence")

@@ -58,7 +58,7 @@
   body-markup-exports/body-analysis/body-vocabulary/body-word-ranking/body-lines/
   body-sentences/body-paragraphs/body-line-arrange/body-reflow/body-formats/
   body-sentence-exports/body-paragraph-exports/body-word-copies/
-  body-sentence-copies/
+  body-sentence-copies/body-paragraph-copies/
   arrange/
   markup-strips/
   markup-exports/

@@ -2930,6 +2930,38 @@ function Format.section_markup_stats(text)
   }
 end
 
+function Format.section_paragraph_extremes(text)
+  local paragraphs, current = {}, {}
+  for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+    if line:match("^%s*$") then
+      if #current > 0 then
+        paragraphs[#paragraphs + 1] = table.concat(current, "\n")
+        current = {}
+      end
+    else
+      current[#current + 1] = line
+    end
+  end
+  if #current > 0 then paragraphs[#paragraphs + 1] = table.concat(current, "\n") end
+  local shortest, longest
+  for _, paragraph in ipairs(paragraphs) do
+    local words = select(2, paragraph:gsub("%S+", ""))
+    if shortest == nil or words < shortest.words then
+      shortest = { text = paragraph, words = words }
+    end
+    if longest == nil or words > longest.words then
+      longest = { text = paragraph, words = words }
+    end
+  end
+  local middle = paragraphs[math.ceil(#paragraphs / 2)]
+  return {
+    first = paragraphs[1], last = paragraphs[#paragraphs],
+    shortest = shortest and shortest.text or nil,
+    longest = longest and longest.text or nil,
+    middle = middle,
+  }
+end
+
 function Format.section_paragraph_export(text, mode)
   local paragraphs, current = {}, {}
   for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
