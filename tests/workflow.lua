@@ -50,6 +50,9 @@ local calls = {
   section_prev_sibling = 0, section_first_child = 0,
   section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
   section_chars = 0, section_md_links = 0, section_wiki_links = 0,
+  section_body_first_word = 0, section_body_last_word = 0,
+  section_body_longest_word = 0, section_body_shortest_word = 0,
+  section_body_common_word = 0,
   section_body_para_list = 0, section_body_para_numbered = 0,
   section_body_para_unique = 0, section_body_para_long = 0,
   section_body_para_counts = 0,
@@ -341,6 +344,11 @@ local app = {
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
   insert_section_characters = function(self) calls.section_chars = calls.section_chars + 1 end,
   insert_section_markdown_links = function(self) calls.section_md_links = calls.section_md_links + 1 end,
+  copy_section_body_first_word = function(self) calls.section_body_first_word = calls.section_body_first_word + 1 end,
+  copy_section_body_last_word = function(self) calls.section_body_last_word = calls.section_body_last_word + 1 end,
+  copy_section_body_longest_word = function(self) calls.section_body_longest_word = calls.section_body_longest_word + 1 end,
+  copy_section_body_shortest_word = function(self) calls.section_body_shortest_word = calls.section_body_shortest_word + 1 end,
+  copy_section_body_common_word = function(self) calls.section_body_common_word = calls.section_body_common_word + 1 end,
   copy_section_body_paragraphs_list = function(self) calls.section_body_para_list = calls.section_body_para_list + 1 end,
   copy_section_body_paragraphs_numbered = function(self) calls.section_body_para_numbered = calls.section_body_para_numbered + 1 end,
   copy_section_body_paragraphs_unique = function(self) calls.section_body_para_unique = calls.section_body_para_unique + 1 end,
@@ -1199,7 +1207,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-strike", "section-highlight", "section-note", "section-tip",
     "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
-    "section-body-paragraphs-list", "section-body-paragraphs-numbered",
+    "section-body-first-word", "section-body-last-word",
+    "section-body-longest-word", "section-body-shortest-word",
+    "section-body-common-word", "section-body-paragraphs-list",
+    "section-body-paragraphs-numbered",
     "section-body-paragraphs-unique", "section-body-paragraphs-long",
     "section-body-paragraphs-counts", "section-body-sentences-list",
     "section-body-sentences-numbered",
@@ -1944,6 +1955,15 @@ assert(calls.section_parent == 1 and calls.section_next_sibling == 1 and
   calls.section_last_child == 1, "palette section relations are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
+ui:run_palette_command("section-body-first-word")
+ui:run_palette_command("section-body-last-word")
+ui:run_palette_command("section-body-longest-word")
+ui:run_palette_command("section-body-shortest-word")
+ui:run_palette_command("section-body-common-word")
+assert(calls.section_body_first_word == 1 and calls.section_body_last_word == 1 and
+  calls.section_body_longest_word == 1 and calls.section_body_shortest_word == 1 and
+  calls.section_body_common_word == 1,
+  "palette section-body-word copies are miswired")
 ui:run_palette_command("section-body-paragraphs-list")
 ui:run_palette_command("section-body-paragraphs-numbered")
 ui:run_palette_command("section-body-paragraphs-unique")

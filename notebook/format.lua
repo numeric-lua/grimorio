@@ -3014,6 +3014,20 @@ function Format.section_paragraph_stats(text)
   }
 end
 
+function Format.section_word_extremes(text)
+  local first, last
+  for word in (text or ""):gmatch("%S+") do
+    first = first or word
+    last = word
+  end
+  local stats = Format.section_stats(text)
+  return {
+    first = first, last = last,
+    longest = stats.longest_word, shortest = stats.shortest_word,
+    common = stats.most_common_word,
+  }
+end
+
 function Format.section_sentence_export(text, mode)
   local sentences = {}
   for part in ((text or "") .. " "):gmatch("([^%.%!%?]+)") do
