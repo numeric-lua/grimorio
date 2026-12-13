@@ -3014,6 +3014,31 @@ function Format.section_paragraph_stats(text)
   }
 end
 
+function Format.section_sentence_extremes(text)
+  local sentences = {}
+  for part in ((text or "") .. " "):gmatch("([^%.%!%?]+)") do
+    local value = part:gsub("^%s+", ""):gsub("%s+$", "")
+    if value ~= "" then
+      sentences[#sentences + 1] = {
+        text = value, words = select(2, value:gsub("%S+", "")),
+      }
+    end
+  end
+  local shortest, longest
+  for _, sentence in ipairs(sentences) do
+    if shortest == nil or sentence.words < shortest.words then shortest = sentence end
+    if longest == nil or sentence.words > longest.words then longest = sentence end
+  end
+  return {
+    first = sentences[1] and sentences[1].text or nil,
+    last = sentences[#sentences] and sentences[#sentences].text or nil,
+    shortest = shortest and shortest.text or nil,
+    longest = longest and longest.text or nil,
+    middle = sentences[math.ceil(#sentences / 2)]
+      and sentences[math.ceil(#sentences / 2)].text or nil,
+  }
+end
+
 function Format.section_word_extremes(text)
   local first, last
   for word in (text or ""):gmatch("%S+") do

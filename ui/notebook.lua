@@ -1050,6 +1050,11 @@ function UI:palette_commands()
     { id = "section-body-split-sentences", label = "Split section body into sentences" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-copy-first-sentence", label = "Copy section body first sentence" },
+    { id = "section-body-copy-last-sentence", label = "Copy section body last sentence" },
+    { id = "section-body-copy-shortest-sentence", label = "Copy section body shortest sentence" },
+    { id = "section-body-copy-longest-sentence", label = "Copy section body longest sentence" },
+    { id = "section-body-copy-middle-sentence", label = "Copy section body middle sentence" },
     { id = "section-body-first-word", label = "Copy section body first word" },
     { id = "section-body-last-word", label = "Copy section body last word" },
     { id = "section-body-longest-word", label = "Copy section body longest word" },
@@ -1854,6 +1859,16 @@ function UI:run_palette_command(id)
   elseif id == "section-body-split-sentences" then self.app:section_body_sentences()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-copy-first-sentence" then
+    self.app:copy_section_body_first_sentence()
+  elseif id == "section-body-copy-last-sentence" then
+    self.app:copy_section_body_last_sentence()
+  elseif id == "section-body-copy-shortest-sentence" then
+    self.app:copy_section_body_shortest_sentence()
+  elseif id == "section-body-copy-longest-sentence" then
+    self.app:copy_section_body_longest_sentence()
+  elseif id == "section-body-copy-middle-sentence" then
+    self.app:copy_section_body_middle_sentence()
   elseif id == "section-body-first-word" then
     self.app:copy_section_body_first_word()
   elseif id == "section-body-last-word" then

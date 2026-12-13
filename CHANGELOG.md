@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- copy the current section body first sentence;
+- copy the current section body last sentence;
+- copy the current section body shortest sentence;
+- copy the current section body longest sentence;
+- copy the current section body middle sentence;
 - copy the current section body first word;
 - copy the current section body last word;
 - copy the current section body longest word;
