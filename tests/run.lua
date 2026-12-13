@@ -497,6 +497,32 @@ test("returns the current section body without its heading", function()
   eq(notebook:current_section_body(), "text\n## B\none\ntwo")
 end)
 
+test("reflows section body while preserving its heading", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\ntext\n## B\none two\nthree four.\nFive six! seven\n# C\nend"
+  local function fresh(text)
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = text },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = text:find("## B", 1, true)
+    return notebook, cell
+  end
+  local notebook, cell = fresh(source)
+  eq(notebook:reflow_current_section_body("join"), true)
+  eq(cell.source, "# A\ntext\n## B\none two three four. Five six! seven\n# C\nend")
+  notebook, cell = fresh("# A\ntext\n## B\none   two\tthree\n# C\nend")
+  eq(notebook:reflow_current_section_body("normalize"), true)
+  eq(cell.source, "# A\ntext\n## B\none two three\n# C\nend")
+  notebook, cell = fresh(source)
+  eq(notebook:reflow_current_section_body("sentences"), true)
+  eq(cell.source, "# A\ntext\n## B\none two\nthree four.\nFive six!\nseven\n# C\nend")
+  notebook, cell = fresh("# A\ntext\n## B\none two three four five\n# C\nend")
+  eq(notebook:reflow_current_section_body("wrap", 10), true)
+  eq(cell.source, "# A\ntext\n## B\none two\nthree four\nfive\n# C\nend")
+  eq(notebook:reflow_current_section_body("bogus"), false)
+end)
+
 test("sorts, reverses, dedupes, and numbers section body lines", function()
   local Notebook = require("notebook.model")
   local source = "# A\ntext\n## B\nb\na\nc\n# C\nend"

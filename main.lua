@@ -1903,6 +1903,26 @@ function App:copy_section_body_tables()
   return self:copy_section_body_markup("tables", "table rows")
 end
 
+function App:reflow_section_body(mode, label, width)
+  local changed = self:notebook():reflow_current_section_body(mode, width)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:section_body_join() self:reflow_section_body("join", "joined") end
+function App:section_body_normalize()
+  self:reflow_section_body("normalize", "normalized")
+end
+function App:section_body_sentences()
+  self:reflow_section_body("sentences", "split into sentences")
+end
+function App:section_body_wrap_72()
+  self:reflow_section_body("wrap", "wrapped at 72 columns", 72)
+end
+function App:section_body_wrap_80()
+  self:reflow_section_body("wrap", "wrapped at 80 columns", 80)
+end
+
 function App:arrange_section_body_lines(mode, label)
   local changed = self:notebook():arrange_current_section_body_lines(mode)
   self.status = changed and ("section body lines " .. label) or

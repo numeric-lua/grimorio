@@ -1045,6 +1045,11 @@ function UI:palette_commands()
     { id = "section-body-copy-tags", label = "Copy section body tags" },
     { id = "section-body-copy-code", label = "Copy section body code blocks" },
     { id = "section-body-copy-tables", label = "Copy section body table rows" },
+    { id = "section-body-join", label = "Join section body lines" },
+    { id = "section-body-normalize", label = "Normalize section body spaces" },
+    { id = "section-body-split-sentences", label = "Split section body into sentences" },
+    { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
+    { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
     { id = "section-body-lines-alpha", label = "Sort section body lines alphabetically" },
     { id = "section-body-lines-reverse", label = "Reverse section body lines" },
     { id = "section-body-lines-length", label = "Sort section body lines by length" },
@@ -1824,6 +1829,11 @@ function UI:run_palette_command(id)
     self.app:copy_section_body_code_fences()
   elseif id == "section-body-copy-tables" then
     self.app:copy_section_body_tables()
+  elseif id == "section-body-join" then self.app:section_body_join()
+  elseif id == "section-body-normalize" then self.app:section_body_normalize()
+  elseif id == "section-body-split-sentences" then self.app:section_body_sentences()
+  elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
+  elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
   elseif id == "section-body-lines-alpha" then
     self.app:arrange_section_body_lines_alpha()
   elseif id == "section-body-lines-reverse" then

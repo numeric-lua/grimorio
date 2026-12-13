@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- join current section body lines;
+- normalize spaces in the current section body;
+- split the current section body into sentences;
+- wrap the current section body at 72 columns;
+- wrap the current section body at 80 columns;
 - sort current section body lines alphabetically;
 - reverse current section body lines;
 - sort current section body lines by length;

@@ -50,6 +50,9 @@ local calls = {
   section_prev_sibling = 0, section_first_child = 0,
   section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
   section_chars = 0, section_md_links = 0, section_wiki_links = 0,
+  section_body_join = 0, section_body_normalize = 0,
+  section_body_split_sentences = 0, section_body_wrap72 = 0,
+  section_body_wrap80 = 0,
   section_body_lines_alpha = 0, section_body_lines_reverse = 0,
   section_body_lines_length = 0, section_body_lines_dedupe = 0,
   section_body_lines_number = 0,
@@ -329,6 +332,11 @@ local app = {
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
   insert_section_characters = function(self) calls.section_chars = calls.section_chars + 1 end,
   insert_section_markdown_links = function(self) calls.section_md_links = calls.section_md_links + 1 end,
+  section_body_join = function(self) calls.section_body_join = calls.section_body_join + 1 end,
+  section_body_normalize = function(self) calls.section_body_normalize = calls.section_body_normalize + 1 end,
+  section_body_sentences = function(self) calls.section_body_split_sentences = calls.section_body_split_sentences + 1 end,
+  section_body_wrap_72 = function(self) calls.section_body_wrap72 = calls.section_body_wrap72 + 1 end,
+  section_body_wrap_80 = function(self) calls.section_body_wrap80 = calls.section_body_wrap80 + 1 end,
   arrange_section_body_lines_alpha = function(self) calls.section_body_lines_alpha = calls.section_body_lines_alpha + 1 end,
   arrange_section_body_lines_reverse = function(self) calls.section_body_lines_reverse = calls.section_body_lines_reverse + 1 end,
   arrange_section_body_lines_length = function(self) calls.section_body_lines_length = calls.section_body_lines_length + 1 end,
@@ -1167,6 +1175,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-strike", "section-highlight", "section-note", "section-tip",
     "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
+    "section-body-join", "section-body-normalize",
+    "section-body-split-sentences", "section-body-wrap-72",
+    "section-body-wrap-80",
     "section-body-lines-alpha", "section-body-lines-reverse",
     "section-body-lines-length", "section-body-lines-dedupe",
     "section-body-lines-number", "section-body-longest-paragraph",
@@ -1900,6 +1911,15 @@ assert(calls.section_parent == 1 and calls.section_next_sibling == 1 and
   calls.section_last_child == 1, "palette section relations are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
+ui:run_palette_command("section-body-join")
+ui:run_palette_command("section-body-normalize")
+ui:run_palette_command("section-body-split-sentences")
+ui:run_palette_command("section-body-wrap-72")
+ui:run_palette_command("section-body-wrap-80")
+assert(calls.section_body_join == 1 and calls.section_body_normalize == 1 and
+  calls.section_body_split_sentences == 1 and
+  calls.section_body_wrap72 == 1 and calls.section_body_wrap80 == 1,
+  "palette section-body-reflow commands are miswired")
 ui:run_palette_command("section-body-lines-alpha")
 ui:run_palette_command("section-body-lines-reverse")
 ui:run_palette_command("section-body-lines-length")

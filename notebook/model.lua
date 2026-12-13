@@ -3833,6 +3833,48 @@ function Notebook:style_current_section(style)
   return true
 end
 
+function Notebook:reflow_current_section_body(mode, width)
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local start, stop = section_bounds(source, cell.cursor or 1)
+  if start == nil then return false end
+  local text = source:sub(start, stop)
+  local heading, body = text:match("^(.-)\n(.*)$")
+  if heading == nil or not heading:match("^%s*#+%s+") then
+    heading, body = "", text
+  end
+  if body == "" then return false end
+  local changed
+  if mode == "join" then
+    changed = body:gsub("%s*\n%s*", " ")
+  elseif mode == "normalize" then
+    changed = body:gsub("%s+", " ")
+  elseif mode == "sentences" then
+    changed = body:gsub("([%.%!%?])%s+", "%1\n")
+  elseif mode == "wrap" then
+    if type(width) ~= "number" or width < 10 then return false end
+    local lines, line = {}, ""
+    for word in body:gmatch("%S+") do
+      if line == "" then
+        line = word
+      elseif #line + 1 + #word <= width then
+        line = line .. " " .. word
+      else
+        lines[#lines + 1] = line
+        line = word
+      end
+    end
+    if line ~= "" then lines[#lines + 1] = line end
+    changed = table.concat(lines, "\n")
+  else
+    return false
+  end
+  if changed == body then return false end
+  if heading ~= "" then changed = heading .. "\n" .. changed end
+  return self:replace_current_section(changed)
+end
+
 function Notebook:arrange_current_section_body_lines(mode)
   local cell = self:selected()
   if cell == nil or cell.kind ~= "markdown" then return false end
