@@ -2965,6 +2965,51 @@ function Format.section_paragraph_stats(text)
   }
 end
 
+function Format.section_sentence_export(text, mode)
+  local sentences = {}
+  for part in ((text or "") .. " "):gmatch("([^%.%!%?]+)") do
+    local value = part:gsub("^%s+", ""):gsub("%s+$", "")
+    if value ~= "" then
+      sentences[#sentences + 1] = {
+        text = value, words = select(2, value:gsub("%S+", "")),
+      }
+    end
+  end
+  if mode == "list" then
+    local lines = {}
+    for _, sentence in ipairs(sentences) do lines[#lines + 1] = sentence.text end
+    return table.concat(lines, "\n")
+  elseif mode == "numbered" then
+    local lines = {}
+    for index, sentence in ipairs(sentences) do
+      lines[#lines + 1] = index .. ". " .. sentence.text
+    end
+    return table.concat(lines, "\n")
+  elseif mode == "unique" then
+    local seen, lines = {}, {}
+    for _, sentence in ipairs(sentences) do
+      if not seen[sentence.text] then
+        seen[sentence.text] = true
+        lines[#lines + 1] = sentence.text
+      end
+    end
+    return table.concat(lines, "\n")
+  elseif mode == "long" then
+    local lines = {}
+    for _, sentence in ipairs(sentences) do
+      if sentence.words >= 20 then lines[#lines + 1] = sentence.text end
+    end
+    return table.concat(lines, "\n")
+  elseif mode == "counts" then
+    local lines = {}
+    for _, sentence in ipairs(sentences) do
+      lines[#lines + 1] = sentence.words .. " words: " .. sentence.text
+    end
+    return table.concat(lines, "\n")
+  end
+  return nil
+end
+
 function Format.section_sentence_stats(text)
   local sentences = {}
   for part in ((text or "") .. " "):gmatch("([^%.%!%?]+)") do

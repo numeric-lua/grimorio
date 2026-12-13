@@ -777,6 +777,20 @@ test("computes section paragraph stats: short, long, average, density", function
   eq(stats.paragraphs_per_heading, 0)
 end)
 
+test("exports section sentences as list, numbered, unique, counts", function()
+  local text = "Short one. Long one here! Short one."
+  eq(Format.section_sentence_export(text, "list"),
+    "Short one\nLong one here\nShort one")
+  eq(Format.section_sentence_export(text, "numbered"),
+    "1. Short one\n2. Long one here\n3. Short one")
+  eq(Format.section_sentence_export(text, "unique"),
+    "Short one\nLong one here")
+  eq(Format.section_sentence_export(text, "counts"),
+    "2 words: Short one\n3 words: Long one here\n2 words: Short one")
+  eq(Format.section_sentence_export(text, "long"), "")
+  eq(Format.section_sentence_export(text, "bogus"), nil)
+end)
+
 test("computes section sentence stats: short, long, text, density", function()
   local text = "## B\nShort one. This is a much longer sentence with many words in it!"
   local stats = Format.section_sentence_stats(text)

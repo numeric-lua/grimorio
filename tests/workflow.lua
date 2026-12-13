@@ -50,6 +50,9 @@ local calls = {
   section_prev_sibling = 0, section_first_child = 0,
   section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
   section_chars = 0, section_md_links = 0, section_wiki_links = 0,
+  section_body_sent_list = 0, section_body_sent_numbered = 0,
+  section_body_sent_unique = 0, section_body_sent_long = 0,
+  section_body_sent_counts = 0,
   section_body_copy_json = 0, section_body_copy_inline = 0,
   section_body_copy_numbered = 0, section_body_copy_html = 0,
   section_body_copy_fence = 0,
@@ -335,6 +338,11 @@ local app = {
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
   insert_section_characters = function(self) calls.section_chars = calls.section_chars + 1 end,
   insert_section_markdown_links = function(self) calls.section_md_links = calls.section_md_links + 1 end,
+  copy_section_body_sentences_list = function(self) calls.section_body_sent_list = calls.section_body_sent_list + 1 end,
+  copy_section_body_sentences_numbered = function(self) calls.section_body_sent_numbered = calls.section_body_sent_numbered + 1 end,
+  copy_section_body_sentences_unique = function(self) calls.section_body_sent_unique = calls.section_body_sent_unique + 1 end,
+  copy_section_body_sentences_long = function(self) calls.section_body_sent_long = calls.section_body_sent_long + 1 end,
+  copy_section_body_sentences_counts = function(self) calls.section_body_sent_counts = calls.section_body_sent_counts + 1 end,
   copy_section_body_json = function(self) calls.section_body_copy_json = calls.section_body_copy_json + 1 end,
   copy_section_body_code = function(self) calls.section_body_copy_inline = calls.section_body_copy_inline + 1 end,
   copy_section_body_numbered = function(self) calls.section_body_copy_numbered = calls.section_body_copy_numbered + 1 end,
@@ -1183,7 +1191,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-strike", "section-highlight", "section-note", "section-tip",
     "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
-    "section-body-copy-json", "section-body-copy-inline-code",
+    "section-body-sentences-list", "section-body-sentences-numbered",
+    "section-body-sentences-unique", "section-body-sentences-long",
+    "section-body-sentences-counts", "section-body-copy-json",
+    "section-body-copy-inline-code",
     "section-body-copy-numbered", "section-body-copy-html-pre",
     "section-body-copy-fence", "section-body-join",
     "section-body-normalize",
@@ -1922,6 +1933,16 @@ assert(calls.section_parent == 1 and calls.section_next_sibling == 1 and
   calls.section_last_child == 1, "palette section relations are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
+ui:run_palette_command("section-body-sentences-list")
+ui:run_palette_command("section-body-sentences-numbered")
+ui:run_palette_command("section-body-sentences-unique")
+ui:run_palette_command("section-body-sentences-long")
+ui:run_palette_command("section-body-sentences-counts")
+assert(calls.section_body_sent_list == 1 and
+  calls.section_body_sent_numbered == 1 and
+  calls.section_body_sent_unique == 1 and calls.section_body_sent_long == 1 and
+  calls.section_body_sent_counts == 1,
+  "palette section-body-sentence exports are miswired")
 ui:run_palette_command("section-body-copy-json")
 ui:run_palette_command("section-body-copy-inline-code")
 ui:run_palette_command("section-body-copy-numbered")

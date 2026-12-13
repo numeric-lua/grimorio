@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- copy the current section body sentences;
+- copy the current section body sentences numbered;
+- copy unique current section body sentences;
+- copy long current section body sentences;
+- copy current section body sentences with word counts;
 - copy the current section body as a JSON string;
 - copy the current section body as inline code;
 - copy the current section body as numbered lines;
