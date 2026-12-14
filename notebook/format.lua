@@ -3121,6 +3121,35 @@ function Format.section_word_occurrence_count(text, key)
   return count
 end
 
+function Format.section_sentence_lines(text)
+  local sentences = {}
+  for start, part in ((text or "") .. " "):gmatch("()([^%.%!%?]+)") do
+    local lead = part:match("^%s*") or ""
+    local value = part:gsub("^%s+", ""):gsub("%s+$", "")
+    if value ~= "" then
+      local first_index = start + #lead
+      local prefix = ((text or "") .. " "):sub(1, first_index - 1)
+      local line = select(2, prefix:gsub("\n", "")) + 1
+      sentences[#sentences + 1] = {
+        line = line, words = select(2, value:gsub("%S+", "")),
+      }
+    end
+  end
+  local shortest, longest
+  for _, sentence in ipairs(sentences) do
+    if shortest == nil or sentence.words < shortest.words then shortest = sentence end
+    if longest == nil or sentence.words > longest.words then longest = sentence end
+  end
+  local middle = sentences[math.ceil(#sentences / 2)]
+  return {
+    first = sentences[1] and sentences[1].line or nil,
+    last = sentences[#sentences] and sentences[#sentences].line or nil,
+    shortest = shortest and shortest.line or nil,
+    longest = longest and longest.line or nil,
+    middle = middle and middle.line or nil,
+  }
+end
+
 function Format.section_sentence_extremes(text)
   local sentences = {}
   for part in ((text or "") .. " "):gmatch("([^%.%!%?]+)") do
