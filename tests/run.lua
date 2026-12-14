@@ -801,6 +801,19 @@ test("returns section line extremes: first, last, shortest, longest", function()
   eq(lines.last, nil)
 end)
 
+test("finds starting columns of first, last, shortest, longest sentences", function()
+  local columns = Format.section_sentence_columns(
+    "Short. Longer sentence here.\nLast.")
+  eq(columns.first, 1)
+  eq(columns.last, 1)
+  eq(columns.shortest, 1)
+  eq(columns.longest, 8)
+  eq(columns.middle, 8)
+  columns = Format.section_sentence_columns("")
+  eq(columns.first, nil)
+  eq(columns.last, nil)
+end)
+
 test("finds starting lines of first, last, shortest, longest sentences", function()
   local lines = Format.section_sentence_lines(
     "Short. A longer sentence here.\nLast sentence.")

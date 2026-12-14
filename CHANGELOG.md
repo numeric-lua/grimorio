@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- insert the current section body first sentence column;
+- insert the current section body last sentence column;
+- insert the current section body shortest sentence column;
+- insert the current section body longest sentence column;
+- insert the current section body middle sentence column;
 - insert the current section body first sentence line;
 - insert the current section body last sentence line;
 - insert the current section body shortest sentence line;

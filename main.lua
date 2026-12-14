@@ -1945,6 +1945,41 @@ function App:arrange_section_body_lines_number()
   self:arrange_section_body_lines("number", "numbered")
 end
 
+function App:insert_section_body_sentence_column(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local column = require("notebook.format").section_sentence_columns(body)[key]
+  if column == nil then
+    self.status = "section body has no sentences"
+    return
+  end
+  self:insert_snippet(tostring(column), label)
+end
+
+function App:insert_section_body_first_sentence_column()
+  self:insert_section_body_sentence_column("first",
+    "section body first sentence column")
+end
+function App:insert_section_body_last_sentence_column()
+  self:insert_section_body_sentence_column("last",
+    "section body last sentence column")
+end
+function App:insert_section_body_shortest_sentence_column()
+  self:insert_section_body_sentence_column("shortest",
+    "section body shortest sentence column")
+end
+function App:insert_section_body_longest_sentence_column()
+  self:insert_section_body_sentence_column("longest",
+    "section body longest sentence column")
+end
+function App:insert_section_body_middle_sentence_column()
+  self:insert_section_body_sentence_column("middle",
+    "section body middle sentence column")
+end
+
 function App:insert_section_body_sentence_line(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
