@@ -1050,6 +1050,11 @@ function UI:palette_commands()
     { id = "section-body-split-sentences", label = "Split section body into sentences" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-first-word-occurrences", label = "Insert section body first word occurrences" },
+    { id = "section-body-last-word-occurrences", label = "Insert section body last word occurrences" },
+    { id = "section-body-longest-word-occurrences", label = "Insert section body longest word occurrences" },
+    { id = "section-body-shortest-word-occurrences", label = "Insert section body shortest word occurrences" },
+    { id = "section-body-common-word-occurrences", label = "Insert section body most common word occurrences" },
     { id = "section-body-copy-first-line", label = "Copy section body first line" },
     { id = "section-body-copy-last-line", label = "Copy section body last line" },
     { id = "section-body-copy-shortest-line", label = "Copy section body shortest line" },
@@ -1869,6 +1874,16 @@ function UI:run_palette_command(id)
   elseif id == "section-body-split-sentences" then self.app:section_body_sentences()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-first-word-occurrences" then
+    self.app:insert_section_body_first_word_occurrences()
+  elseif id == "section-body-last-word-occurrences" then
+    self.app:insert_section_body_last_word_occurrences()
+  elseif id == "section-body-longest-word-occurrences" then
+    self.app:insert_section_body_longest_word_occurrences()
+  elseif id == "section-body-shortest-word-occurrences" then
+    self.app:insert_section_body_shortest_word_occurrences()
+  elseif id == "section-body-common-word-occurrences" then
+    self.app:insert_section_body_common_word_occurrences()
   elseif id == "section-body-copy-first-line" then
     self.app:copy_section_body_first_line()
   elseif id == "section-body-copy-last-line" then

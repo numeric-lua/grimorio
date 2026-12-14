@@ -3046,6 +3046,16 @@ function Format.section_paragraph_stats(text)
   }
 end
 
+function Format.section_word_occurrence_count(text, key)
+  local word = Format.section_word_extremes(text)[key]
+  if word == nil then return nil end
+  local target, count = word:lower(), 0
+  for token in (text or ""):gmatch("%S+") do
+    if token:lower() == target then count = count + 1 end
+  end
+  return count
+end
+
 function Format.section_sentence_extremes(text)
   local sentences = {}
   for part in ((text or "") .. " "):gmatch("([^%.%!%?]+)") do

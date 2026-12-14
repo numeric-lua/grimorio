@@ -50,6 +50,9 @@ local calls = {
   section_prev_sibling = 0, section_first_child = 0,
   section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
   section_chars = 0, section_md_links = 0, section_wiki_links = 0,
+  section_body_first_word_occ = 0, section_body_last_word_occ = 0,
+  section_body_long_word_occ = 0, section_body_short_word_occ = 0,
+  section_body_common_word_occ = 0,
   section_body_copy_first_line = 0, section_body_copy_last_line = 0,
   section_body_copy_short_line = 0, section_body_copy_long_line = 0,
   section_body_copy_mid_line = 0,
@@ -353,6 +356,11 @@ local app = {
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
   insert_section_characters = function(self) calls.section_chars = calls.section_chars + 1 end,
   insert_section_markdown_links = function(self) calls.section_md_links = calls.section_md_links + 1 end,
+  insert_section_body_first_word_occurrences = function(self) calls.section_body_first_word_occ = calls.section_body_first_word_occ + 1 end,
+  insert_section_body_last_word_occurrences = function(self) calls.section_body_last_word_occ = calls.section_body_last_word_occ + 1 end,
+  insert_section_body_longest_word_occurrences = function(self) calls.section_body_long_word_occ = calls.section_body_long_word_occ + 1 end,
+  insert_section_body_shortest_word_occurrences = function(self) calls.section_body_short_word_occ = calls.section_body_short_word_occ + 1 end,
+  insert_section_body_common_word_occurrences = function(self) calls.section_body_common_word_occ = calls.section_body_common_word_occ + 1 end,
   copy_section_body_first_line = function(self) calls.section_body_copy_first_line = calls.section_body_copy_first_line + 1 end,
   copy_section_body_last_line = function(self) calls.section_body_copy_last_line = calls.section_body_copy_last_line + 1 end,
   copy_section_body_shortest_line = function(self) calls.section_body_copy_short_line = calls.section_body_copy_short_line + 1 end,
@@ -1231,7 +1239,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-strike", "section-highlight", "section-note", "section-tip",
     "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
-    "section-body-copy-first-line", "section-body-copy-last-line",
+    "section-body-first-word-occurrences", "section-body-last-word-occurrences",
+    "section-body-longest-word-occurrences",
+    "section-body-shortest-word-occurrences",
+    "section-body-common-word-occurrences", "section-body-copy-first-line",
+    "section-body-copy-last-line",
     "section-body-copy-shortest-line", "section-body-copy-longest-line",
     "section-body-copy-middle-line", "section-body-copy-first-paragraph",
     "section-body-copy-last-paragraph",
@@ -1989,6 +2001,17 @@ assert(calls.section_parent == 1 and calls.section_next_sibling == 1 and
   calls.section_last_child == 1, "palette section relations are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
+ui:run_palette_command("section-body-first-word-occurrences")
+ui:run_palette_command("section-body-last-word-occurrences")
+ui:run_palette_command("section-body-longest-word-occurrences")
+ui:run_palette_command("section-body-shortest-word-occurrences")
+ui:run_palette_command("section-body-common-word-occurrences")
+assert(calls.section_body_first_word_occ == 1 and
+  calls.section_body_last_word_occ == 1 and
+  calls.section_body_long_word_occ == 1 and
+  calls.section_body_short_word_occ == 1 and
+  calls.section_body_common_word_occ == 1,
+  "palette section-body-word occurrences are miswired")
 ui:run_palette_command("section-body-copy-first-line")
 ui:run_palette_command("section-body-copy-last-line")
 ui:run_palette_command("section-body-copy-shortest-line")

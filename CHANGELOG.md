@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- insert the current section body first word occurrences;
+- insert the current section body last word occurrences;
+- insert the current section body longest word occurrences;
+- insert the current section body shortest word occurrences;
+- insert the current section body most common word occurrences;
 - copy the current section body first line;
 - copy the current section body last line;
 - copy the current section body shortest line;
