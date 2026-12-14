@@ -3162,6 +3162,23 @@ function Format.section_sentence_stats(text)
   }
 end
 
+function Format.section_line_extremes(text)
+  local lines = {}
+  for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+    if line:match("%S") then lines[#lines + 1] = line end
+  end
+  local shortest, longest
+  for _, line in ipairs(lines) do
+    if shortest == nil or #line < #shortest then shortest = line end
+    if longest == nil or #line > #longest then longest = line end
+  end
+  return {
+    first = lines[1], last = lines[#lines],
+    shortest = shortest, longest = longest,
+    middle = lines[math.ceil(#lines / 2)],
+  }
+end
+
 function Format.section_line_stats(text)
   if text == nil or text == "" then
     return { blank_lines = 0, nonblank_lines = 0, shortest_line_length = 0,

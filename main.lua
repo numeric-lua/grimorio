@@ -1945,6 +1945,39 @@ function App:arrange_section_body_lines_number()
   self:arrange_section_body_lines("number", "numbered")
 end
 
+function App:copy_section_body_line_extreme(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local line = require("notebook.format").section_line_extremes(body)[key]
+  if line == nil then
+    self.status = "section body has no lines"
+    return false
+  end
+  local ok = copy_text(line)
+  self.status = ok and ("copied section body " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_body_first_line()
+  return self:copy_section_body_line_extreme("first", "first line")
+end
+function App:copy_section_body_last_line()
+  return self:copy_section_body_line_extreme("last", "last line")
+end
+function App:copy_section_body_shortest_line()
+  return self:copy_section_body_line_extreme("shortest", "shortest line")
+end
+function App:copy_section_body_longest_line()
+  return self:copy_section_body_line_extreme("longest", "longest line")
+end
+function App:copy_section_body_middle_line()
+  return self:copy_section_body_line_extreme("middle", "middle line")
+end
+
 function App:copy_section_body_paragraph_extreme(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
