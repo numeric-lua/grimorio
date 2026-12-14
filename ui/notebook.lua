@@ -1050,6 +1050,11 @@ function UI:palette_commands()
     { id = "section-body-split-sentences", label = "Split section body into sentences" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-first-paragraph-column", label = "Insert section body first paragraph column" },
+    { id = "section-body-last-paragraph-column", label = "Insert section body last paragraph column" },
+    { id = "section-body-shortest-paragraph-column", label = "Insert section body shortest paragraph column" },
+    { id = "section-body-longest-paragraph-column", label = "Insert section body longest paragraph column" },
+    { id = "section-body-middle-paragraph-column", label = "Insert section body middle paragraph column" },
     { id = "section-body-first-sentence-column", label = "Insert section body first sentence column" },
     { id = "section-body-last-sentence-column", label = "Insert section body last sentence column" },
     { id = "section-body-shortest-sentence-column", label = "Insert section body shortest sentence column" },
@@ -1899,6 +1904,16 @@ function UI:run_palette_command(id)
   elseif id == "section-body-split-sentences" then self.app:section_body_sentences()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-first-paragraph-column" then
+    self.app:insert_section_body_first_paragraph_column()
+  elseif id == "section-body-last-paragraph-column" then
+    self.app:insert_section_body_last_paragraph_column()
+  elseif id == "section-body-shortest-paragraph-column" then
+    self.app:insert_section_body_shortest_paragraph_column()
+  elseif id == "section-body-longest-paragraph-column" then
+    self.app:insert_section_body_longest_paragraph_column()
+  elseif id == "section-body-middle-paragraph-column" then
+    self.app:insert_section_body_middle_paragraph_column()
   elseif id == "section-body-first-sentence-column" then
     self.app:insert_section_body_first_sentence_column()
   elseif id == "section-body-last-sentence-column" then

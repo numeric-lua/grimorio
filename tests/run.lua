@@ -827,6 +827,19 @@ test("finds starting lines of first, last, shortest, longest sentences", functio
   eq(lines.last, nil)
 end)
 
+test("finds starting columns of first, last, shortest, longest paragraphs", function()
+  local columns = Format.section_paragraph_columns(
+    "Short\n\n  Longer paragraph here\n\nLast")
+  eq(columns.first, 1)
+  eq(columns.last, 1)
+  eq(columns.shortest, 1)
+  eq(columns.longest, 3)
+  eq(columns.middle, 3)
+  columns = Format.section_paragraph_columns("")
+  eq(columns.first, nil)
+  eq(columns.last, nil)
+end)
+
 test("finds starting lines of first, last, shortest, longest paragraphs", function()
   local lines = Format.section_paragraph_lines(
     "Short\n\nA longer paragraph here\n\nLast")

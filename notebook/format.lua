@@ -2930,6 +2930,57 @@ function Format.section_markup_stats(text)
   }
 end
 
+function Format.section_paragraph_columns(text)
+  local paragraphs, current, start_line = {}, {}, nil
+  local line_number = 0
+  for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+    line_number = line_number + 1
+    if line:match("^%s*$") then
+      if #current > 0 then
+        paragraphs[#paragraphs + 1] = {
+          line = start_line, words = select(2, table.concat(current, "\n"):gsub("%S+", "")),
+        }
+        current, start_line = {}, nil
+      end
+    else
+      if start_line == nil then start_line = line_number end
+      current[#current + 1] = line
+    end
+  end
+  if #current > 0 then
+    paragraphs[#paragraphs + 1] = {
+      line = start_line,
+      words = select(2, table.concat(current, "\n"):gsub("%S+", "")),
+    }
+  end
+  local shortest, longest
+  for _, paragraph in ipairs(paragraphs) do
+    if shortest == nil or paragraph.words < shortest.words then shortest = paragraph end
+    if longest == nil or paragraph.words > longest.words then longest = paragraph end
+  end
+  local middle = paragraphs[math.ceil(#paragraphs / 2)]
+  local function column_of(paragraph)
+    if paragraph == nil then return nil end
+    local first_line = ((text or "") .. "\n"):gmatch("(.-)\n")()
+    local line = nil
+    local number = 0
+    for value in ((text or "") .. "\n"):gmatch("(.-)\n") do
+      number = number + 1
+      if number == paragraph.line then line = value break end
+    end
+    if line == nil then return nil end
+    local lead = line:match("^%s*") or ""
+    return #lead + 1
+  end
+  return {
+    first = column_of(paragraphs[1]),
+    last = column_of(paragraphs[#paragraphs]),
+    shortest = column_of(shortest),
+    longest = column_of(longest),
+    middle = column_of(middle),
+  }
+end
+
 function Format.section_paragraph_lines(text)
   local paragraphs, current, start_line = {}, {}, nil
   local line_number = 0
