@@ -61,6 +61,7 @@
   body-sentence-copies/body-paragraph-copies/body-line-copies/
   body-word-occurrences/body-word-lines/body-word-columns/body-paragraph-lines/
   body-sentence-lines/body-sentence-columns/body-paragraph-columns/
+  body-line-numbers/
   arrange/
   markup-strips/
   markup-exports/

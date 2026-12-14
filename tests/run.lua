@@ -789,6 +789,18 @@ test("counts occurrences of first, last, longest, shortest, common words", funct
   eq(Format.section_word_occurrence_count("", "first"), nil)
 end)
 
+test("returns line numbers of first, last, shortest, longest lines", function()
+  local numbers = Format.section_line_numbers("\nfirst\n\nlonger line\nlast")
+  eq(numbers.first, 2)
+  eq(numbers.last, 5)
+  eq(numbers.shortest, 5)
+  eq(numbers.longest, 4)
+  eq(numbers.middle, 4)
+  numbers = Format.section_line_numbers("")
+  eq(numbers.first, nil)
+  eq(numbers.last, nil)
+end)
+
 test("returns section line extremes: first, last, shortest, longest", function()
   local lines = Format.section_line_extremes("a\n\nlonger line\nlast")
   eq(lines.first, "a")

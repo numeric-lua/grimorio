@@ -3347,6 +3347,30 @@ function Format.section_sentence_stats(text)
   }
 end
 
+function Format.section_line_numbers(text)
+  local lines = {}
+  local number = 0
+  for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+    number = number + 1
+    if line:match("%S") then
+      lines[#lines + 1] = { line = number, length = #line }
+    end
+  end
+  local shortest, longest
+  for _, entry in ipairs(lines) do
+    if shortest == nil or entry.length < shortest.length then shortest = entry end
+    if longest == nil or entry.length > longest.length then longest = entry end
+  end
+  local middle = lines[math.ceil(#lines / 2)]
+  return {
+    first = lines[1] and lines[1].line or nil,
+    last = lines[#lines] and lines[#lines].line or nil,
+    shortest = shortest and shortest.line or nil,
+    longest = longest and longest.line or nil,
+    middle = middle and middle.line or nil,
+  }
+end
+
 function Format.section_line_extremes(text)
   local lines = {}
   for line in ((text or "") .. "\n"):gmatch("(.-)\n") do

@@ -1050,6 +1050,11 @@ function UI:palette_commands()
     { id = "section-body-split-sentences", label = "Split section body into sentences" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-first-line-number", label = "Insert section body first line number" },
+    { id = "section-body-last-line-number", label = "Insert section body last line number" },
+    { id = "section-body-shortest-line-number", label = "Insert section body shortest line number" },
+    { id = "section-body-longest-line-number", label = "Insert section body longest line number" },
+    { id = "section-body-middle-line-number", label = "Insert section body middle line number" },
     { id = "section-body-first-paragraph-column", label = "Insert section body first paragraph column" },
     { id = "section-body-last-paragraph-column", label = "Insert section body last paragraph column" },
     { id = "section-body-shortest-paragraph-column", label = "Insert section body shortest paragraph column" },
@@ -1904,6 +1909,16 @@ function UI:run_palette_command(id)
   elseif id == "section-body-split-sentences" then self.app:section_body_sentences()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-first-line-number" then
+    self.app:insert_section_body_first_line_number()
+  elseif id == "section-body-last-line-number" then
+    self.app:insert_section_body_last_line_number()
+  elseif id == "section-body-shortest-line-number" then
+    self.app:insert_section_body_shortest_line_number()
+  elseif id == "section-body-longest-line-number" then
+    self.app:insert_section_body_longest_line_number()
+  elseif id == "section-body-middle-line-number" then
+    self.app:insert_section_body_middle_line_number()
   elseif id == "section-body-first-paragraph-column" then
     self.app:insert_section_body_first_paragraph_column()
   elseif id == "section-body-last-paragraph-column" then

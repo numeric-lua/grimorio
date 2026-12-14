@@ -1945,6 +1945,41 @@ function App:arrange_section_body_lines_number()
   self:arrange_section_body_lines("number", "numbered")
 end
 
+function App:insert_section_body_line_number(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local number = require("notebook.format").section_line_numbers(body)[key]
+  if number == nil then
+    self.status = "section body has no lines"
+    return
+  end
+  self:insert_snippet(tostring(number), label)
+end
+
+function App:insert_section_body_first_line_number()
+  self:insert_section_body_line_number("first",
+    "section body first line number")
+end
+function App:insert_section_body_last_line_number()
+  self:insert_section_body_line_number("last",
+    "section body last line number")
+end
+function App:insert_section_body_shortest_line_number()
+  self:insert_section_body_line_number("shortest",
+    "section body shortest line number")
+end
+function App:insert_section_body_longest_line_number()
+  self:insert_section_body_line_number("longest",
+    "section body longest line number")
+end
+function App:insert_section_body_middle_line_number()
+  self:insert_section_body_line_number("middle",
+    "section body middle line number")
+end
+
 function App:insert_section_body_paragraph_column(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
