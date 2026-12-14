@@ -1050,6 +1050,11 @@ function UI:palette_commands()
     { id = "section-body-split-sentences", label = "Split section body into sentences" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-first-line-indent", label = "Insert section body first line indentation" },
+    { id = "section-body-last-line-indent", label = "Insert section body last line indentation" },
+    { id = "section-body-shortest-line-indent", label = "Insert section body shortest line indentation" },
+    { id = "section-body-longest-line-indent", label = "Insert section body longest line indentation" },
+    { id = "section-body-average-line-indent", label = "Insert section body average line indentation" },
     { id = "section-body-first-line-number", label = "Insert section body first line number" },
     { id = "section-body-last-line-number", label = "Insert section body last line number" },
     { id = "section-body-shortest-line-number", label = "Insert section body shortest line number" },
@@ -1909,6 +1914,16 @@ function UI:run_palette_command(id)
   elseif id == "section-body-split-sentences" then self.app:section_body_sentences()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-first-line-indent" then
+    self.app:insert_section_body_first_line_indent()
+  elseif id == "section-body-last-line-indent" then
+    self.app:insert_section_body_last_line_indent()
+  elseif id == "section-body-shortest-line-indent" then
+    self.app:insert_section_body_shortest_line_indent()
+  elseif id == "section-body-longest-line-indent" then
+    self.app:insert_section_body_longest_line_indent()
+  elseif id == "section-body-average-line-indent" then
+    self.app:insert_section_body_average_line_indent()
   elseif id == "section-body-first-line-number" then
     self.app:insert_section_body_first_line_number()
   elseif id == "section-body-last-line-number" then

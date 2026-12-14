@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- insert the current section body first line indentation;
+- insert the current section body last line indentation;
+- insert the current section body shortest line indentation;
+- insert the current section body longest line indentation;
+- insert the current section body average line indentation;
 - insert the current section body first line number;
 - insert the current section body last line number;
 - insert the current section body shortest line number;

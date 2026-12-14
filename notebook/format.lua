@@ -3347,6 +3347,29 @@ function Format.section_sentence_stats(text)
   }
 end
 
+function Format.section_indent_stats(text)
+  local indents = {}
+  for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+    if line:match("%S") then
+      indents[#indents + 1] = #(line:match("^%s*") or "")
+    end
+  end
+  if #indents == 0 then
+    return { first = 0, last = 0, shortest = 0, longest = 0, average = 0 }
+  end
+  local shortest, longest, total = indents[1], indents[1], 0
+  for _, indent in ipairs(indents) do
+    total = total + indent
+    if indent < shortest then shortest = indent end
+    if indent > longest then longest = indent end
+  end
+  return {
+    first = indents[1], last = indents[#indents],
+    shortest = shortest, longest = longest,
+    average = total / #indents,
+  }
+end
+
 function Format.section_line_numbers(text)
   local lines = {}
   local number = 0

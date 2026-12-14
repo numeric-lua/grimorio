@@ -50,6 +50,9 @@ local calls = {
   section_prev_sibling = 0, section_first_child = 0,
   section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
   section_chars = 0, section_md_links = 0, section_wiki_links = 0,
+  section_body_first_line_indent = 0, section_body_last_line_indent = 0,
+  section_body_short_line_indent = 0, section_body_long_line_indent = 0,
+  section_body_avg_line_indent = 0,
   section_body_first_line_number = 0, section_body_last_line_number = 0,
   section_body_short_line_number = 0, section_body_long_line_number = 0,
   section_body_mid_line_number = 0,
@@ -377,6 +380,11 @@ local app = {
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
   insert_section_characters = function(self) calls.section_chars = calls.section_chars + 1 end,
   insert_section_markdown_links = function(self) calls.section_md_links = calls.section_md_links + 1 end,
+  insert_section_body_first_line_indent = function(self) calls.section_body_first_line_indent = calls.section_body_first_line_indent + 1 end,
+  insert_section_body_last_line_indent = function(self) calls.section_body_last_line_indent = calls.section_body_last_line_indent + 1 end,
+  insert_section_body_shortest_line_indent = function(self) calls.section_body_short_line_indent = calls.section_body_short_line_indent + 1 end,
+  insert_section_body_longest_line_indent = function(self) calls.section_body_long_line_indent = calls.section_body_long_line_indent + 1 end,
+  insert_section_body_average_line_indent = function(self) calls.section_body_avg_line_indent = calls.section_body_avg_line_indent + 1 end,
   insert_section_body_first_line_number = function(self) calls.section_body_first_line_number = calls.section_body_first_line_number + 1 end,
   insert_section_body_last_line_number = function(self) calls.section_body_last_line_number = calls.section_body_last_line_number + 1 end,
   insert_section_body_shortest_line_number = function(self) calls.section_body_short_line_number = calls.section_body_short_line_number + 1 end,
@@ -1295,7 +1303,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-strike", "section-highlight", "section-note", "section-tip",
     "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
-    "section-body-first-line-number", "section-body-last-line-number",
+    "section-body-first-line-indent", "section-body-last-line-indent",
+    "section-body-shortest-line-indent", "section-body-longest-line-indent",
+    "section-body-average-line-indent", "section-body-first-line-number",
+    "section-body-last-line-number",
     "section-body-shortest-line-number", "section-body-longest-line-number",
     "section-body-middle-line-number", "section-body-first-paragraph-column",
     "section-body-last-paragraph-column",
@@ -2082,6 +2093,17 @@ assert(calls.section_parent == 1 and calls.section_next_sibling == 1 and
   calls.section_last_child == 1, "palette section relations are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
+ui:run_palette_command("section-body-first-line-indent")
+ui:run_palette_command("section-body-last-line-indent")
+ui:run_palette_command("section-body-shortest-line-indent")
+ui:run_palette_command("section-body-longest-line-indent")
+ui:run_palette_command("section-body-average-line-indent")
+assert(calls.section_body_first_line_indent == 1 and
+  calls.section_body_last_line_indent == 1 and
+  calls.section_body_short_line_indent == 1 and
+  calls.section_body_long_line_indent == 1 and
+  calls.section_body_avg_line_indent == 1,
+  "palette section-body-indent metrics are miswired")
 ui:run_palette_command("section-body-first-line-number")
 ui:run_palette_command("section-body-last-line-number")
 ui:run_palette_command("section-body-shortest-line-number")

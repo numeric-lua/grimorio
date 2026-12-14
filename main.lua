@@ -1945,6 +1945,38 @@ function App:arrange_section_body_lines_number()
   self:arrange_section_body_lines("number", "numbered")
 end
 
+function App:insert_section_body_indent(key, label, pattern)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_indent_stats(body)[key]
+  if pattern ~= nil then value = string.format(pattern, value) end
+  self:insert_snippet(tostring(value), label)
+end
+
+function App:insert_section_body_first_line_indent()
+  self:insert_section_body_indent("first",
+    "section body first line indentation")
+end
+function App:insert_section_body_last_line_indent()
+  self:insert_section_body_indent("last",
+    "section body last line indentation")
+end
+function App:insert_section_body_shortest_line_indent()
+  self:insert_section_body_indent("shortest",
+    "section body shortest line indentation")
+end
+function App:insert_section_body_longest_line_indent()
+  self:insert_section_body_indent("longest",
+    "section body longest line indentation")
+end
+function App:insert_section_body_average_line_indent()
+  self:insert_section_body_indent("average",
+    "section body average line indentation", "%.1f")
+end
+
 function App:insert_section_body_line_number(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
