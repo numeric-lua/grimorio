@@ -3046,6 +3046,20 @@ function Format.section_paragraph_stats(text)
   }
 end
 
+function Format.section_word_line(text, key)
+  local word = Format.section_word_extremes(text)[key]
+  if word == nil then return nil end
+  local target = word:lower()
+  local line_number = 0
+  for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+    line_number = line_number + 1
+    for token in line:gmatch("%S+") do
+      if token:lower() == target then return line_number end
+    end
+  end
+  return nil
+end
+
 function Format.section_word_occurrence_count(text, key)
   local word = Format.section_word_extremes(text)[key]
   if word == nil then return nil end

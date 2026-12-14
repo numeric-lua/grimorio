@@ -468,7 +468,7 @@ cleanup, cell/line case/line transforms/prefixes/H4-H6/rule/plain/styles, typogr
 line structure/copy/indentation cleanup,
 Markdown inline/block/link
 formatting, task-list/line-task/rule/code/table/footnote/callout/context/statistics/
-cursor/line-metrics/heading-summaries/level-stats/current-heading/links/copies/sections/relations/case/styles/prefixes/callouts/copy-formats/stats/metrics/markup-stats/body-case/body-styles/body-callouts/body-prefixes/body-strips/body-metrics/body-markup/body-markup-exports/body-analysis/body-vocabulary/body-word-ranking/body-lines/body-sentences/body-paragraphs/body-line-arrange/body-reflow/body-formats/body-sentence-exports/body-paragraph-exports/body-word-copies/body-sentence-copies/body-paragraph-copies/body-line-copies/body-word-occurrences/arrange/markup-strips/markup-exports/line-stats/paragraph-stats/sentence-stats/vocabulary/word-ranking/exports/wiki-link/tag/task-summaries
+cursor/line-metrics/heading-summaries/level-stats/current-heading/links/copies/sections/relations/case/styles/prefixes/callouts/copy-formats/stats/metrics/markup-stats/body-case/body-styles/body-callouts/body-prefixes/body-strips/body-metrics/body-markup/body-markup-exports/body-analysis/body-vocabulary/body-word-ranking/body-lines/body-sentences/body-paragraphs/body-line-arrange/body-reflow/body-formats/body-sentence-exports/body-paragraph-exports/body-word-copies/body-sentence-copies/body-paragraph-copies/body-line-copies/body-word-occurrences/body-word-lines/arrange/markup-strips/markup-exports/line-stats/paragraph-stats/sentence-stats/vocabulary/word-ranking/exports/wiki-link/tag/task-summaries
 insertion and bulk
 task-state conversion, table row/column/alignment
 editing, row/column move/duplicate/sort, table delete/clear/CSV/TSV/sort/
@@ -920,7 +920,8 @@ Section body actions apply upper/lower/title/sentence/toggle case or toggle
 bold/italic/inline-code/strikethrough/highlight, or convert it to note/tip/
 important/warning/caution callouts, blockquote, bullet, ordered, or task list,
 without changing the heading. Body vocabulary exports copy frequency, top 10, alphabetical, hapax, or JSON
-forms. Body word occurrence metrics insert counts for the first, last, longest,
+forms. Body word line metrics insert the first line containing the first, last, longest,
+shortest, or most common word. Body word occurrence metrics insert counts for the first, last, longest,
 shortest, or most common word. Body line copies extract the first, last, shortest, longest, or middle nonblank
 line. Body paragraph copies extract the first, last, shortest, longest, or middle
 paragraph. Body sentence copies extract the first, last, shortest, longest, or middle
