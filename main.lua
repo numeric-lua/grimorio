@@ -1945,6 +1945,40 @@ function App:arrange_section_body_lines_number()
   self:arrange_section_body_lines("number", "numbered")
 end
 
+function App:insert_section_body_word_column(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local column = require("notebook.format").section_word_column(body, key)
+  if column == nil then
+    self.status = "section body has no words"
+    return
+  end
+  self:insert_snippet(tostring(column), label)
+end
+
+function App:insert_section_body_first_word_column()
+  self:insert_section_body_word_column("first",
+    "section body first word column")
+end
+function App:insert_section_body_last_word_column()
+  self:insert_section_body_word_column("last", "section body last word column")
+end
+function App:insert_section_body_longest_word_column()
+  self:insert_section_body_word_column("longest",
+    "section body longest word column")
+end
+function App:insert_section_body_shortest_word_column()
+  self:insert_section_body_word_column("shortest",
+    "section body shortest word column")
+end
+function App:insert_section_body_common_word_column()
+  self:insert_section_body_word_column("common",
+    "section body most common word column")
+end
+
 function App:insert_section_body_word_line(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

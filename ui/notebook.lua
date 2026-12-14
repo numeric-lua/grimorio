@@ -1050,6 +1050,11 @@ function UI:palette_commands()
     { id = "section-body-split-sentences", label = "Split section body into sentences" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-first-word-column", label = "Insert section body first word column" },
+    { id = "section-body-last-word-column", label = "Insert section body last word column" },
+    { id = "section-body-longest-word-column", label = "Insert section body longest word column" },
+    { id = "section-body-shortest-word-column", label = "Insert section body shortest word column" },
+    { id = "section-body-common-word-column", label = "Insert section body most common word column" },
     { id = "section-body-first-word-line", label = "Insert section body first word line" },
     { id = "section-body-last-word-line", label = "Insert section body last word line" },
     { id = "section-body-longest-word-line", label = "Insert section body longest word line" },
@@ -1879,6 +1884,16 @@ function UI:run_palette_command(id)
   elseif id == "section-body-split-sentences" then self.app:section_body_sentences()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-first-word-column" then
+    self.app:insert_section_body_first_word_column()
+  elseif id == "section-body-last-word-column" then
+    self.app:insert_section_body_last_word_column()
+  elseif id == "section-body-longest-word-column" then
+    self.app:insert_section_body_longest_word_column()
+  elseif id == "section-body-shortest-word-column" then
+    self.app:insert_section_body_shortest_word_column()
+  elseif id == "section-body-common-word-column" then
+    self.app:insert_section_body_common_word_column()
   elseif id == "section-body-first-word-line" then
     self.app:insert_section_body_first_word_line()
   elseif id == "section-body-last-word-line" then

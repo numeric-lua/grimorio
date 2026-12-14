@@ -50,6 +50,9 @@ local calls = {
   section_prev_sibling = 0, section_first_child = 0,
   section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
   section_chars = 0, section_md_links = 0, section_wiki_links = 0,
+  section_body_first_word_col = 0, section_body_last_word_col = 0,
+  section_body_long_word_col = 0, section_body_short_word_col = 0,
+  section_body_common_word_col = 0,
   section_body_first_word_line = 0, section_body_last_word_line = 0,
   section_body_long_word_line = 0, section_body_short_word_line = 0,
   section_body_common_word_line = 0,
@@ -359,6 +362,11 @@ local app = {
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
   insert_section_characters = function(self) calls.section_chars = calls.section_chars + 1 end,
   insert_section_markdown_links = function(self) calls.section_md_links = calls.section_md_links + 1 end,
+  insert_section_body_first_word_column = function(self) calls.section_body_first_word_col = calls.section_body_first_word_col + 1 end,
+  insert_section_body_last_word_column = function(self) calls.section_body_last_word_col = calls.section_body_last_word_col + 1 end,
+  insert_section_body_longest_word_column = function(self) calls.section_body_long_word_col = calls.section_body_long_word_col + 1 end,
+  insert_section_body_shortest_word_column = function(self) calls.section_body_short_word_col = calls.section_body_short_word_col + 1 end,
+  insert_section_body_common_word_column = function(self) calls.section_body_common_word_col = calls.section_body_common_word_col + 1 end,
   insert_section_body_first_word_line = function(self) calls.section_body_first_word_line = calls.section_body_first_word_line + 1 end,
   insert_section_body_last_word_line = function(self) calls.section_body_last_word_line = calls.section_body_last_word_line + 1 end,
   insert_section_body_longest_word_line = function(self) calls.section_body_long_word_line = calls.section_body_long_word_line + 1 end,
@@ -1247,7 +1255,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-strike", "section-highlight", "section-note", "section-tip",
     "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
-    "section-body-first-word-line", "section-body-last-word-line",
+    "section-body-first-word-column", "section-body-last-word-column",
+    "section-body-longest-word-column", "section-body-shortest-word-column",
+    "section-body-common-word-column", "section-body-first-word-line",
+    "section-body-last-word-line",
     "section-body-longest-word-line", "section-body-shortest-word-line",
     "section-body-common-word-line", "section-body-first-word-occurrences",
     "section-body-last-word-occurrences",
@@ -2012,6 +2023,17 @@ assert(calls.section_parent == 1 and calls.section_next_sibling == 1 and
   calls.section_last_child == 1, "palette section relations are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
+ui:run_palette_command("section-body-first-word-column")
+ui:run_palette_command("section-body-last-word-column")
+ui:run_palette_command("section-body-longest-word-column")
+ui:run_palette_command("section-body-shortest-word-column")
+ui:run_palette_command("section-body-common-word-column")
+assert(calls.section_body_first_word_col == 1 and
+  calls.section_body_last_word_col == 1 and
+  calls.section_body_long_word_col == 1 and
+  calls.section_body_short_word_col == 1 and
+  calls.section_body_common_word_col == 1,
+  "palette section-body-word columns are miswired")
 ui:run_palette_command("section-body-first-word-line")
 ui:run_palette_command("section-body-last-word-line")
 ui:run_palette_command("section-body-longest-word-line")

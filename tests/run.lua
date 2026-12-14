@@ -759,6 +759,16 @@ test("counts section markup: links, wiki, tags, fences, table rows", function()
   eq(stats.table_rows, 0)
 end)
 
+test("finds first column containing first, last, longest, shortest, common words", function()
+  local text = "x gamma beta\nbeta alpha"
+  eq(Format.section_word_column(text, "first"), 1)
+  eq(Format.section_word_column(text, "last"), 6)
+  eq(Format.section_word_column(text, "longest"), 6)
+  eq(Format.section_word_column(text, "shortest"), 1)
+  eq(Format.section_word_column(text, "common"), 9)
+  eq(Format.section_word_column("", "first"), nil)
+end)
+
 test("finds first line containing first, last, longest, shortest, common words", function()
   local text = "alpha\nbeta gamma\nbeta"
   eq(Format.section_word_line(text, "first"), 1)
