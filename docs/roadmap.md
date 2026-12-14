@@ -59,7 +59,7 @@
   body-sentences/body-paragraphs/body-line-arrange/body-reflow/body-formats/
   body-sentence-exports/body-paragraph-exports/body-word-copies/
   body-sentence-copies/body-paragraph-copies/body-line-copies/
-  body-word-occurrences/body-word-lines/body-word-columns/
+  body-word-occurrences/body-word-lines/body-word-columns/body-paragraph-lines/
   arrange/
   markup-strips/
   markup-exports/

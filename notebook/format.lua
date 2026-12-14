@@ -2930,6 +2930,45 @@ function Format.section_markup_stats(text)
   }
 end
 
+function Format.section_paragraph_lines(text)
+  local paragraphs, current, start_line = {}, {}, nil
+  local line_number = 0
+  for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+    line_number = line_number + 1
+    if line:match("^%s*$") then
+      if #current > 0 then
+        paragraphs[#paragraphs + 1] = {
+          line = start_line, words = select(2, table.concat(current, "\n"):gsub("%S+", "")),
+        }
+        current = {}
+        start_line = nil
+      end
+    else
+      if start_line == nil then start_line = line_number end
+      current[#current + 1] = line
+    end
+  end
+  if #current > 0 then
+    paragraphs[#paragraphs + 1] = {
+      line = start_line,
+      words = select(2, table.concat(current, "\n"):gsub("%S+", "")),
+    }
+  end
+  local shortest, longest
+  for _, paragraph in ipairs(paragraphs) do
+    if shortest == nil or paragraph.words < shortest.words then shortest = paragraph end
+    if longest == nil or paragraph.words > longest.words then longest = paragraph end
+  end
+  local middle = paragraphs[math.ceil(#paragraphs / 2)]
+  return {
+    first = paragraphs[1] and paragraphs[1].line or nil,
+    last = paragraphs[#paragraphs] and paragraphs[#paragraphs].line or nil,
+    shortest = shortest and shortest.line or nil,
+    longest = longest and longest.line or nil,
+    middle = middle and middle.line or nil,
+  }
+end
+
 function Format.section_paragraph_extremes(text)
   local paragraphs, current = {}, {}
   for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
