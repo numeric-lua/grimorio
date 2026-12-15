@@ -2472,6 +2472,37 @@ function App:copy_section_body_middle_paragraph()
   return self:copy_section_body_paragraph_extreme("middle", "middle paragraph")
 end
 
+function App:insert_section_body_summary_json(kind, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_summary_json(body, kind)
+  self:insert_snippet(value, label)
+end
+
+function App:insert_section_body_overview_json()
+  self:insert_section_body_summary_json("overview",
+    "section body overview summary JSON")
+end
+function App:insert_section_body_line_json()
+  self:insert_section_body_summary_json("line",
+    "section body line summary JSON")
+end
+function App:insert_section_body_vocabulary_json()
+  self:insert_section_body_summary_json("vocabulary",
+    "section body vocabulary summary JSON")
+end
+function App:insert_section_body_sentence_json()
+  self:insert_section_body_summary_json("sentence",
+    "section body sentence summary JSON")
+end
+function App:insert_section_body_paragraph_json()
+  self:insert_section_body_summary_json("paragraph",
+    "section body paragraph summary JSON")
+end
+
 function App:copy_section_body_summary_json(kind, label)
   local body = self:notebook():current_section_body()
   if body == nil then

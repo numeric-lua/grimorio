@@ -1085,6 +1085,11 @@ function UI:palette_commands()
     { id = "section-body-shortest-line-indent", label = "Insert section body shortest line indentation" },
     { id = "section-body-longest-line-indent", label = "Insert section body longest line indentation" },
     { id = "section-body-average-line-indent", label = "Insert section body average line indentation" },
+    { id = "section-body-insert-overview-json", label = "Insert section body overview summary as JSON" },
+    { id = "section-body-insert-line-json", label = "Insert section body line summary as JSON" },
+    { id = "section-body-insert-vocabulary-json", label = "Insert section body vocabulary summary as JSON" },
+    { id = "section-body-insert-sentence-json", label = "Insert section body sentence summary as JSON" },
+    { id = "section-body-insert-paragraph-json", label = "Insert section body paragraph summary as JSON" },
     { id = "section-body-overview-json", label = "Copy section body overview summary as JSON" },
     { id = "section-body-line-json", label = "Copy section body line summary as JSON" },
     { id = "section-body-vocabulary-json", label = "Copy section body vocabulary summary as JSON" },
@@ -2022,6 +2027,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_longest_line_indent()
   elseif id == "section-body-average-line-indent" then
     self.app:insert_section_body_average_line_indent()
+  elseif id == "section-body-insert-overview-json" then
+    self.app:insert_section_body_overview_json()
+  elseif id == "section-body-insert-line-json" then
+    self.app:insert_section_body_line_json()
+  elseif id == "section-body-insert-vocabulary-json" then
+    self.app:insert_section_body_vocabulary_json()
+  elseif id == "section-body-insert-sentence-json" then
+    self.app:insert_section_body_sentence_json()
+  elseif id == "section-body-insert-paragraph-json" then
+    self.app:insert_section_body_paragraph_json()
   elseif id == "section-body-overview-json" then
     self.app:copy_section_body_overview_json()
   elseif id == "section-body-line-json" then
