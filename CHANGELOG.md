@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- trim leading blank lines from the current section body;
+- collapse consecutive blank lines in the current section body;
+- remove all blank lines from the current section body;
+- add a blank line after the current section heading;
+- remove the blank line after the current section heading;
 - indent current section body lines by two spaces;
 - outdent current section body lines by two spaces;
 - trim trailing whitespace from the current section body;

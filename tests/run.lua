@@ -497,6 +497,36 @@ test("returns the current section body without its heading", function()
   eq(notebook:current_section_body(), "text\n## B\none\ntwo")
 end)
 
+test("trims, collapses, and toggles blank lines in section body", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\ntext\n## B\n\n\na\n\n\nb\n# C\nend"
+  local function fresh(text)
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = text },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = text:find("## B", 1, true)
+    return notebook, cell
+  end
+  local cases = {
+    { "ltrim-blank", "# A\ntext\n## B\na\n\n\nb\n# C\nend" },
+    { "collapse-blank", "# A\ntext\n## B\n\n\na\n\nb\n# C\nend" },
+    { "no-blank", "# A\ntext\n## B\nab\n# C\nend" },
+  }
+  for _, case in ipairs(cases) do
+    local notebook, cell = fresh(source)
+    eq(notebook:cleanup_current_section_body(case[1]), true)
+    eq(cell.source, case[2])
+  end
+  local notebook, cell = fresh("# A\n## B\na\n# C\nend")
+  eq(notebook:cleanup_current_section_body("blank-after-heading"), true)
+  eq(cell.source, "# A\n## B\n\na\n# C\nend")
+  notebook, cell = fresh("# A\n## B\n\na\n# C\nend")
+  eq(notebook:cleanup_current_section_body("unblank-after-heading"), true)
+  eq(cell.source, "# A\n## B\na\n# C\nend")
+  eq(notebook:cleanup_current_section_body("bogus"), false)
+end)
+
 test("indents, outdents, and trims section body lines", function()
   local Notebook = require("notebook.model")
   local source = "# A\ntext\n## B\na\n  b\n\tc  \n# C\nend"

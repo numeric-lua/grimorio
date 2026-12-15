@@ -50,6 +50,9 @@ local calls = {
   section_prev_sibling = 0, section_first_child = 0,
   section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
   section_chars = 0, section_md_links = 0, section_wiki_links = 0,
+  section_body_trim_leading_blanks = 0, section_body_collapse_blanks = 0,
+  section_body_remove_blanks = 0, section_body_blank_after_heading = 0,
+  section_body_unblank_after_heading = 0,
   section_body_indent = 0, section_body_outdent = 0,
   section_body_trim_trailing = 0, section_body_trim_leading = 0,
   section_body_expand_tabs = 0,
@@ -383,6 +386,11 @@ local app = {
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
   insert_section_characters = function(self) calls.section_chars = calls.section_chars + 1 end,
   insert_section_markdown_links = function(self) calls.section_md_links = calls.section_md_links + 1 end,
+  trim_section_body_leading_blanks = function(self) calls.section_body_trim_leading_blanks = calls.section_body_trim_leading_blanks + 1 end,
+  collapse_section_body_blanks = function(self) calls.section_body_collapse_blanks = calls.section_body_collapse_blanks + 1 end,
+  remove_section_body_blanks = function(self) calls.section_body_remove_blanks = calls.section_body_remove_blanks + 1 end,
+  blank_after_section_heading = function(self) calls.section_body_blank_after_heading = calls.section_body_blank_after_heading + 1 end,
+  unblank_after_section_heading = function(self) calls.section_body_unblank_after_heading = calls.section_body_unblank_after_heading + 1 end,
   indent_section_body = function(self) calls.section_body_indent = calls.section_body_indent + 1 end,
   outdent_section_body = function(self) calls.section_body_outdent = calls.section_body_outdent + 1 end,
   trim_section_body_trailing = function(self) calls.section_body_trim_trailing = calls.section_body_trim_trailing + 1 end,
@@ -1311,7 +1319,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-strike", "section-highlight", "section-note", "section-tip",
     "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
-    "section-body-indent", "section-body-outdent",
+    "section-body-trim-leading-blanks", "section-body-collapse-blanks",
+    "section-body-remove-blanks", "section-body-blank-after-heading",
+    "section-body-unblank-after-heading", "section-body-indent",
+    "section-body-outdent",
     "section-body-trim-trailing", "section-body-trim-leading",
     "section-body-expand-tabs", "section-body-first-line-indent",
     "section-body-last-line-indent",
@@ -2104,6 +2115,17 @@ assert(calls.section_parent == 1 and calls.section_next_sibling == 1 and
   calls.section_last_child == 1, "palette section relations are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
+ui:run_palette_command("section-body-trim-leading-blanks")
+ui:run_palette_command("section-body-collapse-blanks")
+ui:run_palette_command("section-body-remove-blanks")
+ui:run_palette_command("section-body-blank-after-heading")
+ui:run_palette_command("section-body-unblank-after-heading")
+assert(calls.section_body_trim_leading_blanks == 1 and
+  calls.section_body_collapse_blanks == 1 and
+  calls.section_body_remove_blanks == 1 and
+  calls.section_body_blank_after_heading == 1 and
+  calls.section_body_unblank_after_heading == 1,
+  "palette section-body-blank commands are miswired")
 ui:run_palette_command("section-body-indent")
 ui:run_palette_command("section-body-outdent")
 ui:run_palette_command("section-body-trim-trailing")

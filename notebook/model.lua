@@ -3833,6 +3833,38 @@ function Notebook:style_current_section(style)
   return true
 end
 
+function Notebook:cleanup_current_section_body(mode)
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local start, stop = section_bounds(source, cell.cursor or 1)
+  if start == nil then return false end
+  local text = source:sub(start, stop)
+  local heading, body = text:match("^(.-)\n(.*)$")
+  if heading == nil or not heading:match("^%s*#+%s+") then
+    heading, body = "", text
+  end
+  local changed = body
+  if mode == "ltrim-blank" then
+    changed = body:gsub("^\n+", "")
+  elseif mode == "collapse-blank" then
+    changed = body:gsub("\n\n+", "\n\n")
+  elseif mode == "no-blank" then
+    changed = body:gsub("\n+", "")
+  elseif mode == "blank-after-heading" then
+    if body:sub(1, 1) == "\n" then changed = body
+    else changed = "\n" .. body end
+  elseif mode == "unblank-after-heading" then
+    if body:sub(1, 1) == "\n" then changed = body:sub(2)
+    else changed = body end
+  else
+    return false
+  end
+  if changed == body then return false end
+  if heading ~= "" then changed = heading .. "\n" .. changed end
+  return self:replace_current_section(changed)
+end
+
 function Notebook:adjust_current_section_body_indent(mode)
   local cell = self:selected()
   if cell == nil or cell.kind ~= "markdown" then return false end

@@ -1945,6 +1945,30 @@ function App:arrange_section_body_lines_number()
   self:arrange_section_body_lines("number", "numbered")
 end
 
+function App:cleanup_section_body(mode, label)
+  local changed = self:notebook():cleanup_current_section_body(mode)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:trim_section_body_leading_blanks()
+  self:cleanup_section_body("ltrim-blank", "leading blank lines removed")
+end
+function App:collapse_section_body_blanks()
+  self:cleanup_section_body("collapse-blank", "blank lines collapsed")
+end
+function App:remove_section_body_blanks()
+  self:cleanup_section_body("no-blank", "blank lines removed")
+end
+function App:blank_after_section_heading()
+  self:cleanup_section_body("blank-after-heading",
+    "separated from heading by blank line")
+end
+function App:unblank_after_section_heading()
+  self:cleanup_section_body("unblank-after-heading",
+    "blank line after heading removed")
+end
+
 function App:adjust_section_body_indent(mode, label)
   local changed = self:notebook():adjust_current_section_body_indent(mode)
   self.status = changed and ("section body lines " .. label) or

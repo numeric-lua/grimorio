@@ -1050,6 +1050,11 @@ function UI:palette_commands()
     { id = "section-body-split-sentences", label = "Split section body into sentences" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-trim-leading-blanks", label = "Trim section body leading blank lines" },
+    { id = "section-body-collapse-blanks", label = "Collapse section body blank lines" },
+    { id = "section-body-remove-blanks", label = "Remove section body blank lines" },
+    { id = "section-body-blank-after-heading", label = "Add blank line after section heading" },
+    { id = "section-body-unblank-after-heading", label = "Remove blank line after section heading" },
     { id = "section-body-indent", label = "Indent section body lines" },
     { id = "section-body-outdent", label = "Outdent section body lines" },
     { id = "section-body-trim-trailing", label = "Trim trailing section body whitespace" },
@@ -1919,6 +1924,16 @@ function UI:run_palette_command(id)
   elseif id == "section-body-split-sentences" then self.app:section_body_sentences()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-trim-leading-blanks" then
+    self.app:trim_section_body_leading_blanks()
+  elseif id == "section-body-collapse-blanks" then
+    self.app:collapse_section_body_blanks()
+  elseif id == "section-body-remove-blanks" then
+    self.app:remove_section_body_blanks()
+  elseif id == "section-body-blank-after-heading" then
+    self.app:blank_after_section_heading()
+  elseif id == "section-body-unblank-after-heading" then
+    self.app:unblank_after_section_heading()
   elseif id == "section-body-indent" then self.app:indent_section_body()
   elseif id == "section-body-outdent" then self.app:outdent_section_body()
   elseif id == "section-body-trim-trailing" then
