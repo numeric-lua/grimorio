@@ -497,6 +497,35 @@ test("returns the current section body without its heading", function()
   eq(notebook:current_section_body(), "text\n## B\none\ntwo")
 end)
 
+test("cleans punctuation, spacing, and caps in section body", function()
+  local Notebook = require("notebook.model")
+  local function run(body, mode)
+    local source = "# A\ntext\n## B\n" .. body .. "\n# C\nend"
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = source:find("## B", 1, true)
+    local ok = notebook:cleanup_current_section_body_text(mode)
+    return ok, cell.source
+  end
+  local ok, source = run("hello. world!", "capitalize")
+  eq(ok, true)
+  eq(source, "# A\ntext\n## B\nHello. World!\n# C\nend")
+  ok, source = run("hello", "periods")
+  eq(source, "# A\ntext\n## B\nhello.\n# C\nend")
+  ok, source = run("hello , world !", "space-before-punctuation")
+  eq(source, "# A\ntext\n## B\nhello, world!\n# C\nend")
+  ok, source = run("Hello.World!Again", "space-after-sentence")
+  eq(source, "# A\ntext\n## B\nHello. World! Again\n# C\nend")
+  ok, source = run("a  \nb", "trim-line-ends")
+  eq(source, "# A\ntext\n## B\na\nb\n# C\nend")
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = "# A\n## B\na\n# C\nend" },
+  } })
+  eq(notebook:cleanup_current_section_body_text("bogus"), false)
+end)
+
 test("trims, collapses, and toggles blank lines in section body", function()
   local Notebook = require("notebook.model")
   local source = "# A\ntext\n## B\n\n\na\n\n\nb\n# C\nend"

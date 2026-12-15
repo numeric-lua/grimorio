@@ -1945,6 +1945,30 @@ function App:arrange_section_body_lines_number()
   self:arrange_section_body_lines("number", "numbered")
 end
 
+function App:cleanup_section_body_text(mode, label)
+  local changed = self:notebook():cleanup_current_section_body_text(mode)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:capitalize_section_body_sentences()
+  self:cleanup_section_body_text("capitalize", "sentences capitalized")
+end
+function App:add_section_body_period()
+  self:cleanup_section_body_text("periods", "given a final period")
+end
+function App:remove_section_body_space_before_punctuation()
+  self:cleanup_section_body_text("space-before-punctuation",
+    "spaces before punctuation removed")
+end
+function App:fix_section_body_space_after_sentence()
+  self:cleanup_section_body_text("space-after-sentence",
+    "spaces after sentence punctuation fixed")
+end
+function App:trim_section_body_line_ends()
+  self:cleanup_section_body_text("trim-line-ends", "line-ending whitespace trimmed")
+end
+
 function App:cleanup_section_body(mode, label)
   local changed = self:notebook():cleanup_current_section_body(mode)
   self.status = changed and ("section body " .. label) or

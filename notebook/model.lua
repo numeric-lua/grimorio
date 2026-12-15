@@ -3833,6 +3833,38 @@ function Notebook:style_current_section(style)
   return true
 end
 
+function Notebook:cleanup_current_section_body_text(mode)
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local start, stop = section_bounds(source, cell.cursor or 1)
+  if start == nil then return false end
+  local text = source:sub(start, stop)
+  local heading, body = text:match("^(.-)\n(.*)$")
+  if heading == nil or not heading:match("^%s*#+%s+") then
+    heading, body = "", text
+  end
+  if body == "" then return false end
+  local changed
+  if mode == "capitalize" then
+    changed = body:gsub("^%s*%a", string.upper)
+    changed = changed:gsub("([%.%!%?]%s*%a)", string.upper)
+  elseif mode == "periods" then
+    changed = body:match("[%.%!%?]%s*$") and body or body .. "."
+  elseif mode == "space-before-punctuation" then
+    changed = body:gsub("%s+([%.%,%!%?%;:%:])", "%1")
+  elseif mode == "space-after-sentence" then
+    changed = body:gsub("([%.%!%?])(%a)", "%1 %2")
+  elseif mode == "trim-line-ends" then
+    changed = body:gsub("[ \t]+\n", "\n"):gsub("[ \t]+$", "")
+  else
+    return false
+  end
+  if changed == body then return false end
+  if heading ~= "" then changed = heading .. "\n" .. changed end
+  return self:replace_current_section(changed)
+end
+
 function Notebook:cleanup_current_section_body(mode)
   local cell = self:selected()
   if cell == nil or cell.kind ~= "markdown" then return false end

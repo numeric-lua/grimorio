@@ -1050,6 +1050,11 @@ function UI:palette_commands()
     { id = "section-body-split-sentences", label = "Split section body into sentences" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-capitalize-sentences", label = "Capitalize section body sentences" },
+    { id = "section-body-add-period", label = "Add final period to section body" },
+    { id = "section-body-remove-space-before-punctuation", label = "Remove spaces before punctuation in section body" },
+    { id = "section-body-fix-space-after-sentence", label = "Fix spacing after sentence punctuation in section body" },
+    { id = "section-body-trim-line-ends", label = "Trim line-ending whitespace in section body" },
     { id = "section-body-first-blank-line", label = "Insert section body first blank line" },
     { id = "section-body-last-blank-line", label = "Insert section body last blank line" },
     { id = "section-body-first-indented-line", label = "Insert section body first indented line" },
@@ -1934,6 +1939,16 @@ function UI:run_palette_command(id)
   elseif id == "section-body-split-sentences" then self.app:section_body_sentences()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-capitalize-sentences" then
+    self.app:capitalize_section_body_sentences()
+  elseif id == "section-body-add-period" then
+    self.app:add_section_body_period()
+  elseif id == "section-body-remove-space-before-punctuation" then
+    self.app:remove_section_body_space_before_punctuation()
+  elseif id == "section-body-fix-space-after-sentence" then
+    self.app:fix_section_body_space_after_sentence()
+  elseif id == "section-body-trim-line-ends" then
+    self.app:trim_section_body_line_ends()
   elseif id == "section-body-first-blank-line" then
     self.app:insert_section_body_first_blank_line()
   elseif id == "section-body-last-blank-line" then

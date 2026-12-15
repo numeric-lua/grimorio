@@ -50,6 +50,9 @@ local calls = {
   section_prev_sibling = 0, section_first_child = 0,
   section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
   section_chars = 0, section_md_links = 0, section_wiki_links = 0,
+  section_body_capitalize = 0, section_body_add_period = 0,
+  section_body_space_before_punct = 0, section_body_space_after_sentence = 0,
+  section_body_trim_line_ends = 0,
   section_body_first_blank_line = 0, section_body_last_blank_line = 0,
   section_body_first_indented_line = 0,
   section_body_first_trailing_line = 0, section_body_first_tab_line = 0,
@@ -392,6 +395,11 @@ local app = {
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
   insert_section_characters = function(self) calls.section_chars = calls.section_chars + 1 end,
   insert_section_markdown_links = function(self) calls.section_md_links = calls.section_md_links + 1 end,
+  capitalize_section_body_sentences = function(self) calls.section_body_capitalize = calls.section_body_capitalize + 1 end,
+  add_section_body_period = function(self) calls.section_body_add_period = calls.section_body_add_period + 1 end,
+  remove_section_body_space_before_punctuation = function(self) calls.section_body_space_before_punct = calls.section_body_space_before_punct + 1 end,
+  fix_section_body_space_after_sentence = function(self) calls.section_body_space_after_sentence = calls.section_body_space_after_sentence + 1 end,
+  trim_section_body_line_ends = function(self) calls.section_body_trim_line_ends = calls.section_body_trim_line_ends + 1 end,
   insert_section_body_first_blank_line = function(self) calls.section_body_first_blank_line = calls.section_body_first_blank_line + 1 end,
   insert_section_body_last_blank_line = function(self) calls.section_body_last_blank_line = calls.section_body_last_blank_line + 1 end,
   insert_section_body_first_indented_line = function(self) calls.section_body_first_indented_line = calls.section_body_first_indented_line + 1 end,
@@ -1335,7 +1343,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-strike", "section-highlight", "section-note", "section-tip",
     "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
-    "section-body-first-blank-line", "section-body-last-blank-line",
+    "section-body-capitalize-sentences", "section-body-add-period",
+    "section-body-remove-space-before-punctuation",
+    "section-body-fix-space-after-sentence",
+    "section-body-trim-line-ends", "section-body-first-blank-line",
+    "section-body-last-blank-line",
     "section-body-first-indented-line", "section-body-first-trailing-line",
     "section-body-first-tab-line", "section-body-blank-percentage",
     "section-body-nonblank-percentage",
@@ -2137,6 +2149,16 @@ assert(calls.section_parent == 1 and calls.section_next_sibling == 1 and
   calls.section_last_child == 1, "palette section relations are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
+ui:run_palette_command("section-body-capitalize-sentences")
+ui:run_palette_command("section-body-add-period")
+ui:run_palette_command("section-body-remove-space-before-punctuation")
+ui:run_palette_command("section-body-fix-space-after-sentence")
+ui:run_palette_command("section-body-trim-line-ends")
+assert(calls.section_body_capitalize == 1 and calls.section_body_add_period == 1 and
+  calls.section_body_space_before_punct == 1 and
+  calls.section_body_space_after_sentence == 1 and
+  calls.section_body_trim_line_ends == 1,
+  "palette section-body-text cleanup commands are miswired")
 ui:run_palette_command("section-body-first-blank-line")
 ui:run_palette_command("section-body-last-blank-line")
 ui:run_palette_command("section-body-first-indented-line")

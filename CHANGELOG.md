@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- capitalize current section body sentences;
+- add a final period to the current section body;
+- remove spaces before punctuation in the current section body;
+- fix spacing after sentence punctuation in the current section body;
+- trim line-ending whitespace in the current section body;
 - insert the current section body first blank line;
 - insert the current section body last blank line;
 - insert the current section body first indented line;
