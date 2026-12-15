@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- insert the current section body overview summary;
+- insert the current section body line summary;
+- insert the current section body vocabulary summary;
+- insert the current section body sentence summary;
+- insert the current section body paragraph summary;
 - copy the current section body overview summary;
 - copy the current section body line summary;
 - copy the current section body vocabulary summary;

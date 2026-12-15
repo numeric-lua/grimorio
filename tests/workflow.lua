@@ -68,6 +68,9 @@ local calls = {
   section_body_first_line_indent = 0, section_body_last_line_indent = 0,
   section_body_short_line_indent = 0, section_body_long_line_indent = 0,
   section_body_avg_line_indent = 0,
+  section_body_ins_overview = 0, section_body_ins_line = 0,
+  section_body_ins_vocab = 0, section_body_ins_sentence = 0,
+  section_body_ins_paragraph = 0,
   section_body_overview_summary = 0, section_body_line_summary = 0,
   section_body_vocabulary_summary = 0, section_body_sentence_summary = 0,
   section_body_paragraph_summary = 0,
@@ -430,6 +433,11 @@ local app = {
   insert_section_body_shortest_line_indent = function(self) calls.section_body_short_line_indent = calls.section_body_short_line_indent + 1 end,
   insert_section_body_longest_line_indent = function(self) calls.section_body_long_line_indent = calls.section_body_long_line_indent + 1 end,
   insert_section_body_average_line_indent = function(self) calls.section_body_avg_line_indent = calls.section_body_avg_line_indent + 1 end,
+  insert_section_body_overview_summary = function(self) calls.section_body_ins_overview = calls.section_body_ins_overview + 1 end,
+  insert_section_body_line_summary = function(self) calls.section_body_ins_line = calls.section_body_ins_line + 1 end,
+  insert_section_body_vocabulary_summary = function(self) calls.section_body_ins_vocab = calls.section_body_ins_vocab + 1 end,
+  insert_section_body_sentence_summary = function(self) calls.section_body_ins_sentence = calls.section_body_ins_sentence + 1 end,
+  insert_section_body_paragraph_summary = function(self) calls.section_body_ins_paragraph = calls.section_body_ins_paragraph + 1 end,
   copy_section_body_overview_summary = function(self) calls.section_body_overview_summary = calls.section_body_overview_summary + 1 end,
   copy_section_body_line_summary = function(self) calls.section_body_line_summary = calls.section_body_line_summary + 1 end,
   copy_section_body_vocabulary_summary = function(self) calls.section_body_vocabulary_summary = calls.section_body_vocabulary_summary + 1 end,
@@ -1376,7 +1384,13 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-expand-tabs", "section-body-first-line-indent",
     "section-body-last-line-indent",
     "section-body-shortest-line-indent", "section-body-longest-line-indent",
-    "section-body-average-line-indent", "section-body-copy-overview-summary",
+    "section-body-average-line-indent",
+    "section-body-insert-overview-summary",
+    "section-body-insert-line-summary",
+    "section-body-insert-vocabulary-summary",
+    "section-body-insert-sentence-summary",
+    "section-body-insert-paragraph-summary",
+    "section-body-copy-overview-summary",
     "section-body-copy-line-summary", "section-body-copy-vocabulary-summary",
     "section-body-copy-sentence-summary",
     "section-body-copy-paragraph-summary", "section-body-first-line-number",
@@ -2232,6 +2246,16 @@ assert(calls.section_body_first_line_indent == 1 and
   calls.section_body_long_line_indent == 1 and
   calls.section_body_avg_line_indent == 1,
   "palette section-body-indent metrics are miswired")
+ui:run_palette_command("section-body-insert-overview-summary")
+ui:run_palette_command("section-body-insert-line-summary")
+ui:run_palette_command("section-body-insert-vocabulary-summary")
+ui:run_palette_command("section-body-insert-sentence-summary")
+ui:run_palette_command("section-body-insert-paragraph-summary")
+assert(calls.section_body_ins_overview == 1 and
+  calls.section_body_ins_line == 1 and calls.section_body_ins_vocab == 1 and
+  calls.section_body_ins_sentence == 1 and
+  calls.section_body_ins_paragraph == 1,
+  "palette section-body summary insertions are miswired")
 ui:run_palette_command("section-body-copy-overview-summary")
 ui:run_palette_command("section-body-copy-line-summary")
 ui:run_palette_command("section-body-copy-vocabulary-summary")
