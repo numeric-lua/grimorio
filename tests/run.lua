@@ -881,6 +881,25 @@ test("counts occurrences of first, last, longest, shortest, common words", funct
   eq(Format.section_word_occurrence_count("", "first"), nil)
 end)
 
+test("builds section summary JSON for overview, line, vocab, sentence, paragraph", function()
+  local text = "## B\nsub text\n\nnext para here"
+  local value = json.decode(Format.section_summary_json(text, "overview"))
+  eq(value.characters, 29)
+  eq(value.words, 7)
+  eq(value.paragraphs, 2)
+  value = json.decode(Format.section_summary_json(text, "line"))
+  eq(value.shortest_line_length, 4)
+  eq(value.blank_lines, 1)
+  value = json.decode(Format.section_summary_json(text, "vocabulary"))
+  eq(value.unique_words, 7)
+  eq(value.most_common, "##")
+  value = json.decode(Format.section_summary_json(text, "sentence"))
+  eq(value.count, 1)
+  value = json.decode(Format.section_summary_json(text, "paragraph"))
+  eq(value.count, 2)
+  eq(Format.section_summary_json(text, "bogus"), nil)
+end)
+
 test("builds section body overview, line, vocabulary, sentence, paragraph summaries", function()
   local text = "## B\nsub text\n\nnext para here"
   eq(Format.section_overview_summary(text),

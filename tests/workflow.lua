@@ -68,6 +68,9 @@ local calls = {
   section_body_first_line_indent = 0, section_body_last_line_indent = 0,
   section_body_short_line_indent = 0, section_body_long_line_indent = 0,
   section_body_avg_line_indent = 0,
+  section_body_overview_json = 0, section_body_line_json = 0,
+  section_body_vocab_summary_json = 0, section_body_sentence_json = 0,
+  section_body_paragraph_json = 0,
   section_body_ins_overview = 0, section_body_ins_line = 0,
   section_body_ins_vocab = 0, section_body_ins_sentence = 0,
   section_body_ins_paragraph = 0,
@@ -433,6 +436,11 @@ local app = {
   insert_section_body_shortest_line_indent = function(self) calls.section_body_short_line_indent = calls.section_body_short_line_indent + 1 end,
   insert_section_body_longest_line_indent = function(self) calls.section_body_long_line_indent = calls.section_body_long_line_indent + 1 end,
   insert_section_body_average_line_indent = function(self) calls.section_body_avg_line_indent = calls.section_body_avg_line_indent + 1 end,
+  copy_section_body_overview_json = function(self) calls.section_body_overview_json = calls.section_body_overview_json + 1 end,
+  copy_section_body_line_json = function(self) calls.section_body_line_json = calls.section_body_line_json + 1 end,
+  copy_section_body_vocabulary_summary_json = function(self) calls.section_body_vocab_summary_json = calls.section_body_vocab_summary_json + 1 end,
+  copy_section_body_sentence_json = function(self) calls.section_body_sentence_json = calls.section_body_sentence_json + 1 end,
+  copy_section_body_paragraph_json = function(self) calls.section_body_paragraph_json = calls.section_body_paragraph_json + 1 end,
   insert_section_body_overview_summary = function(self) calls.section_body_ins_overview = calls.section_body_ins_overview + 1 end,
   insert_section_body_line_summary = function(self) calls.section_body_ins_line = calls.section_body_ins_line + 1 end,
   insert_section_body_vocabulary_summary = function(self) calls.section_body_ins_vocab = calls.section_body_ins_vocab + 1 end,
@@ -1385,7 +1393,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-last-line-indent",
     "section-body-shortest-line-indent", "section-body-longest-line-indent",
     "section-body-average-line-indent",
-    "section-body-insert-overview-summary",
+    "section-body-overview-json", "section-body-line-json",
+    "section-body-vocabulary-json", "section-body-sentence-json",
+    "section-body-paragraph-json", "section-body-insert-overview-summary",
     "section-body-insert-line-summary",
     "section-body-insert-vocabulary-summary",
     "section-body-insert-sentence-summary",
@@ -2246,6 +2256,17 @@ assert(calls.section_body_first_line_indent == 1 and
   calls.section_body_long_line_indent == 1 and
   calls.section_body_avg_line_indent == 1,
   "palette section-body-indent metrics are miswired")
+ui:run_palette_command("section-body-overview-json")
+ui:run_palette_command("section-body-line-json")
+ui:run_palette_command("section-body-vocabulary-json")
+ui:run_palette_command("section-body-sentence-json")
+ui:run_palette_command("section-body-paragraph-json")
+assert(calls.section_body_overview_json == 1 and
+  calls.section_body_line_json == 1 and
+  calls.section_body_vocab_summary_json == 1 and
+  calls.section_body_sentence_json == 1 and
+  calls.section_body_paragraph_json == 1,
+  "palette section-body summary JSON commands are miswired")
 ui:run_palette_command("section-body-insert-overview-summary")
 ui:run_palette_command("section-body-insert-line-summary")
 ui:run_palette_command("section-body-insert-vocabulary-summary")

@@ -64,7 +64,7 @@
   body-sentence-lines/body-sentence-columns/body-paragraph-columns/
   body-line-numbers/body-indentation/body-indent-edits/body-blanks/
   body-line-percentages/body-special-lines/body-text-cleanup/body-summaries/
-  body-summary-inserts/
+  body-summary-inserts/body-summary-json/
   arrange/
   markup-strips/
   markup-exports/

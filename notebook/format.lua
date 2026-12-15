@@ -3162,6 +3162,31 @@ function Format.section_word_line(text, key)
   return nil
 end
 
+function Format.section_summary_json(text, kind)
+  local value
+  if kind == "overview" then
+    local stats = Format.section_stats(text)
+    value = { characters = stats.characters, words = stats.words,
+      lines = stats.lines, paragraphs = stats.paragraphs,
+      headings = stats.headings }
+  elseif kind == "line" then
+    value = Format.section_line_stats(text)
+  elseif kind == "vocabulary" then
+    local stats = Format.section_stats(text)
+    value = { words = stats.words, unique_words = stats.unique_words,
+      hapax = stats.hapax_count,
+      type_token_ratio = stats.type_token_ratio,
+      most_common = stats.most_common_word }
+  elseif kind == "sentence" then
+    value = Format.section_sentence_stats(text)
+  elseif kind == "paragraph" then
+    value = Format.section_paragraph_stats(text)
+  else
+    return nil
+  end
+  return require("notebook.json").encode(value)
+end
+
 function Format.section_overview_summary(text)
   local stats = Format.section_stats(text)
   return table.concat({
