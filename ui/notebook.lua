@@ -1085,6 +1085,11 @@ function UI:palette_commands()
     { id = "section-body-shortest-line-indent", label = "Insert section body shortest line indentation" },
     { id = "section-body-longest-line-indent", label = "Insert section body longest line indentation" },
     { id = "section-body-average-line-indent", label = "Insert section body average line indentation" },
+    { id = "section-body-copy-overview-summary", label = "Copy section body overview summary" },
+    { id = "section-body-copy-line-summary", label = "Copy section body line summary" },
+    { id = "section-body-copy-vocabulary-summary", label = "Copy section body vocabulary summary" },
+    { id = "section-body-copy-sentence-summary", label = "Copy section body sentence summary" },
+    { id = "section-body-copy-paragraph-summary", label = "Copy section body paragraph summary" },
     { id = "section-body-first-line-number", label = "Insert section body first line number" },
     { id = "section-body-last-line-number", label = "Insert section body last line number" },
     { id = "section-body-shortest-line-number", label = "Insert section body shortest line number" },
@@ -2007,6 +2012,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_longest_line_indent()
   elseif id == "section-body-average-line-indent" then
     self.app:insert_section_body_average_line_indent()
+  elseif id == "section-body-copy-overview-summary" then
+    self.app:copy_section_body_overview_summary()
+  elseif id == "section-body-copy-line-summary" then
+    self.app:copy_section_body_line_summary()
+  elseif id == "section-body-copy-vocabulary-summary" then
+    self.app:copy_section_body_vocabulary_summary()
+  elseif id == "section-body-copy-sentence-summary" then
+    self.app:copy_section_body_sentence_summary()
+  elseif id == "section-body-copy-paragraph-summary" then
+    self.app:copy_section_body_paragraph_summary()
   elseif id == "section-body-first-line-number" then
     self.app:insert_section_body_first_line_number()
   elseif id == "section-body-last-line-number" then

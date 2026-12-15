@@ -68,6 +68,9 @@ local calls = {
   section_body_first_line_indent = 0, section_body_last_line_indent = 0,
   section_body_short_line_indent = 0, section_body_long_line_indent = 0,
   section_body_avg_line_indent = 0,
+  section_body_overview_summary = 0, section_body_line_summary = 0,
+  section_body_vocabulary_summary = 0, section_body_sentence_summary = 0,
+  section_body_paragraph_summary = 0,
   section_body_first_line_number = 0, section_body_last_line_number = 0,
   section_body_short_line_number = 0, section_body_long_line_number = 0,
   section_body_mid_line_number = 0,
@@ -427,6 +430,11 @@ local app = {
   insert_section_body_shortest_line_indent = function(self) calls.section_body_short_line_indent = calls.section_body_short_line_indent + 1 end,
   insert_section_body_longest_line_indent = function(self) calls.section_body_long_line_indent = calls.section_body_long_line_indent + 1 end,
   insert_section_body_average_line_indent = function(self) calls.section_body_avg_line_indent = calls.section_body_avg_line_indent + 1 end,
+  copy_section_body_overview_summary = function(self) calls.section_body_overview_summary = calls.section_body_overview_summary + 1 end,
+  copy_section_body_line_summary = function(self) calls.section_body_line_summary = calls.section_body_line_summary + 1 end,
+  copy_section_body_vocabulary_summary = function(self) calls.section_body_vocabulary_summary = calls.section_body_vocabulary_summary + 1 end,
+  copy_section_body_sentence_summary = function(self) calls.section_body_sentence_summary = calls.section_body_sentence_summary + 1 end,
+  copy_section_body_paragraph_summary = function(self) calls.section_body_paragraph_summary = calls.section_body_paragraph_summary + 1 end,
   insert_section_body_first_line_number = function(self) calls.section_body_first_line_number = calls.section_body_first_line_number + 1 end,
   insert_section_body_last_line_number = function(self) calls.section_body_last_line_number = calls.section_body_last_line_number + 1 end,
   insert_section_body_shortest_line_number = function(self) calls.section_body_short_line_number = calls.section_body_short_line_number + 1 end,
@@ -1368,7 +1376,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-expand-tabs", "section-body-first-line-indent",
     "section-body-last-line-indent",
     "section-body-shortest-line-indent", "section-body-longest-line-indent",
-    "section-body-average-line-indent", "section-body-first-line-number",
+    "section-body-average-line-indent", "section-body-copy-overview-summary",
+    "section-body-copy-line-summary", "section-body-copy-vocabulary-summary",
+    "section-body-copy-sentence-summary",
+    "section-body-copy-paragraph-summary", "section-body-first-line-number",
     "section-body-last-line-number",
     "section-body-shortest-line-number", "section-body-longest-line-number",
     "section-body-middle-line-number", "section-body-first-paragraph-column",
@@ -2221,6 +2232,17 @@ assert(calls.section_body_first_line_indent == 1 and
   calls.section_body_long_line_indent == 1 and
   calls.section_body_avg_line_indent == 1,
   "palette section-body-indent metrics are miswired")
+ui:run_palette_command("section-body-copy-overview-summary")
+ui:run_palette_command("section-body-copy-line-summary")
+ui:run_palette_command("section-body-copy-vocabulary-summary")
+ui:run_palette_command("section-body-copy-sentence-summary")
+ui:run_palette_command("section-body-copy-paragraph-summary")
+assert(calls.section_body_overview_summary == 1 and
+  calls.section_body_line_summary == 1 and
+  calls.section_body_vocabulary_summary == 1 and
+  calls.section_body_sentence_summary == 1 and
+  calls.section_body_paragraph_summary == 1,
+  "palette section-body summaries are miswired")
 ui:run_palette_command("section-body-first-line-number")
 ui:run_palette_command("section-body-last-line-number")
 ui:run_palette_command("section-body-shortest-line-number")

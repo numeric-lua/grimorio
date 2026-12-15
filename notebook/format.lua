@@ -3162,6 +3162,64 @@ function Format.section_word_line(text, key)
   return nil
 end
 
+function Format.section_overview_summary(text)
+  local stats = Format.section_stats(text)
+  return table.concat({
+    "characters: " .. stats.characters,
+    "words: " .. stats.words,
+    "lines: " .. stats.lines,
+    "paragraphs: " .. stats.paragraphs,
+    "headings: " .. stats.headings,
+  }, "\n")
+end
+
+function Format.section_line_summary(text)
+  local stats = Format.section_line_stats(text)
+  return table.concat({
+    string.format("shortest line: %d", stats.shortest_line_length),
+    string.format("average line: %.1f", stats.average_line_length),
+    "blank lines: " .. stats.blank_lines,
+    "nonblank lines: " .. stats.nonblank_lines,
+    "longest line: " .. stats.longest_line_text,
+  }, "\n")
+end
+
+function Format.section_vocabulary_summary(text)
+  local stats = Format.section_stats(text)
+  return table.concat({
+    "words: " .. stats.words,
+    "unique words: " .. stats.unique_words,
+    "hapax: " .. stats.hapax_count,
+    string.format("type-token ratio: %.2f", stats.type_token_ratio),
+    "most common: " .. tostring(stats.most_common_word),
+  }, "\n")
+end
+
+function Format.section_sentence_summary(text)
+  local stats = Format.section_sentence_stats(text)
+  return table.concat({
+    "sentences: " .. stats.count,
+    "shortest sentence: " .. stats.shortest_sentence_words,
+    "longest sentence: " .. stats.longest_sentence_words,
+    string.format("average sentence: %.1f words",
+      Format.section_stats(text).average_sentence_length),
+    "long sentences: " .. stats.long_sentence_count,
+  }, "\n")
+end
+
+function Format.section_paragraph_summary(text)
+  local stats = Format.section_paragraph_stats(text)
+  return table.concat({
+    "paragraphs: " .. stats.count,
+    "shortest paragraph: " .. stats.shortest_paragraph_words,
+    "longest paragraph: " .. stats.longest_paragraph_words,
+    string.format("average paragraph: %.1f words",
+      stats.average_paragraph_words),
+    string.format("paragraphs per heading: %.1f",
+      stats.paragraphs_per_heading),
+  }, "\n")
+end
+
 function Format.section_word_occurrence_count(text, key)
   local word = Format.section_word_extremes(text)[key]
   if word == nil then return nil end

@@ -881,6 +881,20 @@ test("counts occurrences of first, last, longest, shortest, common words", funct
   eq(Format.section_word_occurrence_count("", "first"), nil)
 end)
 
+test("builds section body overview, line, vocabulary, sentence, paragraph summaries", function()
+  local text = "## B\nsub text\n\nnext para here"
+  eq(Format.section_overview_summary(text),
+    "characters: 29\nwords: 7\nlines: 4\nparagraphs: 2\nheadings: 1")
+  eq(Format.section_line_summary(text),
+    "shortest line: 4\naverage line: 8.7\nblank lines: 1\nnonblank lines: 3\nlongest line: next para here")
+  eq(Format.section_vocabulary_summary(text),
+    "words: 7\nunique words: 7\nhapax: 7\ntype-token ratio: 1.00\nmost common: ##")
+  eq(Format.section_sentence_summary(text),
+    "sentences: 1\nshortest sentence: 7\nlongest sentence: 7\naverage sentence: 7.0 words\nlong sentences: 0")
+  eq(Format.section_paragraph_summary(text),
+    "paragraphs: 2\nshortest paragraph: 3\nlongest paragraph: 4\naverage paragraph: 3.5 words\nparagraphs per heading: 2.0")
+end)
+
 test("finds first/last blank and first special line numbers", function()
   local lines = Format.section_special_lines("a \n\n  b\t\n\nc")
   eq(lines.first_blank, 2)

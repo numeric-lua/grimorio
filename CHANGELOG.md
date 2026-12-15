@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- copy the current section body overview summary;
+- copy the current section body line summary;
+- copy the current section body vocabulary summary;
+- copy the current section body sentence summary;
+- copy the current section body paragraph summary;
 - capitalize current section body sentences;
 - add a final period to the current section body;
 - remove spaces before punctuation in the current section body;
