@@ -114,8 +114,10 @@ local calls = {
   section_body_copy_numbered = 0, section_body_copy_html = 0,
   section_body_copy_fence = 0,
   section_body_join = 0, section_body_normalize = 0,
-  section_body_split_sentences = 0, section_body_wrap72 = 0,
-  section_body_wrap80 = 0,
+  section_body_split_sentences = 0, section_body_wrap60 = 0,
+  section_body_wrap70 = 0, section_body_wrap72 = 0,
+  section_body_wrap80 = 0, section_body_wrap90 = 0,
+  section_body_wrap100 = 0, section_body_wrap120 = 0,
   section_body_lines_alpha = 0, section_body_lines_reverse = 0,
   section_body_lines_length = 0, section_body_lines_dedupe = 0,
   section_body_lines_number = 0,
@@ -503,8 +505,13 @@ local app = {
   section_body_join = function(self) calls.section_body_join = calls.section_body_join + 1 end,
   section_body_normalize = function(self) calls.section_body_normalize = calls.section_body_normalize + 1 end,
   section_body_sentences = function(self) calls.section_body_split_sentences = calls.section_body_split_sentences + 1 end,
+  section_body_wrap_60 = function(self) calls.section_body_wrap60 = calls.section_body_wrap60 + 1 end,
+  section_body_wrap_70 = function(self) calls.section_body_wrap70 = calls.section_body_wrap70 + 1 end,
   section_body_wrap_72 = function(self) calls.section_body_wrap72 = calls.section_body_wrap72 + 1 end,
   section_body_wrap_80 = function(self) calls.section_body_wrap80 = calls.section_body_wrap80 + 1 end,
+  section_body_wrap_90 = function(self) calls.section_body_wrap90 = calls.section_body_wrap90 + 1 end,
+  section_body_wrap_100 = function(self) calls.section_body_wrap100 = calls.section_body_wrap100 + 1 end,
+  section_body_wrap_120 = function(self) calls.section_body_wrap120 = calls.section_body_wrap120 + 1 end,
   arrange_section_body_lines_alpha = function(self) calls.section_body_lines_alpha = calls.section_body_lines_alpha + 1 end,
   arrange_section_body_lines_reverse = function(self) calls.section_body_lines_reverse = calls.section_body_lines_reverse + 1 end,
   arrange_section_body_lines_length = function(self) calls.section_body_lines_length = calls.section_body_lines_length + 1 end,
@@ -1414,8 +1421,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-copy-numbered", "section-body-copy-html-pre",
     "section-body-copy-fence", "section-body-join",
     "section-body-normalize",
-    "section-body-split-sentences", "section-body-wrap-72",
-    "section-body-wrap-80",
+    "section-body-split-sentences", "section-body-wrap-60",
+    "section-body-wrap-70", "section-body-wrap-72", "section-body-wrap-80",
+    "section-body-wrap-90", "section-body-wrap-100",
+    "section-body-wrap-120",
     "section-body-lines-alpha", "section-body-lines-reverse",
     "section-body-lines-length", "section-body-lines-dedupe",
     "section-body-lines-number", "section-body-longest-paragraph",
@@ -2374,8 +2383,17 @@ assert(calls.section_body_copy_json == 1 and calls.section_body_copy_inline == 1
 ui:run_palette_command("section-body-join")
 ui:run_palette_command("section-body-normalize")
 ui:run_palette_command("section-body-split-sentences")
+ui:run_palette_command("section-body-wrap-60")
+ui:run_palette_command("section-body-wrap-70")
 ui:run_palette_command("section-body-wrap-72")
 ui:run_palette_command("section-body-wrap-80")
+ui:run_palette_command("section-body-wrap-90")
+ui:run_palette_command("section-body-wrap-100")
+ui:run_palette_command("section-body-wrap-120")
+assert(calls.section_body_wrap60 == 1 and calls.section_body_wrap70 == 1 and
+  calls.section_body_wrap90 == 1 and calls.section_body_wrap100 == 1 and
+  calls.section_body_wrap120 == 1,
+  "palette section-body extra wraps are miswired")
 assert(calls.section_body_join == 1 and calls.section_body_normalize == 1 and
   calls.section_body_split_sentences == 1 and
   calls.section_body_wrap72 == 1 and calls.section_body_wrap80 == 1,

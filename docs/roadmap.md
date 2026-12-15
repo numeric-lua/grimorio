@@ -57,6 +57,7 @@
   body-styles/body-callouts/body-prefixes/body-strips/body-metrics/body-markup/
   body-markup-exports/body-analysis/body-vocabulary/body-word-ranking/body-lines/
   body-sentences/body-paragraphs/body-line-arrange/body-reflow/body-formats/
+  body-wrap-widths/
   body-sentence-exports/body-paragraph-exports/body-word-copies/
   body-sentence-copies/body-paragraph-copies/body-line-copies/
   body-word-occurrences/body-word-lines/body-word-columns/body-paragraph-lines/

@@ -1916,6 +1916,22 @@ end
 function App:section_body_sentences()
   self:reflow_section_body("sentences", "split into sentences")
 end
+function App:section_body_wrap_60()
+  self:reflow_section_body("wrap", "wrapped at 60 columns", 60)
+end
+function App:section_body_wrap_70()
+  self:reflow_section_body("wrap", "wrapped at 70 columns", 70)
+end
+function App:section_body_wrap_90()
+  self:reflow_section_body("wrap", "wrapped at 90 columns", 90)
+end
+function App:section_body_wrap_100()
+  self:reflow_section_body("wrap", "wrapped at 100 columns", 100)
+end
+function App:section_body_wrap_120()
+  self:reflow_section_body("wrap", "wrapped at 120 columns", 120)
+end
+
 function App:section_body_wrap_72()
   self:reflow_section_body("wrap", "wrapped at 72 columns", 72)
 end

@@ -468,7 +468,7 @@ cleanup, cell/line case/line transforms/prefixes/H4-H6/rule/plain/styles, typogr
 line structure/copy/indentation cleanup,
 Markdown inline/block/link
 formatting, task-list/line-task/rule/code/table/footnote/callout/context/statistics/
-cursor/line-metrics/heading-summaries/level-stats/current-heading/links/copies/sections/relations/case/styles/prefixes/callouts/copy-formats/stats/metrics/markup-stats/body-case/body-styles/body-callouts/body-prefixes/body-strips/body-metrics/body-markup/body-markup-exports/body-analysis/body-vocabulary/body-word-ranking/body-lines/body-sentences/body-paragraphs/body-line-arrange/body-reflow/body-formats/body-sentence-exports/body-paragraph-exports/body-word-copies/body-sentence-copies/body-paragraph-copies/body-line-copies/body-word-occurrences/body-word-lines/body-word-columns/body-paragraph-lines/body-sentence-lines/body-sentence-columns/body-paragraph-columns/body-line-numbers/body-indentation/body-indent-edits/body-blanks/body-line-percentages/body-special-lines/body-text-cleanup/arrange/markup-strips/markup-exports/line-stats/paragraph-stats/sentence-stats/vocabulary/word-ranking/exports/wiki-link/tag/task-summaries
+cursor/line-metrics/heading-summaries/level-stats/current-heading/links/copies/sections/relations/case/styles/prefixes/callouts/copy-formats/stats/metrics/markup-stats/body-case/body-styles/body-callouts/body-prefixes/body-strips/body-metrics/body-markup/body-markup-exports/body-analysis/body-vocabulary/body-word-ranking/body-lines/body-sentences/body-paragraphs/body-line-arrange/body-reflow/body-wrap-widths/body-formats/body-sentence-exports/body-paragraph-exports/body-word-copies/body-sentence-copies/body-paragraph-copies/body-line-copies/body-word-occurrences/body-word-lines/body-word-columns/body-paragraph-lines/body-sentence-lines/body-sentence-columns/body-paragraph-columns/body-line-numbers/body-indentation/body-indent-edits/body-blanks/body-line-percentages/body-special-lines/body-text-cleanup/arrange/markup-strips/markup-exports/line-stats/paragraph-stats/sentence-stats/vocabulary/word-ranking/exports/wiki-link/tag/task-summaries
 insertion and bulk
 task-state conversion, table row/column/alignment
 editing, row/column move/duplicate/sort, table delete/clear/CSV/TSV/sort/
@@ -941,8 +941,8 @@ sentence. Body word copies extract the first, last, longest, shortest, or most c
 word. Body paragraph exports copy all, numbered, unique, long, or word-counted
 paragraphs. Body sentence exports copy all, numbered, unique, long, or word-counted
 sentences. Body copy formats produce JSON, inline code, numbered lines, HTML `<pre>`, or a
-fenced block. Body reflow joins lines, normalizes spaces, splits sentences, or wraps at 72/80
-columns. Body line actions sort alphabetically, reverse, sort by length, dedupe, or number
+fenced block. Body reflow joins lines, normalizes spaces, splits sentences, or wraps at 60,
+70, 72, 80, 90, 100, or 120 columns. Body line actions sort alphabetically, reverse, sort by length, dedupe, or number
 the nonblank lines. Body markup exports copy Markdown links, wiki links, tags, code blocks, or
 table rows. Body metrics insert Markdown-link, wiki-link, tag, code-fence, table-row,
 character, word, line, paragraph, heading, unique-word, longest-line,

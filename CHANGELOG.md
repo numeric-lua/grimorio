@@ -144,6 +144,11 @@
 - split the current section body into sentences;
 - wrap the current section body at 72 columns;
 - wrap the current section body at 80 columns;
+- wrap the current section body at 60 columns;
+- wrap the current section body at 70 columns;
+- wrap the current section body at 90 columns;
+- wrap the current section body at 100 columns;
+- wrap the current section body at 120 columns;
 - sort current section body lines alphabetically;
 - reverse current section body lines;
 - sort current section body lines by length;
