@@ -3347,6 +3347,40 @@ function Format.section_sentence_stats(text)
   }
 end
 
+function Format.section_special_lines(text)
+  text = text or ""
+  if text == "" then
+    return { first_blank = nil, last_blank = nil, first_indented = nil,
+      first_trailing = nil, first_tab = nil }
+  end
+  if text:sub(-1) == "\n" then text = text:sub(1, -2) end
+  local first_blank, last_blank
+  local first_indented, first_trailing, first_tab
+  local number = 0
+  for line in (text .. "\n"):gmatch("(.-)\n") do
+    number = number + 1
+    if line:match("^%s*$") then
+      first_blank = first_blank or number
+      last_blank = number
+    else
+      if first_indented == nil and line:match("^%s") then
+        first_indented = number
+      end
+      if first_trailing == nil and line:match("%s$") then
+        first_trailing = number
+      end
+      if first_tab == nil and line:find("\t", 1, true) then
+        first_tab = number
+      end
+    end
+  end
+  return {
+    first_blank = first_blank, last_blank = last_blank,
+    first_indented = first_indented, first_trailing = first_trailing,
+    first_tab = first_tab,
+  }
+end
+
 function Format.section_line_percentages(text)
   text = text or ""
   if text == "" then

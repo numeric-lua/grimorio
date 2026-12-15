@@ -1991,6 +1991,41 @@ function App:expand_section_body_tabs()
   self:adjust_section_body_indent("tabs", "tabs expanded to two spaces")
 end
 
+function App:insert_section_body_special_line(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local number = require("notebook.format").section_special_lines(body)[key]
+  if number == nil then
+    self.status = "section body has no matching line"
+    return
+  end
+  self:insert_snippet(tostring(number), label)
+end
+
+function App:insert_section_body_first_blank_line()
+  self:insert_section_body_special_line("first_blank",
+    "section body first blank line")
+end
+function App:insert_section_body_last_blank_line()
+  self:insert_section_body_special_line("last_blank",
+    "section body last blank line")
+end
+function App:insert_section_body_first_indented_line()
+  self:insert_section_body_special_line("first_indented",
+    "section body first indented line")
+end
+function App:insert_section_body_first_trailing_line()
+  self:insert_section_body_special_line("first_trailing",
+    "section body first trailing-whitespace line")
+end
+function App:insert_section_body_first_tab_line()
+  self:insert_section_body_special_line("first_tab",
+    "section body first tab line")
+end
+
 function App:insert_section_body_line_percentage(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

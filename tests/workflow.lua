@@ -50,6 +50,9 @@ local calls = {
   section_prev_sibling = 0, section_first_child = 0,
   section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
   section_chars = 0, section_md_links = 0, section_wiki_links = 0,
+  section_body_first_blank_line = 0, section_body_last_blank_line = 0,
+  section_body_first_indented_line = 0,
+  section_body_first_trailing_line = 0, section_body_first_tab_line = 0,
   section_body_blank_pct = 0, section_body_nonblank_pct = 0,
   section_body_indented_pct = 0, section_body_trailing_pct = 0,
   section_body_tabs_pct = 0,
@@ -389,6 +392,11 @@ local app = {
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
   insert_section_characters = function(self) calls.section_chars = calls.section_chars + 1 end,
   insert_section_markdown_links = function(self) calls.section_md_links = calls.section_md_links + 1 end,
+  insert_section_body_first_blank_line = function(self) calls.section_body_first_blank_line = calls.section_body_first_blank_line + 1 end,
+  insert_section_body_last_blank_line = function(self) calls.section_body_last_blank_line = calls.section_body_last_blank_line + 1 end,
+  insert_section_body_first_indented_line = function(self) calls.section_body_first_indented_line = calls.section_body_first_indented_line + 1 end,
+  insert_section_body_first_trailing_line = function(self) calls.section_body_first_trailing_line = calls.section_body_first_trailing_line + 1 end,
+  insert_section_body_first_tab_line = function(self) calls.section_body_first_tab_line = calls.section_body_first_tab_line + 1 end,
   insert_section_body_blank_percentage = function(self) calls.section_body_blank_pct = calls.section_body_blank_pct + 1 end,
   insert_section_body_nonblank_percentage = function(self) calls.section_body_nonblank_pct = calls.section_body_nonblank_pct + 1 end,
   insert_section_body_indented_percentage = function(self) calls.section_body_indented_pct = calls.section_body_indented_pct + 1 end,
@@ -1327,7 +1335,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-strike", "section-highlight", "section-note", "section-tip",
     "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
-    "section-body-blank-percentage", "section-body-nonblank-percentage",
+    "section-body-first-blank-line", "section-body-last-blank-line",
+    "section-body-first-indented-line", "section-body-first-trailing-line",
+    "section-body-first-tab-line", "section-body-blank-percentage",
+    "section-body-nonblank-percentage",
     "section-body-indented-percentage", "section-body-trailing-percentage",
     "section-body-tabs-percentage", "section-body-trim-leading-blanks",
     "section-body-collapse-blanks",
@@ -2126,6 +2137,17 @@ assert(calls.section_parent == 1 and calls.section_next_sibling == 1 and
   calls.section_last_child == 1, "palette section relations are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
+ui:run_palette_command("section-body-first-blank-line")
+ui:run_palette_command("section-body-last-blank-line")
+ui:run_palette_command("section-body-first-indented-line")
+ui:run_palette_command("section-body-first-trailing-line")
+ui:run_palette_command("section-body-first-tab-line")
+assert(calls.section_body_first_blank_line == 1 and
+  calls.section_body_last_blank_line == 1 and
+  calls.section_body_first_indented_line == 1 and
+  calls.section_body_first_trailing_line == 1 and
+  calls.section_body_first_tab_line == 1,
+  "palette section-body-special lines are miswired")
 ui:run_palette_command("section-body-blank-percentage")
 ui:run_palette_command("section-body-nonblank-percentage")
 ui:run_palette_command("section-body-indented-percentage")

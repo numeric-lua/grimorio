@@ -852,6 +852,18 @@ test("counts occurrences of first, last, longest, shortest, common words", funct
   eq(Format.section_word_occurrence_count("", "first"), nil)
 end)
 
+test("finds first/last blank and first special line numbers", function()
+  local lines = Format.section_special_lines("a \n\n  b\t\n\nc")
+  eq(lines.first_blank, 2)
+  eq(lines.last_blank, 4)
+  eq(lines.first_indented, 3)
+  eq(lines.first_trailing, 1)
+  eq(lines.first_tab, 3)
+  lines = Format.section_special_lines("")
+  eq(lines.first_blank, nil)
+  eq(lines.last_blank, nil)
+end)
+
 test("computes line percentages for blank, nonblank, indent, spaces, tabs", function()
   local stats = Format.section_line_percentages("a\n\n  b \n\tc\n")
   eq(stats.blank, 25)

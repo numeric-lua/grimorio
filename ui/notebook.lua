@@ -1050,6 +1050,11 @@ function UI:palette_commands()
     { id = "section-body-split-sentences", label = "Split section body into sentences" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-first-blank-line", label = "Insert section body first blank line" },
+    { id = "section-body-last-blank-line", label = "Insert section body last blank line" },
+    { id = "section-body-first-indented-line", label = "Insert section body first indented line" },
+    { id = "section-body-first-trailing-line", label = "Insert section body first trailing-whitespace line" },
+    { id = "section-body-first-tab-line", label = "Insert section body first tab line" },
     { id = "section-body-blank-percentage", label = "Insert section body blank line percentage" },
     { id = "section-body-nonblank-percentage", label = "Insert section body nonblank line percentage" },
     { id = "section-body-indented-percentage", label = "Insert section body indented line percentage" },
@@ -1929,6 +1934,16 @@ function UI:run_palette_command(id)
   elseif id == "section-body-split-sentences" then self.app:section_body_sentences()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-first-blank-line" then
+    self.app:insert_section_body_first_blank_line()
+  elseif id == "section-body-last-blank-line" then
+    self.app:insert_section_body_last_blank_line()
+  elseif id == "section-body-first-indented-line" then
+    self.app:insert_section_body_first_indented_line()
+  elseif id == "section-body-first-trailing-line" then
+    self.app:insert_section_body_first_trailing_line()
+  elseif id == "section-body-first-tab-line" then
+    self.app:insert_section_body_first_tab_line()
   elseif id == "section-body-blank-percentage" then
     self.app:insert_section_body_blank_percentage()
   elseif id == "section-body-nonblank-percentage" then

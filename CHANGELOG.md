@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- insert the current section body first blank line;
+- insert the current section body last blank line;
+- insert the current section body first indented line;
+- insert the current section body first trailing-whitespace line;
+- insert the current section body first tab line;
 - insert the current section body blank line percentage;
 - insert the current section body nonblank line percentage;
 - insert the current section body indented line percentage;
