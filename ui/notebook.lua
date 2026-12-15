@@ -1050,6 +1050,11 @@ function UI:palette_commands()
     { id = "section-body-split-sentences", label = "Split section body into sentences" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-indent", label = "Indent section body lines" },
+    { id = "section-body-outdent", label = "Outdent section body lines" },
+    { id = "section-body-trim-trailing", label = "Trim trailing section body whitespace" },
+    { id = "section-body-trim-leading", label = "Trim leading section body whitespace" },
+    { id = "section-body-expand-tabs", label = "Expand section body tabs" },
     { id = "section-body-first-line-indent", label = "Insert section body first line indentation" },
     { id = "section-body-last-line-indent", label = "Insert section body last line indentation" },
     { id = "section-body-shortest-line-indent", label = "Insert section body shortest line indentation" },
@@ -1914,6 +1919,14 @@ function UI:run_palette_command(id)
   elseif id == "section-body-split-sentences" then self.app:section_body_sentences()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-indent" then self.app:indent_section_body()
+  elseif id == "section-body-outdent" then self.app:outdent_section_body()
+  elseif id == "section-body-trim-trailing" then
+    self.app:trim_section_body_trailing()
+  elseif id == "section-body-trim-leading" then
+    self.app:trim_section_body_leading()
+  elseif id == "section-body-expand-tabs" then
+    self.app:expand_section_body_tabs()
   elseif id == "section-body-first-line-indent" then
     self.app:insert_section_body_first_line_indent()
   elseif id == "section-body-last-line-indent" then

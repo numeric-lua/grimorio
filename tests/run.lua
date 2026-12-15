@@ -497,6 +497,39 @@ test("returns the current section body without its heading", function()
   eq(notebook:current_section_body(), "text\n## B\none\ntwo")
 end)
 
+test("indents, outdents, and trims section body lines", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\ntext\n## B\na\n  b\n\tc  \n# C\nend"
+  local function fresh()
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = source:find("## B", 1, true)
+    return notebook, cell
+  end
+  local cases = {
+    { "indent", "  a\n    b\n  \tc  " },
+    { "outdent", "a\nb\n\tc  " },
+    { "ltrim", "a\nb\nc  " },
+    { "tabs", "a\n  b\n  c  " },
+  }
+  for _, case in ipairs(cases) do
+    local notebook, cell = fresh()
+    eq(notebook:adjust_current_section_body_indent(case[1]), true)
+    eq(cell.source, "# A\ntext\n## B\n" .. case[2] .. "\n# C\nend")
+  end
+  local rtrim_source = "# A\ntext\n## B\na  \n  b\n\tc\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = rtrim_source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = rtrim_source:find("## B", 1, true)
+  eq(notebook:adjust_current_section_body_indent("rtrim"), true)
+  eq(cell.source, "# A\ntext\n## B\na\n  b\n\tc\n# C\nend")
+  eq(notebook:adjust_current_section_body_indent("bogus"), false)
+end)
+
 test("reflows section body while preserving its heading", function()
   local Notebook = require("notebook.model")
   local source = "# A\ntext\n## B\none two\nthree four.\nFive six! seven\n# C\nend"

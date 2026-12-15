@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- indent current section body lines by two spaces;
+- outdent current section body lines by two spaces;
+- trim trailing whitespace from the current section body;
+- trim leading whitespace from the current section body;
+- expand tabs in the current section body;
 - insert the current section body first line indentation;
 - insert the current section body last line indentation;
 - insert the current section body shortest line indentation;

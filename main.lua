@@ -1945,6 +1945,28 @@ function App:arrange_section_body_lines_number()
   self:arrange_section_body_lines("number", "numbered")
 end
 
+function App:adjust_section_body_indent(mode, label)
+  local changed = self:notebook():adjust_current_section_body_indent(mode)
+  self.status = changed and ("section body lines " .. label) or
+    "section body unchanged"
+end
+
+function App:indent_section_body()
+  self:adjust_section_body_indent("indent", "indented by two spaces")
+end
+function App:outdent_section_body()
+  self:adjust_section_body_indent("outdent", "outdented by two spaces")
+end
+function App:trim_section_body_trailing()
+  self:adjust_section_body_indent("rtrim", "trailing whitespace trimmed")
+end
+function App:trim_section_body_leading()
+  self:adjust_section_body_indent("ltrim", "leading whitespace trimmed")
+end
+function App:expand_section_body_tabs()
+  self:adjust_section_body_indent("tabs", "tabs expanded to two spaces")
+end
+
 function App:insert_section_body_indent(key, label, pattern)
   local body = self:notebook():current_section_body()
   if body == nil then

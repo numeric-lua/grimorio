@@ -3833,6 +3833,42 @@ function Notebook:style_current_section(style)
   return true
 end
 
+function Notebook:adjust_current_section_body_indent(mode)
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local start, stop = section_bounds(source, cell.cursor or 1)
+  if start == nil then return false end
+  local text = source:sub(start, stop)
+  local heading, body = text:match("^(.-)\n(.*)$")
+  if heading == nil or not heading:match("^%s*#+%s+") then
+    heading, body = "", text
+  end
+  if body == "" then return false end
+  local lines = {}
+  for line in (body .. "\n"):gmatch("(.-)\n") do
+    if mode == "indent" then
+      if line:match("%S") then line = "  " .. line end
+    elseif mode == "outdent" then
+      if line:match("^  ") then line = line:sub(3) end
+    elseif mode == "rtrim" then
+      line = line:gsub("%s+$", "")
+    elseif mode == "ltrim" then
+      line = line:gsub("^%s+", "")
+    elseif mode == "tabs" then
+      line = line:gsub("\t", "  ")
+    else
+      return false
+    end
+    lines[#lines + 1] = line
+  end
+  if #lines > 0 and lines[#lines] == "" then table.remove(lines) end
+  local changed = table.concat(lines, "\n")
+  if changed == body then return false end
+  if heading ~= "" then changed = heading .. "\n" .. changed end
+  return self:replace_current_section(changed)
+end
+
 function Notebook:reflow_current_section_body(mode, width)
   local cell = self:selected()
   if cell == nil or cell.kind ~= "markdown" then return false end
