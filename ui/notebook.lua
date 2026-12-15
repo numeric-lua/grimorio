@@ -1050,6 +1050,11 @@ function UI:palette_commands()
     { id = "section-body-split-sentences", label = "Split section body into sentences" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-blank-percentage", label = "Insert section body blank line percentage" },
+    { id = "section-body-nonblank-percentage", label = "Insert section body nonblank line percentage" },
+    { id = "section-body-indented-percentage", label = "Insert section body indented line percentage" },
+    { id = "section-body-trailing-percentage", label = "Insert section body trailing whitespace percentage" },
+    { id = "section-body-tabs-percentage", label = "Insert section body tab line percentage" },
     { id = "section-body-trim-leading-blanks", label = "Trim section body leading blank lines" },
     { id = "section-body-collapse-blanks", label = "Collapse section body blank lines" },
     { id = "section-body-remove-blanks", label = "Remove section body blank lines" },
@@ -1924,6 +1929,16 @@ function UI:run_palette_command(id)
   elseif id == "section-body-split-sentences" then self.app:section_body_sentences()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-blank-percentage" then
+    self.app:insert_section_body_blank_percentage()
+  elseif id == "section-body-nonblank-percentage" then
+    self.app:insert_section_body_nonblank_percentage()
+  elseif id == "section-body-indented-percentage" then
+    self.app:insert_section_body_indented_percentage()
+  elseif id == "section-body-trailing-percentage" then
+    self.app:insert_section_body_trailing_percentage()
+  elseif id == "section-body-tabs-percentage" then
+    self.app:insert_section_body_tabs_percentage()
   elseif id == "section-body-trim-leading-blanks" then
     self.app:trim_section_body_leading_blanks()
   elseif id == "section-body-collapse-blanks" then

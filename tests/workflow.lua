@@ -50,6 +50,9 @@ local calls = {
   section_prev_sibling = 0, section_first_child = 0,
   section_last_child = 0, section_start = 0, section_end = 0, section_copy = 0,
   section_chars = 0, section_md_links = 0, section_wiki_links = 0,
+  section_body_blank_pct = 0, section_body_nonblank_pct = 0,
+  section_body_indented_pct = 0, section_body_trailing_pct = 0,
+  section_body_tabs_pct = 0,
   section_body_trim_leading_blanks = 0, section_body_collapse_blanks = 0,
   section_body_remove_blanks = 0, section_body_blank_after_heading = 0,
   section_body_unblank_after_heading = 0,
@@ -386,6 +389,11 @@ local app = {
   copy_section = function(self) calls.section_copy = calls.section_copy + 1 end,
   insert_section_characters = function(self) calls.section_chars = calls.section_chars + 1 end,
   insert_section_markdown_links = function(self) calls.section_md_links = calls.section_md_links + 1 end,
+  insert_section_body_blank_percentage = function(self) calls.section_body_blank_pct = calls.section_body_blank_pct + 1 end,
+  insert_section_body_nonblank_percentage = function(self) calls.section_body_nonblank_pct = calls.section_body_nonblank_pct + 1 end,
+  insert_section_body_indented_percentage = function(self) calls.section_body_indented_pct = calls.section_body_indented_pct + 1 end,
+  insert_section_body_trailing_percentage = function(self) calls.section_body_trailing_pct = calls.section_body_trailing_pct + 1 end,
+  insert_section_body_tabs_percentage = function(self) calls.section_body_tabs_pct = calls.section_body_tabs_pct + 1 end,
   trim_section_body_leading_blanks = function(self) calls.section_body_trim_leading_blanks = calls.section_body_trim_leading_blanks + 1 end,
   collapse_section_body_blanks = function(self) calls.section_body_collapse_blanks = calls.section_body_collapse_blanks + 1 end,
   remove_section_body_blanks = function(self) calls.section_body_remove_blanks = calls.section_body_remove_blanks + 1 end,
@@ -1319,7 +1327,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-strike", "section-highlight", "section-note", "section-tip",
     "section-important", "section-warning", "section-caution", "section-quote",
     "section-bullets", "section-ordered", "section-tasks", "section-plain",
-    "section-body-trim-leading-blanks", "section-body-collapse-blanks",
+    "section-body-blank-percentage", "section-body-nonblank-percentage",
+    "section-body-indented-percentage", "section-body-trailing-percentage",
+    "section-body-tabs-percentage", "section-body-trim-leading-blanks",
+    "section-body-collapse-blanks",
     "section-body-remove-blanks", "section-body-blank-after-heading",
     "section-body-unblank-after-heading", "section-body-indent",
     "section-body-outdent",
@@ -2115,6 +2126,17 @@ assert(calls.section_parent == 1 and calls.section_next_sibling == 1 and
   calls.section_last_child == 1, "palette section relations are miswired")
 ui:run_palette_command("section-start")
 ui:run_palette_command("section-end")
+ui:run_palette_command("section-body-blank-percentage")
+ui:run_palette_command("section-body-nonblank-percentage")
+ui:run_palette_command("section-body-indented-percentage")
+ui:run_palette_command("section-body-trailing-percentage")
+ui:run_palette_command("section-body-tabs-percentage")
+assert(calls.section_body_blank_pct == 1 and
+  calls.section_body_nonblank_pct == 1 and
+  calls.section_body_indented_pct == 1 and
+  calls.section_body_trailing_pct == 1 and
+  calls.section_body_tabs_pct == 1,
+  "palette section-body-line percentages are miswired")
 ui:run_palette_command("section-body-trim-leading-blanks")
 ui:run_palette_command("section-body-collapse-blanks")
 ui:run_palette_command("section-body-remove-blanks")

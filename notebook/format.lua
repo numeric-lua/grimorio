@@ -3347,6 +3347,36 @@ function Format.section_sentence_stats(text)
   }
 end
 
+function Format.section_line_percentages(text)
+  text = text or ""
+  if text == "" then
+    return { blank = 0, nonblank = 0, indented = 0, trailing = 0, tabs = 0 }
+  end
+  if text:sub(-1) == "\n" then text = text:sub(1, -2) end
+  local total, blank, nonblank, indented, trailing, tabs = 0, 0, 0, 0, 0, 0
+  for line in (text .. "\n"):gmatch("(.-)\n") do
+    total = total + 1
+    if line:match("^%s*$") then
+      blank = blank + 1
+    else
+      nonblank = nonblank + 1
+      if line:match("^%s") then indented = indented + 1 end
+      if line:match("%s$") then trailing = trailing + 1 end
+      if line:find("\t", 1, true) then tabs = tabs + 1 end
+    end
+  end
+  local function percentage(value, base)
+    return base > 0 and value / base * 100 or 0
+  end
+  return {
+    blank = percentage(blank, total),
+    nonblank = percentage(nonblank, total),
+    indented = percentage(indented, nonblank),
+    trailing = percentage(trailing, nonblank),
+    tabs = percentage(tabs, nonblank),
+  }
+end
+
 function Format.section_indent_stats(text)
   local indents = {}
   for line in ((text or "") .. "\n"):gmatch("(.-)\n") do

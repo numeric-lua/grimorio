@@ -62,6 +62,7 @@
   body-word-occurrences/body-word-lines/body-word-columns/body-paragraph-lines/
   body-sentence-lines/body-sentence-columns/body-paragraph-columns/
   body-line-numbers/body-indentation/body-indent-edits/body-blanks/
+  body-line-percentages/
   arrange/
   markup-strips/
   markup-exports/
