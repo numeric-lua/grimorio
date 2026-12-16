@@ -1085,6 +1085,11 @@ function UI:palette_commands()
     { id = "section-body-shortest-line-indent", label = "Insert section body shortest line indentation" },
     { id = "section-body-longest-line-indent", label = "Insert section body longest line indentation" },
     { id = "section-body-average-line-indent", label = "Insert section body average line indentation" },
+    { id = "section-body-overview-table", label = "Copy section body overview summary as table" },
+    { id = "section-body-line-table", label = "Copy section body line summary as table" },
+    { id = "section-body-vocabulary-table", label = "Copy section body vocabulary summary as table" },
+    { id = "section-body-sentence-table", label = "Copy section body sentence summary as table" },
+    { id = "section-body-paragraph-table", label = "Copy section body paragraph summary as table" },
     { id = "section-body-insert-overview-json", label = "Insert section body overview summary as JSON" },
     { id = "section-body-insert-line-json", label = "Insert section body line summary as JSON" },
     { id = "section-body-insert-vocabulary-json", label = "Insert section body vocabulary summary as JSON" },
@@ -2027,6 +2032,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_longest_line_indent()
   elseif id == "section-body-average-line-indent" then
     self.app:insert_section_body_average_line_indent()
+  elseif id == "section-body-overview-table" then
+    self.app:copy_section_body_overview_table()
+  elseif id == "section-body-line-table" then
+    self.app:copy_section_body_line_table()
+  elseif id == "section-body-vocabulary-table" then
+    self.app:copy_section_body_vocabulary_table()
+  elseif id == "section-body-sentence-table" then
+    self.app:copy_section_body_sentence_table()
+  elseif id == "section-body-paragraph-table" then
+    self.app:copy_section_body_paragraph_table()
   elseif id == "section-body-insert-overview-json" then
     self.app:insert_section_body_overview_json()
   elseif id == "section-body-insert-line-json" then

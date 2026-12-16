@@ -881,6 +881,21 @@ test("counts occurrences of first, last, longest, shortest, common words", funct
   eq(Format.section_word_occurrence_count("", "first"), nil)
 end)
 
+test("builds section summary Markdown tables", function()
+  local text = "## B\nsub text\n\nnext para here"
+  eq(Format.section_summary_table(text, "overview"),
+    "| metric | value |\n| --- | --- |\n| characters | 29 |\n| words | 7 |\n| lines | 4 |\n| paragraphs | 2 |\n| headings | 1 |")
+  local line = Format.section_summary_table(text, "line")
+  assert(line:find("| shortest_line_length | 4 |", 1, true) ~= nil)
+  assert(Format.section_summary_table(text, "vocabulary"):find(
+    "| most_common | ## |", 1, true) ~= nil)
+  assert(Format.section_summary_table(text, "sentence"):find(
+    "| count | 1 |", 1, true) ~= nil)
+  assert(Format.section_summary_table(text, "paragraph"):find(
+    "| count | 2 |", 1, true) ~= nil)
+  eq(Format.section_summary_table(text, "bogus"), nil)
+end)
+
 test("builds section summary JSON for overview, line, vocab, sentence, paragraph", function()
   local text = "## B\nsub text\n\nnext para here"
   local value = json.decode(Format.section_summary_json(text, "overview"))

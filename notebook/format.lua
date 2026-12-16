@@ -3162,6 +3162,34 @@ function Format.section_word_line(text, key)
   return nil
 end
 
+local summary_orders = {
+  overview = { "characters", "words", "lines", "paragraphs", "headings" },
+  line = { "shortest_line_length", "average_line_length", "blank_lines",
+    "nonblank_lines", "longest_line_text" },
+  vocabulary = { "words", "unique_words", "hapax", "type_token_ratio",
+    "most_common" },
+  sentence = { "count", "shortest_sentence_words", "longest_sentence_words",
+    "long_sentence_count" },
+  paragraph = { "count", "shortest_paragraph_words",
+    "longest_paragraph_words", "average_paragraph_words",
+    "paragraphs_per_heading" },
+}
+
+function Format.section_summary_table(text, kind)
+  local order = summary_orders[kind]
+  if order == nil then return nil end
+  local decoded = require("notebook.json").decode(
+    Format.section_summary_json(text, kind))
+  local lines = { "| metric | value |", "| --- | --- |" }
+  for _, key in ipairs(order) do
+    local value = decoded[key]
+    value = value == nil and "" or tostring(value)
+    value = value:gsub("|", "\\|"):gsub("\n", " ")
+    lines[#lines + 1] = "| " .. key .. " | " .. value .. " |"
+  end
+  return table.concat(lines, "\n")
+end
+
 function Format.section_summary_json(text, kind)
   local value
   if kind == "overview" then
