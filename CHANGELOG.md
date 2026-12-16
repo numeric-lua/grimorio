@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- copy the current section body overview summary as CSV;
+- copy the current section body line summary as CSV;
+- copy the current section body vocabulary summary as CSV;
+- copy the current section body sentence summary as CSV;
+- copy the current section body paragraph summary as CSV;
 - insert the current section body overview summary as a Markdown table;
 - insert the current section body line summary as a Markdown table;
 - insert the current section body vocabulary summary as a Markdown table;

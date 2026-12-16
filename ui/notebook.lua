@@ -1085,6 +1085,11 @@ function UI:palette_commands()
     { id = "section-body-shortest-line-indent", label = "Insert section body shortest line indentation" },
     { id = "section-body-longest-line-indent", label = "Insert section body longest line indentation" },
     { id = "section-body-average-line-indent", label = "Insert section body average line indentation" },
+    { id = "section-body-overview-csv", label = "Copy section body overview summary as CSV" },
+    { id = "section-body-line-csv", label = "Copy section body line summary as CSV" },
+    { id = "section-body-vocabulary-csv", label = "Copy section body vocabulary summary as CSV" },
+    { id = "section-body-sentence-csv", label = "Copy section body sentence summary as CSV" },
+    { id = "section-body-paragraph-csv", label = "Copy section body paragraph summary as CSV" },
     { id = "section-body-insert-overview-table", label = "Insert section body overview summary as table" },
     { id = "section-body-insert-line-table", label = "Insert section body line summary as table" },
     { id = "section-body-insert-vocabulary-table", label = "Insert section body vocabulary summary as table" },
@@ -2037,6 +2042,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_longest_line_indent()
   elseif id == "section-body-average-line-indent" then
     self.app:insert_section_body_average_line_indent()
+  elseif id == "section-body-overview-csv" then
+    self.app:copy_section_body_overview_csv()
+  elseif id == "section-body-line-csv" then
+    self.app:copy_section_body_line_csv()
+  elseif id == "section-body-vocabulary-csv" then
+    self.app:copy_section_body_vocabulary_csv()
+  elseif id == "section-body-sentence-csv" then
+    self.app:copy_section_body_sentence_csv()
+  elseif id == "section-body-paragraph-csv" then
+    self.app:copy_section_body_paragraph_csv()
   elseif id == "section-body-insert-overview-table" then
     self.app:insert_section_body_overview_table()
   elseif id == "section-body-insert-line-table" then

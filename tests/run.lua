@@ -881,6 +881,17 @@ test("counts occurrences of first, last, longest, shortest, common words", funct
   eq(Format.section_word_occurrence_count("", "first"), nil)
 end)
 
+test("builds section summary CSV with quoting", function()
+  local text = "## B\nsub text\n\nnext para here"
+  eq(Format.section_summary_csv(text, "overview"),
+    "metric,value\ncharacters,29\nwords,7\nlines,4\nparagraphs,2\nheadings,1")
+  local quoted = Format.section_summary_csv("a,b\nc", "line")
+  assert(quoted:find('longest_line_text,"a,b"', 1, true) ~= nil)
+  assert(Format.section_summary_csv("a\"b\nc", "line"):find(
+    'longest_line_text,"a""b"', 1, true) ~= nil)
+  eq(Format.section_summary_csv(text, "bogus"), nil)
+end)
+
 test("builds section summary Markdown tables", function()
   local text = "## B\nsub text\n\nnext para here"
   eq(Format.section_summary_table(text, "overview"),
