@@ -881,6 +881,15 @@ test("counts occurrences of first, last, longest, shortest, common words", funct
   eq(Format.section_word_occurrence_count("", "first"), nil)
 end)
 
+test("builds section summary HTML definition lists", function()
+  local text = "## B\nsub text\n\nnext para here"
+  eq(Format.section_summary_html(text, "overview"),
+    "<dl>\n  <dt>characters</dt>\n  <dd>29</dd>\n  <dt>words</dt>\n  <dd>7</dd>\n  <dt>lines</dt>\n  <dd>4</dd>\n  <dt>paragraphs</dt>\n  <dd>2</dd>\n  <dt>headings</dt>\n  <dd>1</dd>\n</dl>")
+  local line = Format.section_summary_html("a<b>&c", "line")
+  assert(line:find("  <dd>a&lt;b&gt;&amp;c</dd>", 1, true) ~= nil)
+  eq(Format.section_summary_html(text, "bogus"), nil)
+end)
+
 test("builds section summary TSV", function()
   local text = "## B\nsub text\n\nnext para here"
   eq(Format.section_summary_tsv(text, "overview"),

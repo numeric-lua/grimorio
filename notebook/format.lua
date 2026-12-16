@@ -3175,6 +3175,26 @@ local summary_orders = {
     "paragraphs_per_heading" },
 }
 
+function Format.section_summary_html(text, kind)
+  local order = summary_orders[kind]
+  if order == nil then return nil end
+  local decoded = require("notebook.json").decode(
+    Format.section_summary_json(text, kind))
+  local function escape(value)
+    value = value == nil and "" or tostring(value)
+    value = value:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")
+    value = value:gsub("\n", " ")
+    return value
+  end
+  local lines = { "<dl>" }
+  for _, key in ipairs(order) do
+    lines[#lines + 1] = "  <dt>" .. escape(key) .. "</dt>"
+    lines[#lines + 1] = "  <dd>" .. escape(decoded[key]) .. "</dd>"
+  end
+  lines[#lines + 1] = "</dl>"
+  return table.concat(lines, "\n")
+end
+
 function Format.section_summary_tsv(text, kind)
   local order = summary_orders[kind]
   if order == nil then return nil end
