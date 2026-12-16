@@ -3175,6 +3175,20 @@ local summary_orders = {
     "paragraphs_per_heading" },
 }
 
+function Format.section_summary_yaml(text, kind)
+  local order = summary_orders[kind]
+  if order == nil then return nil end
+  local json = require("notebook.json")
+  local decoded = json.decode(Format.section_summary_json(text, kind))
+  local lines = {}
+  for _, key in ipairs(order) do
+    local value = decoded[key]
+    if value == nil then value = "" end
+    lines[#lines + 1] = key .. ": " .. json.encode(value)
+  end
+  return table.concat(lines, "\n")
+end
+
 function Format.section_summary_html(text, kind)
   local order = summary_orders[kind]
   if order == nil then return nil end

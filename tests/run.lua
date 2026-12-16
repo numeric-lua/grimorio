@@ -881,6 +881,17 @@ test("counts occurrences of first, last, longest, shortest, common words", funct
   eq(Format.section_word_occurrence_count("", "first"), nil)
 end)
 
+test("builds section summary YAML scalars", function()
+  local text = "## B\nsub text\n\nnext para here"
+  eq(Format.section_summary_yaml(text, "overview"),
+    "characters: 29\nwords: 7\nlines: 4\nparagraphs: 2\nheadings: 1")
+  local line = Format.section_summary_yaml(text, "line")
+  assert(line:find('longest_line_text: "next para here"', 1, true) ~= nil)
+  assert(Format.section_summary_yaml(text, "vocabulary"):find(
+    'most_common: "##"', 1, true) ~= nil)
+  eq(Format.section_summary_yaml(text, "bogus"), nil)
+end)
+
 test("builds section summary HTML definition lists", function()
   local text = "## B\nsub text\n\nnext para here"
   eq(Format.section_summary_html(text, "overview"),
