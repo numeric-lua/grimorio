@@ -68,6 +68,9 @@ local calls = {
   section_body_first_line_indent = 0, section_body_last_line_indent = 0,
   section_body_short_line_indent = 0, section_body_long_line_indent = 0,
   section_body_avg_line_indent = 0,
+  section_body_ins_overview_table = 0, section_body_ins_line_table = 0,
+  section_body_ins_vocab_table = 0, section_body_ins_sentence_table = 0,
+  section_body_ins_paragraph_table = 0,
   section_body_overview_table = 0, section_body_line_table = 0,
   section_body_vocab_table = 0, section_body_sentence_table = 0,
   section_body_paragraph_table = 0,
@@ -442,6 +445,11 @@ local app = {
   insert_section_body_shortest_line_indent = function(self) calls.section_body_short_line_indent = calls.section_body_short_line_indent + 1 end,
   insert_section_body_longest_line_indent = function(self) calls.section_body_long_line_indent = calls.section_body_long_line_indent + 1 end,
   insert_section_body_average_line_indent = function(self) calls.section_body_avg_line_indent = calls.section_body_avg_line_indent + 1 end,
+  insert_section_body_overview_table = function(self) calls.section_body_ins_overview_table = calls.section_body_ins_overview_table + 1 end,
+  insert_section_body_line_table = function(self) calls.section_body_ins_line_table = calls.section_body_ins_line_table + 1 end,
+  insert_section_body_vocabulary_table = function(self) calls.section_body_ins_vocab_table = calls.section_body_ins_vocab_table + 1 end,
+  insert_section_body_sentence_table = function(self) calls.section_body_ins_sentence_table = calls.section_body_ins_sentence_table + 1 end,
+  insert_section_body_paragraph_table = function(self) calls.section_body_ins_paragraph_table = calls.section_body_ins_paragraph_table + 1 end,
   copy_section_body_overview_table = function(self) calls.section_body_overview_table = calls.section_body_overview_table + 1 end,
   copy_section_body_line_table = function(self) calls.section_body_line_table = calls.section_body_line_table + 1 end,
   copy_section_body_vocabulary_table = function(self) calls.section_body_vocab_table = calls.section_body_vocab_table + 1 end,
@@ -1409,7 +1417,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-last-line-indent",
     "section-body-shortest-line-indent", "section-body-longest-line-indent",
     "section-body-average-line-indent",
-    "section-body-overview-table", "section-body-line-table",
+    "section-body-insert-overview-table", "section-body-insert-line-table",
+    "section-body-insert-vocabulary-table",
+    "section-body-insert-sentence-table",
+    "section-body-insert-paragraph-table", "section-body-overview-table",
+    "section-body-line-table",
     "section-body-vocabulary-table", "section-body-sentence-table",
     "section-body-paragraph-table", "section-body-insert-overview-json",
     "section-body-insert-line-json",
@@ -2279,6 +2291,17 @@ assert(calls.section_body_first_line_indent == 1 and
   calls.section_body_long_line_indent == 1 and
   calls.section_body_avg_line_indent == 1,
   "palette section-body-indent metrics are miswired")
+ui:run_palette_command("section-body-insert-overview-table")
+ui:run_palette_command("section-body-insert-line-table")
+ui:run_palette_command("section-body-insert-vocabulary-table")
+ui:run_palette_command("section-body-insert-sentence-table")
+ui:run_palette_command("section-body-insert-paragraph-table")
+assert(calls.section_body_ins_overview_table == 1 and
+  calls.section_body_ins_line_table == 1 and
+  calls.section_body_ins_vocab_table == 1 and
+  calls.section_body_ins_sentence_table == 1 and
+  calls.section_body_ins_paragraph_table == 1,
+  "palette section-body summary table insertions are miswired")
 ui:run_palette_command("section-body-overview-table")
 ui:run_palette_command("section-body-line-table")
 ui:run_palette_command("section-body-vocabulary-table")

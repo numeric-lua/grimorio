@@ -1085,6 +1085,11 @@ function UI:palette_commands()
     { id = "section-body-shortest-line-indent", label = "Insert section body shortest line indentation" },
     { id = "section-body-longest-line-indent", label = "Insert section body longest line indentation" },
     { id = "section-body-average-line-indent", label = "Insert section body average line indentation" },
+    { id = "section-body-insert-overview-table", label = "Insert section body overview summary as table" },
+    { id = "section-body-insert-line-table", label = "Insert section body line summary as table" },
+    { id = "section-body-insert-vocabulary-table", label = "Insert section body vocabulary summary as table" },
+    { id = "section-body-insert-sentence-table", label = "Insert section body sentence summary as table" },
+    { id = "section-body-insert-paragraph-table", label = "Insert section body paragraph summary as table" },
     { id = "section-body-overview-table", label = "Copy section body overview summary as table" },
     { id = "section-body-line-table", label = "Copy section body line summary as table" },
     { id = "section-body-vocabulary-table", label = "Copy section body vocabulary summary as table" },
@@ -2032,6 +2037,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_longest_line_indent()
   elseif id == "section-body-average-line-indent" then
     self.app:insert_section_body_average_line_indent()
+  elseif id == "section-body-insert-overview-table" then
+    self.app:insert_section_body_overview_table()
+  elseif id == "section-body-insert-line-table" then
+    self.app:insert_section_body_line_table()
+  elseif id == "section-body-insert-vocabulary-table" then
+    self.app:insert_section_body_vocabulary_table()
+  elseif id == "section-body-insert-sentence-table" then
+    self.app:insert_section_body_sentence_table()
+  elseif id == "section-body-insert-paragraph-table" then
+    self.app:insert_section_body_paragraph_table()
   elseif id == "section-body-overview-table" then
     self.app:copy_section_body_overview_table()
   elseif id == "section-body-line-table" then

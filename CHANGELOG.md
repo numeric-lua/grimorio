@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- insert the current section body overview summary as a Markdown table;
+- insert the current section body line summary as a Markdown table;
+- insert the current section body vocabulary summary as a Markdown table;
+- insert the current section body sentence summary as a Markdown table;
+- insert the current section body paragraph summary as a Markdown table;
 - copy the current section body overview summary as a Markdown table;
 - copy the current section body line summary as a Markdown table;
 - copy the current section body vocabulary summary as a Markdown table;
