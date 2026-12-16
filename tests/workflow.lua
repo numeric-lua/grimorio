@@ -71,6 +71,9 @@ local calls = {
   section_body_ins_overview_csv = 0, section_body_ins_line_csv = 0,
   section_body_ins_vocab_csv = 0, section_body_ins_sentence_csv = 0,
   section_body_ins_paragraph_csv = 0,
+  section_body_ins_overview_html = 0, section_body_ins_line_html = 0,
+  section_body_ins_vocab_html = 0, section_body_ins_sentence_html = 0,
+  section_body_ins_paragraph_html = 0,
   section_body_overview_html = 0, section_body_line_html = 0,
   section_body_vocab_html = 0, section_body_sentence_html = 0,
   section_body_paragraph_html = 0,
@@ -465,6 +468,11 @@ local app = {
   insert_section_body_vocabulary_csv = function(self) calls.section_body_ins_vocab_csv = calls.section_body_ins_vocab_csv + 1 end,
   insert_section_body_sentence_csv = function(self) calls.section_body_ins_sentence_csv = calls.section_body_ins_sentence_csv + 1 end,
   insert_section_body_paragraph_csv = function(self) calls.section_body_ins_paragraph_csv = calls.section_body_ins_paragraph_csv + 1 end,
+  insert_section_body_overview_html = function(self) calls.section_body_ins_overview_html = calls.section_body_ins_overview_html + 1 end,
+  insert_section_body_line_html = function(self) calls.section_body_ins_line_html = calls.section_body_ins_line_html + 1 end,
+  insert_section_body_vocabulary_html = function(self) calls.section_body_ins_vocab_html = calls.section_body_ins_vocab_html + 1 end,
+  insert_section_body_sentence_html = function(self) calls.section_body_ins_sentence_html = calls.section_body_ins_sentence_html + 1 end,
+  insert_section_body_paragraph_html = function(self) calls.section_body_ins_paragraph_html = calls.section_body_ins_paragraph_html + 1 end,
   copy_section_body_overview_html = function(self) calls.section_body_overview_html = calls.section_body_overview_html + 1 end,
   copy_section_body_line_html = function(self) calls.section_body_line_html = calls.section_body_line_html + 1 end,
   copy_section_body_vocabulary_html = function(self) calls.section_body_vocab_html = calls.section_body_vocab_html + 1 end,
@@ -1464,7 +1472,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-overview-tsv", "section-body-insert-line-tsv",
     "section-body-insert-vocabulary-tsv",
     "section-body-insert-sentence-tsv",
-    "section-body-insert-paragraph-tsv", "section-body-overview-html",
+    "section-body-insert-paragraph-tsv",
+    "section-body-insert-overview-html", "section-body-insert-line-html",
+    "section-body-insert-vocabulary-html",
+    "section-body-insert-sentence-html",
+    "section-body-insert-paragraph-html", "section-body-overview-html",
     "section-body-line-html", "section-body-vocabulary-html",
     "section-body-sentence-html", "section-body-paragraph-html",
     "section-body-overview-tsv",
@@ -2370,6 +2382,17 @@ assert(calls.section_body_ins_overview_tsv == 1 and
   calls.section_body_ins_sentence_tsv == 1 and
   calls.section_body_ins_paragraph_tsv == 1,
   "palette section-body summary TSV insertions are miswired")
+ui:run_palette_command("section-body-insert-overview-html")
+ui:run_palette_command("section-body-insert-line-html")
+ui:run_palette_command("section-body-insert-vocabulary-html")
+ui:run_palette_command("section-body-insert-sentence-html")
+ui:run_palette_command("section-body-insert-paragraph-html")
+assert(calls.section_body_ins_overview_html == 1 and
+  calls.section_body_ins_line_html == 1 and
+  calls.section_body_ins_vocab_html == 1 and
+  calls.section_body_ins_sentence_html == 1 and
+  calls.section_body_ins_paragraph_html == 1,
+  "palette section-body summary HTML insertions are miswired")
 ui:run_palette_command("section-body-overview-html")
 ui:run_palette_command("section-body-line-html")
 ui:run_palette_command("section-body-vocabulary-html")

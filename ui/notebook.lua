@@ -1095,6 +1095,11 @@ function UI:palette_commands()
     { id = "section-body-insert-vocabulary-tsv", label = "Insert section body vocabulary summary as TSV" },
     { id = "section-body-insert-sentence-tsv", label = "Insert section body sentence summary as TSV" },
     { id = "section-body-insert-paragraph-tsv", label = "Insert section body paragraph summary as TSV" },
+    { id = "section-body-insert-overview-html", label = "Insert section body overview summary as HTML" },
+    { id = "section-body-insert-line-html", label = "Insert section body line summary as HTML" },
+    { id = "section-body-insert-vocabulary-html", label = "Insert section body vocabulary summary as HTML" },
+    { id = "section-body-insert-sentence-html", label = "Insert section body sentence summary as HTML" },
+    { id = "section-body-insert-paragraph-html", label = "Insert section body paragraph summary as HTML" },
     { id = "section-body-overview-html", label = "Copy section body overview summary as HTML" },
     { id = "section-body-line-html", label = "Copy section body line summary as HTML" },
     { id = "section-body-vocabulary-html", label = "Copy section body vocabulary summary as HTML" },
@@ -2082,6 +2087,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_sentence_tsv()
   elseif id == "section-body-insert-paragraph-tsv" then
     self.app:insert_section_body_paragraph_tsv()
+  elseif id == "section-body-insert-overview-html" then
+    self.app:insert_section_body_overview_html()
+  elseif id == "section-body-insert-line-html" then
+    self.app:insert_section_body_line_html()
+  elseif id == "section-body-insert-vocabulary-html" then
+    self.app:insert_section_body_vocabulary_html()
+  elseif id == "section-body-insert-sentence-html" then
+    self.app:insert_section_body_sentence_html()
+  elseif id == "section-body-insert-paragraph-html" then
+    self.app:insert_section_body_paragraph_html()
   elseif id == "section-body-overview-html" then
     self.app:copy_section_body_overview_html()
   elseif id == "section-body-line-html" then
