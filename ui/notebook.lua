@@ -1090,6 +1090,11 @@ function UI:palette_commands()
     { id = "section-body-insert-vocabulary-csv", label = "Insert section body vocabulary summary as CSV" },
     { id = "section-body-insert-sentence-csv", label = "Insert section body sentence summary as CSV" },
     { id = "section-body-insert-paragraph-csv", label = "Insert section body paragraph summary as CSV" },
+    { id = "section-body-insert-overview-tsv", label = "Insert section body overview summary as TSV" },
+    { id = "section-body-insert-line-tsv", label = "Insert section body line summary as TSV" },
+    { id = "section-body-insert-vocabulary-tsv", label = "Insert section body vocabulary summary as TSV" },
+    { id = "section-body-insert-sentence-tsv", label = "Insert section body sentence summary as TSV" },
+    { id = "section-body-insert-paragraph-tsv", label = "Insert section body paragraph summary as TSV" },
     { id = "section-body-overview-tsv", label = "Copy section body overview summary as TSV" },
     { id = "section-body-line-tsv", label = "Copy section body line summary as TSV" },
     { id = "section-body-vocabulary-tsv", label = "Copy section body vocabulary summary as TSV" },
@@ -2062,6 +2067,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_sentence_csv()
   elseif id == "section-body-insert-paragraph-csv" then
     self.app:insert_section_body_paragraph_csv()
+  elseif id == "section-body-insert-overview-tsv" then
+    self.app:insert_section_body_overview_tsv()
+  elseif id == "section-body-insert-line-tsv" then
+    self.app:insert_section_body_line_tsv()
+  elseif id == "section-body-insert-vocabulary-tsv" then
+    self.app:insert_section_body_vocabulary_tsv()
+  elseif id == "section-body-insert-sentence-tsv" then
+    self.app:insert_section_body_sentence_tsv()
+  elseif id == "section-body-insert-paragraph-tsv" then
+    self.app:insert_section_body_paragraph_tsv()
   elseif id == "section-body-overview-tsv" then
     self.app:copy_section_body_overview_tsv()
   elseif id == "section-body-line-tsv" then
