@@ -66,7 +66,7 @@
   body-line-percentages/body-special-lines/body-text-cleanup/body-summaries/
   body-summary-inserts/body-summary-json/body-summary-json-inserts/
   body-summary-tables/body-summary-table-inserts/body-summary-csv/
-  body-summary-csv-inserts/
+  body-summary-csv-inserts/body-summary-tsv/
   arrange/
   markup-strips/
   markup-exports/

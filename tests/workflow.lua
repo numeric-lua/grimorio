@@ -71,6 +71,9 @@ local calls = {
   section_body_ins_overview_csv = 0, section_body_ins_line_csv = 0,
   section_body_ins_vocab_csv = 0, section_body_ins_sentence_csv = 0,
   section_body_ins_paragraph_csv = 0,
+  section_body_overview_tsv = 0, section_body_line_tsv = 0,
+  section_body_vocab_tsv = 0, section_body_sentence_tsv = 0,
+  section_body_paragraph_tsv = 0,
   section_body_overview_csv = 0, section_body_line_csv = 0,
   section_body_vocab_csv = 0, section_body_sentence_csv = 0,
   section_body_paragraph_csv = 0,
@@ -456,6 +459,11 @@ local app = {
   insert_section_body_vocabulary_csv = function(self) calls.section_body_ins_vocab_csv = calls.section_body_ins_vocab_csv + 1 end,
   insert_section_body_sentence_csv = function(self) calls.section_body_ins_sentence_csv = calls.section_body_ins_sentence_csv + 1 end,
   insert_section_body_paragraph_csv = function(self) calls.section_body_ins_paragraph_csv = calls.section_body_ins_paragraph_csv + 1 end,
+  copy_section_body_overview_tsv = function(self) calls.section_body_overview_tsv = calls.section_body_overview_tsv + 1 end,
+  copy_section_body_line_tsv = function(self) calls.section_body_line_tsv = calls.section_body_line_tsv + 1 end,
+  copy_section_body_vocabulary_tsv = function(self) calls.section_body_vocab_tsv = calls.section_body_vocab_tsv + 1 end,
+  copy_section_body_sentence_tsv = function(self) calls.section_body_sentence_tsv = calls.section_body_sentence_tsv + 1 end,
+  copy_section_body_paragraph_tsv = function(self) calls.section_body_paragraph_tsv = calls.section_body_paragraph_tsv + 1 end,
   copy_section_body_overview_csv = function(self) calls.section_body_overview_csv = calls.section_body_overview_csv + 1 end,
   copy_section_body_line_csv = function(self) calls.section_body_line_csv = calls.section_body_line_csv + 1 end,
   copy_section_body_vocabulary_csv = function(self) calls.section_body_vocab_csv = calls.section_body_vocab_csv + 1 end,
@@ -1436,7 +1444,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-overview-csv", "section-body-insert-line-csv",
     "section-body-insert-vocabulary-csv",
     "section-body-insert-sentence-csv",
-    "section-body-insert-paragraph-csv", "section-body-overview-csv",
+    "section-body-insert-paragraph-csv",
+    "section-body-overview-tsv", "section-body-line-tsv",
+    "section-body-vocabulary-tsv", "section-body-sentence-tsv",
+    "section-body-paragraph-tsv", "section-body-overview-csv",
     "section-body-line-csv",
     "section-body-vocabulary-csv", "section-body-sentence-csv",
     "section-body-paragraph-csv", "section-body-insert-overview-table",
@@ -2325,6 +2336,16 @@ assert(calls.section_body_ins_overview_csv == 1 and
   calls.section_body_ins_sentence_csv == 1 and
   calls.section_body_ins_paragraph_csv == 1,
   "palette section-body summary CSV insertions are miswired")
+ui:run_palette_command("section-body-overview-tsv")
+ui:run_palette_command("section-body-line-tsv")
+ui:run_palette_command("section-body-vocabulary-tsv")
+ui:run_palette_command("section-body-sentence-tsv")
+ui:run_palette_command("section-body-paragraph-tsv")
+assert(calls.section_body_overview_tsv == 1 and
+  calls.section_body_line_tsv == 1 and calls.section_body_vocab_tsv == 1 and
+  calls.section_body_sentence_tsv == 1 and
+  calls.section_body_paragraph_tsv == 1,
+  "palette section-body summary TSV commands are miswired")
 ui:run_palette_command("section-body-overview-csv")
 ui:run_palette_command("section-body-line-csv")
 ui:run_palette_command("section-body-vocabulary-csv")

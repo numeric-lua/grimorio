@@ -3175,6 +3175,22 @@ local summary_orders = {
     "paragraphs_per_heading" },
 }
 
+function Format.section_summary_tsv(text, kind)
+  local order = summary_orders[kind]
+  if order == nil then return nil end
+  local decoded = require("notebook.json").decode(
+    Format.section_summary_json(text, kind))
+  local function cell(value)
+    value = value == nil and "" or tostring(value)
+    return value:gsub("[\t\n\r]", " ")
+  end
+  local lines = { "metric\tvalue" }
+  for _, key in ipairs(order) do
+    lines[#lines + 1] = cell(key) .. "\t" .. cell(decoded[key])
+  end
+  return table.concat(lines, "\n")
+end
+
 function Format.section_summary_csv(text, kind)
   local order = summary_orders[kind]
   if order == nil then return nil end

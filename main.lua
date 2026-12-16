@@ -2472,6 +2472,35 @@ function App:copy_section_body_middle_paragraph()
   return self:copy_section_body_paragraph_extreme("middle", "middle paragraph")
 end
 
+function App:copy_section_body_summary_tsv(kind, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local value = require("notebook.format").section_summary_tsv(body, kind)
+  local ok = copy_text(value)
+  self.status = ok and ("copied section body " .. label .. " as TSV") or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_body_overview_tsv()
+  return self:copy_section_body_summary_tsv("overview", "overview summary")
+end
+function App:copy_section_body_line_tsv()
+  return self:copy_section_body_summary_tsv("line", "line summary")
+end
+function App:copy_section_body_vocabulary_tsv()
+  return self:copy_section_body_summary_tsv("vocabulary", "vocabulary summary")
+end
+function App:copy_section_body_sentence_tsv()
+  return self:copy_section_body_summary_tsv("sentence", "sentence summary")
+end
+function App:copy_section_body_paragraph_tsv()
+  return self:copy_section_body_summary_tsv("paragraph", "paragraph summary")
+end
+
 function App:insert_section_body_summary_csv(kind, label)
   local body = self:notebook():current_section_body()
   if body == nil then

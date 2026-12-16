@@ -881,6 +881,15 @@ test("counts occurrences of first, last, longest, shortest, common words", funct
   eq(Format.section_word_occurrence_count("", "first"), nil)
 end)
 
+test("builds section summary TSV", function()
+  local text = "## B\nsub text\n\nnext para here"
+  eq(Format.section_summary_tsv(text, "overview"),
+    "metric\tvalue\ncharacters\t29\nwords\t7\nlines\t4\nparagraphs\t2\nheadings\t1")
+  assert(Format.section_summary_tsv(text, "line"):find(
+    "longest_line_text\tnext para here", 1, true) ~= nil)
+  eq(Format.section_summary_tsv(text, "bogus"), nil)
+end)
+
 test("builds section summary CSV with quoting", function()
   local text = "## B\nsub text\n\nnext para here"
   eq(Format.section_summary_csv(text, "overview"),
