@@ -2472,6 +2472,37 @@ function App:copy_section_body_middle_paragraph()
   return self:copy_section_body_paragraph_extreme("middle", "middle paragraph")
 end
 
+function App:insert_section_body_summary_csv(kind, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_summary_csv(body, kind)
+  self:insert_snippet(value, label)
+end
+
+function App:insert_section_body_overview_csv()
+  self:insert_section_body_summary_csv("overview",
+    "section body overview summary CSV")
+end
+function App:insert_section_body_line_csv()
+  self:insert_section_body_summary_csv("line",
+    "section body line summary CSV")
+end
+function App:insert_section_body_vocabulary_csv()
+  self:insert_section_body_summary_csv("vocabulary",
+    "section body vocabulary summary CSV")
+end
+function App:insert_section_body_sentence_csv()
+  self:insert_section_body_summary_csv("sentence",
+    "section body sentence summary CSV")
+end
+function App:insert_section_body_paragraph_csv()
+  self:insert_section_body_summary_csv("paragraph",
+    "section body paragraph summary CSV")
+end
+
 function App:copy_section_body_summary_csv(kind, label)
   local body = self:notebook():current_section_body()
   if body == nil then
