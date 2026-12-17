@@ -1095,6 +1095,11 @@ function UI:palette_commands()
     { id = "section-body-insert-vocabulary-tsv", label = "Insert section body vocabulary summary as TSV" },
     { id = "section-body-insert-sentence-tsv", label = "Insert section body sentence summary as TSV" },
     { id = "section-body-insert-paragraph-tsv", label = "Insert section body paragraph summary as TSV" },
+    { id = "section-body-insert-first-3-lines", label = "Insert section body first 3 lines" },
+    { id = "section-body-insert-first-5-lines", label = "Insert section body first 5 lines" },
+    { id = "section-body-insert-first-10-lines", label = "Insert section body first 10 lines" },
+    { id = "section-body-insert-last-5-lines", label = "Insert section body last 5 lines" },
+    { id = "section-body-insert-last-10-lines", label = "Insert section body last 10 lines" },
     { id = "section-body-copy-first-3-lines", label = "Copy section body first 3 lines" },
     { id = "section-body-copy-first-5-lines", label = "Copy section body first 5 lines" },
     { id = "section-body-copy-first-10-lines", label = "Copy section body first 10 lines" },
@@ -2122,6 +2127,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_sentence_tsv()
   elseif id == "section-body-insert-paragraph-tsv" then
     self.app:insert_section_body_paragraph_tsv()
+  elseif id == "section-body-insert-first-3-lines" then
+    self.app:insert_section_body_first_3_lines()
+  elseif id == "section-body-insert-first-5-lines" then
+    self.app:insert_section_body_first_5_lines()
+  elseif id == "section-body-insert-first-10-lines" then
+    self.app:insert_section_body_first_10_lines()
+  elseif id == "section-body-insert-last-5-lines" then
+    self.app:insert_section_body_last_5_lines()
+  elseif id == "section-body-insert-last-10-lines" then
+    self.app:insert_section_body_last_10_lines()
   elseif id == "section-body-copy-first-3-lines" then
     self.app:copy_section_body_first_3_lines()
   elseif id == "section-body-copy-first-5-lines" then

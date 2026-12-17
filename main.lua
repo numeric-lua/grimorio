@@ -2503,6 +2503,38 @@ function App:insert_section_body_renumbered_nonblank()
     "section body renumbered without blanks")
 end
 
+function App:insert_section_body_lines_slice(mode, count, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local format = require("notebook.format")
+  local value
+  if mode == "head" then
+    value = format.section_head_lines(body, count)
+  else
+    value = format.section_tail_lines(body, count)
+  end
+  self:insert_snippet(value, label)
+end
+
+function App:insert_section_body_first_3_lines()
+  self:insert_section_body_lines_slice("head", 3, "section body first 3 lines")
+end
+function App:insert_section_body_first_5_lines()
+  self:insert_section_body_lines_slice("head", 5, "section body first 5 lines")
+end
+function App:insert_section_body_first_10_lines()
+  self:insert_section_body_lines_slice("head", 10, "section body first 10 lines")
+end
+function App:insert_section_body_last_5_lines()
+  self:insert_section_body_lines_slice("tail", 5, "section body last 5 lines")
+end
+function App:insert_section_body_last_10_lines()
+  self:insert_section_body_lines_slice("tail", 10, "section body last 10 lines")
+end
+
 function App:copy_section_body_lines_slice(mode, count, label)
   local body = self:notebook():current_section_body()
   if body == nil then
