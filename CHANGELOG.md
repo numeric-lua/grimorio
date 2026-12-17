@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- copy the first 3 lines of the current section body;
+- copy the first 5 lines of the current section body;
+- copy the first 10 lines of the current section body;
+- copy the last 5 lines of the current section body;
+- copy the last 10 lines of the current section body;
 - strip colon line numbers from the current section body;
 - strip dot line numbers from the current section body;
 - strip parenthesized line numbers from the current section body;

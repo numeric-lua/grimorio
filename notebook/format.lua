@@ -3175,6 +3175,31 @@ local summary_orders = {
     "paragraphs_per_heading" },
 }
 
+local function section_split_lines(text)
+  text = text or ""
+  if text == "" then return {} end
+  if text:sub(-1) == "\n" then text = text:sub(1, -2) end
+  local lines = {}
+  for line in (text .. "\n"):gmatch("(.-)\n") do lines[#lines + 1] = line end
+  return lines
+end
+
+function Format.section_head_lines(text, count)
+  local lines = section_split_lines(text)
+  local result = {}
+  for index = 1, math.min(count, #lines) do result[#result + 1] = lines[index] end
+  return table.concat(result, "\n")
+end
+
+function Format.section_tail_lines(text, count)
+  local lines = section_split_lines(text)
+  local result = {}
+  for index = math.max(1, #lines - count + 1), #lines do
+    result[#result + 1] = lines[index]
+  end
+  return table.concat(result, "\n")
+end
+
 function Format.section_strip_numbering(text, mode)
   text = text or ""
   local patterns = {

@@ -917,6 +917,20 @@ test("counts occurrences of first, last, longest, shortest, common words", funct
   eq(Format.section_word_occurrence_count("", "first"), nil)
 end)
 
+test("extracts head and tail section body lines", function()
+  local lines = {}
+  for index = 1, 12 do lines[index] = "l" .. index end
+  local text = table.concat(lines, "\n")
+  eq(Format.section_head_lines(text, 3), "l1\nl2\nl3")
+  eq(Format.section_head_lines(text, 5), "l1\nl2\nl3\nl4\nl5")
+  eq(Format.section_head_lines(text, 10), "l1\nl2\nl3\nl4\nl5\nl6\nl7\nl8\nl9\nl10")
+  eq(Format.section_tail_lines(text, 5), "l8\nl9\nl10\nl11\nl12")
+  eq(Format.section_tail_lines(text, 10), "l3\nl4\nl5\nl6\nl7\nl8\nl9\nl10\nl11\nl12")
+  eq(Format.section_head_lines("", 5), "")
+  eq(Format.section_tail_lines("", 5), "")
+  eq(Format.section_head_lines("a\nb", 10), "a\nb")
+end)
+
 test("strips line number prefixes from section body text", function()
   eq(Format.section_strip_numbering("1: a\n2: b", "colon"), "a\nb")
   eq(Format.section_strip_numbering("1. a\n2. b", "dot"), "a\nb")

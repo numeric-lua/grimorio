@@ -71,6 +71,11 @@ local calls = {
   section_body_ins_overview_csv = 0, section_body_ins_line_csv = 0,
   section_body_ins_vocab_csv = 0, section_body_ins_sentence_csv = 0,
   section_body_ins_paragraph_csv = 0,
+  section_body_copy_first_3_lines = 0,
+  section_body_copy_first_5_lines = 0,
+  section_body_copy_first_10_lines = 0,
+  section_body_copy_last_5_lines = 0,
+  section_body_copy_last_10_lines = 0,
   section_body_strip_colon_numbers = 0,
   section_body_strip_dot_numbers = 0,
   section_body_strip_paren_numbers = 0,
@@ -494,6 +499,11 @@ local app = {
   insert_section_body_vocabulary_csv = function(self) calls.section_body_ins_vocab_csv = calls.section_body_ins_vocab_csv + 1 end,
   insert_section_body_sentence_csv = function(self) calls.section_body_ins_sentence_csv = calls.section_body_ins_sentence_csv + 1 end,
   insert_section_body_paragraph_csv = function(self) calls.section_body_ins_paragraph_csv = calls.section_body_ins_paragraph_csv + 1 end,
+  copy_section_body_first_3_lines = function(self) calls.section_body_copy_first_3_lines = calls.section_body_copy_first_3_lines + 1 end,
+  copy_section_body_first_5_lines = function(self) calls.section_body_copy_first_5_lines = calls.section_body_copy_first_5_lines + 1 end,
+  copy_section_body_first_10_lines = function(self) calls.section_body_copy_first_10_lines = calls.section_body_copy_first_10_lines + 1 end,
+  copy_section_body_last_5_lines = function(self) calls.section_body_copy_last_5_lines = calls.section_body_copy_last_5_lines + 1 end,
+  copy_section_body_last_10_lines = function(self) calls.section_body_copy_last_10_lines = calls.section_body_copy_last_10_lines + 1 end,
   strip_section_body_colon_numbers = function(self) calls.section_body_strip_colon_numbers = calls.section_body_strip_colon_numbers + 1 end,
   strip_section_body_dot_numbers = function(self) calls.section_body_strip_dot_numbers = calls.section_body_strip_dot_numbers + 1 end,
   strip_section_body_paren_numbers = function(self) calls.section_body_strip_paren_numbers = calls.section_body_strip_paren_numbers + 1 end,
@@ -1529,7 +1539,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-vocabulary-tsv",
     "section-body-insert-sentence-tsv",
     "section-body-insert-paragraph-tsv",
-    "section-body-strip-colon-numbers", "section-body-strip-dot-numbers",
+    "section-body-copy-first-3-lines", "section-body-copy-first-5-lines",
+    "section-body-copy-first-10-lines", "section-body-copy-last-5-lines",
+    "section-body-copy-last-10-lines", "section-body-strip-colon-numbers",
+    "section-body-strip-dot-numbers",
     "section-body-strip-paren-numbers", "section-body-strip-pipe-numbers",
     "section-body-strip-any-numbers", "section-body-number-lines", "section-body-number-zero-lines",
     "section-body-number-right-lines", "section-body-number-nonblank",
@@ -2459,6 +2472,17 @@ assert(calls.section_body_ins_overview_tsv == 1 and
   calls.section_body_ins_sentence_tsv == 1 and
   calls.section_body_ins_paragraph_tsv == 1,
   "palette section-body summary TSV insertions are miswired")
+ui:run_palette_command("section-body-copy-first-3-lines")
+ui:run_palette_command("section-body-copy-first-5-lines")
+ui:run_palette_command("section-body-copy-first-10-lines")
+ui:run_palette_command("section-body-copy-last-5-lines")
+ui:run_palette_command("section-body-copy-last-10-lines")
+assert(calls.section_body_copy_first_3_lines == 1 and
+  calls.section_body_copy_first_5_lines == 1 and
+  calls.section_body_copy_first_10_lines == 1 and
+  calls.section_body_copy_last_5_lines == 1 and
+  calls.section_body_copy_last_10_lines == 1,
+  "palette section-body line slices are miswired")
 ui:run_palette_command("section-body-strip-colon-numbers")
 ui:run_palette_command("section-body-strip-dot-numbers")
 ui:run_palette_command("section-body-strip-paren-numbers")
