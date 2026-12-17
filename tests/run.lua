@@ -917,6 +917,20 @@ test("counts occurrences of first, last, longest, shortest, common words", funct
   eq(Format.section_word_occurrence_count("", "first"), nil)
 end)
 
+test("extracts head and tail section body paragraphs", function()
+  local paragraphs = {}
+  for index = 1, 12 do paragraphs[index] = "p" .. index end
+  local text = table.concat(paragraphs, "\n\n")
+  eq(Format.section_head_paragraphs(text, 1), "p1")
+  eq(Format.section_head_paragraphs(text, 3), "p1\n\np2\n\np3")
+  eq(Format.section_head_paragraphs(text, 5), "p1\n\np2\n\np3\n\np4\n\np5")
+  eq(Format.section_tail_paragraphs(text, 3), "p10\n\np11\n\np12")
+  eq(Format.section_tail_paragraphs(text, 5), "p8\n\np9\n\np10\n\np11\n\np12")
+  eq(Format.section_head_paragraphs("", 3), "")
+  eq(Format.section_tail_paragraphs("", 3), "")
+  eq(Format.section_head_paragraphs("a\n\nb", 5), "a\n\nb")
+end)
+
 test("extracts head and tail section body lines", function()
   local lines = {}
   for index = 1, 12 do lines[index] = "l" .. index end

@@ -3175,6 +3175,38 @@ local summary_orders = {
     "paragraphs_per_heading" },
 }
 
+local function section_split_paragraphs(text)
+  local paragraphs, current = {}, {}
+  for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+    if line:match("^%s*$") then
+      if #current > 0 then
+        paragraphs[#paragraphs + 1] = table.concat(current, "\n")
+        current = {}
+      end
+    else
+      current[#current + 1] = line
+    end
+  end
+  if #current > 0 then paragraphs[#paragraphs + 1] = table.concat(current, "\n") end
+  return paragraphs
+end
+
+function Format.section_head_paragraphs(text, count)
+  local paragraphs = section_split_paragraphs(text)
+  local result = {}
+  for index = 1, math.min(count, #paragraphs) do result[#result + 1] = paragraphs[index] end
+  return table.concat(result, "\n\n")
+end
+
+function Format.section_tail_paragraphs(text, count)
+  local paragraphs = section_split_paragraphs(text)
+  local result = {}
+  for index = math.max(1, #paragraphs - count + 1), #paragraphs do
+    result[#result + 1] = paragraphs[index]
+  end
+  return table.concat(result, "\n\n")
+end
+
 local function section_split_lines(text)
   text = text or ""
   if text == "" then return {} end

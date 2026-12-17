@@ -2503,6 +2503,46 @@ function App:insert_section_body_renumbered_nonblank()
     "section body renumbered without blanks")
 end
 
+function App:copy_section_body_paragraphs_slice(mode, count, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local format = require("notebook.format")
+  local value
+  if mode == "head" then
+    value = format.section_head_paragraphs(body, count)
+  else
+    value = format.section_tail_paragraphs(body, count)
+  end
+  local ok = copy_text(value)
+  self.status = ok and ("copied section body " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_body_first_paragraph_block()
+  return self:copy_section_body_paragraphs_slice("head", 1,
+    "first paragraph")
+end
+function App:copy_section_body_first_3_paragraphs()
+  return self:copy_section_body_paragraphs_slice("head", 3,
+    "first 3 paragraphs")
+end
+function App:copy_section_body_first_5_paragraphs()
+  return self:copy_section_body_paragraphs_slice("head", 5,
+    "first 5 paragraphs")
+end
+function App:copy_section_body_last_3_paragraphs()
+  return self:copy_section_body_paragraphs_slice("tail", 3,
+    "last 3 paragraphs")
+end
+function App:copy_section_body_last_5_paragraphs()
+  return self:copy_section_body_paragraphs_slice("tail", 5,
+    "last 5 paragraphs")
+end
+
 function App:insert_section_body_lines_slice(mode, count, label)
   local body = self:notebook():current_section_body()
   if body == nil then
