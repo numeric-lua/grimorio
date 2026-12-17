@@ -3175,6 +3175,36 @@ local summary_orders = {
     "paragraphs_per_heading" },
 }
 
+function Format.section_numbered_body(text, mode)
+  text = text or ""
+  if text == "" then return "" end
+  if text:sub(-1) == "\n" then text = text:sub(1, -2) end
+  local lines = {}
+  for line in (text .. "\n"):gmatch("(.-)\n") do lines[#lines + 1] = line end
+  local width = #tostring(#lines)
+  local result, ordinal = {}, 0
+  for number, line in ipairs(lines) do
+    local nonblank = line:match("%S") ~= nil
+    if mode == "left" then
+      result[#result + 1] = number .. ": " .. line
+    elseif mode == "zero" then
+      result[#result + 1] = string.format("%0" .. width .. "d: ", number) .. line
+    elseif mode == "right" then
+      result[#result + 1] = string.format("%" .. width .. "d: ", number) .. line
+    elseif mode == "nonblank" then
+      if nonblank then result[#result + 1] = number .. ": " .. line end
+    elseif mode == "renumber" then
+      if nonblank then
+        ordinal = ordinal + 1
+        result[#result + 1] = ordinal .. ": " .. line
+      end
+    else
+      return nil
+    end
+  end
+  return table.concat(result, "\n")
+end
+
 function Format.section_summary_yaml(text, kind)
   local order = summary_orders[kind]
   if order == nil then return nil end

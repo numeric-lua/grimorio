@@ -71,6 +71,11 @@ local calls = {
   section_body_ins_overview_csv = 0, section_body_ins_line_csv = 0,
   section_body_ins_vocab_csv = 0, section_body_ins_sentence_csv = 0,
   section_body_ins_paragraph_csv = 0,
+  section_body_copy_line_numbers = 0,
+  section_body_copy_zero_padded_lines = 0,
+  section_body_copy_right_aligned_lines = 0,
+  section_body_copy_nonblank_line_numbers = 0,
+  section_body_copy_renumbered_nonblank = 0,
   section_body_ins_overview_yaml = 0, section_body_ins_line_yaml = 0,
   section_body_ins_vocab_yaml = 0, section_body_ins_sentence_yaml = 0,
   section_body_ins_paragraph_yaml = 0,
@@ -474,6 +479,11 @@ local app = {
   insert_section_body_vocabulary_csv = function(self) calls.section_body_ins_vocab_csv = calls.section_body_ins_vocab_csv + 1 end,
   insert_section_body_sentence_csv = function(self) calls.section_body_ins_sentence_csv = calls.section_body_ins_sentence_csv + 1 end,
   insert_section_body_paragraph_csv = function(self) calls.section_body_ins_paragraph_csv = calls.section_body_ins_paragraph_csv + 1 end,
+  copy_section_body_with_line_numbers = function(self) calls.section_body_copy_line_numbers = calls.section_body_copy_line_numbers + 1 end,
+  copy_section_body_with_zero_padded_lines = function(self) calls.section_body_copy_zero_padded_lines = calls.section_body_copy_zero_padded_lines + 1 end,
+  copy_section_body_with_right_aligned_lines = function(self) calls.section_body_copy_right_aligned_lines = calls.section_body_copy_right_aligned_lines + 1 end,
+  copy_section_body_with_nonblank_line_numbers = function(self) calls.section_body_copy_nonblank_line_numbers = calls.section_body_copy_nonblank_line_numbers + 1 end,
+  copy_section_body_renumbered_nonblank = function(self) calls.section_body_copy_renumbered_nonblank = calls.section_body_copy_renumbered_nonblank + 1 end,
   insert_section_body_overview_yaml = function(self) calls.section_body_ins_overview_yaml = calls.section_body_ins_overview_yaml + 1 end,
   insert_section_body_line_yaml = function(self) calls.section_body_ins_line_yaml = calls.section_body_ins_line_yaml + 1 end,
   insert_section_body_vocabulary_yaml = function(self) calls.section_body_ins_vocab_yaml = calls.section_body_ins_vocab_yaml + 1 end,
@@ -1489,6 +1499,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-vocabulary-tsv",
     "section-body-insert-sentence-tsv",
     "section-body-insert-paragraph-tsv",
+    "section-body-copy-line-numbers",
+    "section-body-copy-zero-padded-lines",
+    "section-body-copy-right-aligned-lines",
+    "section-body-copy-nonblank-line-numbers",
+    "section-body-copy-renumbered-nonblank",
     "section-body-insert-overview-yaml", "section-body-insert-line-yaml",
     "section-body-insert-vocabulary-yaml",
     "section-body-insert-sentence-yaml",
@@ -2405,6 +2420,17 @@ assert(calls.section_body_ins_overview_tsv == 1 and
   calls.section_body_ins_sentence_tsv == 1 and
   calls.section_body_ins_paragraph_tsv == 1,
   "palette section-body summary TSV insertions are miswired")
+ui:run_palette_command("section-body-copy-line-numbers")
+ui:run_palette_command("section-body-copy-zero-padded-lines")
+ui:run_palette_command("section-body-copy-right-aligned-lines")
+ui:run_palette_command("section-body-copy-nonblank-line-numbers")
+ui:run_palette_command("section-body-copy-renumbered-nonblank")
+assert(calls.section_body_copy_line_numbers == 1 and
+  calls.section_body_copy_zero_padded_lines == 1 and
+  calls.section_body_copy_right_aligned_lines == 1 and
+  calls.section_body_copy_nonblank_line_numbers == 1 and
+  calls.section_body_copy_renumbered_nonblank == 1,
+  "palette section-body-numbered copies are miswired")
 ui:run_palette_command("section-body-insert-overview-yaml")
 ui:run_palette_command("section-body-insert-line-yaml")
 ui:run_palette_command("section-body-insert-vocabulary-yaml")

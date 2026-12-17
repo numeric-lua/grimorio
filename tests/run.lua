@@ -881,6 +881,17 @@ test("counts occurrences of first, last, longest, shortest, common words", funct
   eq(Format.section_word_occurrence_count("", "first"), nil)
 end)
 
+test("numbers section body lines in several formats", function()
+  eq(Format.section_numbered_body("a\n\nb", "left"), "1: a\n2: \n3: b")
+  local ten = "a\nb\nc\nd\ne\nf\ng\nh\ni\nj"
+  assert(Format.section_numbered_body(ten, "zero"):find("^01: a") ~= nil)
+  assert(Format.section_numbered_body(ten, "right"):find("^ 1: a") ~= nil)
+  eq(Format.section_numbered_body("a\n\nb", "nonblank"), "1: a\n3: b")
+  eq(Format.section_numbered_body("a\n\nb", "renumber"), "1: a\n2: b")
+  eq(Format.section_numbered_body("", "left"), "")
+  eq(Format.section_numbered_body("a", "bogus"), nil)
+end)
+
 test("builds section summary YAML scalars", function()
   local text = "## B\nsub text\n\nnext para here"
   eq(Format.section_summary_yaml(text, "overview"),

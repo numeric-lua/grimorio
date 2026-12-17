@@ -1095,6 +1095,11 @@ function UI:palette_commands()
     { id = "section-body-insert-vocabulary-tsv", label = "Insert section body vocabulary summary as TSV" },
     { id = "section-body-insert-sentence-tsv", label = "Insert section body sentence summary as TSV" },
     { id = "section-body-insert-paragraph-tsv", label = "Insert section body paragraph summary as TSV" },
+    { id = "section-body-copy-line-numbers", label = "Copy section body with line numbers" },
+    { id = "section-body-copy-zero-padded-lines", label = "Copy section body with zero-padded line numbers" },
+    { id = "section-body-copy-right-aligned-lines", label = "Copy section body with right-aligned line numbers" },
+    { id = "section-body-copy-nonblank-line-numbers", label = "Copy section body with nonblank line numbers" },
+    { id = "section-body-copy-renumbered-nonblank", label = "Copy section body renumbered without blanks" },
     { id = "section-body-insert-overview-yaml", label = "Insert section body overview summary as YAML" },
     { id = "section-body-insert-line-yaml", label = "Insert section body line summary as YAML" },
     { id = "section-body-insert-vocabulary-yaml", label = "Insert section body vocabulary summary as YAML" },
@@ -2097,6 +2102,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_sentence_tsv()
   elseif id == "section-body-insert-paragraph-tsv" then
     self.app:insert_section_body_paragraph_tsv()
+  elseif id == "section-body-copy-line-numbers" then
+    self.app:copy_section_body_with_line_numbers()
+  elseif id == "section-body-copy-zero-padded-lines" then
+    self.app:copy_section_body_with_zero_padded_lines()
+  elseif id == "section-body-copy-right-aligned-lines" then
+    self.app:copy_section_body_with_right_aligned_lines()
+  elseif id == "section-body-copy-nonblank-line-numbers" then
+    self.app:copy_section_body_with_nonblank_line_numbers()
+  elseif id == "section-body-copy-renumbered-nonblank" then
+    self.app:copy_section_body_renumbered_nonblank()
   elseif id == "section-body-insert-overview-yaml" then
     self.app:insert_section_body_overview_yaml()
   elseif id == "section-body-insert-line-yaml" then
