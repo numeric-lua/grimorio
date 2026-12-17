@@ -3191,6 +3191,39 @@ local function section_split_paragraphs(text)
   return paragraphs
 end
 
+local function section_split_sentences(text)
+  local sentences = {}
+  for _, part in ipairs((function()
+    local parts = {}
+    for piece in ((text or "") .. " "):gmatch("([^%.%!%?]+[%.%!%?]*)") do
+      parts[#parts + 1] = piece
+    end
+    return parts
+  end)()) do
+    local value = part:gsub("^%s+", ""):gsub("%s+$", "")
+    if value ~= "" then sentences[#sentences + 1] = value end
+  end
+  return sentences
+end
+
+function Format.section_head_sentences(text, count)
+  local sentences = section_split_sentences(text)
+  local result = {}
+  for index = 1, math.min(count, #sentences) do
+    result[#result + 1] = sentences[index]
+  end
+  return table.concat(result, " ")
+end
+
+function Format.section_tail_sentences(text, count)
+  local sentences = section_split_sentences(text)
+  local result = {}
+  for index = math.max(1, #sentences - count + 1), #sentences do
+    result[#result + 1] = sentences[index]
+  end
+  return table.concat(result, " ")
+end
+
 function Format.section_head_paragraphs(text, count)
   local paragraphs = section_split_paragraphs(text)
   local result = {}

@@ -1095,6 +1095,11 @@ function UI:palette_commands()
     { id = "section-body-insert-vocabulary-tsv", label = "Insert section body vocabulary summary as TSV" },
     { id = "section-body-insert-sentence-tsv", label = "Insert section body sentence summary as TSV" },
     { id = "section-body-insert-paragraph-tsv", label = "Insert section body paragraph summary as TSV" },
+    { id = "section-body-copy-first-3-sentences", label = "Copy section body first 3 sentences" },
+    { id = "section-body-copy-first-5-sentences", label = "Copy section body first 5 sentences" },
+    { id = "section-body-copy-first-10-sentences", label = "Copy section body first 10 sentences" },
+    { id = "section-body-copy-last-5-sentences", label = "Copy section body last 5 sentences" },
+    { id = "section-body-copy-last-10-sentences", label = "Copy section body last 10 sentences" },
     { id = "section-body-insert-first-paragraph-block", label = "Insert section body first paragraph block" },
     { id = "section-body-insert-first-3-paragraph-blocks", label = "Insert section body first 3 paragraph blocks" },
     { id = "section-body-insert-first-5-paragraph-blocks", label = "Insert section body first 5 paragraph blocks" },
@@ -2137,6 +2142,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_sentence_tsv()
   elseif id == "section-body-insert-paragraph-tsv" then
     self.app:insert_section_body_paragraph_tsv()
+  elseif id == "section-body-copy-first-3-sentences" then
+    self.app:copy_section_body_first_3_sentences()
+  elseif id == "section-body-copy-first-5-sentences" then
+    self.app:copy_section_body_first_5_sentences()
+  elseif id == "section-body-copy-first-10-sentences" then
+    self.app:copy_section_body_first_10_sentences()
+  elseif id == "section-body-copy-last-5-sentences" then
+    self.app:copy_section_body_last_5_sentences()
+  elseif id == "section-body-copy-last-10-sentences" then
+    self.app:copy_section_body_last_10_sentences()
   elseif id == "section-body-insert-first-paragraph-block" then
     self.app:insert_section_body_first_paragraph_block()
   elseif id == "section-body-insert-first-3-paragraph-blocks" then

@@ -917,6 +917,16 @@ test("counts occurrences of first, last, longest, shortest, common words", funct
   eq(Format.section_word_occurrence_count("", "first"), nil)
 end)
 
+test("extracts head and tail section body sentences", function()
+  local text = "One. Two! Three? Four."
+  eq(Format.section_head_sentences(text, 3), "One. Two! Three?")
+  eq(Format.section_head_sentences(text, 5), "One. Two! Three? Four.")
+  eq(Format.section_tail_sentences(text, 2), "Three? Four.")
+  eq(Format.section_tail_sentences(text, 5), "One. Two! Three? Four.")
+  eq(Format.section_head_sentences("", 3), "")
+  eq(Format.section_tail_sentences("", 3), "")
+end)
+
 test("extracts head and tail section body paragraphs", function()
   local paragraphs = {}
   for index = 1, 12 do paragraphs[index] = "p" .. index end
