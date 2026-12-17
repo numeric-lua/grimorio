@@ -1095,6 +1095,11 @@ function UI:palette_commands()
     { id = "section-body-insert-vocabulary-tsv", label = "Insert section body vocabulary summary as TSV" },
     { id = "section-body-insert-sentence-tsv", label = "Insert section body sentence summary as TSV" },
     { id = "section-body-insert-paragraph-tsv", label = "Insert section body paragraph summary as TSV" },
+    { id = "section-body-insert-overview-yaml", label = "Insert section body overview summary as YAML" },
+    { id = "section-body-insert-line-yaml", label = "Insert section body line summary as YAML" },
+    { id = "section-body-insert-vocabulary-yaml", label = "Insert section body vocabulary summary as YAML" },
+    { id = "section-body-insert-sentence-yaml", label = "Insert section body sentence summary as YAML" },
+    { id = "section-body-insert-paragraph-yaml", label = "Insert section body paragraph summary as YAML" },
     { id = "section-body-overview-yaml", label = "Copy section body overview summary as YAML" },
     { id = "section-body-line-yaml", label = "Copy section body line summary as YAML" },
     { id = "section-body-vocabulary-yaml", label = "Copy section body vocabulary summary as YAML" },
@@ -2092,6 +2097,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_sentence_tsv()
   elseif id == "section-body-insert-paragraph-tsv" then
     self.app:insert_section_body_paragraph_tsv()
+  elseif id == "section-body-insert-overview-yaml" then
+    self.app:insert_section_body_overview_yaml()
+  elseif id == "section-body-insert-line-yaml" then
+    self.app:insert_section_body_line_yaml()
+  elseif id == "section-body-insert-vocabulary-yaml" then
+    self.app:insert_section_body_vocabulary_yaml()
+  elseif id == "section-body-insert-sentence-yaml" then
+    self.app:insert_section_body_sentence_yaml()
+  elseif id == "section-body-insert-paragraph-yaml" then
+    self.app:insert_section_body_paragraph_yaml()
   elseif id == "section-body-overview-yaml" then
     self.app:copy_section_body_overview_yaml()
   elseif id == "section-body-line-yaml" then

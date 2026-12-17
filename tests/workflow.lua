@@ -71,6 +71,9 @@ local calls = {
   section_body_ins_overview_csv = 0, section_body_ins_line_csv = 0,
   section_body_ins_vocab_csv = 0, section_body_ins_sentence_csv = 0,
   section_body_ins_paragraph_csv = 0,
+  section_body_ins_overview_yaml = 0, section_body_ins_line_yaml = 0,
+  section_body_ins_vocab_yaml = 0, section_body_ins_sentence_yaml = 0,
+  section_body_ins_paragraph_yaml = 0,
   section_body_overview_yaml = 0, section_body_line_yaml = 0,
   section_body_vocab_yaml = 0, section_body_sentence_yaml = 0,
   section_body_paragraph_yaml = 0,
@@ -471,6 +474,11 @@ local app = {
   insert_section_body_vocabulary_csv = function(self) calls.section_body_ins_vocab_csv = calls.section_body_ins_vocab_csv + 1 end,
   insert_section_body_sentence_csv = function(self) calls.section_body_ins_sentence_csv = calls.section_body_ins_sentence_csv + 1 end,
   insert_section_body_paragraph_csv = function(self) calls.section_body_ins_paragraph_csv = calls.section_body_ins_paragraph_csv + 1 end,
+  insert_section_body_overview_yaml = function(self) calls.section_body_ins_overview_yaml = calls.section_body_ins_overview_yaml + 1 end,
+  insert_section_body_line_yaml = function(self) calls.section_body_ins_line_yaml = calls.section_body_ins_line_yaml + 1 end,
+  insert_section_body_vocabulary_yaml = function(self) calls.section_body_ins_vocab_yaml = calls.section_body_ins_vocab_yaml + 1 end,
+  insert_section_body_sentence_yaml = function(self) calls.section_body_ins_sentence_yaml = calls.section_body_ins_sentence_yaml + 1 end,
+  insert_section_body_paragraph_yaml = function(self) calls.section_body_ins_paragraph_yaml = calls.section_body_ins_paragraph_yaml + 1 end,
   copy_section_body_overview_yaml = function(self) calls.section_body_overview_yaml = calls.section_body_overview_yaml + 1 end,
   copy_section_body_line_yaml = function(self) calls.section_body_line_yaml = calls.section_body_line_yaml + 1 end,
   copy_section_body_vocabulary_yaml = function(self) calls.section_body_vocab_yaml = calls.section_body_vocab_yaml + 1 end,
@@ -1481,7 +1489,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-vocabulary-tsv",
     "section-body-insert-sentence-tsv",
     "section-body-insert-paragraph-tsv",
-    "section-body-overview-yaml", "section-body-line-yaml",
+    "section-body-insert-overview-yaml", "section-body-insert-line-yaml",
+    "section-body-insert-vocabulary-yaml",
+    "section-body-insert-sentence-yaml",
+    "section-body-insert-paragraph-yaml", "section-body-overview-yaml",
+    "section-body-line-yaml",
     "section-body-vocabulary-yaml", "section-body-sentence-yaml",
     "section-body-paragraph-yaml", "section-body-insert-overview-html",
     "section-body-insert-line-html",
@@ -2393,6 +2405,17 @@ assert(calls.section_body_ins_overview_tsv == 1 and
   calls.section_body_ins_sentence_tsv == 1 and
   calls.section_body_ins_paragraph_tsv == 1,
   "palette section-body summary TSV insertions are miswired")
+ui:run_palette_command("section-body-insert-overview-yaml")
+ui:run_palette_command("section-body-insert-line-yaml")
+ui:run_palette_command("section-body-insert-vocabulary-yaml")
+ui:run_palette_command("section-body-insert-sentence-yaml")
+ui:run_palette_command("section-body-insert-paragraph-yaml")
+assert(calls.section_body_ins_overview_yaml == 1 and
+  calls.section_body_ins_line_yaml == 1 and
+  calls.section_body_ins_vocab_yaml == 1 and
+  calls.section_body_ins_sentence_yaml == 1 and
+  calls.section_body_ins_paragraph_yaml == 1,
+  "palette section-body summary YAML insertions are miswired")
 ui:run_palette_command("section-body-overview-yaml")
 ui:run_palette_command("section-body-line-yaml")
 ui:run_palette_command("section-body-vocabulary-yaml")
