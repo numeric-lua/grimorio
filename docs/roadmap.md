@@ -69,6 +69,7 @@
   body-summary-csv-inserts/body-summary-tsv/body-summary-tsv-inserts/
   body-summary-html/body-summary-html-inserts/body-summary-yaml/
   body-summary-yaml-inserts/body-numbered-copies/body-numbered-inserts/
+  body-numbering-edits/
   arrange/
   markup-strips/
   markup-exports/

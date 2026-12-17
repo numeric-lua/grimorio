@@ -1095,6 +1095,11 @@ function UI:palette_commands()
     { id = "section-body-insert-vocabulary-tsv", label = "Insert section body vocabulary summary as TSV" },
     { id = "section-body-insert-sentence-tsv", label = "Insert section body sentence summary as TSV" },
     { id = "section-body-insert-paragraph-tsv", label = "Insert section body paragraph summary as TSV" },
+    { id = "section-body-number-lines", label = "Prefix section body lines with numbers" },
+    { id = "section-body-number-zero-lines", label = "Prefix section body lines with zero-padded numbers" },
+    { id = "section-body-number-right-lines", label = "Prefix section body lines with right-aligned numbers" },
+    { id = "section-body-number-nonblank", label = "Prefix section body nonblank lines with numbers" },
+    { id = "section-body-renumber-nonblank", label = "Renumber section body nonblank lines" },
     { id = "section-body-insert-line-numbers", label = "Insert section body with line numbers" },
     { id = "section-body-insert-zero-padded-lines", label = "Insert section body with zero-padded line numbers" },
     { id = "section-body-insert-right-aligned-lines", label = "Insert section body with right-aligned line numbers" },
@@ -2107,6 +2112,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_sentence_tsv()
   elseif id == "section-body-insert-paragraph-tsv" then
     self.app:insert_section_body_paragraph_tsv()
+  elseif id == "section-body-number-lines" then
+    self.app:number_section_body_lines()
+  elseif id == "section-body-number-zero-lines" then
+    self.app:number_section_body_zero_padded_lines()
+  elseif id == "section-body-number-right-lines" then
+    self.app:number_section_body_right_aligned_lines()
+  elseif id == "section-body-number-nonblank" then
+    self.app:number_section_body_nonblank()
+  elseif id == "section-body-renumber-nonblank" then
+    self.app:renumber_section_body_nonblank()
   elseif id == "section-body-insert-line-numbers" then
     self.app:insert_section_body_with_line_numbers()
   elseif id == "section-body-insert-zero-padded-lines" then

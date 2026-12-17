@@ -2503,6 +2503,30 @@ function App:insert_section_body_renumbered_nonblank()
     "section body renumbered without blanks")
 end
 
+function App:number_section_body(mode, label)
+  local changed = self:notebook():number_current_section_body(mode)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:number_section_body_lines()
+  self:number_section_body("left", "numbered")
+end
+function App:number_section_body_zero_padded_lines()
+  self:number_section_body("zero", "numbered with zero padding")
+end
+function App:number_section_body_right_aligned_lines()
+  self:number_section_body("right", "numbered and right aligned")
+end
+function App:number_section_body_nonblank()
+  self:number_section_body("nonblank",
+    "nonblank lines numbered in place")
+end
+function App:renumber_section_body_nonblank()
+  self:number_section_body("renumber",
+    "nonblank lines renumbered")
+end
+
 function App:copy_section_body_numbered(mode, label)
   local body = self:notebook():current_section_body()
   if body == nil then

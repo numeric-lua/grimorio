@@ -497,6 +497,29 @@ test("returns the current section body without its heading", function()
   eq(notebook:current_section_body(), "text\n## B\none\ntwo")
 end)
 
+test("numbers section body lines in place", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\ntext\n## B\na\n\nb\n# C\nend"
+  local function fresh()
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = source:find("## B", 1, true)
+    return notebook, cell
+  end
+  local notebook, cell = fresh()
+  eq(notebook:number_current_section_body("left"), true)
+  eq(cell.source, "# A\ntext\n## B\n1: a\n2: \n3: b\n# C\nend")
+  notebook, cell = fresh()
+  eq(notebook:number_current_section_body("nonblank"), true)
+  eq(cell.source, "# A\ntext\n## B\n1: a\n3: b\n# C\nend")
+  notebook, cell = fresh()
+  eq(notebook:number_current_section_body("renumber"), true)
+  eq(cell.source, "# A\ntext\n## B\n1: a\n2: b\n# C\nend")
+  eq(notebook:number_current_section_body("bogus"), false)
+end)
+
 test("cleans punctuation, spacing, and caps in section body", function()
   local Notebook = require("notebook.model")
   local function run(body, mode)
