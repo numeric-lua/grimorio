@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- strip colon line numbers from the current section body;
+- strip dot line numbers from the current section body;
+- strip parenthesized line numbers from the current section body;
+- strip pipe line numbers from the current section body;
+- strip any recognized line numbers from the current section body;
 - prefix current section body lines with numbers;
 - prefix current section body lines with zero-padded numbers;
 - prefix current section body lines with right-aligned numbers;

@@ -2503,6 +2503,28 @@ function App:insert_section_body_renumbered_nonblank()
     "section body renumbered without blanks")
 end
 
+function App:strip_section_body_numbering(mode, label)
+  local changed = self:notebook():strip_current_section_body_numbering(mode)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:strip_section_body_colon_numbers()
+  self:strip_section_body_numbering("colon", "colon numbers stripped")
+end
+function App:strip_section_body_dot_numbers()
+  self:strip_section_body_numbering("dot", "dot numbers stripped")
+end
+function App:strip_section_body_paren_numbers()
+  self:strip_section_body_numbering("paren", "parenthesized numbers stripped")
+end
+function App:strip_section_body_pipe_numbers()
+  self:strip_section_body_numbering("pipe", "pipe numbers stripped")
+end
+function App:strip_section_body_any_numbers()
+  self:strip_section_body_numbering("any", "number prefixes stripped")
+end
+
 function App:number_section_body(mode, label)
   local changed = self:notebook():number_current_section_body(mode)
   self.status = changed and ("section body " .. label) or

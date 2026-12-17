@@ -1095,6 +1095,11 @@ function UI:palette_commands()
     { id = "section-body-insert-vocabulary-tsv", label = "Insert section body vocabulary summary as TSV" },
     { id = "section-body-insert-sentence-tsv", label = "Insert section body sentence summary as TSV" },
     { id = "section-body-insert-paragraph-tsv", label = "Insert section body paragraph summary as TSV" },
+    { id = "section-body-strip-colon-numbers", label = "Strip colon line numbers from section body" },
+    { id = "section-body-strip-dot-numbers", label = "Strip dot line numbers from section body" },
+    { id = "section-body-strip-paren-numbers", label = "Strip parenthesized line numbers from section body" },
+    { id = "section-body-strip-pipe-numbers", label = "Strip pipe line numbers from section body" },
+    { id = "section-body-strip-any-numbers", label = "Strip any line numbers from section body" },
     { id = "section-body-number-lines", label = "Prefix section body lines with numbers" },
     { id = "section-body-number-zero-lines", label = "Prefix section body lines with zero-padded numbers" },
     { id = "section-body-number-right-lines", label = "Prefix section body lines with right-aligned numbers" },
@@ -2112,6 +2117,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_sentence_tsv()
   elseif id == "section-body-insert-paragraph-tsv" then
     self.app:insert_section_body_paragraph_tsv()
+  elseif id == "section-body-strip-colon-numbers" then
+    self.app:strip_section_body_colon_numbers()
+  elseif id == "section-body-strip-dot-numbers" then
+    self.app:strip_section_body_dot_numbers()
+  elseif id == "section-body-strip-paren-numbers" then
+    self.app:strip_section_body_paren_numbers()
+  elseif id == "section-body-strip-pipe-numbers" then
+    self.app:strip_section_body_pipe_numbers()
+  elseif id == "section-body-strip-any-numbers" then
+    self.app:strip_section_body_any_numbers()
   elseif id == "section-body-number-lines" then
     self.app:number_section_body_lines()
   elseif id == "section-body-number-zero-lines" then

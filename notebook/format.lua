@@ -3175,6 +3175,35 @@ local summary_orders = {
     "paragraphs_per_heading" },
 }
 
+function Format.section_strip_numbering(text, mode)
+  text = text or ""
+  local patterns = {
+    colon = "^%s*%d+:%s?",
+    dot = "^%s*%d+%.%s?",
+    paren = "^%s*%d+%)%s?",
+    pipe = "^%s*%d+%s*|%s?",
+  }
+  local function strip(line)
+    if mode == "any" then
+      for _, pattern in ipairs({ "colon", "dot", "paren", "pipe" }) do
+        local value = line:gsub(patterns[pattern], "", 1)
+        if value ~= line then return value end
+      end
+      return line
+    elseif patterns[mode] ~= nil then
+      return line:gsub(patterns[mode], "", 1)
+    end
+    return nil
+  end
+  if mode ~= "any" and patterns[mode] == nil then return nil end
+  local lines = {}
+  for line in (text .. "\n"):gmatch("(.-)\n") do
+    lines[#lines + 1] = strip(line)
+  end
+  if #lines > 0 and lines[#lines] == "" then table.remove(lines) end
+  return table.concat(lines, "\n")
+end
+
 function Format.section_numbered_body(text, mode)
   text = text or ""
   if text == "" then return "" end

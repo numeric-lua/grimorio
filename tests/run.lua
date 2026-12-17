@@ -520,6 +520,19 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("strips number prefixes from section body in place", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\n## B\n1: a\n2. b\n3) c\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:strip_current_section_body_numbering("any"), true)
+  eq(cell.source, "# A\n## B\na\nb\nc\n# C\nend")
+  eq(notebook:strip_current_section_body_numbering("colon"), false)
+end)
+
 test("cleans punctuation, spacing, and caps in section body", function()
   local Notebook = require("notebook.model")
   local function run(body, mode)
@@ -902,6 +915,17 @@ test("counts occurrences of first, last, longest, shortest, common words", funct
   eq(Format.section_word_occurrence_count(text, "shortest"), 2)
   eq(Format.section_word_occurrence_count(text, "common"), 2)
   eq(Format.section_word_occurrence_count("", "first"), nil)
+end)
+
+test("strips line number prefixes from section body text", function()
+  eq(Format.section_strip_numbering("1: a\n2: b", "colon"), "a\nb")
+  eq(Format.section_strip_numbering("1. a\n2. b", "dot"), "a\nb")
+  eq(Format.section_strip_numbering("1) a\n2) b", "paren"), "a\nb")
+  eq(Format.section_strip_numbering("1 | a\n2 | b", "pipe"), "a\nb")
+  eq(Format.section_strip_numbering("1: a\n2. b\n3) c\n4 | d", "any"),
+    "a\nb\nc\nd")
+  eq(Format.section_strip_numbering("1: a\nplain", "colon"), "a\nplain")
+  eq(Format.section_strip_numbering("a", "bogus"), nil)
 end)
 
 test("numbers section body lines in several formats", function()

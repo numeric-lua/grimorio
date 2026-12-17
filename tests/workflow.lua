@@ -71,6 +71,11 @@ local calls = {
   section_body_ins_overview_csv = 0, section_body_ins_line_csv = 0,
   section_body_ins_vocab_csv = 0, section_body_ins_sentence_csv = 0,
   section_body_ins_paragraph_csv = 0,
+  section_body_strip_colon_numbers = 0,
+  section_body_strip_dot_numbers = 0,
+  section_body_strip_paren_numbers = 0,
+  section_body_strip_pipe_numbers = 0,
+  section_body_strip_any_numbers = 0,
   section_body_number_lines = 0,
   section_body_number_zero_lines = 0,
   section_body_number_right_lines = 0,
@@ -489,6 +494,11 @@ local app = {
   insert_section_body_vocabulary_csv = function(self) calls.section_body_ins_vocab_csv = calls.section_body_ins_vocab_csv + 1 end,
   insert_section_body_sentence_csv = function(self) calls.section_body_ins_sentence_csv = calls.section_body_ins_sentence_csv + 1 end,
   insert_section_body_paragraph_csv = function(self) calls.section_body_ins_paragraph_csv = calls.section_body_ins_paragraph_csv + 1 end,
+  strip_section_body_colon_numbers = function(self) calls.section_body_strip_colon_numbers = calls.section_body_strip_colon_numbers + 1 end,
+  strip_section_body_dot_numbers = function(self) calls.section_body_strip_dot_numbers = calls.section_body_strip_dot_numbers + 1 end,
+  strip_section_body_paren_numbers = function(self) calls.section_body_strip_paren_numbers = calls.section_body_strip_paren_numbers + 1 end,
+  strip_section_body_pipe_numbers = function(self) calls.section_body_strip_pipe_numbers = calls.section_body_strip_pipe_numbers + 1 end,
+  strip_section_body_any_numbers = function(self) calls.section_body_strip_any_numbers = calls.section_body_strip_any_numbers + 1 end,
   number_section_body_lines = function(self) calls.section_body_number_lines = calls.section_body_number_lines + 1 end,
   number_section_body_zero_padded_lines = function(self) calls.section_body_number_zero_lines = calls.section_body_number_zero_lines + 1 end,
   number_section_body_right_aligned_lines = function(self) calls.section_body_number_right_lines = calls.section_body_number_right_lines + 1 end,
@@ -1519,7 +1529,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-vocabulary-tsv",
     "section-body-insert-sentence-tsv",
     "section-body-insert-paragraph-tsv",
-    "section-body-number-lines", "section-body-number-zero-lines",
+    "section-body-strip-colon-numbers", "section-body-strip-dot-numbers",
+    "section-body-strip-paren-numbers", "section-body-strip-pipe-numbers",
+    "section-body-strip-any-numbers", "section-body-number-lines", "section-body-number-zero-lines",
     "section-body-number-right-lines", "section-body-number-nonblank",
     "section-body-renumber-nonblank", "section-body-insert-line-numbers",
     "section-body-insert-zero-padded-lines",
@@ -2447,6 +2459,17 @@ assert(calls.section_body_ins_overview_tsv == 1 and
   calls.section_body_ins_sentence_tsv == 1 and
   calls.section_body_ins_paragraph_tsv == 1,
   "palette section-body summary TSV insertions are miswired")
+ui:run_palette_command("section-body-strip-colon-numbers")
+ui:run_palette_command("section-body-strip-dot-numbers")
+ui:run_palette_command("section-body-strip-paren-numbers")
+ui:run_palette_command("section-body-strip-pipe-numbers")
+ui:run_palette_command("section-body-strip-any-numbers")
+assert(calls.section_body_strip_colon_numbers == 1 and
+  calls.section_body_strip_dot_numbers == 1 and
+  calls.section_body_strip_paren_numbers == 1 and
+  calls.section_body_strip_pipe_numbers == 1 and
+  calls.section_body_strip_any_numbers == 1,
+  "palette section-body-number stripping edits are miswired")
 ui:run_palette_command("section-body-number-lines")
 ui:run_palette_command("section-body-number-zero-lines")
 ui:run_palette_command("section-body-number-right-lines")
