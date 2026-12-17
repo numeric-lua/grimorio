@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- insert the current section body with line numbers;
+- insert the current section body with zero-padded line numbers;
+- insert the current section body with right-aligned line numbers;
+- insert the current section body with nonblank line numbers;
+- insert the current section body renumbered without blanks;
 - copy the current section body with line numbers;
 - copy the current section body with zero-padded line numbers;
 - copy the current section body with right-aligned line numbers;

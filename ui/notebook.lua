@@ -1095,6 +1095,11 @@ function UI:palette_commands()
     { id = "section-body-insert-vocabulary-tsv", label = "Insert section body vocabulary summary as TSV" },
     { id = "section-body-insert-sentence-tsv", label = "Insert section body sentence summary as TSV" },
     { id = "section-body-insert-paragraph-tsv", label = "Insert section body paragraph summary as TSV" },
+    { id = "section-body-insert-line-numbers", label = "Insert section body with line numbers" },
+    { id = "section-body-insert-zero-padded-lines", label = "Insert section body with zero-padded line numbers" },
+    { id = "section-body-insert-right-aligned-lines", label = "Insert section body with right-aligned line numbers" },
+    { id = "section-body-insert-nonblank-line-numbers", label = "Insert section body with nonblank line numbers" },
+    { id = "section-body-insert-renumbered-nonblank", label = "Insert section body renumbered without blanks" },
     { id = "section-body-copy-line-numbers", label = "Copy section body with line numbers" },
     { id = "section-body-copy-zero-padded-lines", label = "Copy section body with zero-padded line numbers" },
     { id = "section-body-copy-right-aligned-lines", label = "Copy section body with right-aligned line numbers" },
@@ -2102,6 +2107,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_sentence_tsv()
   elseif id == "section-body-insert-paragraph-tsv" then
     self.app:insert_section_body_paragraph_tsv()
+  elseif id == "section-body-insert-line-numbers" then
+    self.app:insert_section_body_with_line_numbers()
+  elseif id == "section-body-insert-zero-padded-lines" then
+    self.app:insert_section_body_with_zero_padded_lines()
+  elseif id == "section-body-insert-right-aligned-lines" then
+    self.app:insert_section_body_with_right_aligned_lines()
+  elseif id == "section-body-insert-nonblank-line-numbers" then
+    self.app:insert_section_body_with_nonblank_line_numbers()
+  elseif id == "section-body-insert-renumbered-nonblank" then
+    self.app:insert_section_body_renumbered_nonblank()
   elseif id == "section-body-copy-line-numbers" then
     self.app:copy_section_body_with_line_numbers()
   elseif id == "section-body-copy-zero-padded-lines" then

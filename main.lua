@@ -2472,6 +2472,37 @@ function App:copy_section_body_middle_paragraph()
   return self:copy_section_body_paragraph_extreme("middle", "middle paragraph")
 end
 
+function App:insert_section_body_numbered(mode, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_numbered_body(body, mode)
+  self:insert_snippet(value, label)
+end
+
+function App:insert_section_body_with_line_numbers()
+  self:insert_section_body_numbered("left",
+    "section body with line numbers")
+end
+function App:insert_section_body_with_zero_padded_lines()
+  self:insert_section_body_numbered("zero",
+    "section body with zero-padded line numbers")
+end
+function App:insert_section_body_with_right_aligned_lines()
+  self:insert_section_body_numbered("right",
+    "section body with right-aligned line numbers")
+end
+function App:insert_section_body_with_nonblank_line_numbers()
+  self:insert_section_body_numbered("nonblank",
+    "section body with nonblank line numbers")
+end
+function App:insert_section_body_renumbered_nonblank()
+  self:insert_section_body_numbered("renumber",
+    "section body renumbered without blanks")
+end
+
 function App:copy_section_body_numbered(mode, label)
   local body = self:notebook():current_section_body()
   if body == nil then
