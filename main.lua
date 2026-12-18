@@ -2503,6 +2503,35 @@ function App:insert_section_body_renumbered_nonblank()
     "section body renumbered without blanks")
 end
 
+function App:copy_section_body_markup_lines(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local value = require("notebook.format").section_markup_lines(body, key)
+  local ok = copy_text(value)
+  self.status = ok and ("copied section body " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_body_heading_lines()
+  return self:copy_section_body_markup_lines("heading", "heading lines")
+end
+function App:copy_section_body_list_lines()
+  return self:copy_section_body_markup_lines("list", "list lines")
+end
+function App:copy_section_body_quote_lines()
+  return self:copy_section_body_markup_lines("quote", "quote lines")
+end
+function App:copy_section_body_fence_lines()
+  return self:copy_section_body_markup_lines("fence", "code fence lines")
+end
+function App:copy_section_body_table_lines()
+  return self:copy_section_body_markup_lines("table", "table lines")
+end
+
 function App:insert_section_body_markup_percentage(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

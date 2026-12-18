@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- copy heading lines from the current section body;
+- copy list lines from the current section body;
+- copy quote lines from the current section body;
+- copy code fence lines from the current section body;
+- copy table lines from the current section body;
 - insert the current section body heading line percentage;
 - insert the current section body list line percentage;
 - insert the current section body quote line percentage;

@@ -990,6 +990,17 @@ test("numbers section body lines in several formats", function()
   eq(Format.section_numbered_body("a", "bogus"), nil)
 end)
 
+test("filters markup lines by heading, list, quote, fence, table", function()
+  local text = "# Title\nplain\n- item\n> quote\n```lua\n| a | b |"
+  eq(Format.section_markup_lines(text, "heading"), "# Title")
+  eq(Format.section_markup_lines(text, "list"), "- item")
+  eq(Format.section_markup_lines(text, "quote"), "> quote")
+  eq(Format.section_markup_lines(text, "fence"), "```lua")
+  eq(Format.section_markup_lines(text, "table"), "| a | b |")
+  eq(Format.section_markup_lines("", "heading"), "")
+  eq(Format.section_markup_lines(text, "bogus"), nil)
+end)
+
 test("computes markup line percentages for heading, list, quote, fence, table", function()
   local text = "# Title\n- item\n> quote\n```lua\n| a | b |"
   local stats = Format.section_markup_line_percentages(text)

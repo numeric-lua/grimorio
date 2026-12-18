@@ -1055,6 +1055,11 @@ function UI:palette_commands()
     { id = "section-body-wrap-120", label = "Wrap section body at 120 columns" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-copy-heading-lines", label = "Copy section body heading lines" },
+    { id = "section-body-copy-list-lines", label = "Copy section body list lines" },
+    { id = "section-body-copy-quote-lines", label = "Copy section body quote lines" },
+    { id = "section-body-copy-fence-lines", label = "Copy section body code fence lines" },
+    { id = "section-body-copy-table-lines", label = "Copy section body table lines" },
     { id = "section-body-heading-line-percentage", label = "Insert section body heading line percentage" },
     { id = "section-body-list-line-percentage", label = "Insert section body list line percentage" },
     { id = "section-body-quote-line-percentage", label = "Insert section body quote line percentage" },
@@ -2099,6 +2104,16 @@ function UI:run_palette_command(id)
   elseif id == "section-body-wrap-120" then self.app:section_body_wrap_120()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-copy-heading-lines" then
+    self.app:copy_section_body_heading_lines()
+  elseif id == "section-body-copy-list-lines" then
+    self.app:copy_section_body_list_lines()
+  elseif id == "section-body-copy-quote-lines" then
+    self.app:copy_section_body_quote_lines()
+  elseif id == "section-body-copy-fence-lines" then
+    self.app:copy_section_body_fence_lines()
+  elseif id == "section-body-copy-table-lines" then
+    self.app:copy_section_body_table_lines()
   elseif id == "section-body-heading-line-percentage" then
     self.app:insert_section_body_heading_line_percentage()
   elseif id == "section-body-list-line-percentage" then
