@@ -990,6 +990,15 @@ test("numbers section body lines in several formats", function()
   eq(Format.section_numbered_body("a", "bogus"), nil)
 end)
 
+test("transforms section text case in several modes", function()
+  eq(Format.section_text_case("Hello", "upper"), "HELLO")
+  eq(Format.section_text_case("Hello", "lower"), "hello")
+  eq(Format.section_text_case("hello world", "title"), "Hello World")
+  eq(Format.section_text_case("hello. next", "sentence"), "Hello. Next")
+  eq(Format.section_text_case("Hello", "toggle"), "hELLO")
+  eq(Format.section_text_case("Hello", "bogus"), nil)
+end)
+
 test("builds section summary YAML scalars", function()
   local text = "## B\nsub text\n\nnext para here"
   eq(Format.section_summary_yaml(text, "overview"),

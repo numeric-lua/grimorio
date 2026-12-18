@@ -1095,6 +1095,11 @@ function UI:palette_commands()
     { id = "section-body-insert-vocabulary-tsv", label = "Insert section body vocabulary summary as TSV" },
     { id = "section-body-insert-sentence-tsv", label = "Insert section body sentence summary as TSV" },
     { id = "section-body-insert-paragraph-tsv", label = "Insert section body paragraph summary as TSV" },
+    { id = "section-body-copy-upper", label = "Copy section body in uppercase" },
+    { id = "section-body-copy-lower", label = "Copy section body in lowercase" },
+    { id = "section-body-copy-title", label = "Copy section body in title case" },
+    { id = "section-body-copy-sentence-case", label = "Copy section body in sentence case" },
+    { id = "section-body-copy-toggle", label = "Copy section body in toggle case" },
     { id = "section-body-insert-first-10-words", label = "Insert section body first 10 words" },
     { id = "section-body-insert-first-25-words", label = "Insert section body first 25 words" },
     { id = "section-body-insert-first-50-words", label = "Insert section body first 50 words" },
@@ -2157,6 +2162,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_sentence_tsv()
   elseif id == "section-body-insert-paragraph-tsv" then
     self.app:insert_section_body_paragraph_tsv()
+  elseif id == "section-body-copy-upper" then
+    self.app:copy_section_body_uppercase()
+  elseif id == "section-body-copy-lower" then
+    self.app:copy_section_body_lowercase()
+  elseif id == "section-body-copy-title" then
+    self.app:copy_section_body_titlecase()
+  elseif id == "section-body-copy-sentence-case" then
+    self.app:copy_section_body_sentencecase()
+  elseif id == "section-body-copy-toggle" then
+    self.app:copy_section_body_togglecase()
   elseif id == "section-body-insert-first-10-words" then
     self.app:insert_section_body_first_10_words()
   elseif id == "section-body-insert-first-25-words" then

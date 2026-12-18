@@ -4193,33 +4193,8 @@ function Notebook:transform_current_section_body_case(mode)
   if heading == nil or not heading:match("^%s*#+%s+") then
     heading, body = "", text
   end
-  local changed
-  if mode == "upper" then
-    changed = body:upper()
-  elseif mode == "lower" then
-    changed = body:lower()
-  elseif mode == "title" then
-    changed = body:gsub("(%a)([%w']*)", function(first, rest)
-      return first:upper() .. rest:lower()
-    end)
-  elseif mode == "sentence" then
-    changed = body:lower()
-    changed = changed:gsub("^%s*%a", function(value) return value:upper() end)
-    changed = changed:gsub("([%.%!%?]%s*%a)", function(value)
-      return value:upper()
-    end)
-    changed = changed:gsub("(\n%s*%a)", function(value)
-      return value:upper()
-    end)
-  elseif mode == "toggle" then
-    changed = body:gsub("%a", function(value)
-      if value == value:upper() then return value:lower() end
-      return value:upper()
-    end)
-  else
-    return false
-  end
-  if changed == body then return false end
+  local changed = require("notebook.format").section_text_case(body, mode)
+  if changed == nil or changed == body then return false end
   if heading ~= "" then changed = heading .. "\n" .. changed end
   return self:replace_current_section(changed)
 end

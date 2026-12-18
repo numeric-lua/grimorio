@@ -71,6 +71,11 @@ local calls = {
   section_body_ins_overview_csv = 0, section_body_ins_line_csv = 0,
   section_body_ins_vocab_csv = 0, section_body_ins_sentence_csv = 0,
   section_body_ins_paragraph_csv = 0,
+  section_body_copy_upper = 0,
+  section_body_copy_lower = 0,
+  section_body_copy_title = 0,
+  section_body_copy_sentence_case = 0,
+  section_body_copy_toggle = 0,
   section_body_insert_first_10_words = 0,
   section_body_insert_first_25_words = 0,
   section_body_insert_first_50_words = 0,
@@ -534,6 +539,11 @@ local app = {
   insert_section_body_vocabulary_csv = function(self) calls.section_body_ins_vocab_csv = calls.section_body_ins_vocab_csv + 1 end,
   insert_section_body_sentence_csv = function(self) calls.section_body_ins_sentence_csv = calls.section_body_ins_sentence_csv + 1 end,
   insert_section_body_paragraph_csv = function(self) calls.section_body_ins_paragraph_csv = calls.section_body_ins_paragraph_csv + 1 end,
+  copy_section_body_uppercase = function(self) calls.section_body_copy_upper = calls.section_body_copy_upper + 1 end,
+  copy_section_body_lowercase = function(self) calls.section_body_copy_lower = calls.section_body_copy_lower + 1 end,
+  copy_section_body_titlecase = function(self) calls.section_body_copy_title = calls.section_body_copy_title + 1 end,
+  copy_section_body_sentencecase = function(self) calls.section_body_copy_sentence_case = calls.section_body_copy_sentence_case + 1 end,
+  copy_section_body_togglecase = function(self) calls.section_body_copy_toggle = calls.section_body_copy_toggle + 1 end,
   insert_section_body_first_10_words = function(self) calls.section_body_insert_first_10_words = calls.section_body_insert_first_10_words + 1 end,
   insert_section_body_first_25_words = function(self) calls.section_body_insert_first_25_words = calls.section_body_insert_first_25_words + 1 end,
   insert_section_body_first_50_words = function(self) calls.section_body_insert_first_50_words = calls.section_body_insert_first_50_words + 1 end,
@@ -1609,7 +1619,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-vocabulary-tsv",
     "section-body-insert-sentence-tsv",
     "section-body-insert-paragraph-tsv",
-    "section-body-insert-first-10-words",
+    "section-body-copy-upper", "section-body-copy-lower",
+    "section-body-copy-title", "section-body-copy-sentence-case",
+    "section-body-copy-toggle", "section-body-insert-first-10-words",
     "section-body-insert-first-25-words",
     "section-body-insert-first-50-words",
     "section-body-insert-last-10-words",
@@ -2574,6 +2586,17 @@ assert(calls.section_body_ins_overview_tsv == 1 and
   calls.section_body_ins_sentence_tsv == 1 and
   calls.section_body_ins_paragraph_tsv == 1,
   "palette section-body summary TSV insertions are miswired")
+ui:run_palette_command("section-body-copy-upper")
+ui:run_palette_command("section-body-copy-lower")
+ui:run_palette_command("section-body-copy-title")
+ui:run_palette_command("section-body-copy-sentence-case")
+ui:run_palette_command("section-body-copy-toggle")
+assert(calls.section_body_copy_upper == 1 and
+  calls.section_body_copy_lower == 1 and
+  calls.section_body_copy_title == 1 and
+  calls.section_body_copy_sentence_case == 1 and
+  calls.section_body_copy_toggle == 1,
+  "palette section-body case copies are miswired")
 ui:run_palette_command("section-body-insert-first-10-words")
 ui:run_palette_command("section-body-insert-first-25-words")
 ui:run_palette_command("section-body-insert-first-50-words")

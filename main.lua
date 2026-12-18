@@ -2503,6 +2503,35 @@ function App:insert_section_body_renumbered_nonblank()
     "section body renumbered without blanks")
 end
 
+function App:copy_section_body_text_case(mode, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local value = require("notebook.format").section_text_case(body, mode)
+  local ok = copy_text(value)
+  self.status = ok and ("copied section body " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_body_uppercase()
+  return self:copy_section_body_text_case("upper", "in uppercase")
+end
+function App:copy_section_body_lowercase()
+  return self:copy_section_body_text_case("lower", "in lowercase")
+end
+function App:copy_section_body_titlecase()
+  return self:copy_section_body_text_case("title", "in title case")
+end
+function App:copy_section_body_sentencecase()
+  return self:copy_section_body_text_case("sentence", "in sentence case")
+end
+function App:copy_section_body_togglecase()
+  return self:copy_section_body_text_case("toggle", "in toggle case")
+end
+
 function App:insert_section_body_words_slice(mode, count, label)
   local body = self:notebook():current_section_body()
   if body == nil then

@@ -3346,6 +3346,35 @@ function Format.section_numbered_body(text, mode)
   return table.concat(result, "\n")
 end
 
+function Format.section_text_case(text, mode)
+  local body = text or ""
+  if mode == "upper" then
+    return body:upper()
+  elseif mode == "lower" then
+    return body:lower()
+  elseif mode == "title" then
+    return (body:gsub("(%a)([%w']*)", function(first, rest)
+      return first:upper() .. rest:lower()
+    end))
+  elseif mode == "sentence" then
+    local changed = body:lower()
+    changed = changed:gsub("^%s*%a", function(value) return value:upper() end)
+    changed = changed:gsub("([%.%!%?]%s*%a)", function(value)
+      return value:upper()
+    end)
+    changed = changed:gsub("(\n%s*%a)", function(value)
+      return value:upper()
+    end)
+    return changed
+  elseif mode == "toggle" then
+    return (body:gsub("%a", function(value)
+      if value == value:upper() then return value:lower() end
+      return value:upper()
+    end))
+  end
+  return nil
+end
+
 function Format.section_summary_yaml(text, kind)
   local order = summary_orders[kind]
   if order == nil then return nil end
