@@ -71,6 +71,11 @@ local calls = {
   section_body_ins_overview_csv = 0, section_body_ins_line_csv = 0,
   section_body_ins_vocab_csv = 0, section_body_ins_sentence_csv = 0,
   section_body_ins_paragraph_csv = 0,
+  section_body_hapax_pct = 0,
+  section_body_long_word_pct = 0,
+  section_body_short_word_pct = 0,
+  section_body_capitalized_pct = 0,
+  section_body_numeric_word_pct = 0,
   section_body_insert_upper = 0,
   section_body_insert_lower = 0,
   section_body_insert_title = 0,
@@ -544,6 +549,11 @@ local app = {
   insert_section_body_vocabulary_csv = function(self) calls.section_body_ins_vocab_csv = calls.section_body_ins_vocab_csv + 1 end,
   insert_section_body_sentence_csv = function(self) calls.section_body_ins_sentence_csv = calls.section_body_ins_sentence_csv + 1 end,
   insert_section_body_paragraph_csv = function(self) calls.section_body_ins_paragraph_csv = calls.section_body_ins_paragraph_csv + 1 end,
+  insert_section_body_hapax_percentage = function(self) calls.section_body_hapax_pct = calls.section_body_hapax_pct + 1 end,
+  insert_section_body_long_word_percentage = function(self) calls.section_body_long_word_pct = calls.section_body_long_word_pct + 1 end,
+  insert_section_body_short_word_percentage = function(self) calls.section_body_short_word_pct = calls.section_body_short_word_pct + 1 end,
+  insert_section_body_capitalized_percentage = function(self) calls.section_body_capitalized_pct = calls.section_body_capitalized_pct + 1 end,
+  insert_section_body_numeric_word_percentage = function(self) calls.section_body_numeric_word_pct = calls.section_body_numeric_word_pct + 1 end,
   insert_section_body_uppercase = function(self) calls.section_body_insert_upper = calls.section_body_insert_upper + 1 end,
   insert_section_body_lowercase = function(self) calls.section_body_insert_lower = calls.section_body_insert_lower + 1 end,
   insert_section_body_titlecase = function(self) calls.section_body_insert_title = calls.section_body_insert_title + 1 end,
@@ -1629,6 +1639,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-vocabulary-tsv",
     "section-body-insert-sentence-tsv",
     "section-body-insert-paragraph-tsv",
+    "section-body-hapax-word-percentage",
+    "section-body-long-word-percentage",
+    "section-body-short-word-percentage",
+    "section-body-capitalized-word-percentage",
+    "section-body-numeric-word-percentage",
     "section-body-insert-upper", "section-body-insert-lower",
     "section-body-insert-title", "section-body-insert-sentence-case",
     "section-body-insert-toggle", "section-body-copy-upper",
@@ -2599,6 +2614,17 @@ assert(calls.section_body_ins_overview_tsv == 1 and
   calls.section_body_ins_sentence_tsv == 1 and
   calls.section_body_ins_paragraph_tsv == 1,
   "palette section-body summary TSV insertions are miswired")
+ui:run_palette_command("section-body-hapax-word-percentage")
+ui:run_palette_command("section-body-long-word-percentage")
+ui:run_palette_command("section-body-short-word-percentage")
+ui:run_palette_command("section-body-capitalized-word-percentage")
+ui:run_palette_command("section-body-numeric-word-percentage")
+assert(calls.section_body_hapax_pct == 1 and
+  calls.section_body_long_word_pct == 1 and
+  calls.section_body_short_word_pct == 1 and
+  calls.section_body_capitalized_pct == 1 and
+  calls.section_body_numeric_word_pct == 1,
+  "palette section-body word percentages are miswired")
 ui:run_palette_command("section-body-insert-upper")
 ui:run_palette_command("section-body-insert-lower")
 ui:run_palette_command("section-body-insert-title")

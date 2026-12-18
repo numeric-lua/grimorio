@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- insert the current section body hapax word percentage;
+- insert the current section body long word percentage;
+- insert the current section body short word percentage;
+- insert the current section body capitalized word percentage;
+- insert the current section body numeric word percentage;
 - insert the current section body in uppercase;
 - insert the current section body in lowercase;
 - insert the current section body in title case;

@@ -1055,6 +1055,11 @@ function UI:palette_commands()
     { id = "section-body-wrap-120", label = "Wrap section body at 120 columns" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-hapax-word-percentage", label = "Insert section body hapax word percentage" },
+    { id = "section-body-long-word-percentage", label = "Insert section body long word percentage" },
+    { id = "section-body-short-word-percentage", label = "Insert section body short word percentage" },
+    { id = "section-body-capitalized-word-percentage", label = "Insert section body capitalized word percentage" },
+    { id = "section-body-numeric-word-percentage", label = "Insert section body numeric word percentage" },
     { id = "section-body-capitalize-sentences", label = "Capitalize section body sentences" },
     { id = "section-body-add-period", label = "Add final period to section body" },
     { id = "section-body-remove-space-before-punctuation", label = "Remove spaces before punctuation in section body" },
@@ -2089,6 +2094,16 @@ function UI:run_palette_command(id)
   elseif id == "section-body-wrap-120" then self.app:section_body_wrap_120()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-hapax-word-percentage" then
+    self.app:insert_section_body_hapax_percentage()
+  elseif id == "section-body-long-word-percentage" then
+    self.app:insert_section_body_long_word_percentage()
+  elseif id == "section-body-short-word-percentage" then
+    self.app:insert_section_body_short_word_percentage()
+  elseif id == "section-body-capitalized-word-percentage" then
+    self.app:insert_section_body_capitalized_percentage()
+  elseif id == "section-body-numeric-word-percentage" then
+    self.app:insert_section_body_numeric_word_percentage()
   elseif id == "section-body-capitalize-sentences" then
     self.app:capitalize_section_body_sentences()
   elseif id == "section-body-add-period" then

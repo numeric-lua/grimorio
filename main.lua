@@ -2503,6 +2503,37 @@ function App:insert_section_body_renumbered_nonblank()
     "section body renumbered without blanks")
 end
 
+function App:insert_section_body_word_percentage(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_word_percentages(body)[key]
+  self:insert_snippet(string.format("%.1f%%", value), label)
+end
+
+function App:insert_section_body_hapax_percentage()
+  self:insert_section_body_word_percentage("hapax",
+    "section body hapax word percentage")
+end
+function App:insert_section_body_long_word_percentage()
+  self:insert_section_body_word_percentage("long",
+    "section body long word percentage")
+end
+function App:insert_section_body_short_word_percentage()
+  self:insert_section_body_word_percentage("short",
+    "section body short word percentage")
+end
+function App:insert_section_body_capitalized_percentage()
+  self:insert_section_body_word_percentage("capitalized",
+    "section body capitalized word percentage")
+end
+function App:insert_section_body_numeric_word_percentage()
+  self:insert_section_body_word_percentage("numeric",
+    "section body numeric word percentage")
+end
+
 function App:insert_section_body_text_case(mode, label)
   local body = self:notebook():current_section_body()
   if body == nil then

@@ -3346,6 +3346,33 @@ function Format.section_numbered_body(text, mode)
   return table.concat(result, "\n")
 end
 
+function Format.section_word_percentages(text)
+  local frequency, total = {}, 0
+  for word in (text or ""):gmatch("%S+") do
+    local lower = word:lower()
+    frequency[lower] = (frequency[lower] or 0) + 1
+    total = total + 1
+  end
+  if total == 0 then
+    return { hapax = 0, long = 0, short = 0, capitalized = 0, numeric = 0 }
+  end
+  local hapax, long, short, capitalized, numeric = 0, 0, 0, 0, 0
+  for word in (text or ""):gmatch("%S+") do
+    if frequency[word:lower()] == 1 then hapax = hapax + 1 end
+    if #word > 6 then long = long + 1 end
+    if #word <= 3 then short = short + 1 end
+    if word:match("^%u") then capitalized = capitalized + 1 end
+    if word:find("%d") then numeric = numeric + 1 end
+  end
+  return {
+    hapax = hapax / total * 100,
+    long = long / total * 100,
+    short = short / total * 100,
+    capitalized = capitalized / total * 100,
+    numeric = numeric / total * 100,
+  }
+end
+
 function Format.section_text_case(text, mode)
   local body = text or ""
   if mode == "upper" then
