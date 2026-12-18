@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- insert the first 10 words of the current section body;
+- insert the first 25 words of the current section body;
+- insert the first 50 words of the current section body;
+- insert the last 10 words of the current section body;
+- insert the last 25 words of the current section body;
 - copy the first 10 words of the current section body;
 - copy the first 25 words of the current section body;
 - copy the first 50 words of the current section body;
