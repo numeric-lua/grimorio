@@ -71,7 +71,7 @@
   body-summary-yaml-inserts/body-numbered-copies/body-numbered-inserts/
   body-numbering-edits/body-number-strips/body-line-slices/
   body-line-slice-inserts/body-paragraph-slices/body-paragraph-slice-inserts/
-  body-sentence-slices/
+  body-sentence-slices/body-sentence-slice-inserts/
   arrange/
   markup-strips/
   markup-exports/
