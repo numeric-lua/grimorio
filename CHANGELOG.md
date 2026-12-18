@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- insert the current section body heading line percentage;
+- insert the current section body list line percentage;
+- insert the current section body quote line percentage;
+- insert the current section body code fence line percentage;
+- insert the current section body table line percentage;
 - insert the current section body hapax word percentage;
 - insert the current section body long word percentage;
 - insert the current section body short word percentage;

@@ -3346,6 +3346,31 @@ function Format.section_numbered_body(text, mode)
   return table.concat(result, "\n")
 end
 
+function Format.section_markup_line_percentages(text)
+  local total, heading, list, quote, fence, table = 0, 0, 0, 0, 0, 0
+  for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+    if line:match("%S") then
+      total = total + 1
+      if line:match("^%s*#+%s+") then heading = heading + 1 end
+      if line:match("^%s*[-*+]%s+") or line:match("^%s*%d+[%.%)]%s+") then
+        list = list + 1
+      end
+      if line:match("^%s*>") then quote = quote + 1 end
+      if line:match("^%s*```") or line:match("^%s*~~~") then
+        fence = fence + 1
+      end
+      if line:find("|", 1, true) then table = table + 1 end
+    end
+  end
+  local function pct(value)
+    return total > 0 and value / total * 100 or 0
+  end
+  return {
+    heading = pct(heading), list = pct(list), quote = pct(quote),
+    fence = pct(fence), table = pct(table),
+  }
+end
+
 function Format.section_word_percentages(text)
   local frequency, total = {}, 0
   for word in (text or ""):gmatch("%S+") do

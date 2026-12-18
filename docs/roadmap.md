@@ -73,7 +73,7 @@
   body-line-slice-inserts/body-paragraph-slices/body-paragraph-slice-inserts/
   body-sentence-slices/body-sentence-slice-inserts/body-word-slices/
   body-word-slice-inserts/body-case-copies/body-case-inserts/
-  body-word-percentages/
+  body-word-percentages/body-markup-percentages/
   arrange/
   markup-strips/
   markup-exports/

@@ -990,6 +990,19 @@ test("numbers section body lines in several formats", function()
   eq(Format.section_numbered_body("a", "bogus"), nil)
 end)
 
+test("computes markup line percentages for heading, list, quote, fence, table", function()
+  local text = "# Title\n- item\n> quote\n```lua\n| a | b |"
+  local stats = Format.section_markup_line_percentages(text)
+  eq(stats.heading, 20)
+  eq(stats.list, 20)
+  eq(stats.quote, 20)
+  eq(stats.fence, 20)
+  eq(stats.table, 20)
+  stats = Format.section_markup_line_percentages("")
+  eq(stats.heading, 0)
+  eq(stats.table, 0)
+end)
+
 test("computes word percentages for hapax, length, case, and digits", function()
   local text = "Alpha beta gamma delta epsilon zeta eta theta iota kappa 123"
   local stats = Format.section_word_percentages(text)

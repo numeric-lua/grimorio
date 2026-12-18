@@ -2503,6 +2503,37 @@ function App:insert_section_body_renumbered_nonblank()
     "section body renumbered without blanks")
 end
 
+function App:insert_section_body_markup_percentage(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_markup_line_percentages(body)[key]
+  self:insert_snippet(string.format("%.1f%%", value), label)
+end
+
+function App:insert_section_body_heading_line_percentage()
+  self:insert_section_body_markup_percentage("heading",
+    "section body heading line percentage")
+end
+function App:insert_section_body_list_line_percentage()
+  self:insert_section_body_markup_percentage("list",
+    "section body list line percentage")
+end
+function App:insert_section_body_quote_line_percentage()
+  self:insert_section_body_markup_percentage("quote",
+    "section body quote line percentage")
+end
+function App:insert_section_body_fence_line_percentage()
+  self:insert_section_body_markup_percentage("fence",
+    "section body code fence line percentage")
+end
+function App:insert_section_body_table_line_percentage()
+  self:insert_section_body_markup_percentage("table",
+    "section body table line percentage")
+end
+
 function App:insert_section_body_word_percentage(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

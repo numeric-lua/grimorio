@@ -1055,6 +1055,11 @@ function UI:palette_commands()
     { id = "section-body-wrap-120", label = "Wrap section body at 120 columns" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-heading-line-percentage", label = "Insert section body heading line percentage" },
+    { id = "section-body-list-line-percentage", label = "Insert section body list line percentage" },
+    { id = "section-body-quote-line-percentage", label = "Insert section body quote line percentage" },
+    { id = "section-body-fence-line-percentage", label = "Insert section body code fence line percentage" },
+    { id = "section-body-table-line-percentage", label = "Insert section body table line percentage" },
     { id = "section-body-hapax-word-percentage", label = "Insert section body hapax word percentage" },
     { id = "section-body-long-word-percentage", label = "Insert section body long word percentage" },
     { id = "section-body-short-word-percentage", label = "Insert section body short word percentage" },
@@ -2094,6 +2099,16 @@ function UI:run_palette_command(id)
   elseif id == "section-body-wrap-120" then self.app:section_body_wrap_120()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-heading-line-percentage" then
+    self.app:insert_section_body_heading_line_percentage()
+  elseif id == "section-body-list-line-percentage" then
+    self.app:insert_section_body_list_line_percentage()
+  elseif id == "section-body-quote-line-percentage" then
+    self.app:insert_section_body_quote_line_percentage()
+  elseif id == "section-body-fence-line-percentage" then
+    self.app:insert_section_body_fence_line_percentage()
+  elseif id == "section-body-table-line-percentage" then
+    self.app:insert_section_body_table_line_percentage()
   elseif id == "section-body-hapax-word-percentage" then
     self.app:insert_section_body_hapax_percentage()
   elseif id == "section-body-long-word-percentage" then
