@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- insert the current section body in uppercase;
+- insert the current section body in lowercase;
+- insert the current section body in title case;
+- insert the current section body in sentence case;
+- insert the current section body in toggle case;
 - copy the current section body in uppercase;
 - copy the current section body in lowercase;
 - copy the current section body in title case;
