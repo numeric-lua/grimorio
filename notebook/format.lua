@@ -3191,6 +3191,28 @@ local function section_split_paragraphs(text)
   return paragraphs
 end
 
+local function section_split_words(text)
+  local words = {}
+  for word in (text or ""):gmatch("%S+") do words[#words + 1] = word end
+  return words
+end
+
+function Format.section_head_words(text, count)
+  local words = section_split_words(text)
+  local result = {}
+  for index = 1, math.min(count, #words) do result[#result + 1] = words[index] end
+  return table.concat(result, " ")
+end
+
+function Format.section_tail_words(text, count)
+  local words = section_split_words(text)
+  local result = {}
+  for index = math.max(1, #words - count + 1), #words do
+    result[#result + 1] = words[index]
+  end
+  return table.concat(result, " ")
+end
+
 local function section_split_sentences(text)
   local sentences = {}
   for _, part in ipairs((function()

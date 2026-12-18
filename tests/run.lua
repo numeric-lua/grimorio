@@ -917,6 +917,19 @@ test("counts occurrences of first, last, longest, shortest, common words", funct
   eq(Format.section_word_occurrence_count("", "first"), nil)
 end)
 
+test("extracts head and tail section body words", function()
+  local words = {}
+  for index = 1, 12 do words[index] = "w" .. index end
+  local text = table.concat(words, " ")
+  eq(Format.section_head_words(text, 5), "w1 w2 w3 w4 w5")
+  eq(Format.section_head_words(text, 10), "w1 w2 w3 w4 w5 w6 w7 w8 w9 w10")
+  eq(Format.section_tail_words(text, 5), "w8 w9 w10 w11 w12")
+  eq(Format.section_tail_words(text, 10), "w3 w4 w5 w6 w7 w8 w9 w10 w11 w12")
+  eq(Format.section_head_words("", 5), "")
+  eq(Format.section_tail_words("", 5), "")
+  eq(Format.section_head_words("a b", 5), "a b")
+end)
+
 test("extracts head and tail section body sentences", function()
   local text = "One. Two! Three? Four."
   eq(Format.section_head_sentences(text, 3), "One. Two! Three?")
