@@ -520,6 +520,25 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("keeps only markup lines in section body in place", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\n## B\n### inner\nplain\n- item\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:keep_current_section_body_markup_lines("heading"), true)
+  eq(cell.source, "# A\n## B\n### inner\n# C\nend")
+  eq(notebook:keep_current_section_body_markup_lines("list"), false)
+  local plain_source = "# A\n## B\nplain\n# C\nend"
+  local plain = Notebook.new({ cells = {
+    { kind = "markdown", source = plain_source },
+  } })
+  plain.cells[1].cursor = plain_source:find("## B", 1, true)
+  eq(plain:keep_current_section_body_markup_lines("heading"), false)
+end)
+
 test("removes markup lines from section body in place", function()
   local Notebook = require("notebook.model")
   local source = "# A\n## B\n### inner\nplain\n# C\nend"

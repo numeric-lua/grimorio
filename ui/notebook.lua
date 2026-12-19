@@ -1055,6 +1055,11 @@ function UI:palette_commands()
     { id = "section-body-wrap-120", label = "Wrap section body at 120 columns" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-keep-heading-lines", label = "Keep only heading lines in section body" },
+    { id = "section-body-keep-list-lines", label = "Keep only list lines in section body" },
+    { id = "section-body-keep-quote-lines", label = "Keep only quote lines in section body" },
+    { id = "section-body-keep-fence-lines", label = "Keep only code fence lines in section body" },
+    { id = "section-body-keep-table-lines", label = "Keep only table lines in section body" },
     { id = "section-body-remove-heading-lines", label = "Remove section body heading lines" },
     { id = "section-body-remove-list-lines", label = "Remove section body list lines" },
     { id = "section-body-remove-quote-lines", label = "Remove section body quote lines" },
@@ -2114,6 +2119,16 @@ function UI:run_palette_command(id)
   elseif id == "section-body-wrap-120" then self.app:section_body_wrap_120()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-keep-heading-lines" then
+    self.app:keep_section_body_heading_lines()
+  elseif id == "section-body-keep-list-lines" then
+    self.app:keep_section_body_list_lines()
+  elseif id == "section-body-keep-quote-lines" then
+    self.app:keep_section_body_quote_lines()
+  elseif id == "section-body-keep-fence-lines" then
+    self.app:keep_section_body_fence_lines()
+  elseif id == "section-body-keep-table-lines" then
+    self.app:keep_section_body_table_lines()
   elseif id == "section-body-remove-heading-lines" then
     self.app:remove_section_body_heading_lines()
   elseif id == "section-body-remove-list-lines" then

@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- keep only heading lines in the current section body;
+- keep only list lines in the current section body;
+- keep only quote lines in the current section body;
+- keep only code fence lines in the current section body;
+- keep only table lines in the current section body;
 - remove heading lines from the current section body;
 - remove list lines from the current section body;
 - remove quote lines from the current section body;

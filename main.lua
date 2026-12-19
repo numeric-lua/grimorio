@@ -2503,6 +2503,30 @@ function App:insert_section_body_renumbered_nonblank()
     "section body renumbered without blanks")
 end
 
+function App:keep_section_body_markup_lines(key, label)
+  local changed = self:notebook():keep_current_section_body_markup_lines(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:keep_section_body_heading_lines()
+  self:keep_section_body_markup_lines("heading",
+    "kept only heading lines")
+end
+function App:keep_section_body_list_lines()
+  self:keep_section_body_markup_lines("list", "kept only list lines")
+end
+function App:keep_section_body_quote_lines()
+  self:keep_section_body_markup_lines("quote", "kept only quote lines")
+end
+function App:keep_section_body_fence_lines()
+  self:keep_section_body_markup_lines("fence",
+    "kept only code fence lines")
+end
+function App:keep_section_body_table_lines()
+  self:keep_section_body_markup_lines("table", "kept only table lines")
+end
+
 function App:remove_section_body_markup_lines(key, label)
   local changed = self:notebook():remove_current_section_body_markup_lines(key)
   self.status = changed and ("section body " .. label) or

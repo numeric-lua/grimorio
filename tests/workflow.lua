@@ -71,6 +71,11 @@ local calls = {
   section_body_ins_overview_csv = 0, section_body_ins_line_csv = 0,
   section_body_ins_vocab_csv = 0, section_body_ins_sentence_csv = 0,
   section_body_ins_paragraph_csv = 0,
+  section_body_keep_heading_lines = 0,
+  section_body_keep_list_lines = 0,
+  section_body_keep_quote_lines = 0,
+  section_body_keep_fence_lines = 0,
+  section_body_keep_table_lines = 0,
   section_body_remove_heading_lines = 0,
   section_body_remove_list_lines = 0,
   section_body_remove_quote_lines = 0,
@@ -569,6 +574,11 @@ local app = {
   insert_section_body_vocabulary_csv = function(self) calls.section_body_ins_vocab_csv = calls.section_body_ins_vocab_csv + 1 end,
   insert_section_body_sentence_csv = function(self) calls.section_body_ins_sentence_csv = calls.section_body_ins_sentence_csv + 1 end,
   insert_section_body_paragraph_csv = function(self) calls.section_body_ins_paragraph_csv = calls.section_body_ins_paragraph_csv + 1 end,
+  keep_section_body_heading_lines = function(self) calls.section_body_keep_heading_lines = calls.section_body_keep_heading_lines + 1 end,
+  keep_section_body_list_lines = function(self) calls.section_body_keep_list_lines = calls.section_body_keep_list_lines + 1 end,
+  keep_section_body_quote_lines = function(self) calls.section_body_keep_quote_lines = calls.section_body_keep_quote_lines + 1 end,
+  keep_section_body_fence_lines = function(self) calls.section_body_keep_fence_lines = calls.section_body_keep_fence_lines + 1 end,
+  keep_section_body_table_lines = function(self) calls.section_body_keep_table_lines = calls.section_body_keep_table_lines + 1 end,
   remove_section_body_heading_lines = function(self) calls.section_body_remove_heading_lines = calls.section_body_remove_heading_lines + 1 end,
   remove_section_body_list_lines = function(self) calls.section_body_remove_list_lines = calls.section_body_remove_list_lines + 1 end,
   remove_section_body_quote_lines = function(self) calls.section_body_remove_quote_lines = calls.section_body_remove_quote_lines + 1 end,
@@ -1679,7 +1689,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-vocabulary-tsv",
     "section-body-insert-sentence-tsv",
     "section-body-insert-paragraph-tsv",
-    "section-body-remove-heading-lines", "section-body-remove-list-lines",
+    "section-body-keep-heading-lines", "section-body-keep-list-lines",
+    "section-body-keep-quote-lines", "section-body-keep-fence-lines",
+    "section-body-keep-table-lines", "section-body-remove-heading-lines",
+    "section-body-remove-list-lines",
     "section-body-remove-quote-lines", "section-body-remove-fence-lines",
     "section-body-remove-table-lines", "section-body-insert-heading-lines",
     "section-body-insert-list-lines",
@@ -2667,6 +2680,17 @@ assert(calls.section_body_ins_overview_tsv == 1 and
   calls.section_body_ins_sentence_tsv == 1 and
   calls.section_body_ins_paragraph_tsv == 1,
   "palette section-body summary TSV insertions are miswired")
+ui:run_palette_command("section-body-keep-heading-lines")
+ui:run_palette_command("section-body-keep-list-lines")
+ui:run_palette_command("section-body-keep-quote-lines")
+ui:run_palette_command("section-body-keep-fence-lines")
+ui:run_palette_command("section-body-keep-table-lines")
+assert(calls.section_body_keep_heading_lines == 1 and
+  calls.section_body_keep_list_lines == 1 and
+  calls.section_body_keep_quote_lines == 1 and
+  calls.section_body_keep_fence_lines == 1 and
+  calls.section_body_keep_table_lines == 1,
+  "palette section-body markup line keeps are miswired")
 ui:run_palette_command("section-body-remove-heading-lines")
 ui:run_palette_command("section-body-remove-list-lines")
 ui:run_palette_command("section-body-remove-quote-lines")
