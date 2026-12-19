@@ -2604,6 +2604,37 @@ function App:copy_section_body_table_lines()
   return self:copy_section_body_markup_lines("table", "table lines")
 end
 
+function App:insert_section_body_line_length_percentage(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_line_length_percentages(body)[key]
+  self:insert_snippet(string.format("%.1f%%", value), label)
+end
+
+function App:insert_section_body_short_line_length_percentage()
+  self:insert_section_body_line_length_percentage("short",
+    "section body short line percentage")
+end
+function App:insert_section_body_medium_line_length_percentage()
+  self:insert_section_body_line_length_percentage("medium",
+    "section body medium line percentage")
+end
+function App:insert_section_body_long_line_length_percentage()
+  self:insert_section_body_line_length_percentage("long",
+    "section body long line percentage")
+end
+function App:insert_section_body_very_long_line_percentage()
+  self:insert_section_body_line_length_percentage("very_long",
+    "section body very long line percentage")
+end
+function App:insert_section_body_huge_line_percentage()
+  self:insert_section_body_line_length_percentage("huge",
+    "section body huge line percentage")
+end
+
 function App:insert_section_body_markup_percentage(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

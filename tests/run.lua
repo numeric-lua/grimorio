@@ -1048,6 +1048,22 @@ test("filters markup lines by heading, list, quote, fence, table", function()
   eq(Format.section_markup_lines(text, "bogus"), nil)
 end)
 
+test("computes line length bucket percentages", function()
+  local text = table.concat({
+    string.rep("a", 20), string.rep("b", 30), string.rep("c", 50),
+    string.rep("d", 100), string.rep("e", 130),
+  }, "\n")
+  local stats = Format.section_line_length_percentages(text)
+  eq(stats.short, 20)
+  eq(stats.medium, 20)
+  eq(stats.long, 20)
+  eq(stats.very_long, 20)
+  eq(stats.huge, 20)
+  stats = Format.section_line_length_percentages("")
+  eq(stats.short, 0)
+  eq(stats.huge, 0)
+end)
+
 test("computes markup line percentages for heading, list, quote, fence, table", function()
   local text = "# Title\n- item\n> quote\n```lua\n| a | b |"
   local stats = Format.section_markup_line_percentages(text)

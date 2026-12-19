@@ -75,6 +75,7 @@
   body-word-slice-inserts/body-case-copies/body-case-inserts/
   body-word-percentages/body-markup-percentages/body-markup-line-copies/
   body-markup-line-inserts/body-markup-line-removals/body-markup-line-keeps/
+  body-line-length-percentages/
   arrange/
   markup-strips/
   markup-exports/

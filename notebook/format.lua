@@ -3379,6 +3379,26 @@ function Format.section_remove_markup_lines(text, key)
   return table.concat(lines, "\n")
 end
 
+function Format.section_line_length_percentages(text)
+  local buckets = { short = 0, medium = 0, long = 0, very_long = 0, huge = 0 }
+  local total = 0
+  for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+    if line:match("%S") then
+      total = total + 1
+      local length = #line
+      if length <= 20 then buckets.short = buckets.short + 1
+      elseif length <= 40 then buckets.medium = buckets.medium + 1
+      elseif length <= 80 then buckets.long = buckets.long + 1
+      elseif length <= 120 then buckets.very_long = buckets.very_long + 1
+      else buckets.huge = buckets.huge + 1 end
+    end
+  end
+  for key, value in pairs(buckets) do
+    buckets[key] = total > 0 and value / total * 100 or 0
+  end
+  return buckets
+end
+
 function Format.section_markup_line_percentages(text)
   local total, heading, list, quote, fence, table = 0, 0, 0, 0, 0, 0
   for line in ((text or "") .. "\n"):gmatch("(.-)\n") do

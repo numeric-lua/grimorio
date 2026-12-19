@@ -1055,6 +1055,11 @@ function UI:palette_commands()
     { id = "section-body-wrap-120", label = "Wrap section body at 120 columns" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-short-line-length-percentage", label = "Insert section body up to 20 character line percentage" },
+    { id = "section-body-medium-line-length-percentage", label = "Insert section body 21-40 character line percentage" },
+    { id = "section-body-long-line-length-percentage", label = "Insert section body 41-80 character line percentage" },
+    { id = "section-body-very-long-line-percentage", label = "Insert section body 81-120 character line percentage" },
+    { id = "section-body-huge-line-percentage", label = "Insert section body over 120 character line percentage" },
     { id = "section-body-keep-heading-lines", label = "Keep only heading lines in section body" },
     { id = "section-body-keep-list-lines", label = "Keep only list lines in section body" },
     { id = "section-body-keep-quote-lines", label = "Keep only quote lines in section body" },
@@ -2119,6 +2124,16 @@ function UI:run_palette_command(id)
   elseif id == "section-body-wrap-120" then self.app:section_body_wrap_120()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-short-line-length-percentage" then
+    self.app:insert_section_body_short_line_length_percentage()
+  elseif id == "section-body-medium-line-length-percentage" then
+    self.app:insert_section_body_medium_line_length_percentage()
+  elseif id == "section-body-long-line-length-percentage" then
+    self.app:insert_section_body_long_line_length_percentage()
+  elseif id == "section-body-very-long-line-percentage" then
+    self.app:insert_section_body_very_long_line_percentage()
+  elseif id == "section-body-huge-line-percentage" then
+    self.app:insert_section_body_huge_line_percentage()
   elseif id == "section-body-keep-heading-lines" then
     self.app:keep_section_body_heading_lines()
   elseif id == "section-body-keep-list-lines" then

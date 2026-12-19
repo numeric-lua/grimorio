@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- insert the current section body up to 20 character line percentage;
+- insert the current section body 21-40 character line percentage;
+- insert the current section body 41-80 character line percentage;
+- insert the current section body 81-120 character line percentage;
+- insert the current section body over 120 character line percentage;
 - keep only heading lines in the current section body;
 - keep only list lines in the current section body;
 - keep only quote lines in the current section body;

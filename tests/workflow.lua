@@ -71,6 +71,11 @@ local calls = {
   section_body_ins_overview_csv = 0, section_body_ins_line_csv = 0,
   section_body_ins_vocab_csv = 0, section_body_ins_sentence_csv = 0,
   section_body_ins_paragraph_csv = 0,
+  section_body_short_line_pct = 0,
+  section_body_medium_line_pct = 0,
+  section_body_long_line_pct = 0,
+  section_body_very_long_line_pct = 0,
+  section_body_huge_line_pct = 0,
   section_body_keep_heading_lines = 0,
   section_body_keep_list_lines = 0,
   section_body_keep_quote_lines = 0,
@@ -574,6 +579,11 @@ local app = {
   insert_section_body_vocabulary_csv = function(self) calls.section_body_ins_vocab_csv = calls.section_body_ins_vocab_csv + 1 end,
   insert_section_body_sentence_csv = function(self) calls.section_body_ins_sentence_csv = calls.section_body_ins_sentence_csv + 1 end,
   insert_section_body_paragraph_csv = function(self) calls.section_body_ins_paragraph_csv = calls.section_body_ins_paragraph_csv + 1 end,
+  insert_section_body_short_line_length_percentage = function(self) calls.section_body_short_line_pct = calls.section_body_short_line_pct + 1 end,
+  insert_section_body_medium_line_length_percentage = function(self) calls.section_body_medium_line_pct = calls.section_body_medium_line_pct + 1 end,
+  insert_section_body_long_line_length_percentage = function(self) calls.section_body_long_line_pct = calls.section_body_long_line_pct + 1 end,
+  insert_section_body_very_long_line_percentage = function(self) calls.section_body_very_long_line_pct = calls.section_body_very_long_line_pct + 1 end,
+  insert_section_body_huge_line_percentage = function(self) calls.section_body_huge_line_pct = calls.section_body_huge_line_pct + 1 end,
   keep_section_body_heading_lines = function(self) calls.section_body_keep_heading_lines = calls.section_body_keep_heading_lines + 1 end,
   keep_section_body_list_lines = function(self) calls.section_body_keep_list_lines = calls.section_body_keep_list_lines + 1 end,
   keep_section_body_quote_lines = function(self) calls.section_body_keep_quote_lines = calls.section_body_keep_quote_lines + 1 end,
@@ -1689,6 +1699,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-vocabulary-tsv",
     "section-body-insert-sentence-tsv",
     "section-body-insert-paragraph-tsv",
+    "section-body-short-line-length-percentage",
+    "section-body-medium-line-length-percentage",
+    "section-body-long-line-length-percentage",
+    "section-body-very-long-line-percentage",
+    "section-body-huge-line-percentage",
     "section-body-keep-heading-lines", "section-body-keep-list-lines",
     "section-body-keep-quote-lines", "section-body-keep-fence-lines",
     "section-body-keep-table-lines", "section-body-remove-heading-lines",
@@ -2680,6 +2695,17 @@ assert(calls.section_body_ins_overview_tsv == 1 and
   calls.section_body_ins_sentence_tsv == 1 and
   calls.section_body_ins_paragraph_tsv == 1,
   "palette section-body summary TSV insertions are miswired")
+ui:run_palette_command("section-body-short-line-length-percentage")
+ui:run_palette_command("section-body-medium-line-length-percentage")
+ui:run_palette_command("section-body-long-line-length-percentage")
+ui:run_palette_command("section-body-very-long-line-percentage")
+ui:run_palette_command("section-body-huge-line-percentage")
+assert(calls.section_body_short_line_pct == 1 and
+  calls.section_body_medium_line_pct == 1 and
+  calls.section_body_long_line_pct == 1 and
+  calls.section_body_very_long_line_pct == 1 and
+  calls.section_body_huge_line_pct == 1,
+  "palette section-body line length percentages are miswired")
 ui:run_palette_command("section-body-keep-heading-lines")
 ui:run_palette_command("section-body-keep-list-lines")
 ui:run_palette_command("section-body-keep-quote-lines")
