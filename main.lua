@@ -2604,6 +2604,33 @@ function App:copy_section_body_table_lines()
   return self:copy_section_body_markup_lines("table", "table lines")
 end
 
+function App:keep_section_body_lines_by_length(key, label)
+  local changed = self:notebook():keep_current_section_body_length_bucket(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:keep_section_body_short_lines()
+  self:keep_section_body_lines_by_length("short",
+    "kept only lines up to 20 characters")
+end
+function App:keep_section_body_medium_lines()
+  self:keep_section_body_lines_by_length("medium",
+    "kept only lines with 21-40 characters")
+end
+function App:keep_section_body_long_lines()
+  self:keep_section_body_lines_by_length("long",
+    "kept only lines with 41-80 characters")
+end
+function App:keep_section_body_very_long_lines()
+  self:keep_section_body_lines_by_length("very_long",
+    "kept only lines with 81-120 characters")
+end
+function App:keep_section_body_huge_lines()
+  self:keep_section_body_lines_by_length("huge",
+    "kept only lines over 120 characters")
+end
+
 function App:remove_section_body_lines_by_length(key, label)
   local changed = self:notebook():remove_current_section_body_length_bucket(key)
   self.status = changed and ("section body " .. label) or

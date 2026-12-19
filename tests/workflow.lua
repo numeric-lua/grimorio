@@ -71,6 +71,11 @@ local calls = {
   section_body_ins_overview_csv = 0, section_body_ins_line_csv = 0,
   section_body_ins_vocab_csv = 0, section_body_ins_sentence_csv = 0,
   section_body_ins_paragraph_csv = 0,
+  section_body_keep_short_lines = 0,
+  section_body_keep_medium_lines = 0,
+  section_body_keep_long_lines = 0,
+  section_body_keep_very_long_lines = 0,
+  section_body_keep_huge_lines = 0,
   section_body_remove_short_lines = 0,
   section_body_remove_medium_lines = 0,
   section_body_remove_long_lines = 0,
@@ -594,6 +599,11 @@ local app = {
   insert_section_body_vocabulary_csv = function(self) calls.section_body_ins_vocab_csv = calls.section_body_ins_vocab_csv + 1 end,
   insert_section_body_sentence_csv = function(self) calls.section_body_ins_sentence_csv = calls.section_body_ins_sentence_csv + 1 end,
   insert_section_body_paragraph_csv = function(self) calls.section_body_ins_paragraph_csv = calls.section_body_ins_paragraph_csv + 1 end,
+  keep_section_body_short_lines = function(self) calls.section_body_keep_short_lines = calls.section_body_keep_short_lines + 1 end,
+  keep_section_body_medium_lines = function(self) calls.section_body_keep_medium_lines = calls.section_body_keep_medium_lines + 1 end,
+  keep_section_body_long_lines = function(self) calls.section_body_keep_long_lines = calls.section_body_keep_long_lines + 1 end,
+  keep_section_body_very_long_lines = function(self) calls.section_body_keep_very_long_lines = calls.section_body_keep_very_long_lines + 1 end,
+  keep_section_body_huge_lines = function(self) calls.section_body_keep_huge_lines = calls.section_body_keep_huge_lines + 1 end,
   remove_section_body_short_lines = function(self) calls.section_body_remove_short_lines = calls.section_body_remove_short_lines + 1 end,
   remove_section_body_medium_lines = function(self) calls.section_body_remove_medium_lines = calls.section_body_remove_medium_lines + 1 end,
   remove_section_body_long_lines = function(self) calls.section_body_remove_long_lines = calls.section_body_remove_long_lines + 1 end,
@@ -1729,7 +1739,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-vocabulary-tsv",
     "section-body-insert-sentence-tsv",
     "section-body-insert-paragraph-tsv",
-    "section-body-remove-short-lines", "section-body-remove-medium-lines",
+    "section-body-keep-short-lines", "section-body-keep-medium-lines",
+    "section-body-keep-long-lines", "section-body-keep-very-long-lines",
+    "section-body-keep-huge-lines", "section-body-remove-short-lines",
+    "section-body-remove-medium-lines",
     "section-body-remove-long-lines", "section-body-remove-very-long-lines",
     "section-body-remove-huge-lines", "section-body-insert-short-lines",
     "section-body-insert-medium-lines",
@@ -2733,6 +2746,17 @@ assert(calls.section_body_ins_overview_tsv == 1 and
   calls.section_body_ins_sentence_tsv == 1 and
   calls.section_body_ins_paragraph_tsv == 1,
   "palette section-body summary TSV insertions are miswired")
+ui:run_palette_command("section-body-keep-short-lines")
+ui:run_palette_command("section-body-keep-medium-lines")
+ui:run_palette_command("section-body-keep-long-lines")
+ui:run_palette_command("section-body-keep-very-long-lines")
+ui:run_palette_command("section-body-keep-huge-lines")
+assert(calls.section_body_keep_short_lines == 1 and
+  calls.section_body_keep_medium_lines == 1 and
+  calls.section_body_keep_long_lines == 1 and
+  calls.section_body_keep_very_long_lines == 1 and
+  calls.section_body_keep_huge_lines == 1,
+  "palette section-body line length keeps are miswired")
 ui:run_palette_command("section-body-remove-short-lines")
 ui:run_palette_command("section-body-remove-medium-lines")
 ui:run_palette_command("section-body-remove-long-lines")

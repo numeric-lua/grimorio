@@ -3833,6 +3833,24 @@ function Notebook:style_current_section(style)
   return true
 end
 
+function Notebook:keep_current_section_body_length_bucket(key)
+  local cell = self:selected()
+  if cell == nil or cell.kind ~= "markdown" then return false end
+  local source = cell.source or ""
+  local start, stop = section_bounds(source, cell.cursor or 1)
+  if start == nil then return false end
+  local text = source:sub(start, stop)
+  local heading, body = text:match("^(.-)\n(.*)$")
+  if heading == nil or not heading:match("^%s*#+%s+") then
+    heading, body = "", text
+  end
+  if body == "" then return false end
+  local changed = require("notebook.format").section_lines_in_length_bucket(body, key)
+  if changed == nil or changed == "" or changed == body then return false end
+  if heading ~= "" then changed = heading .. "\n" .. changed end
+  return self:replace_current_section(changed)
+end
+
 function Notebook:remove_current_section_body_length_bucket(key)
   local cell = self:selected()
   if cell == nil or cell.kind ~= "markdown" then return false end

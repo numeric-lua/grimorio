@@ -520,6 +520,21 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("keeps lines by length bucket in section body in place", function()
+  local Notebook = require("notebook.model")
+  local medium = string.rep("m", 30)
+  local long = string.rep("l", 50)
+  local source = "# A\n## B\nshort\n" .. medium .. "\n" .. long .. "\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:keep_current_section_body_length_bucket("medium"), true)
+  eq(cell.source, "# A\n## B\n" .. medium .. "\n# C\nend")
+  eq(notebook:keep_current_section_body_length_bucket("short"), false)
+end)
+
 test("removes lines by length bucket from section body in place", function()
   local Notebook = require("notebook.model")
   local medium = string.rep("m", 30)
