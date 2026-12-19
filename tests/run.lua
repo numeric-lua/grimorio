@@ -520,6 +520,19 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("removes markup lines from section body in place", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\n## B\n### inner\nplain\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:remove_current_section_body_markup_lines("heading"), true)
+  eq(cell.source, "# A\n## B\nplain\n# C\nend")
+  eq(notebook:remove_current_section_body_markup_lines("heading"), false)
+end)
+
 test("strips number prefixes from section body in place", function()
   local Notebook = require("notebook.model")
   local source = "# A\n## B\n1: a\n2. b\n3) c\n# C\nend"
@@ -988,6 +1001,21 @@ test("numbers section body lines in several formats", function()
   eq(Format.section_numbered_body("a\n\nb", "renumber"), "1: a\n2: b")
   eq(Format.section_numbered_body("", "left"), "")
   eq(Format.section_numbered_body("a", "bogus"), nil)
+end)
+
+test("removes markup lines by heading, list, quote, fence, table", function()
+  local text = "# Title\nplain\n- item\n\n> quote\n```lua\n| a | b |"
+  eq(Format.section_remove_markup_lines(text, "heading"),
+    "plain\n- item\n\n> quote\n```lua\n| a | b |")
+  eq(Format.section_remove_markup_lines(text, "list"),
+    "# Title\nplain\n\n> quote\n```lua\n| a | b |")
+  eq(Format.section_remove_markup_lines(text, "quote"),
+    "# Title\nplain\n- item\n\n```lua\n| a | b |")
+  eq(Format.section_remove_markup_lines(text, "fence"),
+    "# Title\nplain\n- item\n\n> quote\n| a | b |")
+  eq(Format.section_remove_markup_lines(text, "table"),
+    "# Title\nplain\n- item\n\n> quote\n```lua")
+  eq(Format.section_remove_markup_lines(text, "bogus"), nil)
 end)
 
 test("filters markup lines by heading, list, quote, fence, table", function()

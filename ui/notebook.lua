@@ -1055,6 +1055,11 @@ function UI:palette_commands()
     { id = "section-body-wrap-120", label = "Wrap section body at 120 columns" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-remove-heading-lines", label = "Remove section body heading lines" },
+    { id = "section-body-remove-list-lines", label = "Remove section body list lines" },
+    { id = "section-body-remove-quote-lines", label = "Remove section body quote lines" },
+    { id = "section-body-remove-fence-lines", label = "Remove section body code fence lines" },
+    { id = "section-body-remove-table-lines", label = "Remove section body table lines" },
     { id = "section-body-insert-heading-lines", label = "Insert section body heading lines" },
     { id = "section-body-insert-list-lines", label = "Insert section body list lines" },
     { id = "section-body-insert-quote-lines", label = "Insert section body quote lines" },
@@ -2109,6 +2114,16 @@ function UI:run_palette_command(id)
   elseif id == "section-body-wrap-120" then self.app:section_body_wrap_120()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-remove-heading-lines" then
+    self.app:remove_section_body_heading_lines()
+  elseif id == "section-body-remove-list-lines" then
+    self.app:remove_section_body_list_lines()
+  elseif id == "section-body-remove-quote-lines" then
+    self.app:remove_section_body_quote_lines()
+  elseif id == "section-body-remove-fence-lines" then
+    self.app:remove_section_body_fence_lines()
+  elseif id == "section-body-remove-table-lines" then
+    self.app:remove_section_body_table_lines()
   elseif id == "section-body-insert-heading-lines" then
     self.app:insert_section_body_heading_lines()
   elseif id == "section-body-insert-list-lines" then

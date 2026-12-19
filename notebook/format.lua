@@ -3346,20 +3346,35 @@ function Format.section_numbered_body(text, mode)
   return table.concat(result, "\n")
 end
 
+local function section_markup_line_matches(line, key)
+  if key == "heading" then return line:match("^%s*#+%s+") ~= nil
+  elseif key == "list" then
+    return line:match("^%s*[-*+]%s+") ~= nil or
+      line:match("^%s*%d+[%.%)]%s+") ~= nil
+  elseif key == "quote" then return line:match("^%s*>") ~= nil
+  elseif key == "fence" then
+    return line:match("^%s*```") ~= nil or line:match("^%s*~~~") ~= nil
+  elseif key == "table" then return line:find("|", 1, true) ~= nil
+  end
+  return nil
+end
+
 function Format.section_markup_lines(text, key)
   local lines = {}
   for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
-    local match
-    if key == "heading" then match = line:match("^%s*#+%s+") ~= nil
-    elseif key == "list" then
-      match = line:match("^%s*[-*+]%s+") ~= nil or
-        line:match("^%s*%d+[%.%)]%s+") ~= nil
-    elseif key == "quote" then match = line:match("^%s*>") ~= nil
-    elseif key == "fence" then
-      match = line:match("^%s*```") ~= nil or line:match("^%s*~~~") ~= nil
-    elseif key == "table" then match = line:find("|", 1, true) ~= nil
-    else return nil end
+    local match = section_markup_line_matches(line, key)
+    if match == nil then return nil end
     if match then lines[#lines + 1] = line end
+  end
+  return table.concat(lines, "\n")
+end
+
+function Format.section_remove_markup_lines(text, key)
+  local lines = {}
+  for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+    local match = section_markup_line_matches(line, key)
+    if match == nil then return nil end
+    if not match then lines[#lines + 1] = line end
   end
   return table.concat(lines, "\n")
 end
