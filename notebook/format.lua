@@ -3197,6 +3197,26 @@ local function section_split_words(text)
   return words
 end
 
+local function section_word_length_bucket(word)
+  local length = #word
+  if length <= 3 then return "short"
+  elseif length <= 6 then return "medium"
+  elseif length <= 10 then return "long"
+  elseif length <= 15 then return "very_long" end
+  return "huge"
+end
+
+function Format.section_words_in_length_bucket(text, key)
+  local valid = { short = true, medium = true, long = true,
+    very_long = true, huge = true }
+  if not valid[key] then return nil end
+  local words = {}
+  for word in (text or ""):gmatch("%S+") do
+    if section_word_length_bucket(word) == key then words[#words + 1] = word end
+  end
+  return table.concat(words, "\n")
+end
+
 function Format.section_head_words(text, count)
   local words = section_split_words(text)
   local result = {}

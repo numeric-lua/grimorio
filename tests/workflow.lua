@@ -71,6 +71,11 @@ local calls = {
   section_body_ins_overview_csv = 0, section_body_ins_line_csv = 0,
   section_body_ins_vocab_csv = 0, section_body_ins_sentence_csv = 0,
   section_body_ins_paragraph_csv = 0,
+  section_body_copy_short_words = 0,
+  section_body_copy_medium_words = 0,
+  section_body_copy_long_words = 0,
+  section_body_copy_very_long_words = 0,
+  section_body_copy_huge_words = 0,
   section_body_keep_short_lines = 0,
   section_body_keep_medium_lines = 0,
   section_body_keep_long_lines = 0,
@@ -599,6 +604,11 @@ local app = {
   insert_section_body_vocabulary_csv = function(self) calls.section_body_ins_vocab_csv = calls.section_body_ins_vocab_csv + 1 end,
   insert_section_body_sentence_csv = function(self) calls.section_body_ins_sentence_csv = calls.section_body_ins_sentence_csv + 1 end,
   insert_section_body_paragraph_csv = function(self) calls.section_body_ins_paragraph_csv = calls.section_body_ins_paragraph_csv + 1 end,
+  copy_section_body_short_words = function(self) calls.section_body_copy_short_words = calls.section_body_copy_short_words + 1 end,
+  copy_section_body_medium_words = function(self) calls.section_body_copy_medium_words = calls.section_body_copy_medium_words + 1 end,
+  copy_section_body_long_words = function(self) calls.section_body_copy_long_words = calls.section_body_copy_long_words + 1 end,
+  copy_section_body_very_long_words = function(self) calls.section_body_copy_very_long_words = calls.section_body_copy_very_long_words + 1 end,
+  copy_section_body_huge_words = function(self) calls.section_body_copy_huge_words = calls.section_body_copy_huge_words + 1 end,
   keep_section_body_short_lines = function(self) calls.section_body_keep_short_lines = calls.section_body_keep_short_lines + 1 end,
   keep_section_body_medium_lines = function(self) calls.section_body_keep_medium_lines = calls.section_body_keep_medium_lines + 1 end,
   keep_section_body_long_lines = function(self) calls.section_body_keep_long_lines = calls.section_body_keep_long_lines + 1 end,
@@ -1739,7 +1749,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-vocabulary-tsv",
     "section-body-insert-sentence-tsv",
     "section-body-insert-paragraph-tsv",
-    "section-body-keep-short-lines", "section-body-keep-medium-lines",
+    "section-body-copy-short-words", "section-body-copy-medium-words",
+    "section-body-copy-long-words", "section-body-copy-very-long-words",
+    "section-body-copy-huge-words", "section-body-keep-short-lines",
+    "section-body-keep-medium-lines",
     "section-body-keep-long-lines", "section-body-keep-very-long-lines",
     "section-body-keep-huge-lines", "section-body-remove-short-lines",
     "section-body-remove-medium-lines",
@@ -2746,6 +2759,17 @@ assert(calls.section_body_ins_overview_tsv == 1 and
   calls.section_body_ins_sentence_tsv == 1 and
   calls.section_body_ins_paragraph_tsv == 1,
   "palette section-body summary TSV insertions are miswired")
+ui:run_palette_command("section-body-copy-short-words")
+ui:run_palette_command("section-body-copy-medium-words")
+ui:run_palette_command("section-body-copy-long-words")
+ui:run_palette_command("section-body-copy-very-long-words")
+ui:run_palette_command("section-body-copy-huge-words")
+assert(calls.section_body_copy_short_words == 1 and
+  calls.section_body_copy_medium_words == 1 and
+  calls.section_body_copy_long_words == 1 and
+  calls.section_body_copy_very_long_words == 1 and
+  calls.section_body_copy_huge_words == 1,
+  "palette section-body word length copies are miswired")
 ui:run_palette_command("section-body-keep-short-lines")
 ui:run_palette_command("section-body-keep-medium-lines")
 ui:run_palette_command("section-body-keep-long-lines")

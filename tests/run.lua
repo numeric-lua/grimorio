@@ -978,6 +978,21 @@ test("counts occurrences of first, last, longest, shortest, common words", funct
   eq(Format.section_word_occurrence_count("", "first"), nil)
 end)
 
+test("filters words by length bucket", function()
+  local words = {
+    string.rep("a", 3), string.rep("b", 5), string.rep("c", 8),
+    string.rep("d", 12), string.rep("e", 18),
+  }
+  local text = table.concat(words, " ")
+  eq(Format.section_words_in_length_bucket(text, "short"), words[1])
+  eq(Format.section_words_in_length_bucket(text, "medium"), words[2])
+  eq(Format.section_words_in_length_bucket(text, "long"), words[3])
+  eq(Format.section_words_in_length_bucket(text, "very_long"), words[4])
+  eq(Format.section_words_in_length_bucket(text, "huge"), words[5])
+  eq(Format.section_words_in_length_bucket("", "short"), "")
+  eq(Format.section_words_in_length_bucket(text, "bogus"), nil)
+end)
+
 test("extracts head and tail section body words", function()
   local words = {}
   for index = 1, 12 do words[index] = "w" .. index end

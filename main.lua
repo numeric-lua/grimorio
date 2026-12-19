@@ -2631,6 +2631,40 @@ function App:keep_section_body_huge_lines()
     "kept only lines over 120 characters")
 end
 
+function App:copy_section_body_words_by_length(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local value = require("notebook.format").section_words_in_length_bucket(body, key)
+  local ok = copy_text(value)
+  self.status = ok and ("copied section body " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_body_short_words()
+  return self:copy_section_body_words_by_length("short",
+    "words up to 3 characters")
+end
+function App:copy_section_body_medium_words()
+  return self:copy_section_body_words_by_length("medium",
+    "words with 4-6 characters")
+end
+function App:copy_section_body_long_words()
+  return self:copy_section_body_words_by_length("long",
+    "words with 7-10 characters")
+end
+function App:copy_section_body_very_long_words()
+  return self:copy_section_body_words_by_length("very_long",
+    "words with 11-15 characters")
+end
+function App:copy_section_body_huge_words()
+  return self:copy_section_body_words_by_length("huge",
+    "words over 15 characters")
+end
+
 function App:remove_section_body_lines_by_length(key, label)
   local changed = self:notebook():remove_current_section_body_length_bucket(key)
   self.status = changed and ("section body " .. label) or

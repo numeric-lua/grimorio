@@ -1055,6 +1055,11 @@ function UI:palette_commands()
     { id = "section-body-wrap-120", label = "Wrap section body at 120 columns" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-copy-short-words", label = "Copy section body words up to 3 characters" },
+    { id = "section-body-copy-medium-words", label = "Copy section body words with 4-6 characters" },
+    { id = "section-body-copy-long-words", label = "Copy section body words with 7-10 characters" },
+    { id = "section-body-copy-very-long-words", label = "Copy section body words with 11-15 characters" },
+    { id = "section-body-copy-huge-words", label = "Copy section body words over 15 characters" },
     { id = "section-body-keep-short-lines", label = "Keep only section body lines up to 20 characters" },
     { id = "section-body-keep-medium-lines", label = "Keep only section body lines with 21-40 characters" },
     { id = "section-body-keep-long-lines", label = "Keep only section body lines with 41-80 characters" },
@@ -2144,6 +2149,16 @@ function UI:run_palette_command(id)
   elseif id == "section-body-wrap-120" then self.app:section_body_wrap_120()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-copy-short-words" then
+    self.app:copy_section_body_short_words()
+  elseif id == "section-body-copy-medium-words" then
+    self.app:copy_section_body_medium_words()
+  elseif id == "section-body-copy-long-words" then
+    self.app:copy_section_body_long_words()
+  elseif id == "section-body-copy-very-long-words" then
+    self.app:copy_section_body_very_long_words()
+  elseif id == "section-body-copy-huge-words" then
+    self.app:copy_section_body_huge_words()
   elseif id == "section-body-keep-short-lines" then
     self.app:keep_section_body_short_lines()
   elseif id == "section-body-keep-medium-lines" then
