@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- remove the current section body lines up to 20 characters;
+- remove the current section body lines with 21-40 characters;
+- remove the current section body lines with 41-80 characters;
+- remove the current section body lines with 81-120 characters;
+- remove the current section body lines over 120 characters;
 - insert the current section body lines up to 20 characters;
 - insert the current section body lines with 21-40 characters;
 - insert the current section body lines with 41-80 characters;

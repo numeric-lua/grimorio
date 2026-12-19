@@ -76,6 +76,7 @@
   body-word-percentages/body-markup-percentages/body-markup-line-copies/
   body-markup-line-inserts/body-markup-line-removals/body-markup-line-keeps/
   body-line-length-percentages/body-line-length-copies/body-line-length-inserts/
+  body-line-length-removals/
   arrange/
   markup-strips/
   markup-exports/

@@ -2604,6 +2604,33 @@ function App:copy_section_body_table_lines()
   return self:copy_section_body_markup_lines("table", "table lines")
 end
 
+function App:remove_section_body_lines_by_length(key, label)
+  local changed = self:notebook():remove_current_section_body_length_bucket(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:remove_section_body_short_lines()
+  self:remove_section_body_lines_by_length("short",
+    "lines up to 20 characters removed")
+end
+function App:remove_section_body_medium_lines()
+  self:remove_section_body_lines_by_length("medium",
+    "lines with 21-40 characters removed")
+end
+function App:remove_section_body_long_lines()
+  self:remove_section_body_lines_by_length("long",
+    "lines with 41-80 characters removed")
+end
+function App:remove_section_body_very_long_lines()
+  self:remove_section_body_lines_by_length("very_long",
+    "lines with 81-120 characters removed")
+end
+function App:remove_section_body_huge_lines()
+  self:remove_section_body_lines_by_length("huge",
+    "lines over 120 characters removed")
+end
+
 function App:insert_section_body_lines_by_length(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

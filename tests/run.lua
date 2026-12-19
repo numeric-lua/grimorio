@@ -520,6 +520,20 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("removes lines by length bucket from section body in place", function()
+  local Notebook = require("notebook.model")
+  local medium = string.rep("m", 30)
+  local source = "# A\n## B\nshort\n" .. medium .. "\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:remove_current_section_body_length_bucket("medium"), true)
+  eq(cell.source, "# A\n## B\nshort\n# C\nend")
+  eq(notebook:remove_current_section_body_length_bucket("medium"), false)
+end)
+
 test("keeps only markup lines in section body in place", function()
   local Notebook = require("notebook.model")
   local source = "# A\n## B\n### inner\nplain\n- item\n# C\nend"
@@ -1061,6 +1075,25 @@ test("filters nonblank lines by length bucket", function()
   eq(Format.section_lines_in_length_bucket(text, "huge"), lines[5])
   eq(Format.section_lines_in_length_bucket("", "short"), "")
   eq(Format.section_lines_in_length_bucket(text, "bogus"), nil)
+end)
+
+test("removes nonblank lines by length bucket", function()
+  local lines = {
+    string.rep("a", 20), string.rep("b", 30), string.rep("c", 50),
+    string.rep("d", 100), string.rep("e", 130),
+  }
+  local text = table.concat(lines, "\n")
+  eq(Format.section_remove_lines_in_length_bucket(text, "short"),
+    table.concat({ lines[2], lines[3], lines[4], lines[5] }, "\n"))
+  eq(Format.section_remove_lines_in_length_bucket(text, "medium"),
+    table.concat({ lines[1], lines[3], lines[4], lines[5] }, "\n"))
+  eq(Format.section_remove_lines_in_length_bucket(text, "long"),
+    table.concat({ lines[1], lines[2], lines[4], lines[5] }, "\n"))
+  eq(Format.section_remove_lines_in_length_bucket(text, "very_long"),
+    table.concat({ lines[1], lines[2], lines[3], lines[5] }, "\n"))
+  eq(Format.section_remove_lines_in_length_bucket(text, "huge"),
+    table.concat({ lines[1], lines[2], lines[3], lines[4] }, "\n"))
+  eq(Format.section_remove_lines_in_length_bucket(text, "bogus"), nil)
 end)
 
 test("computes line length bucket percentages", function()

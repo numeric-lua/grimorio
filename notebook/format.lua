@@ -3379,21 +3379,36 @@ function Format.section_remove_markup_lines(text, key)
   return table.concat(lines, "\n")
 end
 
+local function section_line_length_bucket(line)
+  local length = #line
+  if length <= 20 then return "short"
+  elseif length <= 40 then return "medium"
+  elseif length <= 80 then return "long"
+  elseif length <= 120 then return "very_long" end
+  return "huge"
+end
+
 function Format.section_lines_in_length_bucket(text, key)
   local valid = { short = true, medium = true, long = true,
     very_long = true, huge = true }
   if not valid[key] then return nil end
   local lines = {}
   for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
-    if line:match("%S") then
-      local length = #line
-      local bucket
-      if length <= 20 then bucket = "short"
-      elseif length <= 40 then bucket = "medium"
-      elseif length <= 80 then bucket = "long"
-      elseif length <= 120 then bucket = "very_long"
-      else bucket = "huge" end
-      if bucket == key then lines[#lines + 1] = line end
+    if line:match("%S") and section_line_length_bucket(line) == key then
+      lines[#lines + 1] = line
+    end
+  end
+  return table.concat(lines, "\n")
+end
+
+function Format.section_remove_lines_in_length_bucket(text, key)
+  local valid = { short = true, medium = true, long = true,
+    very_long = true, huge = true }
+  if not valid[key] then return nil end
+  local lines = {}
+  for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+    if not line:match("%S") or section_line_length_bucket(line) ~= key then
+      lines[#lines + 1] = line
     end
   end
   return table.concat(lines, "\n")
