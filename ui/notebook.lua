@@ -1055,6 +1055,11 @@ function UI:palette_commands()
     { id = "section-body-wrap-120", label = "Wrap section body at 120 columns" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-insert-short-lines", label = "Insert section body lines up to 20 characters" },
+    { id = "section-body-insert-medium-lines", label = "Insert section body lines with 21-40 characters" },
+    { id = "section-body-insert-long-lines", label = "Insert section body lines with 41-80 characters" },
+    { id = "section-body-insert-very-long-lines", label = "Insert section body lines with 81-120 characters" },
+    { id = "section-body-insert-huge-lines", label = "Insert section body lines over 120 characters" },
     { id = "section-body-copy-short-lines", label = "Copy section body lines up to 20 characters" },
     { id = "section-body-copy-medium-lines", label = "Copy section body lines with 21-40 characters" },
     { id = "section-body-copy-long-lines", label = "Copy section body lines with 41-80 characters" },
@@ -2129,6 +2134,16 @@ function UI:run_palette_command(id)
   elseif id == "section-body-wrap-120" then self.app:section_body_wrap_120()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-insert-short-lines" then
+    self.app:insert_section_body_short_lines()
+  elseif id == "section-body-insert-medium-lines" then
+    self.app:insert_section_body_medium_lines()
+  elseif id == "section-body-insert-long-lines" then
+    self.app:insert_section_body_long_lines()
+  elseif id == "section-body-insert-very-long-lines" then
+    self.app:insert_section_body_very_long_lines()
+  elseif id == "section-body-insert-huge-lines" then
+    self.app:insert_section_body_huge_lines()
   elseif id == "section-body-copy-short-lines" then
     self.app:copy_section_body_short_lines()
   elseif id == "section-body-copy-medium-lines" then
