@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- copy the current section body lines up to 20 characters;
+- copy the current section body lines with 21-40 characters;
+- copy the current section body lines with 41-80 characters;
+- copy the current section body lines with 81-120 characters;
+- copy the current section body lines over 120 characters;
 - insert the current section body up to 20 character line percentage;
 - insert the current section body 21-40 character line percentage;
 - insert the current section body 41-80 character line percentage;

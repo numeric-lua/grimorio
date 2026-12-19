@@ -1048,6 +1048,21 @@ test("filters markup lines by heading, list, quote, fence, table", function()
   eq(Format.section_markup_lines(text, "bogus"), nil)
 end)
 
+test("filters nonblank lines by length bucket", function()
+  local lines = {
+    string.rep("a", 20), string.rep("b", 30), string.rep("c", 50),
+    string.rep("d", 100), string.rep("e", 130),
+  }
+  local text = table.concat(lines, "\n\n")
+  eq(Format.section_lines_in_length_bucket(text, "short"), lines[1])
+  eq(Format.section_lines_in_length_bucket(text, "medium"), lines[2])
+  eq(Format.section_lines_in_length_bucket(text, "long"), lines[3])
+  eq(Format.section_lines_in_length_bucket(text, "very_long"), lines[4])
+  eq(Format.section_lines_in_length_bucket(text, "huge"), lines[5])
+  eq(Format.section_lines_in_length_bucket("", "short"), "")
+  eq(Format.section_lines_in_length_bucket(text, "bogus"), nil)
+end)
+
 test("computes line length bucket percentages", function()
   local text = table.concat({
     string.rep("a", 20), string.rep("b", 30), string.rep("c", 50),

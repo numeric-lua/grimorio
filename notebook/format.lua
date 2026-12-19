@@ -3379,6 +3379,26 @@ function Format.section_remove_markup_lines(text, key)
   return table.concat(lines, "\n")
 end
 
+function Format.section_lines_in_length_bucket(text, key)
+  local valid = { short = true, medium = true, long = true,
+    very_long = true, huge = true }
+  if not valid[key] then return nil end
+  local lines = {}
+  for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+    if line:match("%S") then
+      local length = #line
+      local bucket
+      if length <= 20 then bucket = "short"
+      elseif length <= 40 then bucket = "medium"
+      elseif length <= 80 then bucket = "long"
+      elseif length <= 120 then bucket = "very_long"
+      else bucket = "huge" end
+      if bucket == key then lines[#lines + 1] = line end
+    end
+  end
+  return table.concat(lines, "\n")
+end
+
 function Format.section_line_length_percentages(text)
   local buckets = { short = 0, medium = 0, long = 0, very_long = 0, huge = 0 }
   local total = 0

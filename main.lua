@@ -2604,6 +2604,40 @@ function App:copy_section_body_table_lines()
   return self:copy_section_body_markup_lines("table", "table lines")
 end
 
+function App:copy_section_body_lines_by_length(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local value = require("notebook.format").section_lines_in_length_bucket(body, key)
+  local ok = copy_text(value)
+  self.status = ok and ("copied section body " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_body_short_lines()
+  return self:copy_section_body_lines_by_length("short",
+    "lines up to 20 characters")
+end
+function App:copy_section_body_medium_lines()
+  return self:copy_section_body_lines_by_length("medium",
+    "lines with 21-40 characters")
+end
+function App:copy_section_body_long_lines()
+  return self:copy_section_body_lines_by_length("long",
+    "lines with 41-80 characters")
+end
+function App:copy_section_body_very_long_lines()
+  return self:copy_section_body_lines_by_length("very_long",
+    "lines with 81-120 characters")
+end
+function App:copy_section_body_huge_lines()
+  return self:copy_section_body_lines_by_length("huge",
+    "lines over 120 characters")
+end
+
 function App:insert_section_body_line_length_percentage(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
