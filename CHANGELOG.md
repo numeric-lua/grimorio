@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- insert the current section body words up to 3 characters;
+- insert the current section body words with 4-6 characters;
+- insert the current section body words with 7-10 characters;
+- insert the current section body words with 11-15 characters;
+- insert the current section body words over 15 characters;
 - copy the current section body words up to 3 characters;
 - copy the current section body words with 4-6 characters;
 - copy the current section body words with 7-10 characters;
