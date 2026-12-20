@@ -978,6 +978,22 @@ test("counts occurrences of first, last, longest, shortest, common words", funct
   eq(Format.section_word_occurrence_count("", "first"), nil)
 end)
 
+test("computes word length bucket percentages", function()
+  local words = {
+    string.rep("a", 2), string.rep("b", 4), string.rep("c", 6),
+    string.rep("d", 9), string.rep("e", 13),
+  }
+  local stats = Format.section_word_length_percentages(table.concat(words, " "))
+  eq(stats.tiny, 20)
+  eq(stats.small, 20)
+  eq(stats.medium, 20)
+  eq(stats.long, 20)
+  eq(stats.huge, 20)
+  stats = Format.section_word_length_percentages("")
+  eq(stats.tiny, 0)
+  eq(stats.huge, 0)
+end)
+
 test("filters words by length bucket", function()
   local words = {
     string.rep("a", 3), string.rep("b", 5), string.rep("c", 8),

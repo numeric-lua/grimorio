@@ -34,6 +34,11 @@
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
 - insert the current section body longest line text;
+- insert the current section body 1-2 character word percentage;
+- insert the current section body 3-4 character word percentage;
+- insert the current section body 5-6 character word percentage;
+- insert the current section body 7-10 character word percentage;
+- insert the current section body 11+ character word percentage;
 - insert the current section body words up to 3 characters;
 - insert the current section body words with 4-6 characters;
 - insert the current section body words with 7-10 characters;

@@ -1055,6 +1055,11 @@ function UI:palette_commands()
     { id = "section-body-wrap-120", label = "Wrap section body at 120 columns" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-word-length-tiny-percentage", label = "Insert section body 1-2 character word percentage" },
+    { id = "section-body-word-length-small-percentage", label = "Insert section body 3-4 character word percentage" },
+    { id = "section-body-word-length-medium-percentage", label = "Insert section body 5-6 character word percentage" },
+    { id = "section-body-word-length-long-percentage", label = "Insert section body 7-10 character word percentage" },
+    { id = "section-body-word-length-huge-percentage", label = "Insert section body 11+ character word percentage" },
     { id = "section-body-insert-short-words", label = "Insert section body words up to 3 characters" },
     { id = "section-body-insert-medium-words", label = "Insert section body words with 4-6 characters" },
     { id = "section-body-insert-long-words", label = "Insert section body words with 7-10 characters" },
@@ -2154,6 +2159,16 @@ function UI:run_palette_command(id)
   elseif id == "section-body-wrap-120" then self.app:section_body_wrap_120()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-word-length-tiny-percentage" then
+    self.app:insert_section_body_tiny_word_percentage()
+  elseif id == "section-body-word-length-small-percentage" then
+    self.app:insert_section_body_small_word_percentage()
+  elseif id == "section-body-word-length-medium-percentage" then
+    self.app:insert_section_body_medium_word_percentage()
+  elseif id == "section-body-word-length-long-percentage" then
+    self.app:insert_section_body_long_word_length_percentage()
+  elseif id == "section-body-word-length-huge-percentage" then
+    self.app:insert_section_body_huge_word_percentage()
   elseif id == "section-body-insert-short-words" then
     self.app:insert_section_body_short_words()
   elseif id == "section-body-insert-medium-words" then

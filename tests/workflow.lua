@@ -71,6 +71,11 @@ local calls = {
   section_body_ins_overview_csv = 0, section_body_ins_line_csv = 0,
   section_body_ins_vocab_csv = 0, section_body_ins_sentence_csv = 0,
   section_body_ins_paragraph_csv = 0,
+  section_body_word_length_tiny_pct = 0,
+  section_body_word_length_small_pct = 0,
+  section_body_word_length_medium_pct = 0,
+  section_body_word_length_long_pct = 0,
+  section_body_word_length_huge_pct = 0,
   section_body_insert_short_words = 0,
   section_body_insert_medium_words = 0,
   section_body_insert_long_words = 0,
@@ -609,6 +614,11 @@ local app = {
   insert_section_body_vocabulary_csv = function(self) calls.section_body_ins_vocab_csv = calls.section_body_ins_vocab_csv + 1 end,
   insert_section_body_sentence_csv = function(self) calls.section_body_ins_sentence_csv = calls.section_body_ins_sentence_csv + 1 end,
   insert_section_body_paragraph_csv = function(self) calls.section_body_ins_paragraph_csv = calls.section_body_ins_paragraph_csv + 1 end,
+  insert_section_body_tiny_word_percentage = function(self) calls.section_body_word_length_tiny_pct = calls.section_body_word_length_tiny_pct + 1 end,
+  insert_section_body_small_word_percentage = function(self) calls.section_body_word_length_small_pct = calls.section_body_word_length_small_pct + 1 end,
+  insert_section_body_medium_word_percentage = function(self) calls.section_body_word_length_medium_pct = calls.section_body_word_length_medium_pct + 1 end,
+  insert_section_body_long_word_length_percentage = function(self) calls.section_body_word_length_long_pct = calls.section_body_word_length_long_pct + 1 end,
+  insert_section_body_huge_word_percentage = function(self) calls.section_body_word_length_huge_pct = calls.section_body_word_length_huge_pct + 1 end,
   insert_section_body_short_words = function(self) calls.section_body_insert_short_words = calls.section_body_insert_short_words + 1 end,
   insert_section_body_medium_words = function(self) calls.section_body_insert_medium_words = calls.section_body_insert_medium_words + 1 end,
   insert_section_body_long_words = function(self) calls.section_body_insert_long_words = calls.section_body_insert_long_words + 1 end,
@@ -1759,6 +1769,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-vocabulary-tsv",
     "section-body-insert-sentence-tsv",
     "section-body-insert-paragraph-tsv",
+    "section-body-word-length-tiny-percentage",
+    "section-body-word-length-small-percentage",
+    "section-body-word-length-medium-percentage",
+    "section-body-word-length-long-percentage",
+    "section-body-word-length-huge-percentage",
     "section-body-insert-short-words", "section-body-insert-medium-words",
     "section-body-insert-long-words", "section-body-insert-very-long-words",
     "section-body-insert-huge-words", "section-body-copy-short-words",
@@ -2772,6 +2787,17 @@ assert(calls.section_body_ins_overview_tsv == 1 and
   calls.section_body_ins_sentence_tsv == 1 and
   calls.section_body_ins_paragraph_tsv == 1,
   "palette section-body summary TSV insertions are miswired")
+ui:run_palette_command("section-body-word-length-tiny-percentage")
+ui:run_palette_command("section-body-word-length-small-percentage")
+ui:run_palette_command("section-body-word-length-medium-percentage")
+ui:run_palette_command("section-body-word-length-long-percentage")
+ui:run_palette_command("section-body-word-length-huge-percentage")
+assert(calls.section_body_word_length_tiny_pct == 1 and
+  calls.section_body_word_length_small_pct == 1 and
+  calls.section_body_word_length_medium_pct == 1 and
+  calls.section_body_word_length_long_pct == 1 and
+  calls.section_body_word_length_huge_pct == 1,
+  "palette section-body word length percentages are miswired")
 ui:run_palette_command("section-body-insert-short-words")
 ui:run_palette_command("section-body-insert-medium-words")
 ui:run_palette_command("section-body-insert-long-words")

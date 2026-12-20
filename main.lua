@@ -2631,6 +2631,37 @@ function App:keep_section_body_huge_lines()
     "kept only lines over 120 characters")
 end
 
+function App:insert_section_body_word_length_percentage(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_word_length_percentages(body)[key]
+  self:insert_snippet(string.format("%.1f%%", value), label)
+end
+
+function App:insert_section_body_tiny_word_percentage()
+  self:insert_section_body_word_length_percentage("tiny",
+    "section body 1-2 character word percentage")
+end
+function App:insert_section_body_small_word_percentage()
+  self:insert_section_body_word_length_percentage("small",
+    "section body 3-4 character word percentage")
+end
+function App:insert_section_body_medium_word_percentage()
+  self:insert_section_body_word_length_percentage("medium",
+    "section body 5-6 character word percentage")
+end
+function App:insert_section_body_long_word_length_percentage()
+  self:insert_section_body_word_length_percentage("long",
+    "section body 7-10 character word percentage")
+end
+function App:insert_section_body_huge_word_percentage()
+  self:insert_section_body_word_length_percentage("huge",
+    "section body 11+ character word percentage")
+end
+
 function App:insert_section_body_words_by_length(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
