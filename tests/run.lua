@@ -1101,6 +1101,26 @@ test("extracts head and tail section body sentences", function()
   eq(Format.section_tail_sentences("", 3), "")
 end)
 
+test("counts paragraphs by line count bands", function()
+  local function paragraph(lines)
+    local parts = {}
+    for index = 1, lines do parts[index] = "line" end
+    return table.concat(parts, "\n")
+  end
+  local text = table.concat({
+    paragraph(1), paragraph(2), paragraph(4), paragraph(8), paragraph(12),
+  }, "\n\n")
+  local counts = Format.section_paragraph_line_counts(text)
+  eq(counts.one, 1)
+  eq(counts.two, 1)
+  eq(counts.three_five, 1)
+  eq(counts.six_ten, 1)
+  eq(counts.eleven_plus, 1)
+  counts = Format.section_paragraph_line_counts("")
+  eq(counts.one, 0)
+  eq(counts.eleven_plus, 0)
+end)
+
 test("extracts head and tail section body paragraphs", function()
   local paragraphs = {}
   for index = 1, 12 do paragraphs[index] = "p" .. index end

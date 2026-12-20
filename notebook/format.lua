@@ -3319,6 +3319,27 @@ function Format.section_tail_sentences(text, count)
   return table.concat(result, " ")
 end
 
+function Format.section_paragraph_line_counts(text)
+  local counts = { one = 0, two = 0, three_five = 0, six_ten = 0,
+    eleven_plus = 0 }
+  local current = 0
+  local function flush()
+    if current == 0 then return end
+    if current == 1 then counts.one = counts.one + 1
+    elseif current == 2 then counts.two = counts.two + 1
+    elseif current <= 5 then counts.three_five = counts.three_five + 1
+    elseif current <= 10 then counts.six_ten = counts.six_ten + 1
+    else counts.eleven_plus = counts.eleven_plus + 1 end
+    current = 0
+  end
+  for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+    if line:match("^%s*$") then flush()
+    else current = current + 1 end
+  end
+  flush()
+  return counts
+end
+
 function Format.section_head_paragraphs(text, count)
   local paragraphs = section_split_paragraphs(text)
   local result = {}

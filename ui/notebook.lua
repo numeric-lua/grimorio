@@ -1405,6 +1405,11 @@ function UI:palette_commands()
     { id = "section-body-average-paragraph", label = "Insert section body average paragraph length" },
     { id = "section-body-longest-paragraph-text", label = "Insert section body longest paragraph text" },
     { id = "section-body-paragraphs-per-heading", label = "Insert section body paragraphs per heading" },
+    { id = "section-body-one-line-paragraph-count", label = "Insert section body 1-line paragraph count" },
+    { id = "section-body-two-line-paragraph-count", label = "Insert section body 2-line paragraph count" },
+    { id = "section-body-three-to-five-line-paragraph-count", label = "Insert section body 3-5 line paragraph count" },
+    { id = "section-body-six-to-ten-line-paragraph-count", label = "Insert section body 6-10 line paragraph count" },
+    { id = "section-body-eleven-plus-line-paragraph-count", label = "Insert section body 11+ line paragraph count" },
     { id = "section-body-longest-sentence", label = "Insert section body longest sentence length" },
     { id = "section-body-shortest-sentence", label = "Insert section body shortest sentence length" },
     { id = "section-body-longest-sentence-text", label = "Insert section body longest sentence text" },
@@ -2887,6 +2892,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_longest_paragraph_text()
   elseif id == "section-body-paragraphs-per-heading" then
     self.app:insert_section_body_paragraphs_per_heading()
+  elseif id == "section-body-one-line-paragraph-count" then
+    self.app:insert_section_body_one_line_paragraph_count()
+  elseif id == "section-body-two-line-paragraph-count" then
+    self.app:insert_section_body_two_line_paragraph_count()
+  elseif id == "section-body-three-to-five-line-paragraph-count" then
+    self.app:insert_section_body_three_to_five_line_paragraph_count()
+  elseif id == "section-body-six-to-ten-line-paragraph-count" then
+    self.app:insert_section_body_six_to_ten_line_paragraph_count()
+  elseif id == "section-body-eleven-plus-line-paragraph-count" then
+    self.app:insert_section_body_eleven_plus_line_paragraph_count()
   elseif id == "section-body-longest-sentence" then
     self.app:insert_section_body_longest_sentence()
   elseif id == "section-body-shortest-sentence" then

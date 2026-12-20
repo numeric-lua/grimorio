@@ -71,6 +71,11 @@ local calls = {
   section_body_ins_overview_csv = 0, section_body_ins_line_csv = 0,
   section_body_ins_vocab_csv = 0, section_body_ins_sentence_csv = 0,
   section_body_ins_paragraph_csv = 0,
+  section_body_one_line_paragraph_count = 0,
+  section_body_two_line_paragraph_count = 0,
+  section_body_three_five_line_paragraph_count = 0,
+  section_body_six_ten_line_paragraph_count = 0,
+  section_body_eleven_plus_line_paragraph_count = 0,
   section_body_insert_1_2_words = 0,
   section_body_insert_3_4_words = 0,
   section_body_insert_5_6_words = 0,
@@ -642,6 +647,11 @@ local app = {
   insert_section_body_vocabulary_csv = function(self) calls.section_body_ins_vocab_csv = calls.section_body_ins_vocab_csv + 1 end,
   insert_section_body_sentence_csv = function(self) calls.section_body_ins_sentence_csv = calls.section_body_ins_sentence_csv + 1 end,
   insert_section_body_paragraph_csv = function(self) calls.section_body_ins_paragraph_csv = calls.section_body_ins_paragraph_csv + 1 end,
+  insert_section_body_one_line_paragraph_count = function(self) calls.section_body_one_line_paragraph_count = calls.section_body_one_line_paragraph_count + 1 end,
+  insert_section_body_two_line_paragraph_count = function(self) calls.section_body_two_line_paragraph_count = calls.section_body_two_line_paragraph_count + 1 end,
+  insert_section_body_three_to_five_line_paragraph_count = function(self) calls.section_body_three_five_line_paragraph_count = calls.section_body_three_five_line_paragraph_count + 1 end,
+  insert_section_body_six_to_ten_line_paragraph_count = function(self) calls.section_body_six_ten_line_paragraph_count = calls.section_body_six_ten_line_paragraph_count + 1 end,
+  insert_section_body_eleven_plus_line_paragraph_count = function(self) calls.section_body_eleven_plus_line_paragraph_count = calls.section_body_eleven_plus_line_paragraph_count + 1 end,
   insert_section_body_1_2_words = function(self) calls.section_body_insert_1_2_words = calls.section_body_insert_1_2_words + 1 end,
   insert_section_body_3_4_words = function(self) calls.section_body_insert_3_4_words = calls.section_body_insert_3_4_words + 1 end,
   insert_section_body_5_6_words = function(self) calls.section_body_insert_5_6_words = calls.section_body_insert_5_6_words + 1 end,
@@ -1827,6 +1837,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-vocabulary-tsv",
     "section-body-insert-sentence-tsv",
     "section-body-insert-paragraph-tsv",
+    "section-body-one-line-paragraph-count",
+    "section-body-two-line-paragraph-count",
+    "section-body-three-to-five-line-paragraph-count",
+    "section-body-six-to-ten-line-paragraph-count",
+    "section-body-eleven-plus-line-paragraph-count",
     "section-body-insert-1-2-words", "section-body-insert-3-4-words",
     "section-body-insert-5-6-words", "section-body-insert-7-10-words",
     "section-body-insert-11-plus-words", "section-body-copy-1-2-words",
@@ -2864,6 +2879,17 @@ assert(calls.section_body_ins_overview_tsv == 1 and
   calls.section_body_ins_sentence_tsv == 1 and
   calls.section_body_ins_paragraph_tsv == 1,
   "palette section-body summary TSV insertions are miswired")
+ui:run_palette_command("section-body-one-line-paragraph-count")
+ui:run_palette_command("section-body-two-line-paragraph-count")
+ui:run_palette_command("section-body-three-to-five-line-paragraph-count")
+ui:run_palette_command("section-body-six-to-ten-line-paragraph-count")
+ui:run_palette_command("section-body-eleven-plus-line-paragraph-count")
+assert(calls.section_body_one_line_paragraph_count == 1 and
+  calls.section_body_two_line_paragraph_count == 1 and
+  calls.section_body_three_five_line_paragraph_count == 1 and
+  calls.section_body_six_ten_line_paragraph_count == 1 and
+  calls.section_body_eleven_plus_line_paragraph_count == 1,
+  "palette section-body paragraph line count metrics are miswired")
 ui:run_palette_command("section-body-insert-1-2-words")
 ui:run_palette_command("section-body-insert-3-4-words")
 ui:run_palette_command("section-body-insert-5-6-words")
