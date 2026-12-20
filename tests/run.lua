@@ -1016,6 +1016,21 @@ test("counts occurrences of first, last, longest, shortest, common words", funct
   eq(Format.section_word_occurrence_count("", "first"), nil)
 end)
 
+test("filters words by ranged length bands", function()
+  local words = {
+    string.rep("a", 2), string.rep("b", 4), string.rep("c", 6),
+    string.rep("d", 9), string.rep("e", 13),
+  }
+  local text = table.concat(words, " ")
+  eq(Format.section_words_in_word_length_band(text, "tiny"), words[1])
+  eq(Format.section_words_in_word_length_band(text, "small"), words[2])
+  eq(Format.section_words_in_word_length_band(text, "medium"), words[3])
+  eq(Format.section_words_in_word_length_band(text, "long"), words[4])
+  eq(Format.section_words_in_word_length_band(text, "huge"), words[5])
+  eq(Format.section_words_in_word_length_band("", "tiny"), "")
+  eq(Format.section_words_in_word_length_band(text, "bogus"), nil)
+end)
+
 test("counts words in length buckets", function()
   local words = {
     string.rep("a", 2), string.rep("b", 4), string.rep("c", 6),

@@ -3206,6 +3206,24 @@ local function section_word_length_bucket(word)
   return "huge"
 end
 
+function Format.section_words_in_word_length_band(text, key)
+  local valid = { tiny = true, small = true, medium = true,
+    long = true, huge = true }
+  if not valid[key] then return nil end
+  local words = {}
+  for word in (text or ""):gmatch("%S+") do
+    local length = #word
+    local bucket
+    if length <= 2 then bucket = "tiny"
+    elseif length <= 4 then bucket = "small"
+    elseif length <= 6 then bucket = "medium"
+    elseif length <= 10 then bucket = "long"
+    else bucket = "huge" end
+    if bucket == key then words[#words + 1] = word end
+  end
+  return table.concat(words, "\n")
+end
+
 function Format.section_word_length_counts(text)
   local buckets = { tiny = 0, small = 0, medium = 0, long = 0, huge = 0 }
   for word in (text or ""):gmatch("%S+") do
