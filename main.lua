@@ -1960,6 +1960,22 @@ end
 function App:arrange_section_body_lines_number()
   self:arrange_section_body_lines("number", "numbered")
 end
+function App:arrange_section_body_lines_alpha_desc()
+  self:arrange_section_body_lines("alpha_desc", "sorted reverse alphabetically")
+end
+function App:arrange_section_body_lines_length_desc()
+  self:arrange_section_body_lines("length_desc", "sorted by length descending")
+end
+function App:arrange_section_body_lines_words_asc()
+  self:arrange_section_body_lines("words_asc", "sorted by word count")
+end
+function App:arrange_section_body_lines_words_desc()
+  self:arrange_section_body_lines("words_desc",
+    "sorted by word count descending")
+end
+function App:arrange_section_body_lines_indent()
+  self:arrange_section_body_lines("indent", "sorted by indentation")
+end
 
 function App:cleanup_section_body_text(mode, label)
   local changed = self:notebook():cleanup_current_section_body_text(mode)

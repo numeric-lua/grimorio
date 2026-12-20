@@ -4110,6 +4110,34 @@ function Notebook:arrange_current_section_body_lines(mode)
       if #a == #b then return a < b end
       return #a < #b
     end)
+  elseif mode == "alpha_desc" then
+    table.sort(lines, function(a, b) return a > b end)
+  elseif mode == "length_desc" then
+    table.sort(lines, function(a, b)
+      if #a == #b then return a < b end
+      return #a > #b
+    end)
+  elseif mode == "words_asc" then
+    local function words(line) return select(2, line:gsub("%S+", "")) end
+    table.sort(lines, function(a, b)
+      local aw, bw = words(a), words(b)
+      if aw == bw then return a < b end
+      return aw < bw
+    end)
+  elseif mode == "words_desc" then
+    local function words(line) return select(2, line:gsub("%S+", "")) end
+    table.sort(lines, function(a, b)
+      local aw, bw = words(a), words(b)
+      if aw == bw then return a < b end
+      return aw > bw
+    end)
+  elseif mode == "indent" then
+    local function indent(line) return #(line:match("^%s*") or "") end
+    table.sort(lines, function(a, b)
+      local ai, bi = indent(a), indent(b)
+      if ai == bi then return a < b end
+      return ai < bi
+    end)
   elseif mode == "dedupe" then
     local seen, unique = {}, {}
     for _, line in ipairs(lines) do

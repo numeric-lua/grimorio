@@ -33,6 +33,11 @@
 - insert the current section body average line length;
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
+- sort current section body lines reverse alphabetically;
+- sort current section body lines by length descending;
+- sort current section body lines by word count;
+- sort current section body lines by descending word count;
+- sort current section body lines by indentation;
 - insert the current section body longest line text;
 - insert the current section body 1-2 character word percentage;
 - insert the current section body 3-4 character word percentage;

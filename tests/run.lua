@@ -535,6 +535,25 @@ test("keeps lines by length bucket in section body in place", function()
   eq(notebook:keep_current_section_body_length_bucket("short"), false)
 end)
 
+test("arranges section body lines by extra orderings", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\n## B\nzz\na\n  b b\nccc\n# C\nend"
+  local function run(mode)
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = source:find("## B", 1, true)
+    eq(notebook:arrange_current_section_body_lines(mode), true)
+    return cell.source
+  end
+  eq(run("alpha_desc"), "# A\n## B\nzz\nccc\na\n  b b\n# C\nend")
+  eq(run("length_desc"), "# A\n## B\n  b b\nccc\nzz\na\n# C\nend")
+  eq(run("words_asc"), "# A\n## B\na\nccc\nzz\n  b b\n# C\nend")
+  eq(run("words_desc"), "# A\n## B\n  b b\na\nccc\nzz\n# C\nend")
+  eq(run("indent"), "# A\n## B\na\nccc\nzz\n  b b\n# C\nend")
+end)
+
 test("removes lines by length bucket from section body in place", function()
   local Notebook = require("notebook.model")
   local medium = string.rep("m", 30)

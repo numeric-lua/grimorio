@@ -303,6 +303,11 @@ local calls = {
   section_body_lines_alpha = 0, section_body_lines_reverse = 0,
   section_body_lines_length = 0, section_body_lines_dedupe = 0,
   section_body_lines_number = 0,
+  section_body_lines_alpha_desc = 0,
+  section_body_lines_length_desc = 0,
+  section_body_lines_words_asc = 0,
+  section_body_lines_words_desc = 0,
+  section_body_lines_indent = 0,
   section_body_longest_para = 0, section_body_shortest_para = 0,
   section_body_avg_para = 0, section_body_longest_para_text = 0,
   section_body_paras_per_heading = 0,
@@ -909,6 +914,11 @@ local app = {
   arrange_section_body_lines_length = function(self) calls.section_body_lines_length = calls.section_body_lines_length + 1 end,
   arrange_section_body_lines_dedupe = function(self) calls.section_body_lines_dedupe = calls.section_body_lines_dedupe + 1 end,
   arrange_section_body_lines_number = function(self) calls.section_body_lines_number = calls.section_body_lines_number + 1 end,
+  arrange_section_body_lines_alpha_desc = function(self) calls.section_body_lines_alpha_desc = calls.section_body_lines_alpha_desc + 1 end,
+  arrange_section_body_lines_length_desc = function(self) calls.section_body_lines_length_desc = calls.section_body_lines_length_desc + 1 end,
+  arrange_section_body_lines_words_asc = function(self) calls.section_body_lines_words_asc = calls.section_body_lines_words_asc + 1 end,
+  arrange_section_body_lines_words_desc = function(self) calls.section_body_lines_words_desc = calls.section_body_lines_words_desc + 1 end,
+  arrange_section_body_lines_indent = function(self) calls.section_body_lines_indent = calls.section_body_lines_indent + 1 end,
   insert_section_body_longest_paragraph = function(self) calls.section_body_longest_para = calls.section_body_longest_para + 1 end,
   insert_section_body_shortest_paragraph = function(self) calls.section_body_shortest_para = calls.section_body_shortest_para + 1 end,
   insert_section_body_average_paragraph = function(self) calls.section_body_avg_para = calls.section_body_avg_para + 1 end,
@@ -1969,7 +1979,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-wrap-70", "section-body-wrap-72", "section-body-wrap-80",
     "section-body-wrap-90", "section-body-wrap-100",
     "section-body-wrap-120",
-    "section-body-lines-alpha", "section-body-lines-reverse",
+    "section-body-lines-alpha-desc", "section-body-lines-length-desc",
+    "section-body-lines-words-asc", "section-body-lines-words-desc",
+    "section-body-lines-indent", "section-body-lines-alpha",
+    "section-body-lines-reverse",
     "section-body-lines-length", "section-body-lines-dedupe",
     "section-body-lines-number", "section-body-longest-paragraph",
     "section-body-shortest-paragraph",
@@ -3398,6 +3411,17 @@ assert(calls.section_body_join == 1 and calls.section_body_normalize == 1 and
   calls.section_body_split_sentences == 1 and
   calls.section_body_wrap72 == 1 and calls.section_body_wrap80 == 1,
   "palette section-body-reflow commands are miswired")
+ui:run_palette_command("section-body-lines-alpha-desc")
+ui:run_palette_command("section-body-lines-length-desc")
+ui:run_palette_command("section-body-lines-words-asc")
+ui:run_palette_command("section-body-lines-words-desc")
+ui:run_palette_command("section-body-lines-indent")
+assert(calls.section_body_lines_alpha_desc == 1 and
+  calls.section_body_lines_length_desc == 1 and
+  calls.section_body_lines_words_asc == 1 and
+  calls.section_body_lines_words_desc == 1 and
+  calls.section_body_lines_indent == 1,
+  "palette section-body extra line arrangements are miswired")
 ui:run_palette_command("section-body-lines-alpha")
 ui:run_palette_command("section-body-lines-reverse")
 ui:run_palette_command("section-body-lines-length")

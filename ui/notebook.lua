@@ -1375,6 +1375,11 @@ function UI:palette_commands()
     { id = "section-body-lines-length", label = "Sort section body lines by length" },
     { id = "section-body-lines-dedupe", label = "Dedupe section body lines" },
     { id = "section-body-lines-number", label = "Number section body lines" },
+    { id = "section-body-lines-alpha-desc", label = "Sort section body lines reverse alphabetically" },
+    { id = "section-body-lines-length-desc", label = "Sort section body lines by length descending" },
+    { id = "section-body-lines-words-asc", label = "Sort section body lines by word count" },
+    { id = "section-body-lines-words-desc", label = "Sort section body lines by word count descending" },
+    { id = "section-body-lines-indent", label = "Sort section body lines by indentation" },
     { id = "section-body-longest-paragraph", label = "Insert section body longest paragraph length" },
     { id = "section-body-shortest-paragraph", label = "Insert section body shortest paragraph length" },
     { id = "section-body-average-paragraph", label = "Insert section body average paragraph length" },
@@ -2797,6 +2802,16 @@ function UI:run_palette_command(id)
     self.app:arrange_section_body_lines_dedupe()
   elseif id == "section-body-lines-number" then
     self.app:arrange_section_body_lines_number()
+  elseif id == "section-body-lines-alpha-desc" then
+    self.app:arrange_section_body_lines_alpha_desc()
+  elseif id == "section-body-lines-length-desc" then
+    self.app:arrange_section_body_lines_length_desc()
+  elseif id == "section-body-lines-words-asc" then
+    self.app:arrange_section_body_lines_words_asc()
+  elseif id == "section-body-lines-words-desc" then
+    self.app:arrange_section_body_lines_words_desc()
+  elseif id == "section-body-lines-indent" then
+    self.app:arrange_section_body_lines_indent()
   elseif id == "section-body-longest-paragraph" then
     self.app:insert_section_body_longest_paragraph()
   elseif id == "section-body-shortest-paragraph" then
