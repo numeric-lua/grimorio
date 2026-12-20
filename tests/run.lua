@@ -1101,6 +1101,26 @@ test("extracts head and tail section body sentences", function()
   eq(Format.section_tail_sentences("", 3), "")
 end)
 
+test("computes paragraph line count band percentages", function()
+  local function paragraph(lines)
+    local parts = {}
+    for index = 1, lines do parts[index] = "line" end
+    return table.concat(parts, "\n")
+  end
+  local text = table.concat({
+    paragraph(1), paragraph(2), paragraph(4), paragraph(8), paragraph(12),
+  }, "\n\n")
+  local stats = Format.section_paragraph_line_percentages(text)
+  eq(stats.one, 20)
+  eq(stats.two, 20)
+  eq(stats.three_five, 20)
+  eq(stats.six_ten, 20)
+  eq(stats.eleven_plus, 20)
+  stats = Format.section_paragraph_line_percentages("")
+  eq(stats.one, 0)
+  eq(stats.eleven_plus, 0)
+end)
+
 test("counts paragraphs by line count bands", function()
   local function paragraph(lines)
     local parts = {}

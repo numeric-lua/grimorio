@@ -3319,6 +3319,16 @@ function Format.section_tail_sentences(text, count)
   return table.concat(result, " ")
 end
 
+function Format.section_paragraph_line_percentages(text)
+  local counts = Format.section_paragraph_line_counts(text)
+  local total = counts.one + counts.two + counts.three_five +
+    counts.six_ten + counts.eleven_plus
+  for key, value in pairs(counts) do
+    counts[key] = total > 0 and value / total * 100 or 0
+  end
+  return counts
+end
+
 function Format.section_paragraph_line_counts(text)
   local counts = { one = 0, two = 0, three_five = 0, six_ten = 0,
     eleven_plus = 0 }

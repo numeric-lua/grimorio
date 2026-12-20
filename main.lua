@@ -2647,6 +2647,37 @@ function App:keep_section_body_huge_lines()
     "kept only lines over 120 characters")
 end
 
+function App:insert_section_body_paragraph_line_percentage(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_paragraph_line_percentages(body)[key]
+  self:insert_snippet(string.format("%.1f%%", value), label)
+end
+
+function App:insert_section_body_one_line_paragraph_percentage()
+  self:insert_section_body_paragraph_line_percentage("one",
+    "section body 1-line paragraph percentage")
+end
+function App:insert_section_body_two_line_paragraph_percentage()
+  self:insert_section_body_paragraph_line_percentage("two",
+    "section body 2-line paragraph percentage")
+end
+function App:insert_section_body_three_to_five_line_paragraph_percentage()
+  self:insert_section_body_paragraph_line_percentage("three_five",
+    "section body 3-5 line paragraph percentage")
+end
+function App:insert_section_body_six_to_ten_line_paragraph_percentage()
+  self:insert_section_body_paragraph_line_percentage("six_ten",
+    "section body 6-10 line paragraph percentage")
+end
+function App:insert_section_body_eleven_plus_line_paragraph_percentage()
+  self:insert_section_body_paragraph_line_percentage("eleven_plus",
+    "section body 11+ line paragraph percentage")
+end
+
 function App:insert_section_body_paragraph_line_count(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

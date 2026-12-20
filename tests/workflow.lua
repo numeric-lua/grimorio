@@ -71,6 +71,11 @@ local calls = {
   section_body_ins_overview_csv = 0, section_body_ins_line_csv = 0,
   section_body_ins_vocab_csv = 0, section_body_ins_sentence_csv = 0,
   section_body_ins_paragraph_csv = 0,
+  section_body_one_line_paragraph_percentage = 0,
+  section_body_two_line_paragraph_percentage = 0,
+  section_body_three_five_line_paragraph_percentage = 0,
+  section_body_six_ten_line_paragraph_percentage = 0,
+  section_body_eleven_plus_line_paragraph_percentage = 0,
   section_body_one_line_paragraph_count = 0,
   section_body_two_line_paragraph_count = 0,
   section_body_three_five_line_paragraph_count = 0,
@@ -647,6 +652,11 @@ local app = {
   insert_section_body_vocabulary_csv = function(self) calls.section_body_ins_vocab_csv = calls.section_body_ins_vocab_csv + 1 end,
   insert_section_body_sentence_csv = function(self) calls.section_body_ins_sentence_csv = calls.section_body_ins_sentence_csv + 1 end,
   insert_section_body_paragraph_csv = function(self) calls.section_body_ins_paragraph_csv = calls.section_body_ins_paragraph_csv + 1 end,
+  insert_section_body_one_line_paragraph_percentage = function(self) calls.section_body_one_line_paragraph_percentage = calls.section_body_one_line_paragraph_percentage + 1 end,
+  insert_section_body_two_line_paragraph_percentage = function(self) calls.section_body_two_line_paragraph_percentage = calls.section_body_two_line_paragraph_percentage + 1 end,
+  insert_section_body_three_to_five_line_paragraph_percentage = function(self) calls.section_body_three_five_line_paragraph_percentage = calls.section_body_three_five_line_paragraph_percentage + 1 end,
+  insert_section_body_six_to_ten_line_paragraph_percentage = function(self) calls.section_body_six_ten_line_paragraph_percentage = calls.section_body_six_ten_line_paragraph_percentage + 1 end,
+  insert_section_body_eleven_plus_line_paragraph_percentage = function(self) calls.section_body_eleven_plus_line_paragraph_percentage = calls.section_body_eleven_plus_line_paragraph_percentage + 1 end,
   insert_section_body_one_line_paragraph_count = function(self) calls.section_body_one_line_paragraph_count = calls.section_body_one_line_paragraph_count + 1 end,
   insert_section_body_two_line_paragraph_count = function(self) calls.section_body_two_line_paragraph_count = calls.section_body_two_line_paragraph_count + 1 end,
   insert_section_body_three_to_five_line_paragraph_count = function(self) calls.section_body_three_five_line_paragraph_count = calls.section_body_three_five_line_paragraph_count + 1 end,
@@ -1837,6 +1847,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-vocabulary-tsv",
     "section-body-insert-sentence-tsv",
     "section-body-insert-paragraph-tsv",
+    "section-body-one-line-paragraph-percentage",
+    "section-body-two-line-paragraph-percentage",
+    "section-body-three-to-five-line-paragraph-percentage",
+    "section-body-six-to-ten-line-paragraph-percentage",
+    "section-body-eleven-plus-line-paragraph-percentage",
     "section-body-one-line-paragraph-count",
     "section-body-two-line-paragraph-count",
     "section-body-three-to-five-line-paragraph-count",
@@ -2879,6 +2894,17 @@ assert(calls.section_body_ins_overview_tsv == 1 and
   calls.section_body_ins_sentence_tsv == 1 and
   calls.section_body_ins_paragraph_tsv == 1,
   "palette section-body summary TSV insertions are miswired")
+ui:run_palette_command("section-body-one-line-paragraph-percentage")
+ui:run_palette_command("section-body-two-line-paragraph-percentage")
+ui:run_palette_command("section-body-three-to-five-line-paragraph-percentage")
+ui:run_palette_command("section-body-six-to-ten-line-paragraph-percentage")
+ui:run_palette_command("section-body-eleven-plus-line-paragraph-percentage")
+assert(calls.section_body_one_line_paragraph_percentage == 1 and
+  calls.section_body_two_line_paragraph_percentage == 1 and
+  calls.section_body_three_five_line_paragraph_percentage == 1 and
+  calls.section_body_six_ten_line_paragraph_percentage == 1 and
+  calls.section_body_eleven_plus_line_paragraph_percentage == 1,
+  "palette section-body paragraph line percentages are miswired")
 ui:run_palette_command("section-body-one-line-paragraph-count")
 ui:run_palette_command("section-body-two-line-paragraph-count")
 ui:run_palette_command("section-body-three-to-five-line-paragraph-count")
