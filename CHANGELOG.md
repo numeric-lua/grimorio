@@ -44,6 +44,11 @@
 - sort current section body lines by descending word count;
 - sort current section body lines by indentation;
 - insert the current section body longest line text;
+- insert the current section body 1-2 character word count;
+- insert the current section body 3-4 character word count;
+- insert the current section body 5-6 character word count;
+- insert the current section body 7-10 character word count;
+- insert the current section body 11+ character word count;
 - insert the current section body 1-2 character word percentage;
 - insert the current section body 3-4 character word percentage;
 - insert the current section body 5-6 character word percentage;

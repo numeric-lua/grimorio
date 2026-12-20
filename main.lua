@@ -2647,6 +2647,37 @@ function App:keep_section_body_huge_lines()
     "kept only lines over 120 characters")
 end
 
+function App:insert_section_body_word_length_count(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_word_length_counts(body)[key]
+  self:insert_snippet(tostring(value), label)
+end
+
+function App:insert_section_body_tiny_word_count()
+  self:insert_section_body_word_length_count("tiny",
+    "section body 1-2 character word count")
+end
+function App:insert_section_body_small_word_count()
+  self:insert_section_body_word_length_count("small",
+    "section body 3-4 character word count")
+end
+function App:insert_section_body_medium_word_count()
+  self:insert_section_body_word_length_count("medium",
+    "section body 5-6 character word count")
+end
+function App:insert_section_body_long_word_length_count()
+  self:insert_section_body_word_length_count("long",
+    "section body 7-10 character word count")
+end
+function App:insert_section_body_huge_word_count()
+  self:insert_section_body_word_length_count("huge",
+    "section body 11+ character word count")
+end
+
 function App:insert_section_body_word_length_percentage(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

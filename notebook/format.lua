@@ -3206,6 +3206,21 @@ local function section_word_length_bucket(word)
   return "huge"
 end
 
+function Format.section_word_length_counts(text)
+  local buckets = { tiny = 0, small = 0, medium = 0, long = 0, huge = 0 }
+  for word in (text or ""):gmatch("%S+") do
+    local length = #word
+    local bucket
+    if length <= 2 then bucket = "tiny"
+    elseif length <= 4 then bucket = "small"
+    elseif length <= 6 then bucket = "medium"
+    elseif length <= 10 then bucket = "long"
+    else bucket = "huge" end
+    buckets[bucket] = buckets[bucket] + 1
+  end
+  return buckets
+end
+
 function Format.section_word_length_percentages(text)
   local buckets = { tiny = 0, small = 0, medium = 0, long = 0, huge = 0 }
   local total = 0
