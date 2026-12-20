@@ -1055,6 +1055,11 @@ function UI:palette_commands()
     { id = "section-body-wrap-120", label = "Wrap section body at 120 columns" },
     { id = "section-body-wrap-72", label = "Wrap section body at 72 columns" },
     { id = "section-body-wrap-80", label = "Wrap section body at 80 columns" },
+    { id = "section-body-insert-1-2-words", label = "Insert section body 1-2 character words" },
+    { id = "section-body-insert-3-4-words", label = "Insert section body 3-4 character words" },
+    { id = "section-body-insert-5-6-words", label = "Insert section body 5-6 character words" },
+    { id = "section-body-insert-7-10-words", label = "Insert section body 7-10 character words" },
+    { id = "section-body-insert-11-plus-words", label = "Insert section body 11+ character words" },
     { id = "section-body-copy-1-2-words", label = "Copy section body 1-2 character words" },
     { id = "section-body-copy-3-4-words", label = "Copy section body 3-4 character words" },
     { id = "section-body-copy-5-6-words", label = "Copy section body 5-6 character words" },
@@ -2184,6 +2189,16 @@ function UI:run_palette_command(id)
   elseif id == "section-body-wrap-120" then self.app:section_body_wrap_120()
   elseif id == "section-body-wrap-72" then self.app:section_body_wrap_72()
   elseif id == "section-body-wrap-80" then self.app:section_body_wrap_80()
+  elseif id == "section-body-insert-1-2-words" then
+    self.app:insert_section_body_1_2_words()
+  elseif id == "section-body-insert-3-4-words" then
+    self.app:insert_section_body_3_4_words()
+  elseif id == "section-body-insert-5-6-words" then
+    self.app:insert_section_body_5_6_words()
+  elseif id == "section-body-insert-7-10-words" then
+    self.app:insert_section_body_7_10_words()
+  elseif id == "section-body-insert-11-plus-words" then
+    self.app:insert_section_body_11_plus_words()
   elseif id == "section-body-copy-1-2-words" then
     self.app:copy_section_body_1_2_words()
   elseif id == "section-body-copy-3-4-words" then

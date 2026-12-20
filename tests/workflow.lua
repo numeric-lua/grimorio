@@ -71,6 +71,11 @@ local calls = {
   section_body_ins_overview_csv = 0, section_body_ins_line_csv = 0,
   section_body_ins_vocab_csv = 0, section_body_ins_sentence_csv = 0,
   section_body_ins_paragraph_csv = 0,
+  section_body_insert_1_2_words = 0,
+  section_body_insert_3_4_words = 0,
+  section_body_insert_5_6_words = 0,
+  section_body_insert_7_10_words = 0,
+  section_body_insert_11_plus_words = 0,
   section_body_copy_1_2_words = 0,
   section_body_copy_3_4_words = 0,
   section_body_copy_5_6_words = 0,
@@ -637,6 +642,11 @@ local app = {
   insert_section_body_vocabulary_csv = function(self) calls.section_body_ins_vocab_csv = calls.section_body_ins_vocab_csv + 1 end,
   insert_section_body_sentence_csv = function(self) calls.section_body_ins_sentence_csv = calls.section_body_ins_sentence_csv + 1 end,
   insert_section_body_paragraph_csv = function(self) calls.section_body_ins_paragraph_csv = calls.section_body_ins_paragraph_csv + 1 end,
+  insert_section_body_1_2_words = function(self) calls.section_body_insert_1_2_words = calls.section_body_insert_1_2_words + 1 end,
+  insert_section_body_3_4_words = function(self) calls.section_body_insert_3_4_words = calls.section_body_insert_3_4_words + 1 end,
+  insert_section_body_5_6_words = function(self) calls.section_body_insert_5_6_words = calls.section_body_insert_5_6_words + 1 end,
+  insert_section_body_7_10_words = function(self) calls.section_body_insert_7_10_words = calls.section_body_insert_7_10_words + 1 end,
+  insert_section_body_11_plus_words = function(self) calls.section_body_insert_11_plus_words = calls.section_body_insert_11_plus_words + 1 end,
   copy_section_body_1_2_words = function(self) calls.section_body_copy_1_2_words = calls.section_body_copy_1_2_words + 1 end,
   copy_section_body_3_4_words = function(self) calls.section_body_copy_3_4_words = calls.section_body_copy_3_4_words + 1 end,
   copy_section_body_5_6_words = function(self) calls.section_body_copy_5_6_words = calls.section_body_copy_5_6_words + 1 end,
@@ -1817,7 +1827,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-vocabulary-tsv",
     "section-body-insert-sentence-tsv",
     "section-body-insert-paragraph-tsv",
-    "section-body-copy-1-2-words", "section-body-copy-3-4-words",
+    "section-body-insert-1-2-words", "section-body-insert-3-4-words",
+    "section-body-insert-5-6-words", "section-body-insert-7-10-words",
+    "section-body-insert-11-plus-words", "section-body-copy-1-2-words",
+    "section-body-copy-3-4-words",
     "section-body-copy-5-6-words", "section-body-copy-7-10-words",
     "section-body-copy-11-plus-words", "section-body-word-length-tiny-count",
     "section-body-word-length-small-count",
@@ -2851,6 +2864,17 @@ assert(calls.section_body_ins_overview_tsv == 1 and
   calls.section_body_ins_sentence_tsv == 1 and
   calls.section_body_ins_paragraph_tsv == 1,
   "palette section-body summary TSV insertions are miswired")
+ui:run_palette_command("section-body-insert-1-2-words")
+ui:run_palette_command("section-body-insert-3-4-words")
+ui:run_palette_command("section-body-insert-5-6-words")
+ui:run_palette_command("section-body-insert-7-10-words")
+ui:run_palette_command("section-body-insert-11-plus-words")
+assert(calls.section_body_insert_1_2_words == 1 and
+  calls.section_body_insert_3_4_words == 1 and
+  calls.section_body_insert_5_6_words == 1 and
+  calls.section_body_insert_7_10_words == 1 and
+  calls.section_body_insert_11_plus_words == 1,
+  "palette section-body ranged word insertions are miswired")
 ui:run_palette_command("section-body-copy-1-2-words")
 ui:run_palette_command("section-body-copy-3-4-words")
 ui:run_palette_command("section-body-copy-5-6-words")
