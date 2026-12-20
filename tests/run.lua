@@ -535,6 +535,25 @@ test("keeps lines by length bucket in section body in place", function()
   eq(notebook:keep_current_section_body_length_bucket("short"), false)
 end)
 
+test("arranges section paragraphs by extra orderings", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\n## B\npara one\n\nmulti\nline\n\npara two words\n\nzz\n# C\nend"
+  local function run(mode)
+    local notebook = Notebook.new({ cells = {
+      { kind = "markdown", source = source },
+    } })
+    local cell = notebook.cells[1]
+    cell.cursor = source:find("## B", 1, true)
+    eq(notebook:arrange_section_paragraphs(mode), true)
+    return cell.source
+  end
+  eq(run("alpha_desc"), "# A\n## B\nzz\n\npara two words\n\npara one\n\nmulti\nline\n# C\nend")
+  eq(run("length_desc"), "# A\n## B\npara two words\n\nmulti\nline\n\npara one\n\nzz\n# C\nend")
+  eq(run("words_desc"), "# A\n## B\npara two words\n\nmulti\nline\n\npara one\n\nzz\n# C\nend")
+  eq(run("lines"), "# A\n## B\npara one\n\npara two words\n\nzz\n\nmulti\nline\n# C\nend")
+  eq(run("lines_desc"), "# A\n## B\nmulti\nline\n\npara one\n\npara two words\n\nzz\n# C\nend")
+end)
+
 test("arranges section body lines by extra orderings", function()
   local Notebook = require("notebook.model")
   local source = "# A\n## B\nzz\na\n  b b\nccc\n# C\nend"

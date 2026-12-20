@@ -4304,6 +4304,21 @@ end
 function App:arrange_section_dedupe()
   self:arrange_section("dedupe", "deduplicated")
 end
+function App:arrange_section_alpha_desc()
+  self:arrange_section("alpha_desc", "sorted reverse alphabetically")
+end
+function App:arrange_section_length_desc()
+  self:arrange_section("length_desc", "sorted by length descending")
+end
+function App:arrange_section_words_desc()
+  self:arrange_section("words_desc", "sorted by word count descending")
+end
+function App:arrange_section_lines()
+  self:arrange_section("lines", "sorted by line count")
+end
+function App:arrange_section_lines_desc()
+  self:arrange_section("lines_desc", "sorted by line count descending")
+end
 
 function App:strip_section_markup(mode, label)
   local text = self:notebook():current_section_text()

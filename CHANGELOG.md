@@ -33,6 +33,11 @@
 - insert the current section body average line length;
 - insert the current section body blank line count;
 - insert the current section body nonblank line count;
+- sort section paragraphs reverse alphabetically;
+- sort section paragraphs by length descending;
+- sort section paragraphs by word count descending;
+- sort section paragraphs by line count;
+- sort section paragraphs by line count descending;
 - sort current section body lines reverse alphabetically;
 - sort current section body lines by length descending;
 - sort current section body lines by word count;

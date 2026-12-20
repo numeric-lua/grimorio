@@ -346,6 +346,9 @@ local calls = {
   section_body_sentence = 0, section_body_toggle = 0,
   section_sort_alpha = 0, section_sort_reverse = 0,
   section_sort_length = 0, section_sort_words = 0, section_dedupe = 0,
+  section_sort_alpha_desc = 0, section_sort_length_desc = 0,
+  section_sort_words_desc = 0, section_sort_lines = 0,
+  section_sort_lines_desc = 0,
   section_strip_links = 0, section_strip_wiki = 0, section_strip_tags = 0,
   section_strip_emphasis = 0, section_strip_code = 0,
   section_copy_md_links = 0, section_copy_wiki_links = 0,
@@ -993,6 +996,11 @@ local app = {
   arrange_section_reverse = function(self) calls.section_sort_reverse = calls.section_sort_reverse + 1 end,
   arrange_section_length = function(self) calls.section_sort_length = calls.section_sort_length + 1 end,
   arrange_section_words = function(self) calls.section_sort_words = calls.section_sort_words + 1 end,
+  arrange_section_alpha_desc = function(self) calls.section_sort_alpha_desc = calls.section_sort_alpha_desc + 1 end,
+  arrange_section_length_desc = function(self) calls.section_sort_length_desc = calls.section_sort_length_desc + 1 end,
+  arrange_section_words_desc = function(self) calls.section_sort_words_desc = calls.section_sort_words_desc + 1 end,
+  arrange_section_lines = function(self) calls.section_sort_lines = calls.section_sort_lines + 1 end,
+  arrange_section_lines_desc = function(self) calls.section_sort_lines_desc = calls.section_sort_lines_desc + 1 end,
   arrange_section_dedupe = function(self) calls.section_dedupe = calls.section_dedupe + 1 end,
   strip_section_links = function(self) calls.section_strip_links = calls.section_strip_links + 1 end,
   strip_section_wiki_links = function(self) calls.section_strip_wiki = calls.section_strip_wiki + 1 end,
@@ -2023,7 +2031,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-lower", "section-body-title",
     "section-body-sentence", "section-body-toggle", "section-sort-alpha",
     "section-sort-reverse", "section-sort-length",
-    "section-sort-words", "section-dedupe", "section-strip-links",
+    "section-sort-words", "section-sort-alpha-desc",
+    "section-sort-length-desc", "section-sort-words-desc",
+    "section-sort-lines", "section-sort-lines-desc", "section-dedupe",
+    "section-strip-links",
     "section-strip-wiki", "section-strip-tags",
     "section-strip-emphasis", "section-strip-code",
     "section-copy-markdown-links", "section-copy-wiki-links",
@@ -3567,6 +3578,15 @@ ui:run_palette_command("section-sort-alpha")
 ui:run_palette_command("section-sort-reverse")
 ui:run_palette_command("section-sort-length")
 ui:run_palette_command("section-sort-words")
+ui:run_palette_command("section-sort-alpha-desc")
+ui:run_palette_command("section-sort-length-desc")
+ui:run_palette_command("section-sort-words-desc")
+ui:run_palette_command("section-sort-lines")
+ui:run_palette_command("section-sort-lines-desc")
+assert(calls.section_sort_alpha_desc == 1 and
+  calls.section_sort_length_desc == 1 and calls.section_sort_words_desc == 1 and
+  calls.section_sort_lines == 1 and calls.section_sort_lines_desc == 1,
+  "palette section paragraph extra sorts are miswired")
 ui:run_palette_command("section-dedupe")
 assert(calls.section_sort_alpha == 1 and calls.section_sort_reverse == 1 and
   calls.section_sort_length == 1 and calls.section_sort_words == 1 and

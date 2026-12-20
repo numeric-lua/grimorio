@@ -1449,6 +1449,11 @@ function UI:palette_commands()
     { id = "section-sort-reverse", label = "Reverse section paragraphs" },
     { id = "section-sort-length", label = "Sort section paragraphs by length" },
     { id = "section-sort-words", label = "Sort section paragraphs by word count" },
+    { id = "section-sort-alpha-desc", label = "Sort section paragraphs reverse alphabetically" },
+    { id = "section-sort-length-desc", label = "Sort section paragraphs by length descending" },
+    { id = "section-sort-words-desc", label = "Sort section paragraphs by word count descending" },
+    { id = "section-sort-lines", label = "Sort section paragraphs by line count" },
+    { id = "section-sort-lines-desc", label = "Sort section paragraphs by line count descending" },
     { id = "section-dedupe", label = "Dedupe section paragraphs" },
     { id = "section-strip-links", label = "Strip Markdown links from section" },
     { id = "section-strip-wiki", label = "Strip wiki links from section" },
@@ -2923,6 +2928,16 @@ function UI:run_palette_command(id)
   elseif id == "section-sort-reverse" then self.app:arrange_section_reverse()
   elseif id == "section-sort-length" then self.app:arrange_section_length()
   elseif id == "section-sort-words" then self.app:arrange_section_words()
+  elseif id == "section-sort-alpha-desc" then
+    self.app:arrange_section_alpha_desc()
+  elseif id == "section-sort-length-desc" then
+    self.app:arrange_section_length_desc()
+  elseif id == "section-sort-words-desc" then
+    self.app:arrange_section_words_desc()
+  elseif id == "section-sort-lines" then
+    self.app:arrange_section_lines()
+  elseif id == "section-sort-lines-desc" then
+    self.app:arrange_section_lines_desc()
   elseif id == "section-dedupe" then self.app:arrange_section_dedupe()
   elseif id == "section-strip-links" then self.app:strip_section_links()
   elseif id == "section-strip-wiki" then self.app:strip_section_wiki_links()

@@ -4333,6 +4333,33 @@ function Notebook:arrange_section_paragraphs(mode)
       if left == right then return a < b end
       return left < right
     end)
+  elseif mode == "alpha_desc" then
+    table.sort(paragraphs, function(a, b) return a > b end)
+  elseif mode == "length_desc" then
+    table.sort(paragraphs, function(a, b)
+      if #a == #b then return a < b end
+      return #a > #b
+    end)
+  elseif mode == "words_desc" then
+    table.sort(paragraphs, function(a, b)
+      local left, right = words(a), words(b)
+      if left == right then return a < b end
+      return left > right
+    end)
+  elseif mode == "lines" then
+    local function lines(value) return select(2, value:gsub("\n", "")) + 1 end
+    table.sort(paragraphs, function(a, b)
+      local left, right = lines(a), lines(b)
+      if left == right then return a < b end
+      return left < right
+    end)
+  elseif mode == "lines_desc" then
+    local function lines(value) return select(2, value:gsub("\n", "")) + 1 end
+    table.sort(paragraphs, function(a, b)
+      local left, right = lines(a), lines(b)
+      if left == right then return a < b end
+      return left > right
+    end)
   elseif mode == "dedupe" then
     local seen, unique = {}, {}
     for _, paragraph in ipairs(paragraphs) do
