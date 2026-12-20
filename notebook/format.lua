@@ -3454,6 +3454,17 @@ function Format.section_remove_lines_in_length_bucket(text, key)
   return table.concat(lines, "\n")
 end
 
+function Format.section_line_length_counts(text)
+  local buckets = { short = 0, medium = 0, long = 0, very_long = 0, huge = 0 }
+  for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+    if line:match("%S") then
+      local bucket = section_line_length_bucket(line)
+      buckets[bucket] = buckets[bucket] + 1
+    end
+  end
+  return buckets
+end
+
 function Format.section_line_length_percentages(text)
   local buckets = { short = 0, medium = 0, long = 0, very_long = 0, huge = 0 }
   local total = 0

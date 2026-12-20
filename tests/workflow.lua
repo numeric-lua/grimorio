@@ -106,6 +106,11 @@ local calls = {
   section_body_copy_long_lines = 0,
   section_body_copy_very_long_lines = 0,
   section_body_copy_huge_lines = 0,
+  section_body_short_line_count = 0,
+  section_body_medium_line_count = 0,
+  section_body_long_line_count = 0,
+  section_body_very_long_line_count = 0,
+  section_body_huge_line_count = 0,
   section_body_short_line_pct = 0,
   section_body_medium_line_pct = 0,
   section_body_long_line_pct = 0,
@@ -657,6 +662,11 @@ local app = {
   copy_section_body_long_lines = function(self) calls.section_body_copy_long_lines = calls.section_body_copy_long_lines + 1 end,
   copy_section_body_very_long_lines = function(self) calls.section_body_copy_very_long_lines = calls.section_body_copy_very_long_lines + 1 end,
   copy_section_body_huge_lines = function(self) calls.section_body_copy_huge_lines = calls.section_body_copy_huge_lines + 1 end,
+  insert_section_body_short_line_count = function(self) calls.section_body_short_line_count = calls.section_body_short_line_count + 1 end,
+  insert_section_body_medium_line_count = function(self) calls.section_body_medium_line_count = calls.section_body_medium_line_count + 1 end,
+  insert_section_body_long_line_count = function(self) calls.section_body_long_line_count = calls.section_body_long_line_count + 1 end,
+  insert_section_body_very_long_line_count = function(self) calls.section_body_very_long_line_count = calls.section_body_very_long_line_count + 1 end,
+  insert_section_body_huge_line_count = function(self) calls.section_body_huge_line_count = calls.section_body_huge_line_count + 1 end,
   insert_section_body_short_line_length_percentage = function(self) calls.section_body_short_line_pct = calls.section_body_short_line_pct + 1 end,
   insert_section_body_medium_line_length_percentage = function(self) calls.section_body_medium_line_pct = calls.section_body_medium_line_pct + 1 end,
   insert_section_body_long_line_length_percentage = function(self) calls.section_body_long_line_pct = calls.section_body_long_line_pct + 1 end,
@@ -1809,7 +1819,10 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-huge-lines", "section-body-copy-short-lines",
     "section-body-copy-medium-lines",
     "section-body-copy-long-lines", "section-body-copy-very-long-lines",
-    "section-body-copy-huge-lines", "section-body-short-line-length-percentage",
+    "section-body-copy-huge-lines",
+    "section-body-short-line-count", "section-body-medium-line-count",
+    "section-body-long-line-count", "section-body-very-long-line-count",
+    "section-body-huge-line-count", "section-body-short-line-length-percentage",
     "section-body-medium-line-length-percentage",
     "section-body-long-line-length-percentage",
     "section-body-very-long-line-percentage",
@@ -2888,6 +2901,17 @@ assert(calls.section_body_copy_short_lines == 1 and
   calls.section_body_copy_very_long_lines == 1 and
   calls.section_body_copy_huge_lines == 1,
   "palette section-body line length copies are miswired")
+ui:run_palette_command("section-body-short-line-count")
+ui:run_palette_command("section-body-medium-line-count")
+ui:run_palette_command("section-body-long-line-count")
+ui:run_palette_command("section-body-very-long-line-count")
+ui:run_palette_command("section-body-huge-line-count")
+assert(calls.section_body_short_line_count == 1 and
+  calls.section_body_medium_line_count == 1 and
+  calls.section_body_long_line_count == 1 and
+  calls.section_body_very_long_line_count == 1 and
+  calls.section_body_huge_line_count == 1,
+  "palette section-body line length counts are miswired")
 ui:run_palette_command("section-body-short-line-length-percentage")
 ui:run_palette_command("section-body-medium-line-length-percentage")
 ui:run_palette_command("section-body-long-line-length-percentage")

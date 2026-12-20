@@ -2835,6 +2835,37 @@ function App:copy_section_body_huge_lines()
     "lines over 120 characters")
 end
 
+function App:insert_section_body_line_length_count(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_line_length_counts(body)[key]
+  self:insert_snippet(tostring(value), label)
+end
+
+function App:insert_section_body_short_line_count()
+  self:insert_section_body_line_length_count("short",
+    "section body up to 20 character line count")
+end
+function App:insert_section_body_medium_line_count()
+  self:insert_section_body_line_length_count("medium",
+    "section body 21-40 character line count")
+end
+function App:insert_section_body_long_line_count()
+  self:insert_section_body_line_length_count("long",
+    "section body 41-80 character line count")
+end
+function App:insert_section_body_very_long_line_count()
+  self:insert_section_body_line_length_count("very_long",
+    "section body 81-120 character line count")
+end
+function App:insert_section_body_huge_line_count()
+  self:insert_section_body_line_length_count("huge",
+    "section body over 120 character line count")
+end
+
 function App:insert_section_body_line_length_percentage(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

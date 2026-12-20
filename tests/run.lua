@@ -1180,6 +1180,22 @@ test("removes nonblank lines by length bucket", function()
   eq(Format.section_remove_lines_in_length_bucket(text, "bogus"), nil)
 end)
 
+test("counts lines in length buckets", function()
+  local text = table.concat({
+    string.rep("a", 20), string.rep("b", 30), string.rep("c", 50),
+    string.rep("d", 100), string.rep("e", 130),
+  }, "\n")
+  local counts = Format.section_line_length_counts(text)
+  eq(counts.short, 1)
+  eq(counts.medium, 1)
+  eq(counts.long, 1)
+  eq(counts.very_long, 1)
+  eq(counts.huge, 1)
+  counts = Format.section_line_length_counts("")
+  eq(counts.short, 0)
+  eq(counts.huge, 0)
+end)
+
 test("computes line length bucket percentages", function()
   local text = table.concat({
     string.rep("a", 20), string.rep("b", 30), string.rep("c", 50),

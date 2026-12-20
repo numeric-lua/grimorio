@@ -1090,6 +1090,11 @@ function UI:palette_commands()
     { id = "section-body-copy-long-lines", label = "Copy section body lines with 41-80 characters" },
     { id = "section-body-copy-very-long-lines", label = "Copy section body lines with 81-120 characters" },
     { id = "section-body-copy-huge-lines", label = "Copy section body lines over 120 characters" },
+    { id = "section-body-short-line-count", label = "Insert section body up to 20 character line count" },
+    { id = "section-body-medium-line-count", label = "Insert section body 21-40 character line count" },
+    { id = "section-body-long-line-count", label = "Insert section body 41-80 character line count" },
+    { id = "section-body-very-long-line-count", label = "Insert section body 81-120 character line count" },
+    { id = "section-body-huge-line-count", label = "Insert section body over 120 character line count" },
     { id = "section-body-short-line-length-percentage", label = "Insert section body up to 20 character line percentage" },
     { id = "section-body-medium-line-length-percentage", label = "Insert section body 21-40 character line percentage" },
     { id = "section-body-long-line-length-percentage", label = "Insert section body 41-80 character line percentage" },
@@ -2239,6 +2244,16 @@ function UI:run_palette_command(id)
     self.app:copy_section_body_very_long_lines()
   elseif id == "section-body-copy-huge-lines" then
     self.app:copy_section_body_huge_lines()
+  elseif id == "section-body-short-line-count" then
+    self.app:insert_section_body_short_line_count()
+  elseif id == "section-body-medium-line-count" then
+    self.app:insert_section_body_medium_line_count()
+  elseif id == "section-body-long-line-count" then
+    self.app:insert_section_body_long_line_count()
+  elseif id == "section-body-very-long-line-count" then
+    self.app:insert_section_body_very_long_line_count()
+  elseif id == "section-body-huge-line-count" then
+    self.app:insert_section_body_huge_line_count()
   elseif id == "section-body-short-line-length-percentage" then
     self.app:insert_section_body_short_line_length_percentage()
   elseif id == "section-body-medium-line-length-percentage" then
