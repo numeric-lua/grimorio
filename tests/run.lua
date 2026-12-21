@@ -520,6 +520,20 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("removes sentences by word count band in place", function()
+  local Notebook = require("notebook.model")
+  local short = "s s s s s s s s."
+  local source = "# A\n## B\none two three. " .. short .. "\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:remove_current_section_body_sentence_word_band("tiny"), true)
+  eq(cell.source, "# A\n## B\n" .. short .. "\n# C\nend")
+  eq(notebook:remove_current_section_body_sentence_word_band("tiny"), false)
+end)
+
 test("keeps paragraphs by line count band in place", function()
   local Notebook = require("notebook.model")
   local source = "# A\n## B\none\n\ntwo\nline\n\nthree\nline\nline\n# C\nend"
@@ -1115,6 +1129,24 @@ test("extracts head and tail section body words", function()
   eq(Format.section_head_words("", 5), "")
   eq(Format.section_tail_words("", 5), "")
   eq(Format.section_head_words("a b", 5), "a b")
+end)
+
+test("removes sentences by word count band", function()
+  local function sentence(marker, count)
+    local words = {}
+    for index = 1, count do words[index] = marker end
+    return table.concat(words, " ") .. "."
+  end
+  local sentences = {
+    sentence("t", 3), sentence("s", 8), sentence("m", 15),
+    sentence("l", 30), sentence("h", 45),
+  }
+  local text = table.concat(sentences, " ")
+  eq(Format.section_remove_sentences_in_word_count_band(text, "tiny"),
+    table.concat({ sentences[2], sentences[3], sentences[4], sentences[5] }, " "))
+  eq(Format.section_remove_sentences_in_word_count_band(text, "huge"),
+    table.concat({ sentences[1], sentences[2], sentences[3], sentences[4] }, " "))
+  eq(Format.section_remove_sentences_in_word_count_band(text, "bogus"), nil)
 end)
 
 test("counts sentences by word count band", function()
