@@ -1210,6 +1210,11 @@ function UI:palette_commands()
     { id = "section-body-insert-first-10-sentences", label = "Insert section body first 10 sentences" },
     { id = "section-body-insert-last-5-sentences", label = "Insert section body last 5 sentences" },
     { id = "section-body-insert-last-10-sentences", label = "Insert section body last 10 sentences" },
+    { id = "section-body-tiny-sentence-count", label = "Insert section body 1-5 word sentence count" },
+    { id = "section-body-short-sentence-count", label = "Insert section body 6-10 word sentence count" },
+    { id = "section-body-medium-sentence-count", label = "Insert section body 11-20 word sentence count" },
+    { id = "section-body-long-sentence-band-count", label = "Insert section body 21-40 word sentence count" },
+    { id = "section-body-huge-sentence-count", label = "Insert section body 41+ word sentence count" },
     { id = "section-body-tiny-sentence-percentage", label = "Insert section body 1-5 word sentence percentage" },
     { id = "section-body-short-sentence-percentage", label = "Insert section body 6-10 word sentence percentage" },
     { id = "section-body-medium-sentence-percentage", label = "Insert section body 11-20 word sentence percentage" },
@@ -2542,6 +2547,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_last_5_sentences()
   elseif id == "section-body-insert-last-10-sentences" then
     self.app:insert_section_body_last_10_sentences()
+  elseif id == "section-body-tiny-sentence-count" then
+    self.app:insert_section_body_tiny_sentence_count()
+  elseif id == "section-body-short-sentence-count" then
+    self.app:insert_section_body_short_sentence_count()
+  elseif id == "section-body-medium-sentence-count" then
+    self.app:insert_section_body_medium_sentence_count()
+  elseif id == "section-body-long-sentence-band-count" then
+    self.app:insert_section_body_long_sentence_band_count()
+  elseif id == "section-body-huge-sentence-count" then
+    self.app:insert_section_body_huge_sentence_count()
   elseif id == "section-body-tiny-sentence-percentage" then
     self.app:insert_section_body_tiny_sentence_percentage()
   elseif id == "section-body-short-sentence-percentage" then

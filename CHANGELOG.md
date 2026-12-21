@@ -189,6 +189,11 @@
 - insert the first 10 sentences of the current section body;
 - insert the last 5 sentences of the current section body;
 - insert the last 10 sentences of the current section body;
+- insert the current section body 1-5 word sentence count;
+- insert the current section body 6-10 word sentence count;
+- insert the current section body 11-20 word sentence count;
+- insert the current section body 21-40 word sentence count;
+- insert the current section body 41+ word sentence count;
 - insert the current section body 1-5 word sentence percentage;
 - insert the current section body 6-10 word sentence percentage;
 - insert the current section body 11-20 word sentence percentage;

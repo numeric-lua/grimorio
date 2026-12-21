@@ -3310,6 +3310,15 @@ local function sentence_word_count_band(sentence)
   return "huge"
 end
 
+function Format.section_sentence_word_count_counts(text)
+  local buckets = { tiny = 0, short = 0, medium = 0, long = 0, huge = 0 }
+  for _, sentence in ipairs(section_split_sentences(text)) do
+    local key = sentence_word_count_band(sentence)
+    buckets[key] = buckets[key] + 1
+  end
+  return buckets
+end
+
 function Format.section_sentence_word_count_percentages(text)
   local buckets = { tiny = 0, short = 0, medium = 0, long = 0, huge = 0 }
   local total = 0
