@@ -71,6 +71,11 @@ local calls = {
   section_body_ins_overview_csv = 0, section_body_ins_line_csv = 0,
   section_body_ins_vocab_csv = 0, section_body_ins_sentence_csv = 0,
   section_body_ins_paragraph_csv = 0,
+  section_body_insert_tiny_sentences = 0,
+  section_body_insert_short_sentences = 0,
+  section_body_insert_medium_sentences = 0,
+  section_body_insert_long_sentences_band = 0,
+  section_body_insert_huge_sentences = 0,
   section_body_copy_tiny_sentences = 0,
   section_body_copy_short_sentences = 0,
   section_body_copy_medium_sentences = 0,
@@ -677,6 +682,11 @@ local app = {
   insert_section_body_vocabulary_csv = function(self) calls.section_body_ins_vocab_csv = calls.section_body_ins_vocab_csv + 1 end,
   insert_section_body_sentence_csv = function(self) calls.section_body_ins_sentence_csv = calls.section_body_ins_sentence_csv + 1 end,
   insert_section_body_paragraph_csv = function(self) calls.section_body_ins_paragraph_csv = calls.section_body_ins_paragraph_csv + 1 end,
+  insert_section_body_tiny_sentences = function(self) calls.section_body_insert_tiny_sentences = calls.section_body_insert_tiny_sentences + 1 end,
+  insert_section_body_short_sentences = function(self) calls.section_body_insert_short_sentences = calls.section_body_insert_short_sentences + 1 end,
+  insert_section_body_medium_sentences = function(self) calls.section_body_insert_medium_sentences = calls.section_body_insert_medium_sentences + 1 end,
+  insert_section_body_long_sentences_band = function(self) calls.section_body_insert_long_sentences_band = calls.section_body_insert_long_sentences_band + 1 end,
+  insert_section_body_huge_sentences = function(self) calls.section_body_insert_huge_sentences = calls.section_body_insert_huge_sentences + 1 end,
   copy_section_body_tiny_sentences = function(self) calls.section_body_copy_tiny_sentences = calls.section_body_copy_tiny_sentences + 1 end,
   copy_section_body_short_sentences = function(self) calls.section_body_copy_short_sentences = calls.section_body_copy_short_sentences + 1 end,
   copy_section_body_medium_sentences = function(self) calls.section_body_copy_medium_sentences = calls.section_body_copy_medium_sentences + 1 end,
@@ -2005,6 +2015,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-first-10-sentences",
     "section-body-insert-last-5-sentences",
     "section-body-insert-last-10-sentences",
+    "section-body-insert-tiny-sentences",
+    "section-body-insert-short-sentences",
+    "section-body-insert-medium-sentences",
+    "section-body-insert-long-sentences-band",
+    "section-body-insert-huge-sentences",
     "section-body-copy-tiny-sentences",
     "section-body-copy-short-sentences",
     "section-body-copy-medium-sentences",
@@ -3287,6 +3302,17 @@ assert(calls.section_body_insert_first_3_sentences == 1 and
   calls.section_body_insert_last_5_sentences == 1 and
   calls.section_body_insert_last_10_sentences == 1,
   "palette section-body sentence slice insertions are miswired")
+ui:run_palette_command("section-body-insert-tiny-sentences")
+ui:run_palette_command("section-body-insert-short-sentences")
+ui:run_palette_command("section-body-insert-medium-sentences")
+ui:run_palette_command("section-body-insert-long-sentences-band")
+ui:run_palette_command("section-body-insert-huge-sentences")
+assert(calls.section_body_insert_tiny_sentences == 1 and
+  calls.section_body_insert_short_sentences == 1 and
+  calls.section_body_insert_medium_sentences == 1 and
+  calls.section_body_insert_long_sentences_band == 1 and
+  calls.section_body_insert_huge_sentences == 1,
+  "palette section-body sentence word band insertions are miswired")
 ui:run_palette_command("section-body-copy-tiny-sentences")
 ui:run_palette_command("section-body-copy-short-sentences")
 ui:run_palette_command("section-body-copy-medium-sentences")
