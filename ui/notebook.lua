@@ -1210,6 +1210,11 @@ function UI:palette_commands()
     { id = "section-body-insert-first-10-sentences", label = "Insert section body first 10 sentences" },
     { id = "section-body-insert-last-5-sentences", label = "Insert section body last 5 sentences" },
     { id = "section-body-insert-last-10-sentences", label = "Insert section body last 10 sentences" },
+    { id = "section-body-copy-tiny-sentences", label = "Copy section body 1-5 word sentences" },
+    { id = "section-body-copy-short-sentences", label = "Copy section body 6-10 word sentences" },
+    { id = "section-body-copy-medium-sentences", label = "Copy section body 11-20 word sentences" },
+    { id = "section-body-copy-long-sentences-band", label = "Copy section body 21-40 word sentences" },
+    { id = "section-body-copy-huge-sentences", label = "Copy section body 41+ word sentences" },
     { id = "section-body-copy-first-3-sentences", label = "Copy section body first 3 sentences" },
     { id = "section-body-copy-first-5-sentences", label = "Copy section body first 5 sentences" },
     { id = "section-body-copy-first-10-sentences", label = "Copy section body first 10 sentences" },
@@ -2527,6 +2532,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_last_5_sentences()
   elseif id == "section-body-insert-last-10-sentences" then
     self.app:insert_section_body_last_10_sentences()
+  elseif id == "section-body-copy-tiny-sentences" then
+    self.app:copy_section_body_tiny_sentences()
+  elseif id == "section-body-copy-short-sentences" then
+    self.app:copy_section_body_short_sentences()
+  elseif id == "section-body-copy-medium-sentences" then
+    self.app:copy_section_body_medium_sentences()
+  elseif id == "section-body-copy-long-sentences-band" then
+    self.app:copy_section_body_long_sentences_band()
+  elseif id == "section-body-copy-huge-sentences" then
+    self.app:copy_section_body_huge_sentences()
   elseif id == "section-body-copy-first-3-sentences" then
     self.app:copy_section_body_first_3_sentences()
   elseif id == "section-body-copy-first-5-sentences" then

@@ -1117,6 +1117,26 @@ test("extracts head and tail section body words", function()
   eq(Format.section_head_words("a b", 5), "a b")
 end)
 
+test("filters sentences by word count band", function()
+  local function sentence(marker, count)
+    local words = {}
+    for index = 1, count do words[index] = marker end
+    return table.concat(words, " ") .. "."
+  end
+  local sentences = {
+    sentence("t", 3), sentence("s", 8), sentence("m", 15),
+    sentence("l", 30), sentence("h", 45),
+  }
+  local text = table.concat(sentences, " ")
+  eq(Format.section_sentences_in_word_count_band(text, "tiny"), sentences[1])
+  eq(Format.section_sentences_in_word_count_band(text, "short"), sentences[2])
+  eq(Format.section_sentences_in_word_count_band(text, "medium"), sentences[3])
+  eq(Format.section_sentences_in_word_count_band(text, "long"), sentences[4])
+  eq(Format.section_sentences_in_word_count_band(text, "huge"), sentences[5])
+  eq(Format.section_sentences_in_word_count_band("", "tiny"), "")
+  eq(Format.section_sentences_in_word_count_band(text, "bogus"), nil)
+end)
+
 test("extracts head and tail section body sentences", function()
   local text = "One. Two! Three? Four."
   eq(Format.section_head_sentences(text, 3), "One. Two! Three?")

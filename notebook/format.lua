@@ -3301,6 +3301,28 @@ local function section_split_sentences(text)
   return sentences
 end
 
+local function sentence_word_count_band(sentence)
+  local words = select(2, sentence:gsub("%S+", ""))
+  if words <= 5 then return "tiny"
+  elseif words <= 10 then return "short"
+  elseif words <= 20 then return "medium"
+  elseif words <= 40 then return "long" end
+  return "huge"
+end
+
+function Format.section_sentences_in_word_count_band(text, key)
+  local valid = { tiny = true, short = true, medium = true,
+    long = true, huge = true }
+  if not valid[key] then return nil end
+  local result = {}
+  for _, sentence in ipairs(section_split_sentences(text)) do
+    if sentence_word_count_band(sentence) == key then
+      result[#result + 1] = sentence
+    end
+  end
+  return table.concat(result, "\n")
+end
+
 function Format.section_head_sentences(text, count)
   local sentences = section_split_sentences(text)
   local result = {}
