@@ -44,6 +44,11 @@
 - sort current section body lines by descending word count;
 - sort current section body lines by indentation;
 - insert the current section body longest line text;
+- copy the current section body 1-line paragraphs;
+- copy the current section body 2-line paragraphs;
+- copy the current section body 3-5 line paragraphs;
+- copy the current section body 6-10 line paragraphs;
+- copy the current section body 11+ line paragraphs;
 - insert the current section body 1-line paragraph percentage;
 - insert the current section body 2-line paragraph percentage;
 - insert the current section body 3-5 line paragraph percentage;

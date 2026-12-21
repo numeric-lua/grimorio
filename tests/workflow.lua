@@ -71,6 +71,11 @@ local calls = {
   section_body_ins_overview_csv = 0, section_body_ins_line_csv = 0,
   section_body_ins_vocab_csv = 0, section_body_ins_sentence_csv = 0,
   section_body_ins_paragraph_csv = 0,
+  section_body_copy_one_line_paragraphs = 0,
+  section_body_copy_two_line_paragraphs = 0,
+  section_body_copy_three_five_line_paragraphs = 0,
+  section_body_copy_six_ten_line_paragraphs = 0,
+  section_body_copy_eleven_plus_line_paragraphs = 0,
   section_body_one_line_paragraph_percentage = 0,
   section_body_two_line_paragraph_percentage = 0,
   section_body_three_five_line_paragraph_percentage = 0,
@@ -652,6 +657,11 @@ local app = {
   insert_section_body_vocabulary_csv = function(self) calls.section_body_ins_vocab_csv = calls.section_body_ins_vocab_csv + 1 end,
   insert_section_body_sentence_csv = function(self) calls.section_body_ins_sentence_csv = calls.section_body_ins_sentence_csv + 1 end,
   insert_section_body_paragraph_csv = function(self) calls.section_body_ins_paragraph_csv = calls.section_body_ins_paragraph_csv + 1 end,
+  copy_section_body_one_line_paragraphs = function(self) calls.section_body_copy_one_line_paragraphs = calls.section_body_copy_one_line_paragraphs + 1 end,
+  copy_section_body_two_line_paragraphs = function(self) calls.section_body_copy_two_line_paragraphs = calls.section_body_copy_two_line_paragraphs + 1 end,
+  copy_section_body_three_to_five_line_paragraphs = function(self) calls.section_body_copy_three_five_line_paragraphs = calls.section_body_copy_three_five_line_paragraphs + 1 end,
+  copy_section_body_six_to_ten_line_paragraphs = function(self) calls.section_body_copy_six_ten_line_paragraphs = calls.section_body_copy_six_ten_line_paragraphs + 1 end,
+  copy_section_body_eleven_plus_line_paragraphs = function(self) calls.section_body_copy_eleven_plus_line_paragraphs = calls.section_body_copy_eleven_plus_line_paragraphs + 1 end,
   insert_section_body_one_line_paragraph_percentage = function(self) calls.section_body_one_line_paragraph_percentage = calls.section_body_one_line_paragraph_percentage + 1 end,
   insert_section_body_two_line_paragraph_percentage = function(self) calls.section_body_two_line_paragraph_percentage = calls.section_body_two_line_paragraph_percentage + 1 end,
   insert_section_body_three_to_five_line_paragraph_percentage = function(self) calls.section_body_three_five_line_paragraph_percentage = calls.section_body_three_five_line_paragraph_percentage + 1 end,
@@ -1847,6 +1857,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-vocabulary-tsv",
     "section-body-insert-sentence-tsv",
     "section-body-insert-paragraph-tsv",
+    "section-body-copy-one-line-paragraphs",
+    "section-body-copy-two-line-paragraphs",
+    "section-body-copy-three-to-five-line-paragraphs",
+    "section-body-copy-six-to-ten-line-paragraphs",
+    "section-body-copy-eleven-plus-line-paragraphs",
     "section-body-one-line-paragraph-percentage",
     "section-body-two-line-paragraph-percentage",
     "section-body-three-to-five-line-paragraph-percentage",
@@ -2894,6 +2909,17 @@ assert(calls.section_body_ins_overview_tsv == 1 and
   calls.section_body_ins_sentence_tsv == 1 and
   calls.section_body_ins_paragraph_tsv == 1,
   "palette section-body summary TSV insertions are miswired")
+ui:run_palette_command("section-body-copy-one-line-paragraphs")
+ui:run_palette_command("section-body-copy-two-line-paragraphs")
+ui:run_palette_command("section-body-copy-three-to-five-line-paragraphs")
+ui:run_palette_command("section-body-copy-six-to-ten-line-paragraphs")
+ui:run_palette_command("section-body-copy-eleven-plus-line-paragraphs")
+assert(calls.section_body_copy_one_line_paragraphs == 1 and
+  calls.section_body_copy_two_line_paragraphs == 1 and
+  calls.section_body_copy_three_five_line_paragraphs == 1 and
+  calls.section_body_copy_six_ten_line_paragraphs == 1 and
+  calls.section_body_copy_eleven_plus_line_paragraphs == 1,
+  "palette section-body paragraph line copies are miswired")
 ui:run_palette_command("section-body-one-line-paragraph-percentage")
 ui:run_palette_command("section-body-two-line-paragraph-percentage")
 ui:run_palette_command("section-body-three-to-five-line-paragraph-percentage")

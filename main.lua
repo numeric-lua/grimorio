@@ -2647,6 +2647,40 @@ function App:keep_section_body_huge_lines()
     "kept only lines over 120 characters")
 end
 
+function App:copy_section_body_paragraphs_by_lines(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local value = require("notebook.format").section_paragraphs_in_line_band(body, key)
+  local ok = copy_text(value)
+  self.status = ok and ("copied section body " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_body_one_line_paragraphs()
+  return self:copy_section_body_paragraphs_by_lines("one",
+    "1-line paragraphs")
+end
+function App:copy_section_body_two_line_paragraphs()
+  return self:copy_section_body_paragraphs_by_lines("two",
+    "2-line paragraphs")
+end
+function App:copy_section_body_three_to_five_line_paragraphs()
+  return self:copy_section_body_paragraphs_by_lines("three_five",
+    "3-5 line paragraphs")
+end
+function App:copy_section_body_six_to_ten_line_paragraphs()
+  return self:copy_section_body_paragraphs_by_lines("six_ten",
+    "6-10 line paragraphs")
+end
+function App:copy_section_body_eleven_plus_line_paragraphs()
+  return self:copy_section_body_paragraphs_by_lines("eleven_plus",
+    "11+ line paragraphs")
+end
+
 function App:insert_section_body_paragraph_line_percentage(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

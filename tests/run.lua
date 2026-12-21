@@ -1121,6 +1121,26 @@ test("computes paragraph line count band percentages", function()
   eq(stats.eleven_plus, 0)
 end)
 
+test("filters paragraphs by line count bands", function()
+  local function paragraph(name, lines)
+    local parts = { name }
+    for index = 2, lines do parts[index] = "line" end
+    return table.concat(parts, "\n")
+  end
+  local paragraphs = {
+    paragraph("one", 1), paragraph("two", 2), paragraph("four", 4),
+    paragraph("eight", 8), paragraph("twelve", 12),
+  }
+  local text = table.concat(paragraphs, "\n\n")
+  eq(Format.section_paragraphs_in_line_band(text, "one"), paragraphs[1])
+  eq(Format.section_paragraphs_in_line_band(text, "two"), paragraphs[2])
+  eq(Format.section_paragraphs_in_line_band(text, "three_five"), paragraphs[3])
+  eq(Format.section_paragraphs_in_line_band(text, "six_ten"), paragraphs[4])
+  eq(Format.section_paragraphs_in_line_band(text, "eleven_plus"), paragraphs[5])
+  eq(Format.section_paragraphs_in_line_band("", "one"), "")
+  eq(Format.section_paragraphs_in_line_band(text, "bogus"), nil)
+end)
+
 test("counts paragraphs by line count bands", function()
   local function paragraph(lines)
     local parts = {}

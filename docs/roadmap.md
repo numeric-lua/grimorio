@@ -80,7 +80,7 @@
   body-line-length-removals/body-line-length-keeps/body-word-length-copies/
   body-word-length-inserts/body-word-length-counts/body-word-length-percentages/
   body-ranged-word-copies/body-ranged-word-inserts/body-paragraph-line-counts/
-  body-paragraph-line-percentages/
+  body-paragraph-line-percentages/body-paragraph-line-copies/
   arrange/section-orderings/
   markup-strips/
   markup-exports/

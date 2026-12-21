@@ -3329,25 +3329,36 @@ function Format.section_paragraph_line_percentages(text)
   return counts
 end
 
+local function paragraph_line_bucket(lines)
+  if lines == 1 then return "one"
+  elseif lines == 2 then return "two"
+  elseif lines <= 5 then return "three_five"
+  elseif lines <= 10 then return "six_ten" end
+  return "eleven_plus"
+end
+
 function Format.section_paragraph_line_counts(text)
   local counts = { one = 0, two = 0, three_five = 0, six_ten = 0,
     eleven_plus = 0 }
-  local current = 0
-  local function flush()
-    if current == 0 then return end
-    if current == 1 then counts.one = counts.one + 1
-    elseif current == 2 then counts.two = counts.two + 1
-    elseif current <= 5 then counts.three_five = counts.three_five + 1
-    elseif current <= 10 then counts.six_ten = counts.six_ten + 1
-    else counts.eleven_plus = counts.eleven_plus + 1 end
-    current = 0
+  for _, block in ipairs(section_split_paragraphs(text)) do
+    local key = paragraph_line_bucket(select(2, block:gsub("\n", "")) + 1)
+    counts[key] = counts[key] + 1
   end
-  for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
-    if line:match("^%s*$") then flush()
-    else current = current + 1 end
-  end
-  flush()
   return counts
+end
+
+function Format.section_paragraphs_in_line_band(text, key)
+  local valid = { one = true, two = true, three_five = true,
+    six_ten = true, eleven_plus = true }
+  if not valid[key] then return nil end
+  local paragraphs = {}
+  for _, block in ipairs(section_split_paragraphs(text)) do
+    local lines = select(2, block:gsub("\n", "")) + 1
+    if paragraph_line_bucket(lines) == key then
+      paragraphs[#paragraphs + 1] = block
+    end
+  end
+  return table.concat(paragraphs, "\n\n")
 end
 
 function Format.section_head_paragraphs(text, count)
