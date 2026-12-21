@@ -1405,6 +1405,11 @@ function UI:palette_commands()
     { id = "section-body-average-paragraph", label = "Insert section body average paragraph length" },
     { id = "section-body-longest-paragraph-text", label = "Insert section body longest paragraph text" },
     { id = "section-body-paragraphs-per-heading", label = "Insert section body paragraphs per heading" },
+    { id = "section-body-remove-one-line-paragraphs", label = "Remove section body 1-line paragraphs" },
+    { id = "section-body-remove-two-line-paragraphs", label = "Remove section body 2-line paragraphs" },
+    { id = "section-body-remove-three-to-five-line-paragraphs", label = "Remove section body 3-5 line paragraphs" },
+    { id = "section-body-remove-six-to-ten-line-paragraphs", label = "Remove section body 6-10 line paragraphs" },
+    { id = "section-body-remove-eleven-plus-line-paragraphs", label = "Remove section body 11+ line paragraphs" },
     { id = "section-body-insert-one-line-paragraphs", label = "Insert section body 1-line paragraphs" },
     { id = "section-body-insert-two-line-paragraphs", label = "Insert section body 2-line paragraphs" },
     { id = "section-body-insert-three-to-five-line-paragraphs", label = "Insert section body 3-5 line paragraphs" },
@@ -2907,6 +2912,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_longest_paragraph_text()
   elseif id == "section-body-paragraphs-per-heading" then
     self.app:insert_section_body_paragraphs_per_heading()
+  elseif id == "section-body-remove-one-line-paragraphs" then
+    self.app:remove_section_body_one_line_paragraphs()
+  elseif id == "section-body-remove-two-line-paragraphs" then
+    self.app:remove_section_body_two_line_paragraphs()
+  elseif id == "section-body-remove-three-to-five-line-paragraphs" then
+    self.app:remove_section_body_three_to_five_line_paragraphs()
+  elseif id == "section-body-remove-six-to-ten-line-paragraphs" then
+    self.app:remove_section_body_six_to_ten_line_paragraphs()
+  elseif id == "section-body-remove-eleven-plus-line-paragraphs" then
+    self.app:remove_section_body_eleven_plus_line_paragraphs()
   elseif id == "section-body-insert-one-line-paragraphs" then
     self.app:insert_section_body_one_line_paragraphs()
   elseif id == "section-body-insert-two-line-paragraphs" then

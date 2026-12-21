@@ -44,6 +44,11 @@
 - sort current section body lines by descending word count;
 - sort current section body lines by indentation;
 - insert the current section body longest line text;
+- remove the current section body 1-line paragraphs;
+- remove the current section body 2-line paragraphs;
+- remove the current section body 3-5 line paragraphs;
+- remove the current section body 6-10 line paragraphs;
+- remove the current section body 11+ line paragraphs;
 - insert the current section body 1-line paragraphs;
 - insert the current section body 2-line paragraphs;
 - insert the current section body 3-5 line paragraphs;

@@ -71,6 +71,11 @@ local calls = {
   section_body_ins_overview_csv = 0, section_body_ins_line_csv = 0,
   section_body_ins_vocab_csv = 0, section_body_ins_sentence_csv = 0,
   section_body_ins_paragraph_csv = 0,
+  section_body_remove_one_line_paragraphs = 0,
+  section_body_remove_two_line_paragraphs = 0,
+  section_body_remove_three_five_line_paragraphs = 0,
+  section_body_remove_six_ten_line_paragraphs = 0,
+  section_body_remove_eleven_plus_line_paragraphs = 0,
   section_body_insert_one_line_paragraphs = 0,
   section_body_insert_two_line_paragraphs = 0,
   section_body_insert_three_five_line_paragraphs = 0,
@@ -662,6 +667,11 @@ local app = {
   insert_section_body_vocabulary_csv = function(self) calls.section_body_ins_vocab_csv = calls.section_body_ins_vocab_csv + 1 end,
   insert_section_body_sentence_csv = function(self) calls.section_body_ins_sentence_csv = calls.section_body_ins_sentence_csv + 1 end,
   insert_section_body_paragraph_csv = function(self) calls.section_body_ins_paragraph_csv = calls.section_body_ins_paragraph_csv + 1 end,
+  remove_section_body_one_line_paragraphs = function(self) calls.section_body_remove_one_line_paragraphs = calls.section_body_remove_one_line_paragraphs + 1 end,
+  remove_section_body_two_line_paragraphs = function(self) calls.section_body_remove_two_line_paragraphs = calls.section_body_remove_two_line_paragraphs + 1 end,
+  remove_section_body_three_to_five_line_paragraphs = function(self) calls.section_body_remove_three_five_line_paragraphs = calls.section_body_remove_three_five_line_paragraphs + 1 end,
+  remove_section_body_six_to_ten_line_paragraphs = function(self) calls.section_body_remove_six_ten_line_paragraphs = calls.section_body_remove_six_ten_line_paragraphs + 1 end,
+  remove_section_body_eleven_plus_line_paragraphs = function(self) calls.section_body_remove_eleven_plus_line_paragraphs = calls.section_body_remove_eleven_plus_line_paragraphs + 1 end,
   insert_section_body_one_line_paragraphs = function(self) calls.section_body_insert_one_line_paragraphs = calls.section_body_insert_one_line_paragraphs + 1 end,
   insert_section_body_two_line_paragraphs = function(self) calls.section_body_insert_two_line_paragraphs = calls.section_body_insert_two_line_paragraphs + 1 end,
   insert_section_body_three_to_five_line_paragraphs = function(self) calls.section_body_insert_three_five_line_paragraphs = calls.section_body_insert_three_five_line_paragraphs + 1 end,
@@ -1867,6 +1877,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-vocabulary-tsv",
     "section-body-insert-sentence-tsv",
     "section-body-insert-paragraph-tsv",
+    "section-body-remove-one-line-paragraphs",
+    "section-body-remove-two-line-paragraphs",
+    "section-body-remove-three-to-five-line-paragraphs",
+    "section-body-remove-six-to-ten-line-paragraphs",
+    "section-body-remove-eleven-plus-line-paragraphs",
     "section-body-insert-one-line-paragraphs",
     "section-body-insert-two-line-paragraphs",
     "section-body-insert-three-to-five-line-paragraphs",
@@ -2924,6 +2939,17 @@ assert(calls.section_body_ins_overview_tsv == 1 and
   calls.section_body_ins_sentence_tsv == 1 and
   calls.section_body_ins_paragraph_tsv == 1,
   "palette section-body summary TSV insertions are miswired")
+ui:run_palette_command("section-body-remove-one-line-paragraphs")
+ui:run_palette_command("section-body-remove-two-line-paragraphs")
+ui:run_palette_command("section-body-remove-three-to-five-line-paragraphs")
+ui:run_palette_command("section-body-remove-six-to-ten-line-paragraphs")
+ui:run_palette_command("section-body-remove-eleven-plus-line-paragraphs")
+assert(calls.section_body_remove_one_line_paragraphs == 1 and
+  calls.section_body_remove_two_line_paragraphs == 1 and
+  calls.section_body_remove_three_five_line_paragraphs == 1 and
+  calls.section_body_remove_six_ten_line_paragraphs == 1 and
+  calls.section_body_remove_eleven_plus_line_paragraphs == 1,
+  "palette section-body paragraph line removals are miswired")
 ui:run_palette_command("section-body-insert-one-line-paragraphs")
 ui:run_palette_command("section-body-insert-two-line-paragraphs")
 ui:run_palette_command("section-body-insert-three-to-five-line-paragraphs")

@@ -3347,6 +3347,20 @@ function Format.section_paragraph_line_counts(text)
   return counts
 end
 
+function Format.section_remove_paragraphs_in_line_band(text, key)
+  local valid = { one = true, two = true, three_five = true,
+    six_ten = true, eleven_plus = true }
+  if not valid[key] then return nil end
+  local paragraphs = {}
+  for _, block in ipairs(section_split_paragraphs(text)) do
+    local lines = select(2, block:gsub("\n", "")) + 1
+    if paragraph_line_bucket(lines) ~= key then
+      paragraphs[#paragraphs + 1] = block
+    end
+  end
+  return table.concat(paragraphs, "\n\n")
+end
+
 function Format.section_paragraphs_in_line_band(text, key)
   local valid = { one = true, two = true, three_five = true,
     six_ten = true, eleven_plus = true }

@@ -520,6 +520,19 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("removes paragraphs by line count band in place", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\n## B\none\n\ntwo\nline\n\nthree\nline\nline\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:remove_current_section_body_paragraph_line_band("one"), true)
+  eq(cell.source, "# A\n## B\ntwo\nline\n\nthree\nline\nline\n# C\nend")
+  eq(notebook:remove_current_section_body_paragraph_line_band("one"), false)
+end)
+
 test("keeps lines by length bucket in section body in place", function()
   local Notebook = require("notebook.model")
   local medium = string.rep("m", 30)
@@ -1119,6 +1132,24 @@ test("computes paragraph line count band percentages", function()
   stats = Format.section_paragraph_line_percentages("")
   eq(stats.one, 0)
   eq(stats.eleven_plus, 0)
+end)
+
+test("removes paragraphs by line count bands", function()
+  local function paragraph(name, lines)
+    local parts = { name }
+    for index = 2, lines do parts[index] = "line" end
+    return table.concat(parts, "\n")
+  end
+  local paragraphs = {
+    paragraph("one", 1), paragraph("two", 2), paragraph("four", 4),
+    paragraph("eight", 8), paragraph("twelve", 12),
+  }
+  local text = table.concat(paragraphs, "\n\n")
+  eq(Format.section_remove_paragraphs_in_line_band(text, "one"),
+    table.concat({ paragraphs[2], paragraphs[3], paragraphs[4], paragraphs[5] }, "\n\n"))
+  eq(Format.section_remove_paragraphs_in_line_band(text, "eleven_plus"),
+    table.concat({ paragraphs[1], paragraphs[2], paragraphs[3], paragraphs[4] }, "\n\n"))
+  eq(Format.section_remove_paragraphs_in_line_band(text, "bogus"), nil)
 end)
 
 test("filters paragraphs by line count bands", function()
