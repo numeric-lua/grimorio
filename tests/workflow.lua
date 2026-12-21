@@ -81,6 +81,11 @@ local calls = {
   section_body_medium_sentence_pct = 0,
   section_body_long_sentence_band_pct = 0,
   section_body_huge_sentence_pct = 0,
+  section_body_keep_tiny_sentences = 0,
+  section_body_keep_short_sentences = 0,
+  section_body_keep_medium_sentences = 0,
+  section_body_keep_long_sentences_band = 0,
+  section_body_keep_huge_sentences = 0,
   section_body_remove_tiny_sentences = 0,
   section_body_remove_short_sentences = 0,
   section_body_remove_medium_sentences = 0,
@@ -707,6 +712,11 @@ local app = {
   insert_section_body_medium_sentence_percentage = function(self) calls.section_body_medium_sentence_pct = calls.section_body_medium_sentence_pct + 1 end,
   insert_section_body_long_sentence_band_percentage = function(self) calls.section_body_long_sentence_band_pct = calls.section_body_long_sentence_band_pct + 1 end,
   insert_section_body_huge_sentence_percentage = function(self) calls.section_body_huge_sentence_pct = calls.section_body_huge_sentence_pct + 1 end,
+  keep_section_body_tiny_sentences = function(self) calls.section_body_keep_tiny_sentences = calls.section_body_keep_tiny_sentences + 1 end,
+  keep_section_body_short_sentences = function(self) calls.section_body_keep_short_sentences = calls.section_body_keep_short_sentences + 1 end,
+  keep_section_body_medium_sentences = function(self) calls.section_body_keep_medium_sentences = calls.section_body_keep_medium_sentences + 1 end,
+  keep_section_body_long_sentences_band = function(self) calls.section_body_keep_long_sentences_band = calls.section_body_keep_long_sentences_band + 1 end,
+  keep_section_body_huge_sentences = function(self) calls.section_body_keep_huge_sentences = calls.section_body_keep_huge_sentences + 1 end,
   remove_section_body_tiny_sentences = function(self) calls.section_body_remove_tiny_sentences = calls.section_body_remove_tiny_sentences + 1 end,
   remove_section_body_short_sentences = function(self) calls.section_body_remove_short_sentences = calls.section_body_remove_short_sentences + 1 end,
   remove_section_body_medium_sentences = function(self) calls.section_body_remove_medium_sentences = calls.section_body_remove_medium_sentences + 1 end,
@@ -2054,6 +2064,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-medium-sentence-percentage",
     "section-body-long-sentence-band-percentage",
     "section-body-huge-sentence-percentage",
+    "section-body-keep-tiny-sentences",
+    "section-body-keep-short-sentences",
+    "section-body-keep-medium-sentences",
+    "section-body-keep-long-sentences-band",
+    "section-body-keep-huge-sentences",
     "section-body-remove-tiny-sentences",
     "section-body-remove-short-sentences",
     "section-body-remove-medium-sentences",
@@ -3368,6 +3383,17 @@ assert(calls.section_body_tiny_sentence_pct == 1 and
   calls.section_body_long_sentence_band_pct == 1 and
   calls.section_body_huge_sentence_pct == 1,
   "palette section-body sentence word band percentages are miswired")
+ui:run_palette_command("section-body-keep-tiny-sentences")
+ui:run_palette_command("section-body-keep-short-sentences")
+ui:run_palette_command("section-body-keep-medium-sentences")
+ui:run_palette_command("section-body-keep-long-sentences-band")
+ui:run_palette_command("section-body-keep-huge-sentences")
+assert(calls.section_body_keep_tiny_sentences == 1 and
+  calls.section_body_keep_short_sentences == 1 and
+  calls.section_body_keep_medium_sentences == 1 and
+  calls.section_body_keep_long_sentences_band == 1 and
+  calls.section_body_keep_huge_sentences == 1,
+  "palette section-body sentence word band keeps are miswired")
 ui:run_palette_command("section-body-remove-tiny-sentences")
 ui:run_palette_command("section-body-remove-short-sentences")
 ui:run_palette_command("section-body-remove-medium-sentences")

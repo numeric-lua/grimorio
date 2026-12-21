@@ -199,6 +199,11 @@
 - insert the current section body 11-20 word sentence percentage;
 - insert the current section body 21-40 word sentence percentage;
 - insert the current section body 41+ word sentence percentage;
+- keep only current section body 1-5 word sentences;
+- keep only current section body 6-10 word sentences;
+- keep only current section body 11-20 word sentences;
+- keep only current section body 21-40 word sentences;
+- keep only current section body 41+ word sentences;
 - remove the current section body 1-5 word sentences;
 - remove the current section body 6-10 word sentences;
 - remove the current section body 11-20 word sentences;

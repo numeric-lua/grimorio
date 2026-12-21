@@ -2740,6 +2740,33 @@ function App:insert_section_body_huge_sentences()
     "section body 41+ word sentences")
 end
 
+function App:keep_section_body_sentences_by_words(key, label)
+  local changed = self:notebook():keep_current_section_body_sentence_word_band(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:keep_section_body_tiny_sentences()
+  self:keep_section_body_sentences_by_words("tiny",
+    "kept only 1-5 word sentences")
+end
+function App:keep_section_body_short_sentences()
+  self:keep_section_body_sentences_by_words("short",
+    "kept only 6-10 word sentences")
+end
+function App:keep_section_body_medium_sentences()
+  self:keep_section_body_sentences_by_words("medium",
+    "kept only 11-20 word sentences")
+end
+function App:keep_section_body_long_sentences_band()
+  self:keep_section_body_sentences_by_words("long",
+    "kept only 21-40 word sentences")
+end
+function App:keep_section_body_huge_sentences()
+  self:keep_section_body_sentences_by_words("huge",
+    "kept only 41+ word sentences")
+end
+
 function App:remove_section_body_sentences_by_words(key, label)
   local changed = self:notebook():remove_current_section_body_sentence_word_band(key)
   self.status = changed and ("section body " .. label) or

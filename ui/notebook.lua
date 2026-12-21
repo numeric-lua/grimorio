@@ -1220,6 +1220,11 @@ function UI:palette_commands()
     { id = "section-body-medium-sentence-percentage", label = "Insert section body 11-20 word sentence percentage" },
     { id = "section-body-long-sentence-band-percentage", label = "Insert section body 21-40 word sentence percentage" },
     { id = "section-body-huge-sentence-percentage", label = "Insert section body 41+ word sentence percentage" },
+    { id = "section-body-keep-tiny-sentences", label = "Keep only section body 1-5 word sentences" },
+    { id = "section-body-keep-short-sentences", label = "Keep only section body 6-10 word sentences" },
+    { id = "section-body-keep-medium-sentences", label = "Keep only section body 11-20 word sentences" },
+    { id = "section-body-keep-long-sentences-band", label = "Keep only section body 21-40 word sentences" },
+    { id = "section-body-keep-huge-sentences", label = "Keep only section body 41+ word sentences" },
     { id = "section-body-remove-tiny-sentences", label = "Remove section body 1-5 word sentences" },
     { id = "section-body-remove-short-sentences", label = "Remove section body 6-10 word sentences" },
     { id = "section-body-remove-medium-sentences", label = "Remove section body 11-20 word sentences" },
@@ -2572,6 +2577,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_long_sentence_band_percentage()
   elseif id == "section-body-huge-sentence-percentage" then
     self.app:insert_section_body_huge_sentence_percentage()
+  elseif id == "section-body-keep-tiny-sentences" then
+    self.app:keep_section_body_tiny_sentences()
+  elseif id == "section-body-keep-short-sentences" then
+    self.app:keep_section_body_short_sentences()
+  elseif id == "section-body-keep-medium-sentences" then
+    self.app:keep_section_body_medium_sentences()
+  elseif id == "section-body-keep-long-sentences-band" then
+    self.app:keep_section_body_long_sentences_band()
+  elseif id == "section-body-keep-huge-sentences" then
+    self.app:keep_section_body_huge_sentences()
   elseif id == "section-body-remove-tiny-sentences" then
     self.app:remove_section_body_tiny_sentences()
   elseif id == "section-body-remove-short-sentences" then
