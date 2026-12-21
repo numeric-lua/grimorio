@@ -1117,6 +1117,28 @@ test("extracts head and tail section body words", function()
   eq(Format.section_head_words("a b", 5), "a b")
 end)
 
+test("computes sentence word count band percentages", function()
+  local function sentence(marker, count)
+    local words = {}
+    for index = 1, count do words[index] = marker end
+    return table.concat(words, " ") .. "."
+  end
+  local sentences = {
+    sentence("t", 3), sentence("s", 8), sentence("m", 15),
+    sentence("l", 30), sentence("h", 45),
+  }
+  local stats = Format.section_sentence_word_count_percentages(
+    table.concat(sentences, " "))
+  eq(stats.tiny, 20)
+  eq(stats.short, 20)
+  eq(stats.medium, 20)
+  eq(stats.long, 20)
+  eq(stats.huge, 20)
+  stats = Format.section_sentence_word_count_percentages("")
+  eq(stats.tiny, 0)
+  eq(stats.huge, 0)
+end)
+
 test("filters sentences by word count band", function()
   local function sentence(marker, count)
     local words = {}
