@@ -2647,6 +2647,33 @@ function App:keep_section_body_huge_lines()
     "kept only lines over 120 characters")
 end
 
+function App:keep_section_body_paragraphs_by_lines(key, label)
+  local changed = self:notebook():keep_current_section_body_paragraph_line_band(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:keep_section_body_one_line_paragraphs()
+  self:keep_section_body_paragraphs_by_lines("one",
+    "kept only 1-line paragraphs")
+end
+function App:keep_section_body_two_line_paragraphs()
+  self:keep_section_body_paragraphs_by_lines("two",
+    "kept only 2-line paragraphs")
+end
+function App:keep_section_body_three_to_five_line_paragraphs()
+  self:keep_section_body_paragraphs_by_lines("three_five",
+    "kept only 3-5 line paragraphs")
+end
+function App:keep_section_body_six_to_ten_line_paragraphs()
+  self:keep_section_body_paragraphs_by_lines("six_ten",
+    "kept only 6-10 line paragraphs")
+end
+function App:keep_section_body_eleven_plus_line_paragraphs()
+  self:keep_section_body_paragraphs_by_lines("eleven_plus",
+    "kept only 11+ line paragraphs")
+end
+
 function App:remove_section_body_paragraphs_by_lines(key, label)
   local changed = self:notebook():remove_current_section_body_paragraph_line_band(key)
   self.status = changed and ("section body " .. label) or
