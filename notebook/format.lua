@@ -3427,6 +3427,15 @@ local function paragraph_word_count_band(paragraph)
   return "huge"
 end
 
+function Format.section_paragraph_word_count_counts(text)
+  local counts = { tiny = 0, short = 0, medium = 0, long = 0, huge = 0 }
+  for _, block in ipairs(section_split_paragraphs(text)) do
+    local key = paragraph_word_count_band(block)
+    counts[key] = counts[key] + 1
+  end
+  return counts
+end
+
 function Format.section_remove_paragraphs_in_word_count_band(text, key)
   local valid = { tiny = true, short = true, medium = true,
     long = true, huge = true }

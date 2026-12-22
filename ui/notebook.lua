@@ -1450,6 +1450,11 @@ function UI:palette_commands()
     { id = "section-body-insert-three-to-five-line-paragraphs", label = "Insert section body 3-5 line paragraphs" },
     { id = "section-body-insert-six-to-ten-line-paragraphs", label = "Insert section body 6-10 line paragraphs" },
     { id = "section-body-insert-eleven-plus-line-paragraphs", label = "Insert section body 11+ line paragraphs" },
+    { id = "section-body-1-10-word-paragraph-count", label = "Insert section body 1-10 word paragraph count" },
+    { id = "section-body-11-25-word-paragraph-count", label = "Insert section body 11-25 word paragraph count" },
+    { id = "section-body-26-50-word-paragraph-count", label = "Insert section body 26-50 word paragraph count" },
+    { id = "section-body-51-100-word-paragraph-count", label = "Insert section body 51-100 word paragraph count" },
+    { id = "section-body-101-plus-word-paragraph-count", label = "Insert section body 101+ word paragraph count" },
     { id = "section-body-keep-1-10-word-paragraphs", label = "Keep only section body 1-10 word paragraphs" },
     { id = "section-body-keep-11-25-word-paragraphs", label = "Keep only section body 11-25 word paragraphs" },
     { id = "section-body-keep-26-50-word-paragraphs", label = "Keep only section body 26-50 word paragraphs" },
@@ -3057,6 +3062,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_six_to_ten_line_paragraphs()
   elseif id == "section-body-insert-eleven-plus-line-paragraphs" then
     self.app:insert_section_body_eleven_plus_line_paragraphs()
+  elseif id == "section-body-1-10-word-paragraph-count" then
+    self.app:insert_section_body_1_10_word_paragraph_count()
+  elseif id == "section-body-11-25-word-paragraph-count" then
+    self.app:insert_section_body_11_25_word_paragraph_count()
+  elseif id == "section-body-26-50-word-paragraph-count" then
+    self.app:insert_section_body_26_50_word_paragraph_count()
+  elseif id == "section-body-51-100-word-paragraph-count" then
+    self.app:insert_section_body_51_100_word_paragraph_count()
+  elseif id == "section-body-101-plus-word-paragraph-count" then
+    self.app:insert_section_body_101_plus_word_paragraph_count()
   elseif id == "section-body-keep-1-10-word-paragraphs" then
     self.app:keep_section_body_paragraphs_1_10_words()
   elseif id == "section-body-keep-11-25-word-paragraphs" then
