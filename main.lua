@@ -2740,6 +2740,37 @@ function App:insert_section_body_huge_sentences()
     "section body 41+ word sentences")
 end
 
+function App:insert_section_body_paragraphs_by_word_count(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_paragraphs_in_word_count_band(body, key)
+  self:insert_snippet(value, label)
+end
+
+function App:insert_section_body_paragraphs_1_10_words()
+  self:insert_section_body_paragraphs_by_word_count("tiny",
+    "section body 1-10 word paragraphs")
+end
+function App:insert_section_body_paragraphs_11_25_words()
+  self:insert_section_body_paragraphs_by_word_count("short",
+    "section body 11-25 word paragraphs")
+end
+function App:insert_section_body_paragraphs_26_50_words()
+  self:insert_section_body_paragraphs_by_word_count("medium",
+    "section body 26-50 word paragraphs")
+end
+function App:insert_section_body_paragraphs_51_100_words()
+  self:insert_section_body_paragraphs_by_word_count("long",
+    "section body 51-100 word paragraphs")
+end
+function App:insert_section_body_paragraphs_101_plus_words()
+  self:insert_section_body_paragraphs_by_word_count("huge",
+    "section body 101+ word paragraphs")
+end
+
 function App:copy_section_body_paragraphs_by_word_count(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
