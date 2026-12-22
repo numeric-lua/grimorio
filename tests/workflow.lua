@@ -116,6 +116,11 @@ local calls = {
   section_body_insert_three_five_line_paragraphs = 0,
   section_body_insert_six_ten_line_paragraphs = 0,
   section_body_insert_eleven_plus_line_paragraphs = 0,
+  section_body_remove_paragraphs_1_10_words = 0,
+  section_body_remove_paragraphs_11_25_words = 0,
+  section_body_remove_paragraphs_26_50_words = 0,
+  section_body_remove_paragraphs_51_100_words = 0,
+  section_body_remove_paragraphs_101_plus_words = 0,
   section_body_insert_paragraphs_1_10_words = 0,
   section_body_insert_paragraphs_11_25_words = 0,
   section_body_insert_paragraphs_26_50_words = 0,
@@ -757,6 +762,11 @@ local app = {
   insert_section_body_three_to_five_line_paragraphs = function(self) calls.section_body_insert_three_five_line_paragraphs = calls.section_body_insert_three_five_line_paragraphs + 1 end,
   insert_section_body_six_to_ten_line_paragraphs = function(self) calls.section_body_insert_six_ten_line_paragraphs = calls.section_body_insert_six_ten_line_paragraphs + 1 end,
   insert_section_body_eleven_plus_line_paragraphs = function(self) calls.section_body_insert_eleven_plus_line_paragraphs = calls.section_body_insert_eleven_plus_line_paragraphs + 1 end,
+  remove_section_body_paragraphs_1_10_words = function(self) calls.section_body_remove_paragraphs_1_10_words = calls.section_body_remove_paragraphs_1_10_words + 1 end,
+  remove_section_body_paragraphs_11_25_words = function(self) calls.section_body_remove_paragraphs_11_25_words = calls.section_body_remove_paragraphs_11_25_words + 1 end,
+  remove_section_body_paragraphs_26_50_words = function(self) calls.section_body_remove_paragraphs_26_50_words = calls.section_body_remove_paragraphs_26_50_words + 1 end,
+  remove_section_body_paragraphs_51_100_words = function(self) calls.section_body_remove_paragraphs_51_100_words = calls.section_body_remove_paragraphs_51_100_words + 1 end,
+  remove_section_body_paragraphs_101_plus_words = function(self) calls.section_body_remove_paragraphs_101_plus_words = calls.section_body_remove_paragraphs_101_plus_words + 1 end,
   insert_section_body_paragraphs_1_10_words = function(self) calls.section_body_insert_paragraphs_1_10_words = calls.section_body_insert_paragraphs_1_10_words + 1 end,
   insert_section_body_paragraphs_11_25_words = function(self) calls.section_body_insert_paragraphs_11_25_words = calls.section_body_insert_paragraphs_11_25_words + 1 end,
   insert_section_body_paragraphs_26_50_words = function(self) calls.section_body_insert_paragraphs_26_50_words = calls.section_body_insert_paragraphs_26_50_words + 1 end,
@@ -1982,6 +1992,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-three-to-five-line-paragraphs",
     "section-body-insert-six-to-ten-line-paragraphs",
     "section-body-insert-eleven-plus-line-paragraphs",
+    "section-body-remove-1-10-word-paragraphs",
+    "section-body-remove-11-25-word-paragraphs",
+    "section-body-remove-26-50-word-paragraphs",
+    "section-body-remove-51-100-word-paragraphs",
+    "section-body-remove-101-plus-word-paragraphs",
     "section-body-insert-1-10-word-paragraphs",
     "section-body-insert-11-25-word-paragraphs",
     "section-body-insert-26-50-word-paragraphs",
@@ -3105,6 +3120,17 @@ assert(calls.section_body_insert_one_line_paragraphs == 1 and
   calls.section_body_insert_six_ten_line_paragraphs == 1 and
   calls.section_body_insert_eleven_plus_line_paragraphs == 1,
   "palette section-body paragraph line insertions are miswired")
+ui:run_palette_command("section-body-remove-1-10-word-paragraphs")
+ui:run_palette_command("section-body-remove-11-25-word-paragraphs")
+ui:run_palette_command("section-body-remove-26-50-word-paragraphs")
+ui:run_palette_command("section-body-remove-51-100-word-paragraphs")
+ui:run_palette_command("section-body-remove-101-plus-word-paragraphs")
+assert(calls.section_body_remove_paragraphs_1_10_words == 1 and
+  calls.section_body_remove_paragraphs_11_25_words == 1 and
+  calls.section_body_remove_paragraphs_26_50_words == 1 and
+  calls.section_body_remove_paragraphs_51_100_words == 1 and
+  calls.section_body_remove_paragraphs_101_plus_words == 1,
+  "palette section-body paragraph word band removals are miswired")
 ui:run_palette_command("section-body-insert-1-10-word-paragraphs")
 ui:run_palette_command("section-body-insert-11-25-word-paragraphs")
 ui:run_palette_command("section-body-insert-26-50-word-paragraphs")

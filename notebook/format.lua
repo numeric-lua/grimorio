@@ -3427,6 +3427,19 @@ local function paragraph_word_count_band(paragraph)
   return "huge"
 end
 
+function Format.section_remove_paragraphs_in_word_count_band(text, key)
+  local valid = { tiny = true, short = true, medium = true,
+    long = true, huge = true }
+  if not valid[key] then return nil end
+  local paragraphs = {}
+  for _, block in ipairs(section_split_paragraphs(text)) do
+    if paragraph_word_count_band(block) ~= key then
+      paragraphs[#paragraphs + 1] = block
+    end
+  end
+  return table.concat(paragraphs, "\n\n")
+end
+
 function Format.section_paragraphs_in_word_count_band(text, key)
   local valid = { tiny = true, short = true, medium = true,
     long = true, huge = true }

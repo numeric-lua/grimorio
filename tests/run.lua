@@ -520,6 +520,21 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("removes paragraphs by word count band in place", function()
+  local Notebook = require("notebook.model")
+  local tiny = "one two three."
+  local short = "one two three four five six seven eight nine ten eleven."
+  local source = "# A\n## B\n" .. tiny .. "\n\n" .. short .. "\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:remove_current_section_body_paragraph_word_band("tiny"), true)
+  eq(cell.source, "# A\n## B\n" .. short .. "\n# C\nend")
+  eq(notebook:remove_current_section_body_paragraph_word_band("tiny"), false)
+end)
+
 test("keeps sentences by word count band in place", function()
   local Notebook = require("notebook.model")
   local tiny = "one two three."
@@ -1273,6 +1288,24 @@ test("computes paragraph line count band percentages", function()
   stats = Format.section_paragraph_line_percentages("")
   eq(stats.one, 0)
   eq(stats.eleven_plus, 0)
+end)
+
+test("removes paragraphs by word count band", function()
+  local function paragraph(name, words)
+    local parts = { name }
+    for index = 2, words do parts[index] = "w" end
+    return table.concat(parts, " ")
+  end
+  local paragraphs = {
+    paragraph("tiny", 5), paragraph("short", 15), paragraph("medium", 35),
+    paragraph("long", 70), paragraph("huge", 120),
+  }
+  local text = table.concat(paragraphs, "\n\n")
+  eq(Format.section_remove_paragraphs_in_word_count_band(text, "tiny"),
+    table.concat({ paragraphs[2], paragraphs[3], paragraphs[4], paragraphs[5] }, "\n\n"))
+  eq(Format.section_remove_paragraphs_in_word_count_band(text, "huge"),
+    table.concat({ paragraphs[1], paragraphs[2], paragraphs[3], paragraphs[4] }, "\n\n"))
+  eq(Format.section_remove_paragraphs_in_word_count_band(text, "bogus"), nil)
 end)
 
 test("filters paragraphs by word count band", function()
