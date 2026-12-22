@@ -1521,6 +1521,26 @@ test("filters markup lines by heading, list, quote, fence, table", function()
   eq(Format.section_markup_lines(text, "bogus"), nil)
 end)
 
+test("filters lines by word count band", function()
+  local function line(marker, words)
+    local parts = {}
+    for index = 1, words do parts[index] = marker end
+    return table.concat(parts, " ")
+  end
+  local lines = {
+    line("tiny", 2), line("short", 5), line("medium", 8),
+    line("long", 12), line("huge", 20),
+  }
+  local text = table.concat(lines, "\n")
+  eq(Format.section_lines_in_word_count_band(text, "tiny"), lines[1])
+  eq(Format.section_lines_in_word_count_band(text, "short"), lines[2])
+  eq(Format.section_lines_in_word_count_band(text, "medium"), lines[3])
+  eq(Format.section_lines_in_word_count_band(text, "long"), lines[4])
+  eq(Format.section_lines_in_word_count_band(text, "huge"), lines[5])
+  eq(Format.section_lines_in_word_count_band("", "tiny"), "")
+  eq(Format.section_lines_in_word_count_band(text, "bogus"), nil)
+end)
+
 test("filters nonblank lines by length bucket", function()
   local lines = {
     string.rep("a", 20), string.rep("b", 30), string.rep("c", 50),

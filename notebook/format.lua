@@ -3642,6 +3642,28 @@ local function section_line_length_bucket(line)
   return "huge"
 end
 
+local function line_word_count_band(line)
+  local words = select(2, line:gsub("%S+", ""))
+  if words <= 3 then return "tiny"
+  elseif words <= 6 then return "short"
+  elseif words <= 10 then return "medium"
+  elseif words <= 15 then return "long" end
+  return "huge"
+end
+
+function Format.section_lines_in_word_count_band(text, key)
+  local valid = { tiny = true, short = true, medium = true,
+    long = true, huge = true }
+  if not valid[key] then return nil end
+  local lines = {}
+  for _, line in ipairs(section_split_lines(text)) do
+    if line_word_count_band(line) == key then
+      lines[#lines + 1] = line
+    end
+  end
+  return table.concat(lines, "\n")
+end
+
 function Format.section_lines_in_length_bucket(text, key)
   local valid = { short = true, medium = true, long = true,
     very_long = true, huge = true }
