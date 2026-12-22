@@ -59,6 +59,11 @@
 - insert the current section body 3-5 line paragraphs;
 - insert the current section body 6-10 line paragraphs;
 - insert the current section body 11+ line paragraphs;
+- keep only current section body 1-10 word paragraphs;
+- keep only current section body 11-25 word paragraphs;
+- keep only current section body 26-50 word paragraphs;
+- keep only current section body 51-100 word paragraphs;
+- keep only current section body 101+ word paragraphs;
 - remove the current section body 1-10 word paragraphs;
 - remove the current section body 11-25 word paragraphs;
 - remove the current section body 26-50 word paragraphs;
