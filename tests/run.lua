@@ -1305,6 +1305,28 @@ test("computes paragraph line count band percentages", function()
   eq(stats.eleven_plus, 0)
 end)
 
+test("computes paragraph word count band percentages", function()
+  local function paragraph(name, words)
+    local parts = { name }
+    for index = 2, words do parts[index] = "w" end
+    return table.concat(parts, " ")
+  end
+  local text = table.concat({
+    paragraph("tiny", 5), paragraph("short", 15),
+    paragraph("medium", 35), paragraph("long", 70),
+    paragraph("huge", 120),
+  }, "\n\n")
+  local stats = Format.section_paragraph_word_count_percentages(text)
+  eq(stats.tiny, 20)
+  eq(stats.short, 20)
+  eq(stats.medium, 20)
+  eq(stats.long, 20)
+  eq(stats.huge, 20)
+  stats = Format.section_paragraph_word_count_percentages("")
+  eq(stats.tiny, 0)
+  eq(stats.huge, 0)
+end)
+
 test("counts paragraphs by word count band", function()
   local function paragraph(name, words)
     local parts = { name }

@@ -3427,6 +3427,16 @@ local function paragraph_word_count_band(paragraph)
   return "huge"
 end
 
+function Format.section_paragraph_word_count_percentages(text)
+  local counts = Format.section_paragraph_word_count_counts(text)
+  local total = counts.tiny + counts.short + counts.medium +
+    counts.long + counts.huge
+  for key, value in pairs(counts) do
+    counts[key] = total > 0 and value / total * 100 or 0
+  end
+  return counts
+end
+
 function Format.section_paragraph_word_count_counts(text)
   local counts = { tiny = 0, short = 0, medium = 0, long = 0, huge = 0 }
   for _, block in ipairs(section_split_paragraphs(text)) do

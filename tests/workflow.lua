@@ -116,6 +116,11 @@ local calls = {
   section_body_insert_three_five_line_paragraphs = 0,
   section_body_insert_six_ten_line_paragraphs = 0,
   section_body_insert_eleven_plus_line_paragraphs = 0,
+  section_body_paragraph_pct_1_10_words = 0,
+  section_body_paragraph_pct_11_25_words = 0,
+  section_body_paragraph_pct_26_50_words = 0,
+  section_body_paragraph_pct_51_100_words = 0,
+  section_body_paragraph_pct_101_plus_words = 0,
   section_body_paragraph_count_1_10_words = 0,
   section_body_paragraph_count_11_25_words = 0,
   section_body_paragraph_count_26_50_words = 0,
@@ -772,6 +777,11 @@ local app = {
   insert_section_body_three_to_five_line_paragraphs = function(self) calls.section_body_insert_three_five_line_paragraphs = calls.section_body_insert_three_five_line_paragraphs + 1 end,
   insert_section_body_six_to_ten_line_paragraphs = function(self) calls.section_body_insert_six_ten_line_paragraphs = calls.section_body_insert_six_ten_line_paragraphs + 1 end,
   insert_section_body_eleven_plus_line_paragraphs = function(self) calls.section_body_insert_eleven_plus_line_paragraphs = calls.section_body_insert_eleven_plus_line_paragraphs + 1 end,
+  insert_section_body_1_10_word_paragraph_percentage = function(self) calls.section_body_paragraph_pct_1_10_words = calls.section_body_paragraph_pct_1_10_words + 1 end,
+  insert_section_body_11_25_word_paragraph_percentage = function(self) calls.section_body_paragraph_pct_11_25_words = calls.section_body_paragraph_pct_11_25_words + 1 end,
+  insert_section_body_26_50_word_paragraph_percentage = function(self) calls.section_body_paragraph_pct_26_50_words = calls.section_body_paragraph_pct_26_50_words + 1 end,
+  insert_section_body_51_100_word_paragraph_percentage = function(self) calls.section_body_paragraph_pct_51_100_words = calls.section_body_paragraph_pct_51_100_words + 1 end,
+  insert_section_body_101_plus_word_paragraph_percentage = function(self) calls.section_body_paragraph_pct_101_plus_words = calls.section_body_paragraph_pct_101_plus_words + 1 end,
   insert_section_body_1_10_word_paragraph_count = function(self) calls.section_body_paragraph_count_1_10_words = calls.section_body_paragraph_count_1_10_words + 1 end,
   insert_section_body_11_25_word_paragraph_count = function(self) calls.section_body_paragraph_count_11_25_words = calls.section_body_paragraph_count_11_25_words + 1 end,
   insert_section_body_26_50_word_paragraph_count = function(self) calls.section_body_paragraph_count_26_50_words = calls.section_body_paragraph_count_26_50_words + 1 end,
@@ -2012,6 +2022,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-three-to-five-line-paragraphs",
     "section-body-insert-six-to-ten-line-paragraphs",
     "section-body-insert-eleven-plus-line-paragraphs",
+    "section-body-1-10-word-paragraph-percentage",
+    "section-body-11-25-word-paragraph-percentage",
+    "section-body-26-50-word-paragraph-percentage",
+    "section-body-51-100-word-paragraph-percentage",
+    "section-body-101-plus-word-paragraph-percentage",
     "section-body-1-10-word-paragraph-count",
     "section-body-11-25-word-paragraph-count",
     "section-body-26-50-word-paragraph-count",
@@ -3150,6 +3165,17 @@ assert(calls.section_body_insert_one_line_paragraphs == 1 and
   calls.section_body_insert_six_ten_line_paragraphs == 1 and
   calls.section_body_insert_eleven_plus_line_paragraphs == 1,
   "palette section-body paragraph line insertions are miswired")
+ui:run_palette_command("section-body-1-10-word-paragraph-percentage")
+ui:run_palette_command("section-body-11-25-word-paragraph-percentage")
+ui:run_palette_command("section-body-26-50-word-paragraph-percentage")
+ui:run_palette_command("section-body-51-100-word-paragraph-percentage")
+ui:run_palette_command("section-body-101-plus-word-paragraph-percentage")
+assert(calls.section_body_paragraph_pct_1_10_words == 1 and
+  calls.section_body_paragraph_pct_11_25_words == 1 and
+  calls.section_body_paragraph_pct_26_50_words == 1 and
+  calls.section_body_paragraph_pct_51_100_words == 1 and
+  calls.section_body_paragraph_pct_101_plus_words == 1,
+  "palette section-body paragraph word band percentages are miswired")
 ui:run_palette_command("section-body-1-10-word-paragraph-count")
 ui:run_palette_command("section-body-11-25-word-paragraph-count")
 ui:run_palette_command("section-body-26-50-word-paragraph-count")

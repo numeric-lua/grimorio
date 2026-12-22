@@ -59,6 +59,11 @@
 - insert the current section body 3-5 line paragraphs;
 - insert the current section body 6-10 line paragraphs;
 - insert the current section body 11+ line paragraphs;
+- insert the current section body 1-10 word paragraph percentage;
+- insert the current section body 11-25 word paragraph percentage;
+- insert the current section body 26-50 word paragraph percentage;
+- insert the current section body 51-100 word paragraph percentage;
+- insert the current section body 101+ word paragraph percentage;
 - insert the current section body 1-10 word paragraph count;
 - insert the current section body 11-25 word paragraph count;
 - insert the current section body 26-50 word paragraph count;
