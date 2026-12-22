@@ -1275,6 +1275,26 @@ test("computes paragraph line count band percentages", function()
   eq(stats.eleven_plus, 0)
 end)
 
+test("filters paragraphs by word count band", function()
+  local function paragraph(name, words)
+    local parts = { name }
+    for index = 2, words do parts[index] = "w" end
+    return table.concat(parts, " ")
+  end
+  local paragraphs = {
+    paragraph("tiny", 5), paragraph("short", 15), paragraph("medium", 35),
+    paragraph("long", 70), paragraph("huge", 120),
+  }
+  local text = table.concat(paragraphs, "\n\n")
+  eq(Format.section_paragraphs_in_word_count_band(text, "tiny"), paragraphs[1])
+  eq(Format.section_paragraphs_in_word_count_band(text, "short"), paragraphs[2])
+  eq(Format.section_paragraphs_in_word_count_band(text, "medium"), paragraphs[3])
+  eq(Format.section_paragraphs_in_word_count_band(text, "long"), paragraphs[4])
+  eq(Format.section_paragraphs_in_word_count_band(text, "huge"), paragraphs[5])
+  eq(Format.section_paragraphs_in_word_count_band("", "tiny"), "")
+  eq(Format.section_paragraphs_in_word_count_band(text, "bogus"), nil)
+end)
+
 test("removes paragraphs by line count bands", function()
   local function paragraph(name, lines)
     local parts = { name }
