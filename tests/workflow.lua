@@ -206,6 +206,11 @@ local calls = {
   section_body_insert_long_lines = 0,
   section_body_insert_very_long_lines = 0,
   section_body_insert_huge_lines = 0,
+  section_body_line_count_1_3_words = 0,
+  section_body_line_count_4_6_words = 0,
+  section_body_line_count_7_10_words = 0,
+  section_body_line_count_11_15_words = 0,
+  section_body_line_count_16_plus_words = 0,
   section_body_insert_lines_1_3_words = 0,
   section_body_insert_lines_4_6_words = 0,
   section_body_insert_lines_7_10_words = 0,
@@ -877,6 +882,11 @@ local app = {
   insert_section_body_long_lines = function(self) calls.section_body_insert_long_lines = calls.section_body_insert_long_lines + 1 end,
   insert_section_body_very_long_lines = function(self) calls.section_body_insert_very_long_lines = calls.section_body_insert_very_long_lines + 1 end,
   insert_section_body_huge_lines = function(self) calls.section_body_insert_huge_lines = calls.section_body_insert_huge_lines + 1 end,
+  insert_section_body_1_3_word_line_count = function(self) calls.section_body_line_count_1_3_words = calls.section_body_line_count_1_3_words + 1 end,
+  insert_section_body_4_6_word_line_count = function(self) calls.section_body_line_count_4_6_words = calls.section_body_line_count_4_6_words + 1 end,
+  insert_section_body_7_10_word_line_count = function(self) calls.section_body_line_count_7_10_words = calls.section_body_line_count_7_10_words + 1 end,
+  insert_section_body_11_15_word_line_count = function(self) calls.section_body_line_count_11_15_words = calls.section_body_line_count_11_15_words + 1 end,
+  insert_section_body_16_plus_word_line_count = function(self) calls.section_body_line_count_16_plus_words = calls.section_body_line_count_16_plus_words + 1 end,
   insert_section_body_lines_1_3_words = function(self) calls.section_body_insert_lines_1_3_words = calls.section_body_insert_lines_1_3_words + 1 end,
   insert_section_body_lines_4_6_words = function(self) calls.section_body_insert_lines_4_6_words = calls.section_body_insert_lines_4_6_words + 1 end,
   insert_section_body_lines_7_10_words = function(self) calls.section_body_insert_lines_7_10_words = calls.section_body_insert_lines_7_10_words + 1 end,
@@ -2117,6 +2127,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-medium-lines",
     "section-body-insert-long-lines", "section-body-insert-very-long-lines",
     "section-body-insert-huge-lines",
+    "section-body-1-3-word-line-count",
+    "section-body-4-6-word-line-count",
+    "section-body-7-10-word-line-count",
+    "section-body-11-15-word-line-count",
+    "section-body-16-plus-word-line-count",
     "section-body-insert-1-3-word-lines",
     "section-body-insert-4-6-word-lines",
     "section-body-insert-7-10-word-lines",
@@ -3394,6 +3409,17 @@ assert(calls.section_body_insert_short_lines == 1 and
   calls.section_body_insert_very_long_lines == 1 and
   calls.section_body_insert_huge_lines == 1,
   "palette section-body line length insertions are miswired")
+ui:run_palette_command("section-body-1-3-word-line-count")
+ui:run_palette_command("section-body-4-6-word-line-count")
+ui:run_palette_command("section-body-7-10-word-line-count")
+ui:run_palette_command("section-body-11-15-word-line-count")
+ui:run_palette_command("section-body-16-plus-word-line-count")
+assert(calls.section_body_line_count_1_3_words == 1 and
+  calls.section_body_line_count_4_6_words == 1 and
+  calls.section_body_line_count_7_10_words == 1 and
+  calls.section_body_line_count_11_15_words == 1 and
+  calls.section_body_line_count_16_plus_words == 1,
+  "palette section-body line word band counts are miswired")
 ui:run_palette_command("section-body-insert-1-3-word-lines")
 ui:run_palette_command("section-body-insert-4-6-word-lines")
 ui:run_palette_command("section-body-insert-7-10-word-lines")

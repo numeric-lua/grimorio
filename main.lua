@@ -3377,6 +3377,37 @@ function App:copy_section_body_huge_words()
     "words over 15 characters")
 end
 
+function App:insert_section_body_line_word_count(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_line_word_count_counts(body)[key]
+  self:insert_snippet(tostring(value), label)
+end
+
+function App:insert_section_body_1_3_word_line_count()
+  self:insert_section_body_line_word_count("tiny",
+    "section body 1-3 word line count")
+end
+function App:insert_section_body_4_6_word_line_count()
+  self:insert_section_body_line_word_count("short",
+    "section body 4-6 word line count")
+end
+function App:insert_section_body_7_10_word_line_count()
+  self:insert_section_body_line_word_count("medium",
+    "section body 7-10 word line count")
+end
+function App:insert_section_body_11_15_word_line_count()
+  self:insert_section_body_line_word_count("long",
+    "section body 11-15 word line count")
+end
+function App:insert_section_body_16_plus_word_line_count()
+  self:insert_section_body_line_word_count("huge",
+    "section body 16+ word line count")
+end
+
 function App:insert_section_body_lines_by_word_count(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

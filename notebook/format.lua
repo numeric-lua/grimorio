@@ -3651,6 +3651,15 @@ local function line_word_count_band(line)
   return "huge"
 end
 
+function Format.section_line_word_count_counts(text)
+  local counts = { tiny = 0, short = 0, medium = 0, long = 0, huge = 0 }
+  for _, line in ipairs(section_split_lines(text)) do
+    local key = line_word_count_band(line)
+    counts[key] = counts[key] + 1
+  end
+  return counts
+end
+
 function Format.section_lines_in_word_count_band(text, key)
   local valid = { tiny = true, short = true, medium = true,
     long = true, huge = true }
