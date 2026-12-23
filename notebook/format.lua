@@ -3651,6 +3651,19 @@ local function line_word_count_band(line)
   return "huge"
 end
 
+function Format.section_remove_lines_in_word_count_band(text, key)
+  local valid = { tiny = true, short = true, medium = true,
+    long = true, huge = true }
+  if not valid[key] then return nil end
+  local lines = {}
+  for _, line in ipairs(section_split_lines(text)) do
+    if line_word_count_band(line) ~= key then
+      lines[#lines + 1] = line
+    end
+  end
+  return table.concat(lines, "\n")
+end
+
 function Format.section_line_word_count_percentages(text)
   local counts = Format.section_line_word_count_counts(text)
   local total = counts.tiny + counts.short + counts.medium +

@@ -520,6 +520,21 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("removes lines by word count band in place", function()
+  local Notebook = require("notebook.model")
+  local tiny = "one two"
+  local short = "one two three four five"
+  local source = "# A\n## B\n" .. tiny .. "\n" .. short .. "\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:remove_current_section_body_line_word_band("tiny"), true)
+  eq(cell.source, "# A\n## B\n" .. short .. "\n# C\nend")
+  eq(notebook:remove_current_section_body_line_word_band("tiny"), false)
+end)
+
 test("keeps paragraphs by word count band in place", function()
   local Notebook = require("notebook.model")
   local tiny = "one two three."
@@ -1519,6 +1534,24 @@ test("filters markup lines by heading, list, quote, fence, table", function()
   eq(Format.section_markup_lines(text, "table"), "| a | b |")
   eq(Format.section_markup_lines("", "heading"), "")
   eq(Format.section_markup_lines(text, "bogus"), nil)
+end)
+
+test("removes lines by word count band", function()
+  local function line(marker, words)
+    local parts = {}
+    for index = 1, words do parts[index] = marker end
+    return table.concat(parts, " ")
+  end
+  local lines = {
+    line("tiny", 2), line("short", 5), line("medium", 8),
+    line("long", 12), line("huge", 20),
+  }
+  local text = table.concat(lines, "\n")
+  eq(Format.section_remove_lines_in_word_count_band(text, "tiny"),
+    table.concat({ lines[2], lines[3], lines[4], lines[5] }, "\n"))
+  eq(Format.section_remove_lines_in_word_count_band(text, "huge"),
+    table.concat({ lines[1], lines[2], lines[3], lines[4] }, "\n"))
+  eq(Format.section_remove_lines_in_word_count_band(text, "bogus"), nil)
 end)
 
 test("computes line word count band percentages", function()

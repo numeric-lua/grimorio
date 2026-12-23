@@ -3377,6 +3377,33 @@ function App:copy_section_body_huge_words()
     "words over 15 characters")
 end
 
+function App:remove_section_body_lines_by_word_count(key, label)
+  local changed = self:notebook():remove_current_section_body_line_word_band(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:remove_section_body_lines_1_3_words()
+  self:remove_section_body_lines_by_word_count("tiny",
+    "1-3 word lines removed")
+end
+function App:remove_section_body_lines_4_6_words()
+  self:remove_section_body_lines_by_word_count("short",
+    "4-6 word lines removed")
+end
+function App:remove_section_body_lines_7_10_words()
+  self:remove_section_body_lines_by_word_count("medium",
+    "7-10 word lines removed")
+end
+function App:remove_section_body_lines_11_15_words()
+  self:remove_section_body_lines_by_word_count("long",
+    "11-15 word lines removed")
+end
+function App:remove_section_body_lines_16_plus_words()
+  self:remove_section_body_lines_by_word_count("huge",
+    "16+ word lines removed")
+end
+
 function App:insert_section_body_line_word_percentage(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
