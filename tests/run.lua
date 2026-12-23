@@ -520,6 +520,21 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("removes paragraphs by sentence count band in place", function()
+  local Notebook = require("notebook.model")
+  local one = "one sentence."
+  local two = "one sentence. two sentence."
+  local source = "# A\n## B\n" .. one .. "\n\n" .. two .. "\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:remove_current_section_body_paragraph_sentence_band("one"), true)
+  eq(cell.source, "# A\n## B\n" .. two .. "\n# C\nend")
+  eq(notebook:remove_current_section_body_paragraph_sentence_band("one"), false)
+end)
+
 test("keeps lines by word count band in place", function()
   local Notebook = require("notebook.model")
   local tiny = "one two"
@@ -1418,6 +1433,26 @@ test("computes paragraph sentence count band percentages", function()
   stats = Format.section_paragraph_sentence_count_percentages("")
   eq(stats.one, 0)
   eq(stats.eleven_plus, 0)
+end)
+
+test("removes paragraphs by sentence count band", function()
+  local function paragraph(name, count)
+    local sentences = {}
+    for index = 1, count do
+      sentences[index] = name .. " sentence " .. index .. "."
+    end
+    return table.concat(sentences, " ")
+  end
+  local paragraphs = {
+    paragraph("one", 1), paragraph("two", 2), paragraph("four", 4),
+    paragraph("eight", 8), paragraph("twelve", 12),
+  }
+  local text = table.concat(paragraphs, "\n\n")
+  eq(Format.section_remove_paragraphs_in_sentence_count_band(text, "one"),
+    table.concat({ paragraphs[2], paragraphs[3], paragraphs[4], paragraphs[5] }, "\n\n"))
+  eq(Format.section_remove_paragraphs_in_sentence_count_band(text, "eleven_plus"),
+    table.concat({ paragraphs[1], paragraphs[2], paragraphs[3], paragraphs[4] }, "\n\n"))
+  eq(Format.section_remove_paragraphs_in_sentence_count_band(text, "bogus"), nil)
 end)
 
 test("counts paragraphs by sentence count band", function()
