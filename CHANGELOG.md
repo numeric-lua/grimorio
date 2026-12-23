@@ -84,6 +84,11 @@
 - insert the current section body 26-50 word paragraphs;
 - insert the current section body 51-100 word paragraphs;
 - insert the current section body 101+ word paragraphs;
+- insert the current section body 1-sentence paragraphs;
+- insert the current section body 2-sentence paragraphs;
+- insert the current section body 3-5 sentence paragraphs;
+- insert the current section body 6-10 sentence paragraphs;
+- insert the current section body 11+ sentence paragraphs;
 - copy the current section body 1-sentence paragraphs;
 - copy the current section body 2-sentence paragraphs;
 - copy the current section body 3-5 sentence paragraphs;
