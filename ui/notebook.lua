@@ -1100,6 +1100,11 @@ function UI:palette_commands()
     { id = "section-body-insert-long-lines", label = "Insert section body lines with 41-80 characters" },
     { id = "section-body-insert-very-long-lines", label = "Insert section body lines with 81-120 characters" },
     { id = "section-body-insert-huge-lines", label = "Insert section body lines over 120 characters" },
+    { id = "section-body-1-3-word-line-percentage", label = "Insert section body 1-3 word line percentage" },
+    { id = "section-body-4-6-word-line-percentage", label = "Insert section body 4-6 word line percentage" },
+    { id = "section-body-7-10-word-line-percentage", label = "Insert section body 7-10 word line percentage" },
+    { id = "section-body-11-15-word-line-percentage", label = "Insert section body 11-15 word line percentage" },
+    { id = "section-body-16-plus-word-line-percentage", label = "Insert section body 16+ word line percentage" },
     { id = "section-body-1-3-word-line-count", label = "Insert section body 1-3 word line count" },
     { id = "section-body-4-6-word-line-count", label = "Insert section body 4-6 word line count" },
     { id = "section-body-7-10-word-line-count", label = "Insert section body 7-10 word line count" },
@@ -2384,6 +2389,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_very_long_lines()
   elseif id == "section-body-insert-huge-lines" then
     self.app:insert_section_body_huge_lines()
+  elseif id == "section-body-1-3-word-line-percentage" then
+    self.app:insert_section_body_1_3_word_line_percentage()
+  elseif id == "section-body-4-6-word-line-percentage" then
+    self.app:insert_section_body_4_6_word_line_percentage()
+  elseif id == "section-body-7-10-word-line-percentage" then
+    self.app:insert_section_body_7_10_word_line_percentage()
+  elseif id == "section-body-11-15-word-line-percentage" then
+    self.app:insert_section_body_11_15_word_line_percentage()
+  elseif id == "section-body-16-plus-word-line-percentage" then
+    self.app:insert_section_body_16_plus_word_line_percentage()
   elseif id == "section-body-1-3-word-line-count" then
     self.app:insert_section_body_1_3_word_line_count()
   elseif id == "section-body-4-6-word-line-count" then

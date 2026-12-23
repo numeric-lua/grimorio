@@ -1521,6 +1521,27 @@ test("filters markup lines by heading, list, quote, fence, table", function()
   eq(Format.section_markup_lines(text, "bogus"), nil)
 end)
 
+test("computes line word count band percentages", function()
+  local function line(marker, words)
+    local parts = {}
+    for index = 1, words do parts[index] = marker end
+    return table.concat(parts, " ")
+  end
+  local text = table.concat({
+    line("tiny", 2), line("short", 5), line("medium", 8),
+    line("long", 12), line("huge", 20),
+  }, "\n")
+  local stats = Format.section_line_word_count_percentages(text)
+  eq(stats.tiny, 20)
+  eq(stats.short, 20)
+  eq(stats.medium, 20)
+  eq(stats.long, 20)
+  eq(stats.huge, 20)
+  stats = Format.section_line_word_count_percentages("")
+  eq(stats.tiny, 0)
+  eq(stats.huge, 0)
+end)
+
 test("counts lines by word count band", function()
   local function line(marker, words)
     local parts = {}
