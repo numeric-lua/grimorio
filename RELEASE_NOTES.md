@@ -1,3 +1,33 @@
+# Grimório 2.2.0
+
+This release expands the section-body command set in the notebook editor. Every
+command works on the section body under the cursor and is wired into the
+palette and keymap; notebook files and existing APIs are unchanged.
+
+- **Structure and filtering.** Keep, remove, insert and copy heading, list,
+  quote, code-fence and table lines, with line-type percentages.
+- **Length buckets.** Keep, remove, insert and copy paragraphs and lines grouped
+  by line count, word count, sentence count and character width, with counts
+  and percentages for every bucket.
+- **Word and sentence analysis.** Character-length word buckets, vocabulary
+  counts by frequency and alphabetically, top-10 words, hapax words, common and
+  least common words, sentence word-count buckets, and first/last takes of
+  words, sentences, paragraph blocks and lines.
+- **Summaries and exports.** Overview, line, vocabulary, sentence and paragraph
+  summaries as plain text, YAML, HTML, TSV, CSV, CSV-style tables, Markdown
+  tables and JSON, in both insert and copy forms.
+- **Line numbering.** Strip colon, dot, parenthesized and pipe line numbers,
+  prefix numbers (zero-padded, right-aligned, nonblank-only), renumber, and
+  insert or copy numbered forms.
+- **Whitespace and cleanup.** Sentence capitalisation, final periods, spacing
+  fixes, whitespace trimming, blank-line collapsing and removal, indent and
+  outdent, tab expansion, wrapping at fixed columns, and line sorting,
+  reversal, deduplication and numbering.
+- **Statistics and locations.** Link, tag, code-fence and table-row counts,
+  character, word, line, paragraph and sentence statistics, blank-line and
+  indentation percentages, and first/last/shortest/longest/middle position
+  queries for lines, paragraphs, sentences, words and occurrences.
+
 # Grimório 2.1.0
 
 This release adds heading-scoped editing to the notebook editor. Every

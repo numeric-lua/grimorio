@@ -1,9 +1,9 @@
 package = "grimorio"
-version = "2.1.0-1"
+version = "2.2.0-1"
 
 source = {
   url = "git+https://github.com/numeric-lua/grimorio.git",
-  tag = "v2.1.0",
+  tag = "v2.2.0",
 }
 
 description = {
