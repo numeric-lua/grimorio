@@ -1505,6 +1505,11 @@ function UI:palette_commands()
     { id = "section-body-insert-26-50-word-paragraphs", label = "Insert section body 26-50 word paragraphs" },
     { id = "section-body-insert-51-100-word-paragraphs", label = "Insert section body 51-100 word paragraphs" },
     { id = "section-body-insert-101-plus-word-paragraphs", label = "Insert section body 101+ word paragraphs" },
+    { id = "section-body-one-sentence-paragraph-count", label = "Insert section body 1-sentence paragraph count" },
+    { id = "section-body-two-sentence-paragraph-count", label = "Insert section body 2-sentence paragraph count" },
+    { id = "section-body-three-to-five-sentence-paragraph-count", label = "Insert section body 3-5 sentence paragraph count" },
+    { id = "section-body-six-to-ten-sentence-paragraph-count", label = "Insert section body 6-10 sentence paragraph count" },
+    { id = "section-body-eleven-plus-sentence-paragraph-count", label = "Insert section body 11+ sentence paragraph count" },
     { id = "section-body-insert-one-sentence-paragraphs", label = "Insert section body 1-sentence paragraphs" },
     { id = "section-body-insert-two-sentence-paragraphs", label = "Insert section body 2-sentence paragraphs" },
     { id = "section-body-insert-three-to-five-sentence-paragraphs", label = "Insert section body 3-5 sentence paragraphs" },
@@ -3217,6 +3222,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_paragraphs_51_100_words()
   elseif id == "section-body-insert-101-plus-word-paragraphs" then
     self.app:insert_section_body_paragraphs_101_plus_words()
+  elseif id == "section-body-one-sentence-paragraph-count" then
+    self.app:insert_section_body_one_sentence_paragraph_count()
+  elseif id == "section-body-two-sentence-paragraph-count" then
+    self.app:insert_section_body_two_sentence_paragraph_count()
+  elseif id == "section-body-three-to-five-sentence-paragraph-count" then
+    self.app:insert_section_body_three_to_five_sentence_paragraph_count()
+  elseif id == "section-body-six-to-ten-sentence-paragraph-count" then
+    self.app:insert_section_body_six_to_ten_sentence_paragraph_count()
+  elseif id == "section-body-eleven-plus-sentence-paragraph-count" then
+    self.app:insert_section_body_eleven_plus_sentence_paragraph_count()
   elseif id == "section-body-insert-one-sentence-paragraphs" then
     self.app:insert_section_body_one_sentence_paragraphs()
   elseif id == "section-body-insert-two-sentence-paragraphs" then

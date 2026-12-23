@@ -3468,6 +3468,16 @@ local function paragraph_sentence_count_band(paragraph)
   return "eleven_plus"
 end
 
+function Format.section_paragraph_sentence_count_counts(text)
+  local counts = { one = 0, two = 0, three_five = 0, six_ten = 0,
+    eleven_plus = 0 }
+  for _, block in ipairs(section_split_paragraphs(text)) do
+    local key = paragraph_sentence_count_band(block)
+    counts[key] = counts[key] + 1
+  end
+  return counts
+end
+
 function Format.section_paragraphs_in_sentence_count_band(text, key)
   local valid = { one = true, two = true, three_five = true,
     six_ten = true, eleven_plus = true }
