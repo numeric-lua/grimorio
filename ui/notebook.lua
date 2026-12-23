@@ -1505,6 +1505,11 @@ function UI:palette_commands()
     { id = "section-body-insert-26-50-word-paragraphs", label = "Insert section body 26-50 word paragraphs" },
     { id = "section-body-insert-51-100-word-paragraphs", label = "Insert section body 51-100 word paragraphs" },
     { id = "section-body-insert-101-plus-word-paragraphs", label = "Insert section body 101+ word paragraphs" },
+    { id = "section-body-keep-one-sentence-paragraphs", label = "Keep only section body 1-sentence paragraphs" },
+    { id = "section-body-keep-two-sentence-paragraphs", label = "Keep only section body 2-sentence paragraphs" },
+    { id = "section-body-keep-three-to-five-sentence-paragraphs", label = "Keep only section body 3-5 sentence paragraphs" },
+    { id = "section-body-keep-six-to-ten-sentence-paragraphs", label = "Keep only section body 6-10 sentence paragraphs" },
+    { id = "section-body-keep-eleven-plus-sentence-paragraphs", label = "Keep only section body 11+ sentence paragraphs" },
     { id = "section-body-remove-one-sentence-paragraphs", label = "Remove section body 1-sentence paragraphs" },
     { id = "section-body-remove-two-sentence-paragraphs", label = "Remove section body 2-sentence paragraphs" },
     { id = "section-body-remove-three-to-five-sentence-paragraphs", label = "Remove section body 3-5 sentence paragraphs" },
@@ -3232,6 +3237,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_paragraphs_51_100_words()
   elseif id == "section-body-insert-101-plus-word-paragraphs" then
     self.app:insert_section_body_paragraphs_101_plus_words()
+  elseif id == "section-body-keep-one-sentence-paragraphs" then
+    self.app:keep_section_body_one_sentence_paragraphs()
+  elseif id == "section-body-keep-two-sentence-paragraphs" then
+    self.app:keep_section_body_two_sentence_paragraphs()
+  elseif id == "section-body-keep-three-to-five-sentence-paragraphs" then
+    self.app:keep_section_body_three_to_five_sentence_paragraphs()
+  elseif id == "section-body-keep-six-to-ten-sentence-paragraphs" then
+    self.app:keep_section_body_six_to_ten_sentence_paragraphs()
+  elseif id == "section-body-keep-eleven-plus-sentence-paragraphs" then
+    self.app:keep_section_body_eleven_plus_sentence_paragraphs()
   elseif id == "section-body-remove-one-sentence-paragraphs" then
     self.app:remove_section_body_one_sentence_paragraphs()
   elseif id == "section-body-remove-two-sentence-paragraphs" then

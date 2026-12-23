@@ -2887,6 +2887,33 @@ function App:insert_section_body_paragraphs_101_plus_words()
     "section body 101+ word paragraphs")
 end
 
+function App:keep_section_body_paragraphs_by_sentence_count(key, label)
+  local changed = self:notebook():keep_current_section_body_paragraph_sentence_band(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:keep_section_body_one_sentence_paragraphs()
+  self:keep_section_body_paragraphs_by_sentence_count("one",
+    "kept only 1-sentence paragraphs")
+end
+function App:keep_section_body_two_sentence_paragraphs()
+  self:keep_section_body_paragraphs_by_sentence_count("two",
+    "kept only 2-sentence paragraphs")
+end
+function App:keep_section_body_three_to_five_sentence_paragraphs()
+  self:keep_section_body_paragraphs_by_sentence_count("three_five",
+    "kept only 3-5 sentence paragraphs")
+end
+function App:keep_section_body_six_to_ten_sentence_paragraphs()
+  self:keep_section_body_paragraphs_by_sentence_count("six_ten",
+    "kept only 6-10 sentence paragraphs")
+end
+function App:keep_section_body_eleven_plus_sentence_paragraphs()
+  self:keep_section_body_paragraphs_by_sentence_count("eleven_plus",
+    "kept only 11+ sentence paragraphs")
+end
+
 function App:remove_section_body_paragraphs_by_sentence_count(key, label)
   local changed = self:notebook():remove_current_section_body_paragraph_sentence_band(key)
   self.status = changed and ("section body " .. label) or

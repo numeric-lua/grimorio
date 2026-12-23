@@ -520,6 +520,21 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("keeps paragraphs by sentence count band in place", function()
+  local Notebook = require("notebook.model")
+  local one = "one sentence."
+  local two = "one sentence. two sentence."
+  local source = "# A\n## B\n" .. one .. "\n\n" .. two .. "\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:keep_current_section_body_paragraph_sentence_band("one"), true)
+  eq(cell.source, "# A\n## B\n" .. one .. "\n# C\nend")
+  eq(notebook:keep_current_section_body_paragraph_sentence_band("two"), false)
+end)
+
 test("removes paragraphs by sentence count band in place", function()
   local Notebook = require("notebook.model")
   local one = "one sentence."
