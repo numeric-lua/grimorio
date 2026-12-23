@@ -3377,6 +3377,33 @@ function App:copy_section_body_huge_words()
     "words over 15 characters")
 end
 
+function App:keep_section_body_lines_by_word_count(key, label)
+  local changed = self:notebook():keep_current_section_body_line_word_band(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:keep_section_body_lines_1_3_words()
+  self:keep_section_body_lines_by_word_count("tiny",
+    "kept only 1-3 word lines")
+end
+function App:keep_section_body_lines_4_6_words()
+  self:keep_section_body_lines_by_word_count("short",
+    "kept only 4-6 word lines")
+end
+function App:keep_section_body_lines_7_10_words()
+  self:keep_section_body_lines_by_word_count("medium",
+    "kept only 7-10 word lines")
+end
+function App:keep_section_body_lines_11_15_words()
+  self:keep_section_body_lines_by_word_count("long",
+    "kept only 11-15 word lines")
+end
+function App:keep_section_body_lines_16_plus_words()
+  self:keep_section_body_lines_by_word_count("huge",
+    "kept only 16+ word lines")
+end
+
 function App:remove_section_body_lines_by_word_count(key, label)
   local changed = self:notebook():remove_current_section_body_line_word_band(key)
   self.status = changed and ("section body " .. label) or

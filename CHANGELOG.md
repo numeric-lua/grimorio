@@ -149,6 +149,11 @@
 - insert the current section body lines with 41-80 characters;
 - insert the current section body lines with 81-120 characters;
 - insert the current section body lines over 120 characters;
+- keep only current section body 1-3 word lines;
+- keep only current section body 4-6 word lines;
+- keep only current section body 7-10 word lines;
+- keep only current section body 11-15 word lines;
+- keep only current section body 16+ word lines;
 - remove the current section body 1-3 word lines;
 - remove the current section body 4-6 word lines;
 - remove the current section body 7-10 word lines;
