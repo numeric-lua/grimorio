@@ -3459,6 +3459,28 @@ function Format.section_remove_paragraphs_in_word_count_band(text, key)
   return table.concat(paragraphs, "\n\n")
 end
 
+local function paragraph_sentence_count_band(paragraph)
+  local count = #section_split_sentences(paragraph)
+  if count == 1 then return "one"
+  elseif count == 2 then return "two"
+  elseif count <= 5 then return "three_five"
+  elseif count <= 10 then return "six_ten" end
+  return "eleven_plus"
+end
+
+function Format.section_paragraphs_in_sentence_count_band(text, key)
+  local valid = { one = true, two = true, three_five = true,
+    six_ten = true, eleven_plus = true }
+  if not valid[key] then return nil end
+  local paragraphs = {}
+  for _, block in ipairs(section_split_paragraphs(text)) do
+    if paragraph_sentence_count_band(block) == key then
+      paragraphs[#paragraphs + 1] = block
+    end
+  end
+  return table.concat(paragraphs, "\n\n")
+end
+
 function Format.section_paragraphs_in_word_count_band(text, key)
   local valid = { tiny = true, short = true, medium = true,
     long = true, huge = true }

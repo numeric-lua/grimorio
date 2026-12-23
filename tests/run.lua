@@ -1397,6 +1397,28 @@ test("removes paragraphs by word count band", function()
   eq(Format.section_remove_paragraphs_in_word_count_band(text, "bogus"), nil)
 end)
 
+test("filters paragraphs by sentence count band", function()
+  local function paragraph(name, count)
+    local sentences = {}
+    for index = 1, count do
+      sentences[index] = name .. " sentence " .. index .. "."
+    end
+    return table.concat(sentences, " ")
+  end
+  local paragraphs = {
+    paragraph("one", 1), paragraph("two", 2), paragraph("four", 4),
+    paragraph("eight", 8), paragraph("twelve", 12),
+  }
+  local text = table.concat(paragraphs, "\n\n")
+  eq(Format.section_paragraphs_in_sentence_count_band(text, "one"), paragraphs[1])
+  eq(Format.section_paragraphs_in_sentence_count_band(text, "two"), paragraphs[2])
+  eq(Format.section_paragraphs_in_sentence_count_band(text, "three_five"), paragraphs[3])
+  eq(Format.section_paragraphs_in_sentence_count_band(text, "six_ten"), paragraphs[4])
+  eq(Format.section_paragraphs_in_sentence_count_band(text, "eleven_plus"), paragraphs[5])
+  eq(Format.section_paragraphs_in_sentence_count_band("", "one"), "")
+  eq(Format.section_paragraphs_in_sentence_count_band(text, "bogus"), nil)
+end)
+
 test("filters paragraphs by word count band", function()
   local function paragraph(name, words)
     local parts = { name }

@@ -85,6 +85,7 @@
   body-paragraph-line-removals/body-paragraph-line-keeps/body-paragraph-word-band-copies/
   body-paragraph-word-band-inserts/body-paragraph-word-band-keeps/body-paragraph-word-band-removals/
   body-paragraph-word-band-counts/body-paragraph-word-band-percentages/
+  body-paragraph-sentence-band-copies/
   arrange/section-orderings/
   markup-strips/
   markup-exports/
