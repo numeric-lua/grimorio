@@ -2887,6 +2887,37 @@ function App:insert_section_body_paragraphs_101_plus_words()
     "section body 101+ word paragraphs")
 end
 
+function App:insert_section_body_paragraph_sentence_percentage(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_paragraph_sentence_count_percentages(body)[key]
+  self:insert_snippet(string.format("%.1f%%", value), label)
+end
+
+function App:insert_section_body_one_sentence_paragraph_percentage()
+  self:insert_section_body_paragraph_sentence_percentage("one",
+    "section body 1-sentence paragraph percentage")
+end
+function App:insert_section_body_two_sentence_paragraph_percentage()
+  self:insert_section_body_paragraph_sentence_percentage("two",
+    "section body 2-sentence paragraph percentage")
+end
+function App:insert_section_body_three_to_five_sentence_paragraph_percentage()
+  self:insert_section_body_paragraph_sentence_percentage("three_five",
+    "section body 3-5 sentence paragraph percentage")
+end
+function App:insert_section_body_six_to_ten_sentence_paragraph_percentage()
+  self:insert_section_body_paragraph_sentence_percentage("six_ten",
+    "section body 6-10 sentence paragraph percentage")
+end
+function App:insert_section_body_eleven_plus_sentence_paragraph_percentage()
+  self:insert_section_body_paragraph_sentence_percentage("eleven_plus",
+    "section body 11+ sentence paragraph percentage")
+end
+
 function App:insert_section_body_paragraph_sentence_count(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
