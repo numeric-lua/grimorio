@@ -80,7 +80,7 @@
   body-line-length-percentages/body-line-length-counts/body-line-length-copies/body-line-word-band-copies/body-line-word-band-counts/body-line-word-band-percentages/body-line-word-band-keeps/body-line-word-band-removals/body-line-word-band-inserts/body-line-length-inserts/
   body-line-length-removals/body-line-length-keeps/body-word-length-copies/
   body-word-length-inserts/body-word-length-counts/body-word-length-percentages/
-  body-word-length-band-removals/
+  body-word-length-band-keeps/body-word-length-band-removals/
   body-ranged-word-copies/body-ranged-word-inserts/body-paragraph-line-counts/
   body-paragraph-line-percentages/body-paragraph-line-copies/body-paragraph-line-inserts/
   body-paragraph-line-removals/body-paragraph-line-keeps/body-paragraph-word-band-copies/

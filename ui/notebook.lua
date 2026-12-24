@@ -1105,6 +1105,11 @@ function UI:palette_commands()
     { id = "section-body-keep-7-10-word-lines", label = "Keep only section body 7-10 word lines" },
     { id = "section-body-keep-11-15-word-lines", label = "Keep only section body 11-15 word lines" },
     { id = "section-body-keep-16-plus-word-lines", label = "Keep only section body 16+ word lines" },
+    { id = "section-body-keep-1-2-char-words", label = "Keep only section body 1-2 character words" },
+    { id = "section-body-keep-3-4-char-words", label = "Keep only section body 3-4 character words" },
+    { id = "section-body-keep-5-6-char-words", label = "Keep only section body 5-6 character words" },
+    { id = "section-body-keep-7-10-char-words", label = "Keep only section body 7-10 character words" },
+    { id = "section-body-keep-11-plus-char-words", label = "Keep only section body 11+ character words" },
     { id = "section-body-remove-1-2-char-words", label = "Remove section body 1-2 character words" },
     { id = "section-body-remove-3-4-char-words", label = "Remove section body 3-4 character words" },
     { id = "section-body-remove-5-6-char-words", label = "Remove section body 5-6 character words" },
@@ -2474,6 +2479,16 @@ function UI:run_palette_command(id)
     self.app:keep_section_body_lines_11_15_words()
   elseif id == "section-body-keep-16-plus-word-lines" then
     self.app:keep_section_body_lines_16_plus_words()
+  elseif id == "section-body-keep-1-2-char-words" then
+    self.app:keep_section_body_1_2_char_words()
+  elseif id == "section-body-keep-3-4-char-words" then
+    self.app:keep_section_body_3_4_char_words()
+  elseif id == "section-body-keep-5-6-char-words" then
+    self.app:keep_section_body_5_6_char_words()
+  elseif id == "section-body-keep-7-10-char-words" then
+    self.app:keep_section_body_7_10_char_words()
+  elseif id == "section-body-keep-11-plus-char-words" then
+    self.app:keep_section_body_11_plus_char_words()
   elseif id == "section-body-remove-1-2-char-words" then
     self.app:remove_section_body_1_2_char_words()
   elseif id == "section-body-remove-3-4-char-words" then

@@ -3643,6 +3643,21 @@ local function section_split_lines(text)
   return lines
 end
 
+function Format.section_keep_words_in_word_length_band(text, key)
+  local valid = { tiny = true, small = true, medium = true,
+    long = true, huge = true }
+  if not valid[key] then return nil end
+  local lines = {}
+  for _, line in ipairs(section_split_lines(text)) do
+    local words = {}
+    for word in line:gmatch("%S+") do
+      if word_length_band(word) == key then words[#words + 1] = word end
+    end
+    lines[#lines + 1] = table.concat(words, " ")
+  end
+  return table.concat(lines, "\n")
+end
+
 function Format.section_remove_words_in_word_length_band(text, key)
   local valid = { tiny = true, small = true, medium = true,
     long = true, huge = true }
