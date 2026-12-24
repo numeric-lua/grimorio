@@ -3319,6 +3319,16 @@ local function sentence_length_band(sentence)
   return "huge"
 end
 
+function Format.section_sentence_length_percentages(text)
+  local counts = Format.section_sentence_length_counts(text)
+  local total = counts.short + counts.medium + counts.long +
+    counts.very_long + counts.huge
+  for key, value in pairs(counts) do
+    counts[key] = total > 0 and value / total * 100 or 0
+  end
+  return counts
+end
+
 function Format.section_sentence_length_counts(text)
   local counts = { short = 0, medium = 0, long = 0, very_long = 0, huge = 0 }
   for _, sentence in ipairs(section_split_sentences(text)) do

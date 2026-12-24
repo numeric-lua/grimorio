@@ -4,6 +4,11 @@
 
 ### Added
 
+- insert the current section body sentences up to 40 characters percentage;
+- insert the current section body sentences with 41-80 characters percentage;
+- insert the current section body sentences with 81-120 characters percentage;
+- insert the current section body sentences with 121-200 characters percentage;
+- insert the current section body sentences over 200 characters percentage;
 - insert the current section body sentences up to 40 characters count;
 - insert the current section body sentences with 41-80 characters count;
 - insert the current section body sentences with 81-120 characters count;

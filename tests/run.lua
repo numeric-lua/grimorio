@@ -1236,6 +1236,26 @@ test("extracts head and tail section body words", function()
   eq(Format.section_head_words("a b", 5), "a b")
 end)
 
+test("computes sentence length band percentages", function()
+  local function sentence(marker, length)
+    return string.rep(marker, length - 1) .. "."
+  end
+  local sentences = {
+    sentence("a", 30), sentence("b", 60), sentence("c", 100),
+    sentence("d", 150), sentence("e", 250),
+  }
+  local stats = Format.section_sentence_length_percentages(
+    table.concat(sentences, " "))
+  eq(stats.short, 20)
+  eq(stats.medium, 20)
+  eq(stats.long, 20)
+  eq(stats.very_long, 20)
+  eq(stats.huge, 20)
+  stats = Format.section_sentence_length_percentages("")
+  eq(stats.short, 0)
+  eq(stats.huge, 0)
+end)
+
 test("counts sentences by length band", function()
   local function sentence(marker, length)
     return string.rep(marker, length - 1) .. "."
