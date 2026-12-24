@@ -3319,6 +3319,15 @@ local function sentence_length_band(sentence)
   return "huge"
 end
 
+function Format.section_sentence_length_counts(text)
+  local counts = { short = 0, medium = 0, long = 0, very_long = 0, huge = 0 }
+  for _, sentence in ipairs(section_split_sentences(text)) do
+    local key = sentence_length_band(sentence)
+    counts[key] = counts[key] + 1
+  end
+  return counts
+end
+
 function Format.section_sentences_in_length_band(text, key)
   local valid = { short = true, medium = true, long = true,
     very_long = true, huge = true }

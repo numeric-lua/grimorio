@@ -2914,6 +2914,37 @@ function App:keep_section_body_eleven_plus_sentence_paragraphs()
     "kept only 11+ sentence paragraphs")
 end
 
+function App:insert_section_body_sentence_length_count(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_sentence_length_counts(body)[key]
+  self:insert_snippet(tostring(value), label)
+end
+
+function App:insert_section_body_up_to_40_char_sentence_count()
+  self:insert_section_body_sentence_length_count("short",
+    "section body sentences up to 40 characters count")
+end
+function App:insert_section_body_41_80_char_sentence_count()
+  self:insert_section_body_sentence_length_count("medium",
+    "section body sentences with 41-80 characters count")
+end
+function App:insert_section_body_81_120_char_sentence_count()
+  self:insert_section_body_sentence_length_count("long",
+    "section body sentences with 81-120 characters count")
+end
+function App:insert_section_body_121_200_char_sentence_count()
+  self:insert_section_body_sentence_length_count("very_long",
+    "section body sentences with 121-200 characters count")
+end
+function App:insert_section_body_over_200_char_sentence_count()
+  self:insert_section_body_sentence_length_count("huge",
+    "section body sentences over 200 characters count")
+end
+
 function App:insert_section_body_sentences_by_length(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

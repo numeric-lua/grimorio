@@ -1265,6 +1265,11 @@ function UI:palette_commands()
     { id = "section-body-insert-medium-sentences", label = "Insert section body 11-20 word sentences" },
     { id = "section-body-insert-long-sentences-band", label = "Insert section body 21-40 word sentences" },
     { id = "section-body-insert-huge-sentences", label = "Insert section body 41+ word sentences" },
+    { id = "section-body-up-to-40-char-sentence-count", label = "Insert section body sentences up to 40 characters count" },
+    { id = "section-body-41-80-char-sentence-count", label = "Insert section body sentences with 41-80 characters count" },
+    { id = "section-body-81-120-char-sentence-count", label = "Insert section body sentences with 81-120 characters count" },
+    { id = "section-body-121-200-char-sentence-count", label = "Insert section body sentences with 121-200 characters count" },
+    { id = "section-body-over-200-char-sentence-count", label = "Insert section body sentences over 200 characters count" },
     { id = "section-body-insert-up-to-40-char-sentences", label = "Insert section body sentences up to 40 characters" },
     { id = "section-body-insert-41-80-char-sentences", label = "Insert section body sentences with 41-80 characters" },
     { id = "section-body-insert-81-120-char-sentences", label = "Insert section body sentences with 81-120 characters" },
@@ -2767,6 +2772,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_long_sentences_band()
   elseif id == "section-body-insert-huge-sentences" then
     self.app:insert_section_body_huge_sentences()
+  elseif id == "section-body-up-to-40-char-sentence-count" then
+    self.app:insert_section_body_up_to_40_char_sentence_count()
+  elseif id == "section-body-41-80-char-sentence-count" then
+    self.app:insert_section_body_41_80_char_sentence_count()
+  elseif id == "section-body-81-120-char-sentence-count" then
+    self.app:insert_section_body_81_120_char_sentence_count()
+  elseif id == "section-body-121-200-char-sentence-count" then
+    self.app:insert_section_body_121_200_char_sentence_count()
+  elseif id == "section-body-over-200-char-sentence-count" then
+    self.app:insert_section_body_over_200_char_sentence_count()
   elseif id == "section-body-insert-up-to-40-char-sentences" then
     self.app:insert_section_body_up_to_40_char_sentences()
   elseif id == "section-body-insert-41-80-char-sentences" then
