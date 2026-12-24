@@ -72,7 +72,7 @@
   body-summary-yaml-inserts/body-numbered-copies/body-numbered-inserts/
   body-numbering-edits/body-number-strips/body-line-slices/
   body-line-slice-inserts/body-paragraph-slices/body-paragraph-slice-inserts/
-  body-sentence-slices/body-sentence-slice-inserts/body-sentence-word-band-copies/body-sentence-length-band-copies/
+  body-sentence-slices/body-sentence-slice-inserts/body-sentence-word-band-copies/body-sentence-length-band-copies/body-sentence-length-band-inserts/
   body-sentence-word-band-inserts/body-sentence-word-band-keeps/body-sentence-word-band-removals/body-sentence-word-band-counts/body-sentence-word-band-percentages/body-word-slices/
   body-word-slice-inserts/body-case-copies/body-case-inserts/
   body-word-percentages/body-markup-percentages/body-markup-line-copies/

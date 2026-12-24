@@ -4,6 +4,11 @@
 
 ### Added
 
+- insert the current section body sentences up to 40 characters;
+- insert the current section body sentences with 41-80 characters;
+- insert the current section body sentences with 81-120 characters;
+- insert the current section body sentences with 121-200 characters;
+- insert the current section body sentences over 200 characters;
 - copy the current section body sentences up to 40 characters;
 - copy the current section body sentences with 41-80 characters;
 - copy the current section body sentences with 81-120 characters;
