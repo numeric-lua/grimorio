@@ -3206,20 +3206,22 @@ local function section_word_length_bucket(word)
   return "huge"
 end
 
+local function word_length_band(word)
+  local length = #word
+  if length <= 2 then return "tiny"
+  elseif length <= 4 then return "small"
+  elseif length <= 6 then return "medium"
+  elseif length <= 10 then return "long" end
+  return "huge"
+end
+
 function Format.section_words_in_word_length_band(text, key)
   local valid = { tiny = true, small = true, medium = true,
     long = true, huge = true }
   if not valid[key] then return nil end
   local words = {}
   for word in (text or ""):gmatch("%S+") do
-    local length = #word
-    local bucket
-    if length <= 2 then bucket = "tiny"
-    elseif length <= 4 then bucket = "small"
-    elseif length <= 6 then bucket = "medium"
-    elseif length <= 10 then bucket = "long"
-    else bucket = "huge" end
-    if bucket == key then words[#words + 1] = word end
+    if word_length_band(word) == key then words[#words + 1] = word end
   end
   return table.concat(words, "\n")
 end
@@ -3227,14 +3229,8 @@ end
 function Format.section_word_length_counts(text)
   local buckets = { tiny = 0, small = 0, medium = 0, long = 0, huge = 0 }
   for word in (text or ""):gmatch("%S+") do
-    local length = #word
-    local bucket
-    if length <= 2 then bucket = "tiny"
-    elseif length <= 4 then bucket = "small"
-    elseif length <= 6 then bucket = "medium"
-    elseif length <= 10 then bucket = "long"
-    else bucket = "huge" end
-    buckets[bucket] = buckets[bucket] + 1
+    local key = word_length_band(word)
+    buckets[key] = buckets[key] + 1
   end
   return buckets
 end
@@ -3645,6 +3641,21 @@ local function section_split_lines(text)
   local lines = {}
   for line in (text .. "\n"):gmatch("(.-)\n") do lines[#lines + 1] = line end
   return lines
+end
+
+function Format.section_remove_words_in_word_length_band(text, key)
+  local valid = { tiny = true, small = true, medium = true,
+    long = true, huge = true }
+  if not valid[key] then return nil end
+  local lines = {}
+  for _, line in ipairs(section_split_lines(text)) do
+    local words = {}
+    for word in line:gmatch("%S+") do
+      if word_length_band(word) ~= key then words[#words + 1] = word end
+    end
+    lines[#lines + 1] = table.concat(words, " ")
+  end
+  return table.concat(lines, "\n")
 end
 
 function Format.section_head_lines(text, count)

@@ -520,6 +520,19 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("removes words by length band in place", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\n## B\naa bbbb cccccc\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:remove_current_section_body_word_length_band("tiny"), true)
+  eq(cell.source, "# A\n## B\nbbbb cccccc\n# C\nend")
+  eq(notebook:remove_current_section_body_word_length_band("tiny"), false)
+end)
+
 test("keeps sentences by length band in place", function()
   local Notebook = require("notebook.model")
   local short = "short sentence."
@@ -1189,6 +1202,15 @@ test("counts occurrences of first, last, longest, shortest, common words", funct
   eq(Format.section_word_occurrence_count(text, "shortest"), 2)
   eq(Format.section_word_occurrence_count(text, "common"), 2)
   eq(Format.section_word_occurrence_count("", "first"), nil)
+end)
+
+test("removes words by length band", function()
+  local text = "aa bbbb cccccc ddddddddd eeeeeeeeeeeee\n\nkeep aa"
+  eq(Format.section_remove_words_in_word_length_band(text, "tiny"),
+    "bbbb cccccc ddddddddd eeeeeeeeeeeee\n\nkeep")
+  eq(Format.section_remove_words_in_word_length_band(text, "huge"),
+    "aa bbbb cccccc ddddddddd\n\nkeep aa")
+  eq(Format.section_remove_words_in_word_length_band(text, "bogus"), nil)
 end)
 
 test("filters words by ranged length bands", function()

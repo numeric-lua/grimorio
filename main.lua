@@ -2914,6 +2914,28 @@ function App:keep_section_body_eleven_plus_sentence_paragraphs()
     "kept only 11+ sentence paragraphs")
 end
 
+function App:remove_section_body_words_by_length(key, label)
+  local changed = self:notebook():remove_current_section_body_word_length_band(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:remove_section_body_1_2_char_words()
+  self:remove_section_body_words_by_length("tiny", "1-2 character words removed")
+end
+function App:remove_section_body_3_4_char_words()
+  self:remove_section_body_words_by_length("small", "3-4 character words removed")
+end
+function App:remove_section_body_5_6_char_words()
+  self:remove_section_body_words_by_length("medium", "5-6 character words removed")
+end
+function App:remove_section_body_7_10_char_words()
+  self:remove_section_body_words_by_length("long", "7-10 character words removed")
+end
+function App:remove_section_body_11_plus_char_words()
+  self:remove_section_body_words_by_length("huge", "11+ character words removed")
+end
+
 function App:keep_section_body_sentences_by_length(key, label)
   local changed = self:notebook():keep_current_section_body_sentence_length_band(key)
   self.status = changed and ("section body " .. label) or

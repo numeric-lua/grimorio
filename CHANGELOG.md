@@ -179,6 +179,11 @@
 - copy the current section body 5-6 character words;
 - copy the current section body 7-10 character words;
 - copy the current section body 11+ character words;
+- remove the current section body 1-2 character words;
+- remove the current section body 3-4 character words;
+- remove the current section body 5-6 character words;
+- remove the current section body 7-10 character words;
+- remove the current section body 11+ character words;
 - insert the current section body 1-2 character word count;
 - insert the current section body 3-4 character word count;
 - insert the current section body 5-6 character word count;
