@@ -520,6 +520,21 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("keeps sentences by length band in place", function()
+  local Notebook = require("notebook.model")
+  local short = "short sentence."
+  local long = string.rep("a", 220) .. "."
+  local source = "# A\n## B\n" .. short .. " " .. long .. "\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:keep_current_section_body_sentence_length_band("short"), true)
+  eq(cell.source, "# A\n## B\n" .. short .. "\n# C\nend")
+  eq(notebook:keep_current_section_body_sentence_length_band("huge"), false)
+end)
+
 test("removes sentences by length band in place", function()
   local Notebook = require("notebook.model")
   local short = "short sentence."
@@ -1249,6 +1264,21 @@ test("extracts head and tail section body words", function()
   eq(Format.section_head_words("", 5), "")
   eq(Format.section_tail_words("", 5), "")
   eq(Format.section_head_words("a b", 5), "a b")
+end)
+
+test("keeps sentences by length band", function()
+  local function sentence(marker, length)
+    return string.rep(marker, length - 1) .. "."
+  end
+  local sentences = {
+    sentence("a", 30), sentence("b", 60), sentence("c", 100),
+    sentence("d", 150), sentence("e", 250),
+  }
+  local text = table.concat(sentences, " ")
+  eq(Format.section_keep_sentences_in_length_band(text, "short"), sentences[1])
+  eq(Format.section_keep_sentences_in_length_band(text, "huge"), sentences[5])
+  eq(Format.section_keep_sentences_in_length_band("", "short"), "")
+  eq(Format.section_keep_sentences_in_length_band(text, "bogus"), nil)
 end)
 
 test("removes sentences by length band", function()

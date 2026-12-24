@@ -3319,6 +3319,19 @@ local function sentence_length_band(sentence)
   return "huge"
 end
 
+function Format.section_keep_sentences_in_length_band(text, key)
+  local valid = { short = true, medium = true, long = true,
+    very_long = true, huge = true }
+  if not valid[key] then return nil end
+  local result = {}
+  for _, sentence in ipairs(section_split_sentences(text)) do
+    if sentence_length_band(sentence) == key then
+      result[#result + 1] = sentence
+    end
+  end
+  return table.concat(result, " ")
+end
+
 function Format.section_remove_sentences_in_length_band(text, key)
   local valid = { short = true, medium = true, long = true,
     very_long = true, huge = true }
