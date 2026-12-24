@@ -2914,6 +2914,40 @@ function App:keep_section_body_eleven_plus_sentence_paragraphs()
     "kept only 11+ sentence paragraphs")
 end
 
+function App:copy_section_body_sentences_by_length(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local value = require("notebook.format").section_sentences_in_length_band(body, key)
+  local ok = copy_text(value)
+  self.status = ok and ("copied section body " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_body_up_to_40_char_sentences()
+  return self:copy_section_body_sentences_by_length("short",
+    "sentences up to 40 characters")
+end
+function App:copy_section_body_41_80_char_sentences()
+  return self:copy_section_body_sentences_by_length("medium",
+    "sentences with 41-80 characters")
+end
+function App:copy_section_body_81_120_char_sentences()
+  return self:copy_section_body_sentences_by_length("long",
+    "sentences with 81-120 characters")
+end
+function App:copy_section_body_121_200_char_sentences()
+  return self:copy_section_body_sentences_by_length("very_long",
+    "sentences with 121-200 characters")
+end
+function App:copy_section_body_over_200_char_sentences()
+  return self:copy_section_body_sentences_by_length("huge",
+    "sentences over 200 characters")
+end
+
 function App:remove_section_body_paragraphs_by_sentence_count(key, label)
   local changed = self:notebook():remove_current_section_body_paragraph_sentence_band(key)
   self.status = changed and ("section body " .. label) or

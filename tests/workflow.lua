@@ -96,6 +96,11 @@ local calls = {
   section_body_insert_medium_sentences = 0,
   section_body_insert_long_sentences_band = 0,
   section_body_insert_huge_sentences = 0,
+  section_body_copy_up_to_40_char_sentences = 0,
+  section_body_copy_41_80_char_sentences = 0,
+  section_body_copy_81_120_char_sentences = 0,
+  section_body_copy_121_200_char_sentences = 0,
+  section_body_copy_over_200_char_sentences = 0,
   section_body_copy_tiny_sentences = 0,
   section_body_copy_short_sentences = 0,
   section_body_copy_medium_sentences = 0,
@@ -817,6 +822,11 @@ local app = {
   insert_section_body_medium_sentences = function(self) calls.section_body_insert_medium_sentences = calls.section_body_insert_medium_sentences + 1 end,
   insert_section_body_long_sentences_band = function(self) calls.section_body_insert_long_sentences_band = calls.section_body_insert_long_sentences_band + 1 end,
   insert_section_body_huge_sentences = function(self) calls.section_body_insert_huge_sentences = calls.section_body_insert_huge_sentences + 1 end,
+  copy_section_body_up_to_40_char_sentences = function(self) calls.section_body_copy_up_to_40_char_sentences = calls.section_body_copy_up_to_40_char_sentences + 1 end,
+  copy_section_body_41_80_char_sentences = function(self) calls.section_body_copy_41_80_char_sentences = calls.section_body_copy_41_80_char_sentences + 1 end,
+  copy_section_body_81_120_char_sentences = function(self) calls.section_body_copy_81_120_char_sentences = calls.section_body_copy_81_120_char_sentences + 1 end,
+  copy_section_body_121_200_char_sentences = function(self) calls.section_body_copy_121_200_char_sentences = calls.section_body_copy_121_200_char_sentences + 1 end,
+  copy_section_body_over_200_char_sentences = function(self) calls.section_body_copy_over_200_char_sentences = calls.section_body_copy_over_200_char_sentences + 1 end,
   copy_section_body_tiny_sentences = function(self) calls.section_body_copy_tiny_sentences = calls.section_body_copy_tiny_sentences + 1 end,
   copy_section_body_short_sentences = function(self) calls.section_body_copy_short_sentences = calls.section_body_copy_short_sentences + 1 end,
   copy_section_body_medium_sentences = function(self) calls.section_body_copy_medium_sentences = calls.section_body_copy_medium_sentences + 1 end,
@@ -2350,6 +2360,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-medium-sentences",
     "section-body-insert-long-sentences-band",
     "section-body-insert-huge-sentences",
+    "section-body-copy-up-to-40-char-sentences",
+    "section-body-copy-41-80-char-sentences",
+    "section-body-copy-81-120-char-sentences",
+    "section-body-copy-121-200-char-sentences",
+    "section-body-copy-over-200-char-sentences",
     "section-body-copy-tiny-sentences",
     "section-body-copy-short-sentences",
     "section-body-copy-medium-sentences",
@@ -3885,6 +3900,17 @@ assert(calls.section_body_insert_tiny_sentences == 1 and
   calls.section_body_insert_long_sentences_band == 1 and
   calls.section_body_insert_huge_sentences == 1,
   "palette section-body sentence word band insertions are miswired")
+ui:run_palette_command("section-body-copy-up-to-40-char-sentences")
+ui:run_palette_command("section-body-copy-41-80-char-sentences")
+ui:run_palette_command("section-body-copy-81-120-char-sentences")
+ui:run_palette_command("section-body-copy-121-200-char-sentences")
+ui:run_palette_command("section-body-copy-over-200-char-sentences")
+assert(calls.section_body_copy_up_to_40_char_sentences == 1 and
+  calls.section_body_copy_41_80_char_sentences == 1 and
+  calls.section_body_copy_81_120_char_sentences == 1 and
+  calls.section_body_copy_121_200_char_sentences == 1 and
+  calls.section_body_copy_over_200_char_sentences == 1,
+  "palette section-body sentence length band copies are miswired")
 ui:run_palette_command("section-body-copy-tiny-sentences")
 ui:run_palette_command("section-body-copy-short-sentences")
 ui:run_palette_command("section-body-copy-medium-sentences")

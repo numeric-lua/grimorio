@@ -1236,6 +1236,24 @@ test("extracts head and tail section body words", function()
   eq(Format.section_head_words("a b", 5), "a b")
 end)
 
+test("filters sentences by length band", function()
+  local function sentence(marker, length)
+    return string.rep(marker, length - 1) .. "."
+  end
+  local sentences = {
+    sentence("a", 30), sentence("b", 60), sentence("c", 100),
+    sentence("d", 150), sentence("e", 250),
+  }
+  local text = table.concat(sentences, " ")
+  eq(Format.section_sentences_in_length_band(text, "short"), sentences[1])
+  eq(Format.section_sentences_in_length_band(text, "medium"), sentences[2])
+  eq(Format.section_sentences_in_length_band(text, "long"), sentences[3])
+  eq(Format.section_sentences_in_length_band(text, "very_long"), sentences[4])
+  eq(Format.section_sentences_in_length_band(text, "huge"), sentences[5])
+  eq(Format.section_sentences_in_length_band("", "short"), "")
+  eq(Format.section_sentences_in_length_band(text, "bogus"), nil)
+end)
+
 test("keeps sentences by word count band", function()
   local function sentence(marker, count)
     local words = {}

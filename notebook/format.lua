@@ -3310,6 +3310,28 @@ local function sentence_word_count_band(sentence)
   return "huge"
 end
 
+local function sentence_length_band(sentence)
+  local length = #sentence
+  if length <= 40 then return "short"
+  elseif length <= 80 then return "medium"
+  elseif length <= 120 then return "long"
+  elseif length <= 200 then return "very_long" end
+  return "huge"
+end
+
+function Format.section_sentences_in_length_band(text, key)
+  local valid = { short = true, medium = true, long = true,
+    very_long = true, huge = true }
+  if not valid[key] then return nil end
+  local result = {}
+  for _, sentence in ipairs(section_split_sentences(text)) do
+    if sentence_length_band(sentence) == key then
+      result[#result + 1] = sentence
+    end
+  end
+  return table.concat(result, "\n")
+end
+
 function Format.section_keep_sentences_in_word_count_band(text, key)
   local valid = { tiny = true, short = true, medium = true,
     long = true, huge = true }
