@@ -2914,6 +2914,33 @@ function App:keep_section_body_eleven_plus_sentence_paragraphs()
     "kept only 11+ sentence paragraphs")
 end
 
+function App:remove_section_body_sentences_by_length(key, label)
+  local changed = self:notebook():remove_current_section_body_sentence_length_band(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:remove_section_body_up_to_40_char_sentences()
+  self:remove_section_body_sentences_by_length("short",
+    "sentences up to 40 characters removed")
+end
+function App:remove_section_body_41_80_char_sentences()
+  self:remove_section_body_sentences_by_length("medium",
+    "sentences with 41-80 characters removed")
+end
+function App:remove_section_body_81_120_char_sentences()
+  self:remove_section_body_sentences_by_length("long",
+    "sentences with 81-120 characters removed")
+end
+function App:remove_section_body_121_200_char_sentences()
+  self:remove_section_body_sentences_by_length("very_long",
+    "sentences with 121-200 characters removed")
+end
+function App:remove_section_body_over_200_char_sentences()
+  self:remove_section_body_sentences_by_length("huge",
+    "sentences over 200 characters removed")
+end
+
 function App:insert_section_body_sentence_length_percentage(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

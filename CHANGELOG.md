@@ -4,6 +4,11 @@
 
 ### Added
 
+- remove the current section body sentences up to 40 characters;
+- remove the current section body sentences with 41-80 characters;
+- remove the current section body sentences with 81-120 characters;
+- remove the current section body sentences with 121-200 characters;
+- remove the current section body sentences over 200 characters;
 - insert the current section body sentences up to 40 characters percentage;
 - insert the current section body sentences with 41-80 characters percentage;
 - insert the current section body sentences with 81-120 characters percentage;
