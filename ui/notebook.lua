@@ -1570,6 +1570,11 @@ function UI:palette_commands()
     { id = "section-body-insert-three-to-five-sentence-paragraphs", label = "Insert section body 3-5 sentence paragraphs" },
     { id = "section-body-insert-six-to-ten-sentence-paragraphs", label = "Insert section body 6-10 sentence paragraphs" },
     { id = "section-body-insert-eleven-plus-sentence-paragraphs", label = "Insert section body 11+ sentence paragraphs" },
+    { id = "section-body-copy-up-to-80-char-paragraphs", label = "Copy section body paragraphs up to 80 characters" },
+    { id = "section-body-copy-81-200-char-paragraphs", label = "Copy section body paragraphs with 81-200 characters" },
+    { id = "section-body-copy-201-500-char-paragraphs", label = "Copy section body paragraphs with 201-500 characters" },
+    { id = "section-body-copy-501-1000-char-paragraphs", label = "Copy section body paragraphs with 501-1000 characters" },
+    { id = "section-body-copy-over-1000-char-paragraphs", label = "Copy section body paragraphs over 1000 characters" },
     { id = "section-body-copy-one-sentence-paragraphs", label = "Copy section body 1-sentence paragraphs" },
     { id = "section-body-copy-two-sentence-paragraphs", label = "Copy section body 2-sentence paragraphs" },
     { id = "section-body-copy-three-to-five-sentence-paragraphs", label = "Copy section body 3-5 sentence paragraphs" },
@@ -3407,6 +3412,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_six_to_ten_sentence_paragraphs()
   elseif id == "section-body-insert-eleven-plus-sentence-paragraphs" then
     self.app:insert_section_body_eleven_plus_sentence_paragraphs()
+  elseif id == "section-body-copy-up-to-80-char-paragraphs" then
+    self.app:copy_section_body_up_to_80_char_paragraphs()
+  elseif id == "section-body-copy-81-200-char-paragraphs" then
+    self.app:copy_section_body_81_200_char_paragraphs()
+  elseif id == "section-body-copy-201-500-char-paragraphs" then
+    self.app:copy_section_body_201_500_char_paragraphs()
+  elseif id == "section-body-copy-501-1000-char-paragraphs" then
+    self.app:copy_section_body_501_1000_char_paragraphs()
+  elseif id == "section-body-copy-over-1000-char-paragraphs" then
+    self.app:copy_section_body_over_1000_char_paragraphs()
   elseif id == "section-body-copy-one-sentence-paragraphs" then
     self.app:copy_section_body_one_sentence_paragraphs()
   elseif id == "section-body-copy-two-sentence-paragraphs" then

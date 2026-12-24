@@ -3228,6 +3228,40 @@ function App:insert_section_body_eleven_plus_sentence_paragraph_count()
     "section body 11+ sentence paragraph count")
 end
 
+function App:copy_section_body_paragraphs_by_length(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local value = require("notebook.format").section_paragraphs_in_length_band(body, key)
+  local ok = copy_text(value)
+  self.status = ok and ("copied section body " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_body_up_to_80_char_paragraphs()
+  return self:copy_section_body_paragraphs_by_length("short",
+    "paragraphs up to 80 characters")
+end
+function App:copy_section_body_81_200_char_paragraphs()
+  return self:copy_section_body_paragraphs_by_length("medium",
+    "paragraphs with 81-200 characters")
+end
+function App:copy_section_body_201_500_char_paragraphs()
+  return self:copy_section_body_paragraphs_by_length("long",
+    "paragraphs with 201-500 characters")
+end
+function App:copy_section_body_501_1000_char_paragraphs()
+  return self:copy_section_body_paragraphs_by_length("very_long",
+    "paragraphs with 501-1000 characters")
+end
+function App:copy_section_body_over_1000_char_paragraphs()
+  return self:copy_section_body_paragraphs_by_length("huge",
+    "paragraphs over 1000 characters")
+end
+
 function App:insert_section_body_paragraphs_by_sentence_count(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

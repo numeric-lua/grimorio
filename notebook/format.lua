@@ -3564,6 +3564,28 @@ function Format.section_paragraph_sentence_count_counts(text)
   return counts
 end
 
+local function paragraph_length_band(paragraph)
+  local length = #paragraph
+  if length <= 80 then return "short"
+  elseif length <= 200 then return "medium"
+  elseif length <= 500 then return "long"
+  elseif length <= 1000 then return "very_long" end
+  return "huge"
+end
+
+function Format.section_paragraphs_in_length_band(text, key)
+  local valid = { short = true, medium = true, long = true,
+    very_long = true, huge = true }
+  if not valid[key] then return nil end
+  local paragraphs = {}
+  for _, block in ipairs(section_split_paragraphs(text)) do
+    if paragraph_length_band(block) == key then
+      paragraphs[#paragraphs + 1] = block
+    end
+  end
+  return table.concat(paragraphs, "\n\n")
+end
+
 function Format.section_paragraphs_in_sentence_count_band(text, key)
   local valid = { one = true, two = true, three_five = true,
     six_ten = true, eleven_plus = true }

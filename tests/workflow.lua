@@ -196,6 +196,11 @@ local calls = {
   section_body_insert_three_five_sentence_paragraphs = 0,
   section_body_insert_six_ten_sentence_paragraphs = 0,
   section_body_insert_eleven_plus_sentence_paragraphs = 0,
+  section_body_copy_up_to_80_char_paragraphs = 0,
+  section_body_copy_81_200_char_paragraphs = 0,
+  section_body_copy_201_500_char_paragraphs = 0,
+  section_body_copy_501_1000_char_paragraphs = 0,
+  section_body_copy_over_1000_char_paragraphs = 0,
   section_body_copy_one_sentence_paragraphs = 0,
   section_body_copy_two_sentence_paragraphs = 0,
   section_body_copy_three_five_sentence_paragraphs = 0,
@@ -957,6 +962,11 @@ local app = {
   insert_section_body_three_to_five_sentence_paragraphs = function(self) calls.section_body_insert_three_five_sentence_paragraphs = calls.section_body_insert_three_five_sentence_paragraphs + 1 end,
   insert_section_body_six_to_ten_sentence_paragraphs = function(self) calls.section_body_insert_six_ten_sentence_paragraphs = calls.section_body_insert_six_ten_sentence_paragraphs + 1 end,
   insert_section_body_eleven_plus_sentence_paragraphs = function(self) calls.section_body_insert_eleven_plus_sentence_paragraphs = calls.section_body_insert_eleven_plus_sentence_paragraphs + 1 end,
+  copy_section_body_up_to_80_char_paragraphs = function(self) calls.section_body_copy_up_to_80_char_paragraphs = calls.section_body_copy_up_to_80_char_paragraphs + 1 end,
+  copy_section_body_81_200_char_paragraphs = function(self) calls.section_body_copy_81_200_char_paragraphs = calls.section_body_copy_81_200_char_paragraphs + 1 end,
+  copy_section_body_201_500_char_paragraphs = function(self) calls.section_body_copy_201_500_char_paragraphs = calls.section_body_copy_201_500_char_paragraphs + 1 end,
+  copy_section_body_501_1000_char_paragraphs = function(self) calls.section_body_copy_501_1000_char_paragraphs = calls.section_body_copy_501_1000_char_paragraphs + 1 end,
+  copy_section_body_over_1000_char_paragraphs = function(self) calls.section_body_copy_over_1000_char_paragraphs = calls.section_body_copy_over_1000_char_paragraphs + 1 end,
   copy_section_body_one_sentence_paragraphs = function(self) calls.section_body_copy_one_sentence_paragraphs = calls.section_body_copy_one_sentence_paragraphs + 1 end,
   copy_section_body_two_sentence_paragraphs = function(self) calls.section_body_copy_two_sentence_paragraphs = calls.section_body_copy_two_sentence_paragraphs + 1 end,
   copy_section_body_three_to_five_sentence_paragraphs = function(self) calls.section_body_copy_three_five_sentence_paragraphs = calls.section_body_copy_three_five_sentence_paragraphs + 1 end,
@@ -2272,6 +2282,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-three-to-five-sentence-paragraphs",
     "section-body-insert-six-to-ten-sentence-paragraphs",
     "section-body-insert-eleven-plus-sentence-paragraphs",
+    "section-body-copy-up-to-80-char-paragraphs",
+    "section-body-copy-81-200-char-paragraphs",
+    "section-body-copy-201-500-char-paragraphs",
+    "section-body-copy-501-1000-char-paragraphs",
+    "section-body-copy-over-1000-char-paragraphs",
     "section-body-copy-one-sentence-paragraphs",
     "section-body-copy-two-sentence-paragraphs",
     "section-body-copy-three-to-five-sentence-paragraphs",
@@ -3576,6 +3591,17 @@ assert(calls.section_body_insert_one_sentence_paragraphs == 1 and
   calls.section_body_insert_six_ten_sentence_paragraphs == 1 and
   calls.section_body_insert_eleven_plus_sentence_paragraphs == 1,
   "palette section-body paragraph sentence band insertions are miswired")
+ui:run_palette_command("section-body-copy-up-to-80-char-paragraphs")
+ui:run_palette_command("section-body-copy-81-200-char-paragraphs")
+ui:run_palette_command("section-body-copy-201-500-char-paragraphs")
+ui:run_palette_command("section-body-copy-501-1000-char-paragraphs")
+ui:run_palette_command("section-body-copy-over-1000-char-paragraphs")
+assert(calls.section_body_copy_up_to_80_char_paragraphs == 1 and
+  calls.section_body_copy_81_200_char_paragraphs == 1 and
+  calls.section_body_copy_201_500_char_paragraphs == 1 and
+  calls.section_body_copy_501_1000_char_paragraphs == 1 and
+  calls.section_body_copy_over_1000_char_paragraphs == 1,
+  "palette section-body paragraph length band copies are miswired")
 ui:run_palette_command("section-body-copy-one-sentence-paragraphs")
 ui:run_palette_command("section-body-copy-two-sentence-paragraphs")
 ui:run_palette_command("section-body-copy-three-to-five-sentence-paragraphs")
