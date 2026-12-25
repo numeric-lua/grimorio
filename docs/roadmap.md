@@ -86,7 +86,7 @@
   body-paragraph-line-removals/body-paragraph-line-keeps/body-paragraph-word-band-copies/
   body-paragraph-word-band-inserts/body-paragraph-word-band-keeps/body-paragraph-word-band-removals/
   body-paragraph-word-band-counts/body-paragraph-word-band-percentages/
-  body-paragraph-length-band-copies/body-paragraph-length-band-counts/body-paragraph-length-band-percentages/body-paragraph-length-band-removals/body-paragraph-length-band-inserts/body-paragraph-sentence-band-copies/body-paragraph-sentence-band-counts/body-paragraph-sentence-band-percentages/body-paragraph-sentence-band-keeps/body-paragraph-sentence-band-removals/body-paragraph-sentence-band-inserts/
+  body-paragraph-length-band-copies/body-paragraph-length-band-counts/body-paragraph-length-band-percentages/body-paragraph-length-band-keeps/body-paragraph-length-band-removals/body-paragraph-length-band-inserts/body-paragraph-sentence-band-copies/body-paragraph-sentence-band-counts/body-paragraph-sentence-band-percentages/body-paragraph-sentence-band-keeps/body-paragraph-sentence-band-removals/body-paragraph-sentence-band-inserts/
   arrange/section-orderings/
   markup-strips/
   markup-exports/
