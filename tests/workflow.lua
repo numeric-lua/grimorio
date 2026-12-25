@@ -196,6 +196,11 @@ local calls = {
   section_body_insert_three_five_sentence_paragraphs = 0,
   section_body_insert_six_ten_sentence_paragraphs = 0,
   section_body_insert_eleven_plus_sentence_paragraphs = 0,
+  section_body_up_to_80_char_paragraph_pct = 0,
+  section_body_81_200_char_paragraph_pct = 0,
+  section_body_201_500_char_paragraph_pct = 0,
+  section_body_501_1000_char_paragraph_pct = 0,
+  section_body_over_1000_char_paragraph_pct = 0,
   section_body_up_to_80_char_paragraph_count = 0,
   section_body_81_200_char_paragraph_count = 0,
   section_body_201_500_char_paragraph_count = 0,
@@ -972,6 +977,11 @@ local app = {
   insert_section_body_three_to_five_sentence_paragraphs = function(self) calls.section_body_insert_three_five_sentence_paragraphs = calls.section_body_insert_three_five_sentence_paragraphs + 1 end,
   insert_section_body_six_to_ten_sentence_paragraphs = function(self) calls.section_body_insert_six_ten_sentence_paragraphs = calls.section_body_insert_six_ten_sentence_paragraphs + 1 end,
   insert_section_body_eleven_plus_sentence_paragraphs = function(self) calls.section_body_insert_eleven_plus_sentence_paragraphs = calls.section_body_insert_eleven_plus_sentence_paragraphs + 1 end,
+  insert_section_body_up_to_80_char_paragraph_percentage = function(self) calls.section_body_up_to_80_char_paragraph_pct = calls.section_body_up_to_80_char_paragraph_pct + 1 end,
+  insert_section_body_81_200_char_paragraph_percentage = function(self) calls.section_body_81_200_char_paragraph_pct = calls.section_body_81_200_char_paragraph_pct + 1 end,
+  insert_section_body_201_500_char_paragraph_percentage = function(self) calls.section_body_201_500_char_paragraph_pct = calls.section_body_201_500_char_paragraph_pct + 1 end,
+  insert_section_body_501_1000_char_paragraph_percentage = function(self) calls.section_body_501_1000_char_paragraph_pct = calls.section_body_501_1000_char_paragraph_pct + 1 end,
+  insert_section_body_over_1000_char_paragraph_percentage = function(self) calls.section_body_over_1000_char_paragraph_pct = calls.section_body_over_1000_char_paragraph_pct + 1 end,
   insert_section_body_up_to_80_char_paragraph_count = function(self) calls.section_body_up_to_80_char_paragraph_count = calls.section_body_up_to_80_char_paragraph_count + 1 end,
   insert_section_body_81_200_char_paragraph_count = function(self) calls.section_body_81_200_char_paragraph_count = calls.section_body_81_200_char_paragraph_count + 1 end,
   insert_section_body_201_500_char_paragraph_count = function(self) calls.section_body_201_500_char_paragraph_count = calls.section_body_201_500_char_paragraph_count + 1 end,
@@ -2302,6 +2312,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-three-to-five-sentence-paragraphs",
     "section-body-insert-six-to-ten-sentence-paragraphs",
     "section-body-insert-eleven-plus-sentence-paragraphs",
+    "section-body-up-to-80-char-paragraph-percentage",
+    "section-body-81-200-char-paragraph-percentage",
+    "section-body-201-500-char-paragraph-percentage",
+    "section-body-501-1000-char-paragraph-percentage",
+    "section-body-over-1000-char-paragraph-percentage",
     "section-body-up-to-80-char-paragraph-count",
     "section-body-81-200-char-paragraph-count",
     "section-body-201-500-char-paragraph-count",
@@ -3621,6 +3636,17 @@ assert(calls.section_body_insert_one_sentence_paragraphs == 1 and
   calls.section_body_insert_six_ten_sentence_paragraphs == 1 and
   calls.section_body_insert_eleven_plus_sentence_paragraphs == 1,
   "palette section-body paragraph sentence band insertions are miswired")
+ui:run_palette_command("section-body-up-to-80-char-paragraph-percentage")
+ui:run_palette_command("section-body-81-200-char-paragraph-percentage")
+ui:run_palette_command("section-body-201-500-char-paragraph-percentage")
+ui:run_palette_command("section-body-501-1000-char-paragraph-percentage")
+ui:run_palette_command("section-body-over-1000-char-paragraph-percentage")
+assert(calls.section_body_up_to_80_char_paragraph_pct == 1 and
+  calls.section_body_81_200_char_paragraph_pct == 1 and
+  calls.section_body_201_500_char_paragraph_pct == 1 and
+  calls.section_body_501_1000_char_paragraph_pct == 1 and
+  calls.section_body_over_1000_char_paragraph_pct == 1,
+  "palette section-body paragraph length band percentages are miswired")
 ui:run_palette_command("section-body-up-to-80-char-paragraph-count")
 ui:run_palette_command("section-body-81-200-char-paragraph-count")
 ui:run_palette_command("section-body-201-500-char-paragraph-count")

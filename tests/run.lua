@@ -1656,6 +1656,22 @@ test("counts paragraphs by sentence count band", function()
   eq(counts.eleven_plus, 0)
 end)
 
+test("computes paragraph length band percentages", function()
+  local text = table.concat({
+    string.rep("a", 50), string.rep("b", 150), string.rep("c", 300),
+    string.rep("d", 700), string.rep("e", 1200),
+  }, "\n\n")
+  local stats = Format.section_paragraph_length_percentages(text)
+  eq(stats.short, 20)
+  eq(stats.medium, 20)
+  eq(stats.long, 20)
+  eq(stats.very_long, 20)
+  eq(stats.huge, 20)
+  stats = Format.section_paragraph_length_percentages("")
+  eq(stats.short, 0)
+  eq(stats.huge, 0)
+end)
+
 test("counts paragraphs by length band", function()
   local text = table.concat({
     string.rep("a", 50), string.rep("b", 150), string.rep("c", 300),
