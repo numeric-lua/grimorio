@@ -3240,6 +3240,15 @@ function Format.section_word_frequency_band_counts(text)
   return counts
 end
 
+function Format.section_word_frequency_band_percentages(text)
+  local counts = Format.section_word_frequency_band_counts(text)
+  local total = #Format.section_vocabulary(text)
+  for key, value in pairs(counts) do
+    counts[key] = total > 0 and value / total * 100 or 0
+  end
+  return counts
+end
+
 function Format.section_word_length_counts(text)
   local buckets = { tiny = 0, small = 0, medium = 0, long = 0, huge = 0 }
   for word in (text or ""):gmatch("%S+") do

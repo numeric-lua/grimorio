@@ -4018,6 +4018,37 @@ function App:remove_section_body_lines_16_plus_words()
     "16+ word lines removed")
 end
 
+function App:insert_section_body_word_frequency_percentage(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_word_frequency_band_percentages(body)[key]
+  self:insert_snippet(string.format("%.1f%%", value), label)
+end
+
+function App:insert_section_body_two_occurrence_word_percentage()
+  self:insert_section_body_word_frequency_percentage("two",
+    "section body words occurring twice percentage")
+end
+function App:insert_section_body_three_to_five_occurrence_word_percentage()
+  self:insert_section_body_word_frequency_percentage("three_five",
+    "section body words occurring 3-5 times percentage")
+end
+function App:insert_section_body_six_to_ten_occurrence_word_percentage()
+  self:insert_section_body_word_frequency_percentage("six_ten",
+    "section body words occurring 6-10 times percentage")
+end
+function App:insert_section_body_eleven_to_twenty_occurrence_word_percentage()
+  self:insert_section_body_word_frequency_percentage("eleven_twenty",
+    "section body words occurring 11-20 times percentage")
+end
+function App:insert_section_body_twenty_one_plus_occurrence_word_percentage()
+  self:insert_section_body_word_frequency_percentage("twenty_one_plus",
+    "section body words occurring 21+ times percentage")
+end
+
 function App:insert_section_body_word_frequency_count(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
