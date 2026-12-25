@@ -144,6 +144,11 @@
 - insert the current section body 3-5 sentence paragraphs;
 - insert the current section body 6-10 sentence paragraphs;
 - insert the current section body 11+ sentence paragraphs;
+- insert the current section body paragraphs up to 80 characters;
+- insert the current section body paragraphs with 81-200 characters;
+- insert the current section body paragraphs with 201-500 characters;
+- insert the current section body paragraphs with 501-1000 characters;
+- insert the current section body paragraphs over 1000 characters;
 - copy the current section body paragraphs up to 80 characters;
 - copy the current section body paragraphs with 81-200 characters;
 - copy the current section body paragraphs with 201-500 characters;
