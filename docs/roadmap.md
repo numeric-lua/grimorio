@@ -61,7 +61,7 @@
   body-wrap-widths/
   body-sentence-exports/body-paragraph-exports/body-word-copies/
   body-sentence-copies/body-paragraph-copies/body-line-copies/
-  body-word-occurrences/body-word-frequency-band-counts/body-word-frequency-band-percentages/body-word-frequency-band-copies/body-word-frequency-band-inserts/body-word-lines/body-word-columns/body-paragraph-lines/
+  body-word-occurrences/body-word-frequency-band-counts/body-word-frequency-band-percentages/body-word-frequency-band-copies/body-word-frequency-band-inserts/body-word-frequency-band-removals/body-word-lines/body-word-columns/body-paragraph-lines/
   body-sentence-lines/body-sentence-columns/body-paragraph-columns/
   body-line-numbers/body-indentation/body-indent-edits/body-blanks/
   body-line-percentages/body-special-lines/body-text-cleanup/body-summaries/

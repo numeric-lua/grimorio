@@ -3769,6 +3769,32 @@ function Format.section_remove_words_in_word_length_band(text, key)
   return table.concat(lines, "\n")
 end
 
+function Format.section_remove_words_in_frequency_band(text, key)
+  local valid = { two = true, three_five = true, six_ten = true,
+    eleven_twenty = true, twenty_one_plus = true }
+  if not valid[key] then return nil end
+  local targets = {}
+  for _, item in ipairs(Format.section_vocabulary(text)) do
+    local count = item.count
+    local bucket
+    if count == 2 then bucket = "two"
+    elseif count >= 3 and count <= 5 then bucket = "three_five"
+    elseif count >= 6 and count <= 10 then bucket = "six_ten"
+    elseif count >= 11 and count <= 20 then bucket = "eleven_twenty"
+    elseif count >= 21 then bucket = "twenty_one_plus" end
+    if bucket == key then targets[item.word] = true end
+  end
+  local lines = {}
+  for _, line in ipairs(section_split_lines(text)) do
+    local words = {}
+    for word in line:gmatch("%S+") do
+      if not targets[word:lower()] then words[#words + 1] = word end
+    end
+    lines[#lines + 1] = table.concat(words, " ")
+  end
+  return table.concat(lines, "\n")
+end
+
 function Format.section_head_lines(text, count)
   local lines = section_split_lines(text)
   local result = {}

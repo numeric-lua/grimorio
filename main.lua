@@ -4018,6 +4018,32 @@ function App:remove_section_body_lines_16_plus_words()
     "16+ word lines removed")
 end
 
+function App:remove_section_body_words_by_frequency(key, label)
+  local changed = self:notebook():remove_current_section_body_word_frequency_band(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:remove_section_body_two_occurrence_words()
+  self:remove_section_body_words_by_frequency("two", "words occurring twice removed")
+end
+function App:remove_section_body_three_to_five_occurrence_words()
+  self:remove_section_body_words_by_frequency("three_five",
+    "words occurring 3-5 times removed")
+end
+function App:remove_section_body_six_to_ten_occurrence_words()
+  self:remove_section_body_words_by_frequency("six_ten",
+    "words occurring 6-10 times removed")
+end
+function App:remove_section_body_eleven_to_twenty_occurrence_words()
+  self:remove_section_body_words_by_frequency("eleven_twenty",
+    "words occurring 11-20 times removed")
+end
+function App:remove_section_body_twenty_one_plus_occurrence_words()
+  self:remove_section_body_words_by_frequency("twenty_one_plus",
+    "words occurring 21+ times removed")
+end
+
 function App:insert_section_body_words_by_frequency(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
