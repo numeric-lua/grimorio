@@ -1656,6 +1656,22 @@ test("counts paragraphs by sentence count band", function()
   eq(counts.eleven_plus, 0)
 end)
 
+test("counts paragraphs by length band", function()
+  local text = table.concat({
+    string.rep("a", 50), string.rep("b", 150), string.rep("c", 300),
+    string.rep("d", 700), string.rep("e", 1200),
+  }, "\n\n")
+  local counts = Format.section_paragraph_length_counts(text)
+  eq(counts.short, 1)
+  eq(counts.medium, 1)
+  eq(counts.long, 1)
+  eq(counts.very_long, 1)
+  eq(counts.huge, 1)
+  counts = Format.section_paragraph_length_counts("")
+  eq(counts.short, 0)
+  eq(counts.huge, 0)
+end)
+
 test("filters paragraphs by length band", function()
   local paragraphs = {
     string.rep("a", 50), string.rep("b", 150), string.rep("c", 300),

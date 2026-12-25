@@ -3573,6 +3573,15 @@ local function paragraph_length_band(paragraph)
   return "huge"
 end
 
+function Format.section_paragraph_length_counts(text)
+  local counts = { short = 0, medium = 0, long = 0, very_long = 0, huge = 0 }
+  for _, block in ipairs(section_split_paragraphs(text)) do
+    local key = paragraph_length_band(block)
+    counts[key] = counts[key] + 1
+  end
+  return counts
+end
+
 function Format.section_paragraphs_in_length_band(text, key)
   local valid = { short = true, medium = true, long = true,
     very_long = true, huge = true }
