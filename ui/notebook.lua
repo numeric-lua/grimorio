@@ -1455,6 +1455,11 @@ function UI:palette_commands()
     { id = "section-body-longest-word-occurrences", label = "Insert section body longest word occurrences" },
     { id = "section-body-shortest-word-occurrences", label = "Insert section body shortest word occurrences" },
     { id = "section-body-common-word-occurrences", label = "Insert section body most common word occurrences" },
+    { id = "section-body-two-occurrence-word-count", label = "Insert section body words occurring twice count" },
+    { id = "section-body-three-to-five-occurrence-word-count", label = "Insert section body words occurring 3-5 times count" },
+    { id = "section-body-six-to-ten-occurrence-word-count", label = "Insert section body words occurring 6-10 times count" },
+    { id = "section-body-eleven-to-twenty-occurrence-word-count", label = "Insert section body words occurring 11-20 times count" },
+    { id = "section-body-twenty-one-plus-occurrence-word-count", label = "Insert section body words occurring 21+ times count" },
     { id = "section-body-copy-first-line", label = "Copy section body first line" },
     { id = "section-body-copy-last-line", label = "Copy section body last line" },
     { id = "section-body-copy-shortest-line", label = "Copy section body shortest line" },
@@ -3207,6 +3212,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_shortest_word_occurrences()
   elseif id == "section-body-common-word-occurrences" then
     self.app:insert_section_body_common_word_occurrences()
+  elseif id == "section-body-two-occurrence-word-count" then
+    self.app:insert_section_body_two_occurrence_word_count()
+  elseif id == "section-body-three-to-five-occurrence-word-count" then
+    self.app:insert_section_body_three_to_five_occurrence_word_count()
+  elseif id == "section-body-six-to-ten-occurrence-word-count" then
+    self.app:insert_section_body_six_to_ten_occurrence_word_count()
+  elseif id == "section-body-eleven-to-twenty-occurrence-word-count" then
+    self.app:insert_section_body_eleven_to_twenty_occurrence_word_count()
+  elseif id == "section-body-twenty-one-plus-occurrence-word-count" then
+    self.app:insert_section_body_twenty_one_plus_occurrence_word_count()
   elseif id == "section-body-copy-first-line" then
     self.app:copy_section_body_first_line()
   elseif id == "section-body-copy-last-line" then

@@ -1280,6 +1280,28 @@ test("filters words by ranged length bands", function()
   eq(Format.section_words_in_word_length_band(text, "bogus"), nil)
 end)
 
+test("counts words by frequency band", function()
+  local tokens = {}
+  local function add(word, count)
+    for index = 1, count do tokens[#tokens + 1] = word end
+  end
+  add("twice", 2)
+  add("four", 4)
+  add("eight", 8)
+  add("fifteen", 15)
+  add("twentyfive", 25)
+  local counts = Format.section_word_frequency_band_counts(
+    table.concat(tokens, " "))
+  eq(counts.two, 1)
+  eq(counts.three_five, 1)
+  eq(counts.six_ten, 1)
+  eq(counts.eleven_twenty, 1)
+  eq(counts.twenty_one_plus, 1)
+  counts = Format.section_word_frequency_band_counts("")
+  eq(counts.two, 0)
+  eq(counts.twenty_one_plus, 0)
+end)
+
 test("counts words in length buckets", function()
   local words = {
     string.rep("a", 2), string.rep("b", 4), string.rep("c", 6),

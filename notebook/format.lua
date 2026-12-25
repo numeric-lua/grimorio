@@ -3226,6 +3226,20 @@ function Format.section_words_in_word_length_band(text, key)
   return table.concat(words, "\n")
 end
 
+function Format.section_word_frequency_band_counts(text)
+  local counts = { two = 0, three_five = 0, six_ten = 0,
+    eleven_twenty = 0, twenty_one_plus = 0 }
+  for _, item in ipairs(Format.section_vocabulary(text)) do
+    local count = item.count
+    if count == 2 then counts.two = counts.two + 1
+    elseif count >= 3 and count <= 5 then counts.three_five = counts.three_five + 1
+    elseif count >= 6 and count <= 10 then counts.six_ten = counts.six_ten + 1
+    elseif count >= 11 and count <= 20 then counts.eleven_twenty = counts.eleven_twenty + 1
+    elseif count >= 21 then counts.twenty_one_plus = counts.twenty_one_plus + 1 end
+  end
+  return counts
+end
+
 function Format.section_word_length_counts(text)
   local buckets = { tiny = 0, small = 0, medium = 0, long = 0, huge = 0 }
   for word in (text or ""):gmatch("%S+") do

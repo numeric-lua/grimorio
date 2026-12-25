@@ -336,6 +336,11 @@ local calls = {
   section_body_copy_lines_7_10_words = 0,
   section_body_copy_lines_11_15_words = 0,
   section_body_copy_lines_16_plus_words = 0,
+  section_body_word_freq_two = 0,
+  section_body_word_freq_three_five = 0,
+  section_body_word_freq_six_ten = 0,
+  section_body_word_freq_eleven_twenty = 0,
+  section_body_word_freq_twenty_one_plus = 0,
   section_body_copy_short_lines = 0,
   section_body_copy_medium_lines = 0,
   section_body_copy_long_lines = 0,
@@ -1127,6 +1132,11 @@ local app = {
   copy_section_body_lines_7_10_words = function(self) calls.section_body_copy_lines_7_10_words = calls.section_body_copy_lines_7_10_words + 1 end,
   copy_section_body_lines_11_15_words = function(self) calls.section_body_copy_lines_11_15_words = calls.section_body_copy_lines_11_15_words + 1 end,
   copy_section_body_lines_16_plus_words = function(self) calls.section_body_copy_lines_16_plus_words = calls.section_body_copy_lines_16_plus_words + 1 end,
+  insert_section_body_two_occurrence_word_count = function(self) calls.section_body_word_freq_two = calls.section_body_word_freq_two + 1 end,
+  insert_section_body_three_to_five_occurrence_word_count = function(self) calls.section_body_word_freq_three_five = calls.section_body_word_freq_three_five + 1 end,
+  insert_section_body_six_to_ten_occurrence_word_count = function(self) calls.section_body_word_freq_six_ten = calls.section_body_word_freq_six_ten + 1 end,
+  insert_section_body_eleven_to_twenty_occurrence_word_count = function(self) calls.section_body_word_freq_eleven_twenty = calls.section_body_word_freq_eleven_twenty + 1 end,
+  insert_section_body_twenty_one_plus_occurrence_word_count = function(self) calls.section_body_word_freq_twenty_one_plus = calls.section_body_word_freq_twenty_one_plus + 1 end,
   copy_section_body_short_lines = function(self) calls.section_body_copy_short_lines = calls.section_body_copy_short_lines + 1 end,
   copy_section_body_medium_lines = function(self) calls.section_body_copy_medium_lines = calls.section_body_copy_medium_lines + 1 end,
   copy_section_body_long_lines = function(self) calls.section_body_copy_long_lines = calls.section_body_copy_long_lines + 1 end,
@@ -2671,7 +2681,13 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-last-word-occurrences",
     "section-body-longest-word-occurrences",
     "section-body-shortest-word-occurrences",
-    "section-body-common-word-occurrences", "section-body-copy-first-line",
+    "section-body-common-word-occurrences",
+    "section-body-two-occurrence-word-count",
+    "section-body-three-to-five-occurrence-word-count",
+    "section-body-six-to-ten-occurrence-word-count",
+    "section-body-eleven-to-twenty-occurrence-word-count",
+    "section-body-twenty-one-plus-occurrence-word-count",
+    "section-body-copy-first-line",
     "section-body-copy-last-line",
     "section-body-copy-shortest-line", "section-body-copy-longest-line",
     "section-body-copy-middle-line", "section-body-copy-first-paragraph",
@@ -4567,6 +4583,17 @@ ui:run_palette_command("section-body-last-word-occurrences")
 ui:run_palette_command("section-body-longest-word-occurrences")
 ui:run_palette_command("section-body-shortest-word-occurrences")
 ui:run_palette_command("section-body-common-word-occurrences")
+ui:run_palette_command("section-body-two-occurrence-word-count")
+ui:run_palette_command("section-body-three-to-five-occurrence-word-count")
+ui:run_palette_command("section-body-six-to-ten-occurrence-word-count")
+ui:run_palette_command("section-body-eleven-to-twenty-occurrence-word-count")
+ui:run_palette_command("section-body-twenty-one-plus-occurrence-word-count")
+assert(calls.section_body_word_freq_two == 1 and
+  calls.section_body_word_freq_three_five == 1 and
+  calls.section_body_word_freq_six_ten == 1 and
+  calls.section_body_word_freq_eleven_twenty == 1 and
+  calls.section_body_word_freq_twenty_one_plus == 1,
+  "palette section-body word frequency band counts are miswired")
 assert(calls.section_body_first_word_occ == 1 and
   calls.section_body_last_word_occ == 1 and
   calls.section_body_long_word_occ == 1 and

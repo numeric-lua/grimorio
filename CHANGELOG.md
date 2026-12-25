@@ -219,6 +219,11 @@
 - remove the current section body 5-6 character words;
 - remove the current section body 7-10 character words;
 - remove the current section body 11+ character words;
+- insert the current section body words occurring twice count;
+- insert the current section body words occurring 3-5 times count;
+- insert the current section body words occurring 6-10 times count;
+- insert the current section body words occurring 11-20 times count;
+- insert the current section body words occurring 21+ times count;
 - insert the current section body 1-2 character word count;
 - insert the current section body 3-4 character word count;
 - insert the current section body 5-6 character word count;
