@@ -336,6 +336,11 @@ local calls = {
   section_body_copy_lines_7_10_words = 0,
   section_body_copy_lines_11_15_words = 0,
   section_body_copy_lines_16_plus_words = 0,
+  section_body_copy_freq_two = 0,
+  section_body_copy_freq_three_five = 0,
+  section_body_copy_freq_six_ten = 0,
+  section_body_copy_freq_eleven_twenty = 0,
+  section_body_copy_freq_twenty_one_plus = 0,
   section_body_word_freq_pct_two = 0,
   section_body_word_freq_pct_three_five = 0,
   section_body_word_freq_pct_six_ten = 0,
@@ -1137,6 +1142,11 @@ local app = {
   copy_section_body_lines_7_10_words = function(self) calls.section_body_copy_lines_7_10_words = calls.section_body_copy_lines_7_10_words + 1 end,
   copy_section_body_lines_11_15_words = function(self) calls.section_body_copy_lines_11_15_words = calls.section_body_copy_lines_11_15_words + 1 end,
   copy_section_body_lines_16_plus_words = function(self) calls.section_body_copy_lines_16_plus_words = calls.section_body_copy_lines_16_plus_words + 1 end,
+  copy_section_body_two_occurrence_words = function(self) calls.section_body_copy_freq_two = calls.section_body_copy_freq_two + 1 end,
+  copy_section_body_three_to_five_occurrence_words = function(self) calls.section_body_copy_freq_three_five = calls.section_body_copy_freq_three_five + 1 end,
+  copy_section_body_six_to_ten_occurrence_words = function(self) calls.section_body_copy_freq_six_ten = calls.section_body_copy_freq_six_ten + 1 end,
+  copy_section_body_eleven_to_twenty_occurrence_words = function(self) calls.section_body_copy_freq_eleven_twenty = calls.section_body_copy_freq_eleven_twenty + 1 end,
+  copy_section_body_twenty_one_plus_occurrence_words = function(self) calls.section_body_copy_freq_twenty_one_plus = calls.section_body_copy_freq_twenty_one_plus + 1 end,
   insert_section_body_two_occurrence_word_percentage = function(self) calls.section_body_word_freq_pct_two = calls.section_body_word_freq_pct_two + 1 end,
   insert_section_body_three_to_five_occurrence_word_percentage = function(self) calls.section_body_word_freq_pct_three_five = calls.section_body_word_freq_pct_three_five + 1 end,
   insert_section_body_six_to_ten_occurrence_word_percentage = function(self) calls.section_body_word_freq_pct_six_ten = calls.section_body_word_freq_pct_six_ten + 1 end,
@@ -2692,6 +2702,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-longest-word-occurrences",
     "section-body-shortest-word-occurrences",
     "section-body-common-word-occurrences",
+    "section-body-copy-two-occurrence-words",
+    "section-body-copy-three-to-five-occurrence-words",
+    "section-body-copy-six-to-ten-occurrence-words",
+    "section-body-copy-eleven-to-twenty-occurrence-words",
+    "section-body-copy-twenty-one-plus-occurrence-words",
     "section-body-two-occurrence-word-percentage",
     "section-body-three-to-five-occurrence-word-percentage",
     "section-body-six-to-ten-occurrence-word-percentage",
@@ -4598,6 +4613,17 @@ ui:run_palette_command("section-body-last-word-occurrences")
 ui:run_palette_command("section-body-longest-word-occurrences")
 ui:run_palette_command("section-body-shortest-word-occurrences")
 ui:run_palette_command("section-body-common-word-occurrences")
+ui:run_palette_command("section-body-copy-two-occurrence-words")
+ui:run_palette_command("section-body-copy-three-to-five-occurrence-words")
+ui:run_palette_command("section-body-copy-six-to-ten-occurrence-words")
+ui:run_palette_command("section-body-copy-eleven-to-twenty-occurrence-words")
+ui:run_palette_command("section-body-copy-twenty-one-plus-occurrence-words")
+assert(calls.section_body_copy_freq_two == 1 and
+  calls.section_body_copy_freq_three_five == 1 and
+  calls.section_body_copy_freq_six_ten == 1 and
+  calls.section_body_copy_freq_eleven_twenty == 1 and
+  calls.section_body_copy_freq_twenty_one_plus == 1,
+  "palette section-body word frequency band copies are miswired")
 ui:run_palette_command("section-body-two-occurrence-word-percentage")
 ui:run_palette_command("section-body-three-to-five-occurrence-word-percentage")
 ui:run_palette_command("section-body-six-to-ten-occurrence-word-percentage")

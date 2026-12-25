@@ -1280,6 +1280,26 @@ test("filters words by ranged length bands", function()
   eq(Format.section_words_in_word_length_band(text, "bogus"), nil)
 end)
 
+test("filters words by frequency band", function()
+  local tokens = {}
+  local function add(word, count)
+    for index = 1, count do tokens[#tokens + 1] = word end
+  end
+  add("twice", 2)
+  add("four", 4)
+  add("eight", 8)
+  add("fifteen", 15)
+  add("twentyfive", 25)
+  local text = table.concat(tokens, " ")
+  eq(Format.section_words_in_frequency_band(text, "two"), "twice")
+  eq(Format.section_words_in_frequency_band(text, "three_five"), "four")
+  eq(Format.section_words_in_frequency_band(text, "six_ten"), "eight")
+  eq(Format.section_words_in_frequency_band(text, "eleven_twenty"), "fifteen")
+  eq(Format.section_words_in_frequency_band(text, "twenty_one_plus"), "twentyfive")
+  eq(Format.section_words_in_frequency_band("", "two"), "")
+  eq(Format.section_words_in_frequency_band(text, "bogus"), nil)
+end)
+
 test("computes word frequency band percentages", function()
   local tokens = {}
   local function add(word, count)

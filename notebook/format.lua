@@ -3226,6 +3226,25 @@ function Format.section_words_in_word_length_band(text, key)
   return table.concat(words, "\n")
 end
 
+function Format.section_words_in_frequency_band(text, key)
+  local valid = { two = true, three_five = true, six_ten = true,
+    eleven_twenty = true, twenty_one_plus = true }
+  if not valid[key] then return nil end
+  local words = {}
+  for _, item in ipairs(Format.section_vocabulary(text)) do
+    local count = item.count
+    local bucket
+    if count == 2 then bucket = "two"
+    elseif count >= 3 and count <= 5 then bucket = "three_five"
+    elseif count >= 6 and count <= 10 then bucket = "six_ten"
+    elseif count >= 11 and count <= 20 then bucket = "eleven_twenty"
+    elseif count >= 21 then bucket = "twenty_one_plus" end
+    if bucket == key then words[#words + 1] = item.word end
+  end
+  table.sort(words)
+  return table.concat(words, "\n")
+end
+
 function Format.section_word_frequency_band_counts(text)
   local counts = { two = 0, three_five = 0, six_ten = 0,
     eleven_twenty = 0, twenty_one_plus = 0 }

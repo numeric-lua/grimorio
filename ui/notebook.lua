@@ -1455,6 +1455,11 @@ function UI:palette_commands()
     { id = "section-body-longest-word-occurrences", label = "Insert section body longest word occurrences" },
     { id = "section-body-shortest-word-occurrences", label = "Insert section body shortest word occurrences" },
     { id = "section-body-common-word-occurrences", label = "Insert section body most common word occurrences" },
+    { id = "section-body-copy-two-occurrence-words", label = "Copy section body words occurring twice" },
+    { id = "section-body-copy-three-to-five-occurrence-words", label = "Copy section body words occurring 3-5 times" },
+    { id = "section-body-copy-six-to-ten-occurrence-words", label = "Copy section body words occurring 6-10 times" },
+    { id = "section-body-copy-eleven-to-twenty-occurrence-words", label = "Copy section body words occurring 11-20 times" },
+    { id = "section-body-copy-twenty-one-plus-occurrence-words", label = "Copy section body words occurring 21+ times" },
     { id = "section-body-two-occurrence-word-percentage", label = "Insert section body words occurring twice percentage" },
     { id = "section-body-three-to-five-occurrence-word-percentage", label = "Insert section body words occurring 3-5 times percentage" },
     { id = "section-body-six-to-ten-occurrence-word-percentage", label = "Insert section body words occurring 6-10 times percentage" },
@@ -3217,6 +3222,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_shortest_word_occurrences()
   elseif id == "section-body-common-word-occurrences" then
     self.app:insert_section_body_common_word_occurrences()
+  elseif id == "section-body-copy-two-occurrence-words" then
+    self.app:copy_section_body_two_occurrence_words()
+  elseif id == "section-body-copy-three-to-five-occurrence-words" then
+    self.app:copy_section_body_three_to_five_occurrence_words()
+  elseif id == "section-body-copy-six-to-ten-occurrence-words" then
+    self.app:copy_section_body_six_to_ten_occurrence_words()
+  elseif id == "section-body-copy-eleven-to-twenty-occurrence-words" then
+    self.app:copy_section_body_eleven_to_twenty_occurrence_words()
+  elseif id == "section-body-copy-twenty-one-plus-occurrence-words" then
+    self.app:copy_section_body_twenty_one_plus_occurrence_words()
   elseif id == "section-body-two-occurrence-word-percentage" then
     self.app:insert_section_body_two_occurrence_word_percentage()
   elseif id == "section-body-three-to-five-occurrence-word-percentage" then
