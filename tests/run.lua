@@ -520,6 +520,21 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("removes paragraphs by length band in place", function()
+  local Notebook = require("notebook.model")
+  local short = string.rep("a", 20)
+  local long = string.rep("b", 300)
+  local source = "# A\n## B\n" .. short .. "\n\n" .. long .. "\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:remove_current_section_body_paragraph_length_band("short"), true)
+  eq(cell.source, "# A\n## B\n" .. long .. "\n# C\nend")
+  eq(notebook:remove_current_section_body_paragraph_length_band("short"), false)
+end)
+
 test("keeps words by length band in place", function()
   local Notebook = require("notebook.model")
   local source = "# A\n## B\naa bbbb cccccc\n# C\nend"
@@ -1654,6 +1669,19 @@ test("counts paragraphs by sentence count band", function()
   counts = Format.section_paragraph_sentence_count_counts("")
   eq(counts.one, 0)
   eq(counts.eleven_plus, 0)
+end)
+
+test("removes paragraphs by length band", function()
+  local paragraphs = {
+    string.rep("a", 50), string.rep("b", 150), string.rep("c", 300),
+    string.rep("d", 700), string.rep("e", 1200),
+  }
+  local text = table.concat(paragraphs, "\n\n")
+  eq(Format.section_remove_paragraphs_in_length_band(text, "short"),
+    table.concat({ paragraphs[2], paragraphs[3], paragraphs[4], paragraphs[5] }, "\n\n"))
+  eq(Format.section_remove_paragraphs_in_length_band(text, "huge"),
+    table.concat({ paragraphs[1], paragraphs[2], paragraphs[3], paragraphs[4] }, "\n\n"))
+  eq(Format.section_remove_paragraphs_in_length_band(text, "bogus"), nil)
 end)
 
 test("computes paragraph length band percentages", function()

@@ -3573,6 +3573,19 @@ local function paragraph_length_band(paragraph)
   return "huge"
 end
 
+function Format.section_remove_paragraphs_in_length_band(text, key)
+  local valid = { short = true, medium = true, long = true,
+    very_long = true, huge = true }
+  if not valid[key] then return nil end
+  local paragraphs = {}
+  for _, block in ipairs(section_split_paragraphs(text)) do
+    if paragraph_length_band(block) ~= key then
+      paragraphs[#paragraphs + 1] = block
+    end
+  end
+  return table.concat(paragraphs, "\n\n")
+end
+
 function Format.section_paragraph_length_percentages(text)
   local counts = Format.section_paragraph_length_counts(text)
   local total = counts.short + counts.medium + counts.long +

@@ -1570,6 +1570,11 @@ function UI:palette_commands()
     { id = "section-body-insert-three-to-five-sentence-paragraphs", label = "Insert section body 3-5 sentence paragraphs" },
     { id = "section-body-insert-six-to-ten-sentence-paragraphs", label = "Insert section body 6-10 sentence paragraphs" },
     { id = "section-body-insert-eleven-plus-sentence-paragraphs", label = "Insert section body 11+ sentence paragraphs" },
+    { id = "section-body-remove-up-to-80-char-paragraphs", label = "Remove section body paragraphs up to 80 characters" },
+    { id = "section-body-remove-81-200-char-paragraphs", label = "Remove section body paragraphs with 81-200 characters" },
+    { id = "section-body-remove-201-500-char-paragraphs", label = "Remove section body paragraphs with 201-500 characters" },
+    { id = "section-body-remove-501-1000-char-paragraphs", label = "Remove section body paragraphs with 501-1000 characters" },
+    { id = "section-body-remove-over-1000-char-paragraphs", label = "Remove section body paragraphs over 1000 characters" },
     { id = "section-body-up-to-80-char-paragraph-percentage", label = "Insert section body paragraphs up to 80 characters percentage" },
     { id = "section-body-81-200-char-paragraph-percentage", label = "Insert section body paragraphs with 81-200 characters percentage" },
     { id = "section-body-201-500-char-paragraph-percentage", label = "Insert section body paragraphs with 201-500 characters percentage" },
@@ -3427,6 +3432,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_six_to_ten_sentence_paragraphs()
   elseif id == "section-body-insert-eleven-plus-sentence-paragraphs" then
     self.app:insert_section_body_eleven_plus_sentence_paragraphs()
+  elseif id == "section-body-remove-up-to-80-char-paragraphs" then
+    self.app:remove_section_body_up_to_80_char_paragraphs()
+  elseif id == "section-body-remove-81-200-char-paragraphs" then
+    self.app:remove_section_body_81_200_char_paragraphs()
+  elseif id == "section-body-remove-201-500-char-paragraphs" then
+    self.app:remove_section_body_201_500_char_paragraphs()
+  elseif id == "section-body-remove-501-1000-char-paragraphs" then
+    self.app:remove_section_body_501_1000_char_paragraphs()
+  elseif id == "section-body-remove-over-1000-char-paragraphs" then
+    self.app:remove_section_body_over_1000_char_paragraphs()
   elseif id == "section-body-up-to-80-char-paragraph-percentage" then
     self.app:insert_section_body_up_to_80_char_paragraph_percentage()
   elseif id == "section-body-81-200-char-paragraph-percentage" then
