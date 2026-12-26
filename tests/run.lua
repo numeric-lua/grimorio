@@ -1323,6 +1323,20 @@ test("keeps words by frequency band", function()
   eq(Format.section_keep_words_in_frequency_band(text, "bogus"), nil)
 end)
 
+test("filters lines by ending punctuation", function()
+  local lines = {
+    "Statement.", "Question?", "Exclamation!", "Label:", "Semi;",
+  }
+  local text = table.concat(lines, "\n") .. "\nplain"
+  eq(Format.section_lines_ending_with(text, "."), lines[1])
+  eq(Format.section_lines_ending_with(text, "?"), lines[2])
+  eq(Format.section_lines_ending_with(text, "!"), lines[3])
+  eq(Format.section_lines_ending_with(text, ":"), lines[4])
+  eq(Format.section_lines_ending_with(text, ";"), lines[5])
+  eq(Format.section_lines_ending_with("", "."), "")
+  eq(Format.section_lines_ending_with(text, "@"), nil)
+end)
+
 test("removes words by frequency band", function()
   local tokens = {}
   local function add(word, count)
