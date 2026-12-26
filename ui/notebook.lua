@@ -1140,6 +1140,11 @@ function UI:palette_commands()
     { id = "section-body-copy-7-10-word-lines", label = "Copy section body 7-10 word lines" },
     { id = "section-body-copy-11-15-word-lines", label = "Copy section body 11-15 word lines" },
     { id = "section-body-copy-16-plus-word-lines", label = "Copy section body 16+ word lines" },
+    { id = "section-body-period-line-count", label = "Insert section body period-ending line count" },
+    { id = "section-body-question-line-count", label = "Insert section body question-ending line count" },
+    { id = "section-body-exclamation-line-count", label = "Insert section body exclamation-ending line count" },
+    { id = "section-body-colon-line-count", label = "Insert section body colon-ending line count" },
+    { id = "section-body-semicolon-line-count", label = "Insert section body semicolon-ending line count" },
     { id = "section-body-insert-period-lines", label = "Insert section body period-ending lines" },
     { id = "section-body-insert-question-lines", label = "Insert section body question-ending lines" },
     { id = "section-body-insert-exclamation-lines", label = "Insert section body exclamation-ending lines" },
@@ -2619,6 +2624,16 @@ function UI:run_palette_command(id)
     self.app:copy_section_body_lines_11_15_words()
   elseif id == "section-body-copy-16-plus-word-lines" then
     self.app:copy_section_body_lines_16_plus_words()
+  elseif id == "section-body-period-line-count" then
+    self.app:insert_section_body_period_line_count()
+  elseif id == "section-body-question-line-count" then
+    self.app:insert_section_body_question_line_count()
+  elseif id == "section-body-exclamation-line-count" then
+    self.app:insert_section_body_exclamation_line_count()
+  elseif id == "section-body-colon-line-count" then
+    self.app:insert_section_body_colon_line_count()
+  elseif id == "section-body-semicolon-line-count" then
+    self.app:insert_section_body_semicolon_line_count()
   elseif id == "section-body-insert-period-lines" then
     self.app:insert_section_body_period_lines()
   elseif id == "section-body-insert-question-lines" then

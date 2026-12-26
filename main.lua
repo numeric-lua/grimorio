@@ -4070,6 +4070,37 @@ function App:remove_section_body_twenty_one_plus_occurrence_words()
     "words occurring 21+ times removed")
 end
 
+function App:insert_section_body_line_ending_count(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_line_ending_counts(body)[key]
+  self:insert_snippet(tostring(value), label)
+end
+
+function App:insert_section_body_period_line_count()
+  self:insert_section_body_line_ending_count("period",
+    "section body period-ending line count")
+end
+function App:insert_section_body_question_line_count()
+  self:insert_section_body_line_ending_count("question",
+    "section body question-ending line count")
+end
+function App:insert_section_body_exclamation_line_count()
+  self:insert_section_body_line_ending_count("exclamation",
+    "section body exclamation-ending line count")
+end
+function App:insert_section_body_colon_line_count()
+  self:insert_section_body_line_ending_count("colon",
+    "section body colon-ending line count")
+end
+function App:insert_section_body_semicolon_line_count()
+  self:insert_section_body_line_ending_count("semicolon",
+    "section body semicolon-ending line count")
+end
+
 function App:insert_section_body_lines_ending_with(punctuation, label)
   local body = self:notebook():current_section_body()
   if body == nil then

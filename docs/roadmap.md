@@ -77,7 +77,7 @@
   body-word-slice-inserts/body-case-copies/body-case-inserts/
   body-word-percentages/body-markup-percentages/body-markup-line-copies/
   body-markup-line-inserts/body-markup-line-removals/body-markup-line-keeps/
-  body-line-length-percentages/body-line-length-counts/body-line-length-copies/body-line-word-band-copies/body-line-word-band-counts/body-line-word-band-percentages/body-line-word-band-keeps/body-line-word-band-removals/body-line-word-band-inserts/body-punctuation-line-copies/body-punctuation-line-inserts/body-line-length-inserts/
+  body-line-length-percentages/body-line-length-counts/body-line-length-copies/body-line-word-band-copies/body-line-word-band-counts/body-line-word-band-percentages/body-line-word-band-keeps/body-line-word-band-removals/body-line-word-band-inserts/body-punctuation-line-copies/body-punctuation-line-counts/body-punctuation-line-inserts/body-line-length-inserts/
   body-line-length-removals/body-line-length-keeps/body-word-length-copies/
   body-word-length-inserts/body-word-length-counts/body-word-length-percentages/
   body-word-length-band-keeps/body-word-length-band-removals/

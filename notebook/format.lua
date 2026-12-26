@@ -3795,6 +3795,19 @@ function Format.section_keep_words_in_frequency_band(text, key)
   return table.concat(lines, "\n")
 end
 
+function Format.section_line_ending_counts(text)
+  local counts = { period = 0, question = 0, exclamation = 0,
+    colon = 0, semicolon = 0 }
+  local keys = { ["."] = "period", ["?"] = "question",
+    ["!"] = "exclamation", [":"] = "colon", [";"] = "semicolon" }
+  for _, line in ipairs(section_split_lines(text)) do
+    local trimmed = line:gsub("%s+$", "")
+    local key = keys[trimmed:sub(-1)]
+    if key ~= nil then counts[key] = counts[key] + 1 end
+  end
+  return counts
+end
+
 function Format.section_lines_ending_with(text, punctuation)
   local valid = { ["."] = true, ["?"] = true, ["!"] = true,
     [":"] = true, [";"] = true }
