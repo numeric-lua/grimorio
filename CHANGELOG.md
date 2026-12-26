@@ -229,6 +229,11 @@
 - remove the current section body words occurring 6-10 times;
 - remove the current section body words occurring 11-20 times;
 - remove the current section body words occurring 21+ times;
+- insert the current section body period-ending lines;
+- insert the current section body question-ending lines;
+- insert the current section body exclamation-ending lines;
+- insert the current section body colon-ending lines;
+- insert the current section body semicolon-ending lines;
 - copy the current section body period-ending lines;
 - copy the current section body question-ending lines;
 - copy the current section body exclamation-ending lines;
