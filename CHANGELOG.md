@@ -229,6 +229,11 @@
 - remove the current section body words occurring 6-10 times;
 - remove the current section body words occurring 11-20 times;
 - remove the current section body words occurring 21+ times;
+- insert the current section body period-ending line percentage;
+- insert the current section body question-ending line percentage;
+- insert the current section body exclamation-ending line percentage;
+- insert the current section body colon-ending line percentage;
+- insert the current section body semicolon-ending line percentage;
 - insert the current section body period-ending line count;
 - insert the current section body question-ending line count;
 - insert the current section body exclamation-ending line count;

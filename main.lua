@@ -4070,6 +4070,37 @@ function App:remove_section_body_twenty_one_plus_occurrence_words()
     "words occurring 21+ times removed")
 end
 
+function App:insert_section_body_line_ending_percentage(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_line_ending_percentages(body)[key]
+  self:insert_snippet(string.format("%.1f%%", value), label)
+end
+
+function App:insert_section_body_period_line_percentage()
+  self:insert_section_body_line_ending_percentage("period",
+    "section body period-ending line percentage")
+end
+function App:insert_section_body_question_line_percentage()
+  self:insert_section_body_line_ending_percentage("question",
+    "section body question-ending line percentage")
+end
+function App:insert_section_body_exclamation_line_percentage()
+  self:insert_section_body_line_ending_percentage("exclamation",
+    "section body exclamation-ending line percentage")
+end
+function App:insert_section_body_colon_line_percentage()
+  self:insert_section_body_line_ending_percentage("colon",
+    "section body colon-ending line percentage")
+end
+function App:insert_section_body_semicolon_line_percentage()
+  self:insert_section_body_line_ending_percentage("semicolon",
+    "section body semicolon-ending line percentage")
+end
+
 function App:insert_section_body_line_ending_count(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

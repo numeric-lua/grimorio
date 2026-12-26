@@ -1323,6 +1323,21 @@ test("keeps words by frequency band", function()
   eq(Format.section_keep_words_in_frequency_band(text, "bogus"), nil)
 end)
 
+test("computes line ending punctuation percentages", function()
+  local text = table.concat({
+    "Statement.", "Question?", "Exclamation!", "Label:", "Semi;",
+  }, "\n") .. "\nplain\n\n"
+  local stats = Format.section_line_ending_percentages(text)
+  eq(math.abs(stats.period - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.question - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.exclamation - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.colon - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.semicolon - 100 / 6) < 0.001, true)
+  stats = Format.section_line_ending_percentages("")
+  eq(stats.period, 0)
+  eq(stats.semicolon, 0)
+end)
+
 test("counts lines by ending punctuation", function()
   local text = table.concat({
     "Statement.", "Question?", "Exclamation!", "Label:", "Semi;",

@@ -3808,6 +3808,18 @@ function Format.section_line_ending_counts(text)
   return counts
 end
 
+function Format.section_line_ending_percentages(text)
+  local counts = Format.section_line_ending_counts(text)
+  local total = 0
+  for _, line in ipairs(section_split_lines(text)) do
+    if line:match("%S") then total = total + 1 end
+  end
+  for key, value in pairs(counts) do
+    counts[key] = total > 0 and value / total * 100 or 0
+  end
+  return counts
+end
+
 function Format.section_lines_ending_with(text, punctuation)
   local valid = { ["."] = true, ["?"] = true, ["!"] = true,
     [":"] = true, [";"] = true }
