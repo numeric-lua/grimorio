@@ -1140,6 +1140,11 @@ function UI:palette_commands()
     { id = "section-body-copy-7-10-word-lines", label = "Copy section body 7-10 word lines" },
     { id = "section-body-copy-11-15-word-lines", label = "Copy section body 11-15 word lines" },
     { id = "section-body-copy-16-plus-word-lines", label = "Copy section body 16+ word lines" },
+    { id = "section-body-keep-period-lines", label = "Keep only section body period-ending lines" },
+    { id = "section-body-keep-question-lines", label = "Keep only section body question-ending lines" },
+    { id = "section-body-keep-exclamation-lines", label = "Keep only section body exclamation-ending lines" },
+    { id = "section-body-keep-colon-lines", label = "Keep only section body colon-ending lines" },
+    { id = "section-body-keep-semicolon-lines", label = "Keep only section body semicolon-ending lines" },
     { id = "section-body-remove-period-lines", label = "Remove section body period-ending lines" },
     { id = "section-body-remove-question-lines", label = "Remove section body question-ending lines" },
     { id = "section-body-remove-exclamation-lines", label = "Remove section body exclamation-ending lines" },
@@ -2634,6 +2639,16 @@ function UI:run_palette_command(id)
     self.app:copy_section_body_lines_11_15_words()
   elseif id == "section-body-copy-16-plus-word-lines" then
     self.app:copy_section_body_lines_16_plus_words()
+  elseif id == "section-body-keep-period-lines" then
+    self.app:keep_section_body_period_lines()
+  elseif id == "section-body-keep-question-lines" then
+    self.app:keep_section_body_question_lines()
+  elseif id == "section-body-keep-exclamation-lines" then
+    self.app:keep_section_body_exclamation_lines()
+  elseif id == "section-body-keep-colon-lines" then
+    self.app:keep_section_body_colon_lines()
+  elseif id == "section-body-keep-semicolon-lines" then
+    self.app:keep_section_body_semicolon_lines()
   elseif id == "section-body-remove-period-lines" then
     self.app:remove_section_body_period_lines()
   elseif id == "section-body-remove-question-lines" then

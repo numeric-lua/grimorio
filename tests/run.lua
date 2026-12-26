@@ -520,6 +520,19 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("keeps lines by ending punctuation in place", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\n## B\nKeep.\nQuestion?\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:keep_current_section_body_line_ending_band("."), true)
+  eq(cell.source, "# A\n## B\nKeep.\n# C\nend")
+  eq(notebook:keep_current_section_body_line_ending_band("?"), false)
+end)
+
 test("removes lines by ending punctuation in place", function()
   local Notebook = require("notebook.model")
   local source = "# A\n## B\nKeep.\nQuestion?\n# C\nend"

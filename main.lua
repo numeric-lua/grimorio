@@ -4070,6 +4070,28 @@ function App:remove_section_body_twenty_one_plus_occurrence_words()
     "words occurring 21+ times removed")
 end
 
+function App:keep_section_body_lines_ending_with(punctuation, label)
+  local changed = self:notebook():keep_current_section_body_line_ending_band(punctuation)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:keep_section_body_period_lines()
+  self:keep_section_body_lines_ending_with(".", "kept only period-ending lines")
+end
+function App:keep_section_body_question_lines()
+  self:keep_section_body_lines_ending_with("?", "kept only question-ending lines")
+end
+function App:keep_section_body_exclamation_lines()
+  self:keep_section_body_lines_ending_with("!", "kept only exclamation-ending lines")
+end
+function App:keep_section_body_colon_lines()
+  self:keep_section_body_lines_ending_with(":", "kept only colon-ending lines")
+end
+function App:keep_section_body_semicolon_lines()
+  self:keep_section_body_lines_ending_with(";", "kept only semicolon-ending lines")
+end
+
 function App:remove_section_body_lines_ending_with(punctuation, label)
   local changed = self:notebook():remove_current_section_body_line_ending_band(punctuation)
   self.status = changed and ("section body " .. label) or
