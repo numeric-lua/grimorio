@@ -1,3 +1,26 @@
+# Grimório 2.3.0
+
+This release expands the section-body command set with length, frequency,
+punctuation and marking filters and summaries. Every command works on the
+section body under the cursor and is wired into the palette and keymap;
+notebook files and existing APIs are unchanged.
+
+- **Sentence length buckets.** Keep, remove, insert, insert count, insert
+  percentage and copy the section body sentences grouped by character length
+  (up to 40, 41-80, 81-120, 121-200 and over 200 characters).
+- **Paragraph length buckets.** Keep, remove, insert, insert count, insert
+  percentage and copy the section body paragraphs grouped by character length
+  (up to 80, 81-200, 201-500, 501-1000 and over 1000 characters).
+- **Word length and frequency buckets.** Keep and remove words grouped by
+  character length (1-2, 3-4, 5-6, 7-10 and 11+ characters), and keep, remove,
+  insert, insert count, insert percentage and copy words grouped by occurrence
+  frequency (twice, 3-5, 6-10, 11-20 and 21+ times).
+- **Sentence-ending punctuation lines.** Keep, remove, insert, insert count,
+  insert percentage and copy period-, colon-, semicolon-, question- and
+  exclamation-ending lines.
+- **Marked lines.** Insert, insert count and copy TODO, FIXME, HACK, NOTE and
+  WARNING lines.
+
 # Grimório 2.2.0
 
 This release expands the section-body command set in the notebook editor. Every
