@@ -4070,6 +4070,28 @@ function App:remove_section_body_twenty_one_plus_occurrence_words()
     "words occurring 21+ times removed")
 end
 
+function App:remove_section_body_lines_ending_with(punctuation, label)
+  local changed = self:notebook():remove_current_section_body_line_ending_band(punctuation)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:remove_section_body_period_lines()
+  self:remove_section_body_lines_ending_with(".", "period-ending lines removed")
+end
+function App:remove_section_body_question_lines()
+  self:remove_section_body_lines_ending_with("?", "question-ending lines removed")
+end
+function App:remove_section_body_exclamation_lines()
+  self:remove_section_body_lines_ending_with("!", "exclamation-ending lines removed")
+end
+function App:remove_section_body_colon_lines()
+  self:remove_section_body_lines_ending_with(":", "colon-ending lines removed")
+end
+function App:remove_section_body_semicolon_lines()
+  self:remove_section_body_lines_ending_with(";", "semicolon-ending lines removed")
+end
+
 function App:insert_section_body_line_ending_percentage(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

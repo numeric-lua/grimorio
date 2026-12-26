@@ -520,6 +520,19 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("removes lines by ending punctuation in place", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\n## B\nKeep.\nQuestion?\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:remove_current_section_body_line_ending_band("."), true)
+  eq(cell.source, "# A\n## B\nQuestion?\n# C\nend")
+  eq(notebook:remove_current_section_body_line_ending_band("."), false)
+end)
+
 test("keeps words by frequency band in place", function()
   local Notebook = require("notebook.model")
   local source = "# A\n## B\ntwice twice keep\n# C\nend"
@@ -1321,6 +1334,18 @@ test("keeps words by frequency band", function()
   local kept = Format.section_keep_words_in_frequency_band(text, "twenty_one_plus")
   eq(kept, string.rep("twentyfive ", 24) .. "twentyfive")
   eq(Format.section_keep_words_in_frequency_band(text, "bogus"), nil)
+end)
+
+test("removes lines by ending punctuation", function()
+  local lines = {
+    "Statement.", "Question?", "Exclamation!", "Label:", "Semi;",
+  }
+  local text = table.concat(lines, "\n") .. "\nplain"
+  eq(Format.section_remove_lines_ending_with(text, "."),
+    table.concat({ lines[2], lines[3], lines[4], lines[5], "plain" }, "\n"))
+  eq(Format.section_remove_lines_ending_with(text, ";"),
+    table.concat({ lines[1], lines[2], lines[3], lines[4], "plain" }, "\n"))
+  eq(Format.section_remove_lines_ending_with(text, "@"), nil)
 end)
 
 test("computes line ending punctuation percentages", function()

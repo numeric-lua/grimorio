@@ -366,6 +366,11 @@ local calls = {
   section_body_word_freq_six_ten = 0,
   section_body_word_freq_eleven_twenty = 0,
   section_body_word_freq_twenty_one_plus = 0,
+  section_body_remove_period_lines = 0,
+  section_body_remove_question_lines = 0,
+  section_body_remove_exclamation_lines = 0,
+  section_body_remove_colon_lines = 0,
+  section_body_remove_semicolon_lines = 0,
   section_body_period_line_pct = 0,
   section_body_question_line_pct = 0,
   section_body_exclamation_line_pct = 0,
@@ -1207,6 +1212,11 @@ local app = {
   insert_section_body_six_to_ten_occurrence_word_count = function(self) calls.section_body_word_freq_six_ten = calls.section_body_word_freq_six_ten + 1 end,
   insert_section_body_eleven_to_twenty_occurrence_word_count = function(self) calls.section_body_word_freq_eleven_twenty = calls.section_body_word_freq_eleven_twenty + 1 end,
   insert_section_body_twenty_one_plus_occurrence_word_count = function(self) calls.section_body_word_freq_twenty_one_plus = calls.section_body_word_freq_twenty_one_plus + 1 end,
+  remove_section_body_period_lines = function(self) calls.section_body_remove_period_lines = calls.section_body_remove_period_lines + 1 end,
+  remove_section_body_question_lines = function(self) calls.section_body_remove_question_lines = calls.section_body_remove_question_lines + 1 end,
+  remove_section_body_exclamation_lines = function(self) calls.section_body_remove_exclamation_lines = calls.section_body_remove_exclamation_lines + 1 end,
+  remove_section_body_colon_lines = function(self) calls.section_body_remove_colon_lines = calls.section_body_remove_colon_lines + 1 end,
+  remove_section_body_semicolon_lines = function(self) calls.section_body_remove_semicolon_lines = calls.section_body_remove_semicolon_lines + 1 end,
   insert_section_body_period_line_percentage = function(self) calls.section_body_period_line_pct = calls.section_body_period_line_pct + 1 end,
   insert_section_body_question_line_percentage = function(self) calls.section_body_question_line_pct = calls.section_body_question_line_pct + 1 end,
   insert_section_body_exclamation_line_percentage = function(self) calls.section_body_exclamation_line_pct = calls.section_body_exclamation_line_pct + 1 end,
@@ -2557,6 +2567,11 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-copy-7-10-word-lines",
     "section-body-copy-11-15-word-lines",
     "section-body-copy-16-plus-word-lines",
+    "section-body-remove-period-lines",
+    "section-body-remove-question-lines",
+    "section-body-remove-exclamation-lines",
+    "section-body-remove-colon-lines",
+    "section-body-remove-semicolon-lines",
     "section-body-period-line-percentage",
     "section-body-question-line-percentage",
     "section-body-exclamation-line-percentage",
@@ -4122,6 +4137,17 @@ assert(calls.section_body_copy_lines_1_3_words == 1 and
   calls.section_body_copy_lines_11_15_words == 1 and
   calls.section_body_copy_lines_16_plus_words == 1,
   "palette section-body line word band copies are miswired")
+ui:run_palette_command("section-body-remove-period-lines")
+ui:run_palette_command("section-body-remove-question-lines")
+ui:run_palette_command("section-body-remove-exclamation-lines")
+ui:run_palette_command("section-body-remove-colon-lines")
+ui:run_palette_command("section-body-remove-semicolon-lines")
+assert(calls.section_body_remove_period_lines == 1 and
+  calls.section_body_remove_question_lines == 1 and
+  calls.section_body_remove_exclamation_lines == 1 and
+  calls.section_body_remove_colon_lines == 1 and
+  calls.section_body_remove_semicolon_lines == 1,
+  "palette section-body punctuation line removals are miswired")
 ui:run_palette_command("section-body-period-line-percentage")
 ui:run_palette_command("section-body-question-line-percentage")
 ui:run_palette_command("section-body-exclamation-line-percentage")

@@ -3808,6 +3808,20 @@ function Format.section_line_ending_counts(text)
   return counts
 end
 
+function Format.section_remove_lines_ending_with(text, punctuation)
+  local valid = { ["."] = true, ["?"] = true, ["!"] = true,
+    [":"] = true, [";"] = true }
+  if not valid[punctuation] then return nil end
+  local lines = {}
+  for _, line in ipairs(section_split_lines(text)) do
+    local trimmed = line:gsub("%s+$", "")
+    if trimmed:sub(-#punctuation) ~= punctuation then
+      lines[#lines + 1] = line
+    end
+  end
+  return table.concat(lines, "\n")
+end
+
 function Format.section_line_ending_percentages(text)
   local counts = Format.section_line_ending_counts(text)
   local total = 0
