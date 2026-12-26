@@ -4070,6 +4070,35 @@ function App:remove_section_body_twenty_one_plus_occurrence_words()
     "words occurring 21+ times removed")
 end
 
+function App:copy_section_body_lines_with_marker(marker, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local value = require("notebook.format").section_lines_with_marker(body, marker)
+  local ok = copy_text(value)
+  self.status = ok and ("copied section body " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_body_todo_lines()
+  return self:copy_section_body_lines_with_marker("TODO", "TODO lines")
+end
+function App:copy_section_body_fixme_lines()
+  return self:copy_section_body_lines_with_marker("FIXME", "FIXME lines")
+end
+function App:copy_section_body_note_lines()
+  return self:copy_section_body_lines_with_marker("NOTE", "NOTE lines")
+end
+function App:copy_section_body_warning_lines()
+  return self:copy_section_body_lines_with_marker("WARNING", "WARNING lines")
+end
+function App:copy_section_body_hack_lines()
+  return self:copy_section_body_lines_with_marker("HACK", "HACK lines")
+end
+
 function App:keep_section_body_lines_ending_with(punctuation, label)
   local changed = self:notebook():keep_current_section_body_line_ending_band(punctuation)
   self.status = changed and ("section body " .. label) or

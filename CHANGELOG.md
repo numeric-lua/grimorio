@@ -229,6 +229,11 @@
 - remove the current section body words occurring 6-10 times;
 - remove the current section body words occurring 11-20 times;
 - remove the current section body words occurring 21+ times;
+- copy the current section body TODO lines;
+- copy the current section body FIXME lines;
+- copy the current section body NOTE lines;
+- copy the current section body WARNING lines;
+- copy the current section body HACK lines;
 - keep only current section body period-ending lines;
 - keep only current section body question-ending lines;
 - keep only current section body exclamation-ending lines;

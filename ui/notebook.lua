@@ -1165,6 +1165,11 @@ function UI:palette_commands()
     { id = "section-body-insert-exclamation-lines", label = "Insert section body exclamation-ending lines" },
     { id = "section-body-insert-colon-lines", label = "Insert section body colon-ending lines" },
     { id = "section-body-insert-semicolon-lines", label = "Insert section body semicolon-ending lines" },
+    { id = "section-body-copy-todo-lines", label = "Copy section body TODO lines" },
+    { id = "section-body-copy-fixme-lines", label = "Copy section body FIXME lines" },
+    { id = "section-body-copy-note-lines", label = "Copy section body NOTE lines" },
+    { id = "section-body-copy-warning-lines", label = "Copy section body WARNING lines" },
+    { id = "section-body-copy-hack-lines", label = "Copy section body HACK lines" },
     { id = "section-body-copy-period-lines", label = "Copy section body period-ending lines" },
     { id = "section-body-copy-question-lines", label = "Copy section body question-ending lines" },
     { id = "section-body-copy-exclamation-lines", label = "Copy section body exclamation-ending lines" },
@@ -2689,6 +2694,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_colon_lines()
   elseif id == "section-body-insert-semicolon-lines" then
     self.app:insert_section_body_semicolon_lines()
+  elseif id == "section-body-copy-todo-lines" then
+    self.app:copy_section_body_todo_lines()
+  elseif id == "section-body-copy-fixme-lines" then
+    self.app:copy_section_body_fixme_lines()
+  elseif id == "section-body-copy-note-lines" then
+    self.app:copy_section_body_note_lines()
+  elseif id == "section-body-copy-warning-lines" then
+    self.app:copy_section_body_warning_lines()
+  elseif id == "section-body-copy-hack-lines" then
+    self.app:copy_section_body_hack_lines()
   elseif id == "section-body-copy-period-lines" then
     self.app:copy_section_body_period_lines()
   elseif id == "section-body-copy-question-lines" then

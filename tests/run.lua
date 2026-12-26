@@ -1349,6 +1349,20 @@ test("keeps words by frequency band", function()
   eq(Format.section_keep_words_in_frequency_band(text, "bogus"), nil)
 end)
 
+test("filters lines by diagnostic marker", function()
+  local text = table.concat({
+    "TODO: first item", "FIXME later", "Note: important",
+    "notebook only", "WARNING: danger", "HACK around",
+  }, "\n")
+  eq(Format.section_lines_with_marker(text, "TODO"), "TODO: first item")
+  eq(Format.section_lines_with_marker(text, "FIXME"), "FIXME later")
+  eq(Format.section_lines_with_marker(text, "NOTE"), "Note: important")
+  eq(Format.section_lines_with_marker(text, "WARNING"), "WARNING: danger")
+  eq(Format.section_lines_with_marker(text, "HACK"), "HACK around")
+  eq(Format.section_lines_with_marker("", "TODO"), "")
+  eq(Format.section_lines_with_marker(text, "OTHER"), nil)
+end)
+
 test("removes lines by ending punctuation", function()
   local lines = {
     "Statement.", "Question?", "Exclamation!", "Label:", "Semi;",
