@@ -520,6 +520,19 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("keeps words by frequency band in place", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\n## B\ntwice twice keep\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:keep_current_section_body_word_frequency_band("two"), true)
+  eq(cell.source, "# A\n## B\ntwice twice\n# C\nend")
+  eq(notebook:keep_current_section_body_word_frequency_band("three_five"), false)
+end)
+
 test("removes words by frequency band in place", function()
   local Notebook = require("notebook.model")
   local source = "# A\n## B\ntwice twice keep\n# C\nend"
@@ -1291,6 +1304,23 @@ test("filters words by ranged length bands", function()
   eq(Format.section_words_in_word_length_band(text, "huge"), words[5])
   eq(Format.section_words_in_word_length_band("", "tiny"), "")
   eq(Format.section_words_in_word_length_band(text, "bogus"), nil)
+end)
+
+test("keeps words by frequency band", function()
+  local tokens = {}
+  local function add(word, count)
+    for index = 1, count do tokens[#tokens + 1] = word end
+  end
+  add("twice", 2)
+  add("four", 4)
+  add("eight", 8)
+  add("fifteen", 15)
+  add("twentyfive", 25)
+  local text = table.concat(tokens, " ")
+  eq(Format.section_keep_words_in_frequency_band(text, "two"), "twice twice")
+  local kept = Format.section_keep_words_in_frequency_band(text, "twenty_one_plus")
+  eq(kept, string.rep("twentyfive ", 24) .. "twentyfive")
+  eq(Format.section_keep_words_in_frequency_band(text, "bogus"), nil)
 end)
 
 test("removes words by frequency band", function()
