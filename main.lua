@@ -4070,6 +4070,37 @@ function App:remove_section_body_twenty_one_plus_occurrence_words()
     "words occurring 21+ times removed")
 end
 
+function App:insert_section_body_marker_line_count(marker, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_marker_line_counts(body)[marker:lower()]
+  self:insert_snippet(tostring(value), label)
+end
+
+function App:insert_section_body_todo_line_count()
+  self:insert_section_body_marker_line_count("TODO",
+    "section body TODO line count")
+end
+function App:insert_section_body_fixme_line_count()
+  self:insert_section_body_marker_line_count("FIXME",
+    "section body FIXME line count")
+end
+function App:insert_section_body_note_line_count()
+  self:insert_section_body_marker_line_count("NOTE",
+    "section body NOTE line count")
+end
+function App:insert_section_body_warning_line_count()
+  self:insert_section_body_marker_line_count("WARNING",
+    "section body WARNING line count")
+end
+function App:insert_section_body_hack_line_count()
+  self:insert_section_body_marker_line_count("HACK",
+    "section body HACK line count")
+end
+
 function App:insert_section_body_lines_with_marker(marker, label)
   local body = self:notebook():current_section_body()
   if body == nil then

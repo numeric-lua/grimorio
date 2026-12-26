@@ -3808,6 +3808,16 @@ function Format.section_line_ending_counts(text)
   return counts
 end
 
+function Format.section_marker_line_counts(text)
+  local counts = {}
+  for _, marker in ipairs({ "TODO", "FIXME", "NOTE", "WARNING", "HACK" }) do
+    local lines = Format.section_lines_with_marker(text, marker)
+    counts[marker:lower()] = lines == "" and 0 or
+      select(2, lines:gsub("\n", "")) + 1
+  end
+  return counts
+end
+
 function Format.section_lines_with_marker(text, marker)
   local valid = { TODO = true, FIXME = true, NOTE = true,
     WARNING = true, HACK = true }

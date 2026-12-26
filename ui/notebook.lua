@@ -1165,6 +1165,11 @@ function UI:palette_commands()
     { id = "section-body-insert-exclamation-lines", label = "Insert section body exclamation-ending lines" },
     { id = "section-body-insert-colon-lines", label = "Insert section body colon-ending lines" },
     { id = "section-body-insert-semicolon-lines", label = "Insert section body semicolon-ending lines" },
+    { id = "section-body-todo-line-count", label = "Insert section body TODO line count" },
+    { id = "section-body-fixme-line-count", label = "Insert section body FIXME line count" },
+    { id = "section-body-note-line-count", label = "Insert section body NOTE line count" },
+    { id = "section-body-warning-line-count", label = "Insert section body WARNING line count" },
+    { id = "section-body-hack-line-count", label = "Insert section body HACK line count" },
     { id = "section-body-insert-todo-lines", label = "Insert section body TODO lines" },
     { id = "section-body-insert-fixme-lines", label = "Insert section body FIXME lines" },
     { id = "section-body-insert-note-lines", label = "Insert section body NOTE lines" },
@@ -2699,6 +2704,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_colon_lines()
   elseif id == "section-body-insert-semicolon-lines" then
     self.app:insert_section_body_semicolon_lines()
+  elseif id == "section-body-todo-line-count" then
+    self.app:insert_section_body_todo_line_count()
+  elseif id == "section-body-fixme-line-count" then
+    self.app:insert_section_body_fixme_line_count()
+  elseif id == "section-body-note-line-count" then
+    self.app:insert_section_body_note_line_count()
+  elseif id == "section-body-warning-line-count" then
+    self.app:insert_section_body_warning_line_count()
+  elseif id == "section-body-hack-line-count" then
+    self.app:insert_section_body_hack_line_count()
   elseif id == "section-body-insert-todo-lines" then
     self.app:insert_section_body_todo_lines()
   elseif id == "section-body-insert-fixme-lines" then

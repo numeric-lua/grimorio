@@ -1349,6 +1349,22 @@ test("keeps words by frequency band", function()
   eq(Format.section_keep_words_in_frequency_band(text, "bogus"), nil)
 end)
 
+test("counts lines by diagnostic marker", function()
+  local text = table.concat({
+    "TODO: first item", "FIXME later", "Note: important",
+    "notebook only", "WARNING: danger", "HACK around",
+  }, "\n") .. "\nTODO: second item"
+  local counts = Format.section_marker_line_counts(text)
+  eq(counts.todo, 2)
+  eq(counts.fixme, 1)
+  eq(counts.note, 1)
+  eq(counts.warning, 1)
+  eq(counts.hack, 1)
+  counts = Format.section_marker_line_counts("")
+  eq(counts.todo, 0)
+  eq(counts.hack, 0)
+end)
+
 test("filters lines by diagnostic marker", function()
   local text = table.concat({
     "TODO: first item", "FIXME later", "Note: important",
