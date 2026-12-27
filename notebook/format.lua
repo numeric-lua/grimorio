@@ -3808,6 +3808,34 @@ function Format.section_line_ending_counts(text)
   return counts
 end
 
+local function section_inline_markup_matches(line, key)
+  if key == "link" then
+    return line:find("%[[^%]]+%]%([^%)]+%)") ~= nil
+  elseif key == "wiki" then
+    return line:find("%[%[[^%]]+%]%]") ~= nil
+  elseif key == "tag" then
+    return line:find("^#[%w%-_]+") ~= nil or
+      line:find("%s#[%w%-_]+") ~= nil
+  elseif key == "code" then
+    return line:find("`[^`]+`") ~= nil
+  elseif key == "emphasis" then
+    return line:find("%*%*[^%*]+%*%*") ~= nil or
+      line:find("%*[^%*]+%*") ~= nil or
+      line:find("_[^_]+_") ~= nil
+  end
+  return nil
+end
+
+function Format.section_inline_markup_lines(text, key)
+  local lines = {}
+  for _, line in ipairs(section_split_lines(text)) do
+    local match = section_inline_markup_matches(line, key)
+    if match == nil then return nil end
+    if match then lines[#lines + 1] = line end
+  end
+  return table.concat(lines, "\n")
+end
+
 function Format.section_marker_line_percentages(text)
   local counts = Format.section_marker_line_counts(text)
   local total = 0

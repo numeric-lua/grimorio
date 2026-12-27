@@ -1381,6 +1381,21 @@ test("counts lines by diagnostic marker", function()
   eq(counts.hack, 0)
 end)
 
+test("filters lines by inline markup", function()
+  local lines = {
+    "See [Docs](https://example.com)", "See [[Page]]", "Has #tag here",
+    "Run `code` here", "This is **bold** text",
+  }
+  local text = table.concat(lines, "\n") .. "\nplain line"
+  eq(Format.section_inline_markup_lines(text, "link"), lines[1])
+  eq(Format.section_inline_markup_lines(text, "wiki"), lines[2])
+  eq(Format.section_inline_markup_lines(text, "tag"), lines[3])
+  eq(Format.section_inline_markup_lines(text, "code"), lines[4])
+  eq(Format.section_inline_markup_lines(text, "emphasis"), lines[5])
+  eq(Format.section_inline_markup_lines("", "link"), "")
+  eq(Format.section_inline_markup_lines(text, "bogus"), nil)
+end)
+
 test("filters lines by diagnostic marker", function()
   local text = table.concat({
     "TODO: first item", "FIXME later", "Note: important",

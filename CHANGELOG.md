@@ -4,6 +4,11 @@
 
 ### Added
 
+- copy the current section body Markdown link lines;
+- copy the current section body wiki link lines;
+- copy the current section body tag lines;
+- copy the current section body inline code lines;
+- copy the current section body emphasis lines;
 - insert the current section body TODO line percentage;
 - insert the current section body FIXME line percentage;
 - insert the current section body NOTE line percentage;
