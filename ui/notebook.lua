@@ -1165,6 +1165,11 @@ function UI:palette_commands()
     { id = "section-body-insert-exclamation-lines", label = "Insert section body exclamation-ending lines" },
     { id = "section-body-insert-colon-lines", label = "Insert section body colon-ending lines" },
     { id = "section-body-insert-semicolon-lines", label = "Insert section body semicolon-ending lines" },
+    { id = "section-body-keep-todo-lines", label = "Keep only section body TODO lines" },
+    { id = "section-body-keep-fixme-lines", label = "Keep only section body FIXME lines" },
+    { id = "section-body-keep-note-lines", label = "Keep only section body NOTE lines" },
+    { id = "section-body-keep-warning-lines", label = "Keep only section body WARNING lines" },
+    { id = "section-body-keep-hack-lines", label = "Keep only section body HACK lines" },
     { id = "section-body-remove-todo-lines", label = "Remove section body TODO lines" },
     { id = "section-body-remove-fixme-lines", label = "Remove section body FIXME lines" },
     { id = "section-body-remove-note-lines", label = "Remove section body NOTE lines" },
@@ -2744,6 +2749,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_colon_lines()
   elseif id == "section-body-insert-semicolon-lines" then
     self.app:insert_section_body_semicolon_lines()
+  elseif id == "section-body-keep-todo-lines" then
+    self.app:keep_section_body_todo_lines()
+  elseif id == "section-body-keep-fixme-lines" then
+    self.app:keep_section_body_fixme_lines()
+  elseif id == "section-body-keep-note-lines" then
+    self.app:keep_section_body_note_lines()
+  elseif id == "section-body-keep-warning-lines" then
+    self.app:keep_section_body_warning_lines()
+  elseif id == "section-body-keep-hack-lines" then
+    self.app:keep_section_body_hack_lines()
   elseif id == "section-body-remove-todo-lines" then
     self.app:remove_section_body_todo_lines()
   elseif id == "section-body-remove-fixme-lines" then

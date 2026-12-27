@@ -391,6 +391,11 @@ local calls = {
   section_body_insert_exclamation_lines = 0,
   section_body_insert_colon_lines = 0,
   section_body_insert_semicolon_lines = 0,
+  section_body_keep_todo_lines = 0,
+  section_body_keep_fixme_lines = 0,
+  section_body_keep_note_lines = 0,
+  section_body_keep_warning_lines = 0,
+  section_body_keep_hack_lines = 0,
   section_body_remove_todo_lines = 0,
   section_body_remove_fixme_lines = 0,
   section_body_remove_note_lines = 0,
@@ -1297,6 +1302,11 @@ local app = {
   insert_section_body_exclamation_lines = function(self) calls.section_body_insert_exclamation_lines = calls.section_body_insert_exclamation_lines + 1 end,
   insert_section_body_colon_lines = function(self) calls.section_body_insert_colon_lines = calls.section_body_insert_colon_lines + 1 end,
   insert_section_body_semicolon_lines = function(self) calls.section_body_insert_semicolon_lines = calls.section_body_insert_semicolon_lines + 1 end,
+  keep_section_body_todo_lines = function(self) calls.section_body_keep_todo_lines = calls.section_body_keep_todo_lines + 1 end,
+  keep_section_body_fixme_lines = function(self) calls.section_body_keep_fixme_lines = calls.section_body_keep_fixme_lines + 1 end,
+  keep_section_body_note_lines = function(self) calls.section_body_keep_note_lines = calls.section_body_keep_note_lines + 1 end,
+  keep_section_body_warning_lines = function(self) calls.section_body_keep_warning_lines = calls.section_body_keep_warning_lines + 1 end,
+  keep_section_body_hack_lines = function(self) calls.section_body_keep_hack_lines = calls.section_body_keep_hack_lines + 1 end,
   remove_section_body_todo_lines = function(self) calls.section_body_remove_todo_lines = calls.section_body_remove_todo_lines + 1 end,
   remove_section_body_fixme_lines = function(self) calls.section_body_remove_fixme_lines = calls.section_body_remove_fixme_lines + 1 end,
   remove_section_body_note_lines = function(self) calls.section_body_remove_note_lines = calls.section_body_remove_note_lines + 1 end,
@@ -2720,6 +2730,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-hack-line-count", "section-body-insert-todo-lines", "section-body-insert-fixme-lines",
     "section-body-insert-note-lines", "section-body-insert-warning-lines",
     "section-body-insert-hack-lines",
+    "section-body-keep-todo-lines", "section-body-keep-fixme-lines",
+    "section-body-keep-note-lines", "section-body-keep-warning-lines",
+    "section-body-keep-hack-lines",
     "section-body-remove-todo-lines", "section-body-remove-fixme-lines",
     "section-body-remove-note-lines", "section-body-remove-warning-lines",
     "section-body-remove-hack-lines",
@@ -4348,6 +4361,17 @@ assert(calls.section_body_insert_period_lines == 1 and
   calls.section_body_insert_colon_lines == 1 and
   calls.section_body_insert_semicolon_lines == 1,
   "palette section-body punctuation line insertions are miswired")
+ui:run_palette_command("section-body-keep-todo-lines")
+ui:run_palette_command("section-body-keep-fixme-lines")
+ui:run_palette_command("section-body-keep-note-lines")
+ui:run_palette_command("section-body-keep-warning-lines")
+ui:run_palette_command("section-body-keep-hack-lines")
+assert(calls.section_body_keep_todo_lines == 1 and
+  calls.section_body_keep_fixme_lines == 1 and
+  calls.section_body_keep_note_lines == 1 and
+  calls.section_body_keep_warning_lines == 1 and
+  calls.section_body_keep_hack_lines == 1,
+  "palette section-body marker line keeps are miswired")
 ui:run_palette_command("section-body-remove-todo-lines")
 ui:run_palette_command("section-body-remove-fixme-lines")
 ui:run_palette_command("section-body-remove-note-lines")

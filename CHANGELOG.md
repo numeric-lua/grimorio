@@ -34,6 +34,11 @@
 - copy the current section body tag lines;
 - copy the current section body inline code lines;
 - copy the current section body emphasis lines;
+- keep only current section body TODO lines;
+- keep only current section body FIXME lines;
+- keep only current section body NOTE lines;
+- keep only current section body WARNING lines;
+- keep only current section body HACK lines;
 - remove the current section body TODO lines;
 - remove the current section body FIXME lines;
 - remove the current section body NOTE lines;

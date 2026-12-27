@@ -4244,6 +4244,28 @@ function App:copy_section_body_emphasis_lines()
   return self:copy_section_body_inline_markup_lines("emphasis", "emphasis lines")
 end
 
+function App:keep_section_body_lines_with_marker(marker, label)
+  local changed = self:notebook():keep_current_section_body_marker_band(marker)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:keep_section_body_todo_lines()
+  self:keep_section_body_lines_with_marker("TODO", "kept only TODO lines")
+end
+function App:keep_section_body_fixme_lines()
+  self:keep_section_body_lines_with_marker("FIXME", "kept only FIXME lines")
+end
+function App:keep_section_body_note_lines()
+  self:keep_section_body_lines_with_marker("NOTE", "kept only NOTE lines")
+end
+function App:keep_section_body_warning_lines()
+  self:keep_section_body_lines_with_marker("WARNING", "kept only WARNING lines")
+end
+function App:keep_section_body_hack_lines()
+  self:keep_section_body_lines_with_marker("HACK", "kept only HACK lines")
+end
+
 function App:remove_section_body_lines_with_marker(marker, label)
   local changed = self:notebook():remove_current_section_body_marker_band(marker)
   self.status = changed and ("section body " .. label) or
