@@ -4,6 +4,11 @@
 
 ### Added
 
+- insert the current section body Markdown link line percentage;
+- insert the current section body wiki link line percentage;
+- insert the current section body tag line percentage;
+- insert the current section body inline code line percentage;
+- insert the current section body emphasis line percentage;
 - insert the current section body Markdown link line count;
 - insert the current section body wiki link line count;
 - insert the current section body tag line count;

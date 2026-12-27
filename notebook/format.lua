@@ -3836,6 +3836,18 @@ function Format.section_inline_markup_lines(text, key)
   return table.concat(lines, "\n")
 end
 
+function Format.section_inline_markup_line_percentages(text)
+  local counts = Format.section_inline_markup_line_counts(text)
+  local total = 0
+  for _, line in ipairs(section_split_lines(text)) do
+    if line:match("%S") then total = total + 1 end
+  end
+  for key, value in pairs(counts) do
+    counts[key] = total > 0 and value / total * 100 or 0
+  end
+  return counts
+end
+
 function Format.section_inline_markup_line_counts(text)
   local counts = {}
   for _, key in ipairs({ "link", "wiki", "tag", "code", "emphasis" }) do

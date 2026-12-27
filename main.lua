@@ -4070,6 +4070,37 @@ function App:remove_section_body_twenty_one_plus_occurrence_words()
     "words occurring 21+ times removed")
 end
 
+function App:insert_section_body_inline_markup_line_percentage(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_inline_markup_line_percentages(body)[key]
+  self:insert_snippet(string.format("%.1f%%", value), label)
+end
+
+function App:insert_section_body_markdown_link_line_percentage()
+  self:insert_section_body_inline_markup_line_percentage("link",
+    "section body Markdown link line percentage")
+end
+function App:insert_section_body_wiki_link_line_percentage()
+  self:insert_section_body_inline_markup_line_percentage("wiki",
+    "section body wiki link line percentage")
+end
+function App:insert_section_body_tag_line_percentage()
+  self:insert_section_body_inline_markup_line_percentage("tag",
+    "section body tag line percentage")
+end
+function App:insert_section_body_inline_code_line_percentage()
+  self:insert_section_body_inline_markup_line_percentage("code",
+    "section body inline code line percentage")
+end
+function App:insert_section_body_emphasis_line_percentage()
+  self:insert_section_body_inline_markup_line_percentage("emphasis",
+    "section body emphasis line percentage")
+end
+
 function App:insert_section_body_inline_markup_line_count(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

@@ -1381,6 +1381,22 @@ test("counts lines by diagnostic marker", function()
   eq(counts.hack, 0)
 end)
 
+test("computes inline markup line percentages", function()
+  local text = table.concat({
+    "See [Docs](https://example.com)", "See [[Page]]", "Has #tag here",
+    "Run `code` here", "This is **bold** text", "plain line",
+  }, "\n")
+  local stats = Format.section_inline_markup_line_percentages(text)
+  eq(math.abs(stats.link - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.wiki - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.tag - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.code - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.emphasis - 100 / 6) < 0.001, true)
+  stats = Format.section_inline_markup_line_percentages("")
+  eq(stats.link, 0)
+  eq(stats.emphasis, 0)
+end)
+
 test("counts lines by inline markup", function()
   local text = table.concat({
     "See [Docs](https://example.com)", "See [[Page]]", "Has #tag here",
