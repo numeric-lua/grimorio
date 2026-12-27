@@ -1381,6 +1381,22 @@ test("counts lines by diagnostic marker", function()
   eq(counts.hack, 0)
 end)
 
+test("counts lines by inline markup", function()
+  local text = table.concat({
+    "See [Docs](https://example.com)", "See [[Page]]", "Has #tag here",
+    "Run `code` here", "This is **bold** text", "plain line",
+  }, "\n")
+  local counts = Format.section_inline_markup_line_counts(text)
+  eq(counts.link, 1)
+  eq(counts.wiki, 1)
+  eq(counts.tag, 1)
+  eq(counts.code, 1)
+  eq(counts.emphasis, 1)
+  counts = Format.section_inline_markup_line_counts("")
+  eq(counts.link, 0)
+  eq(counts.emphasis, 0)
+end)
+
 test("filters lines by inline markup", function()
   local lines = {
     "See [Docs](https://example.com)", "See [[Page]]", "Has #tag here",

@@ -4,6 +4,11 @@
 
 ### Added
 
+- insert the current section body Markdown link line count;
+- insert the current section body wiki link line count;
+- insert the current section body tag line count;
+- insert the current section body inline code line count;
+- insert the current section body emphasis line count;
 - insert the current section body Markdown link lines;
 - insert the current section body wiki link lines;
 - insert the current section body tag lines;

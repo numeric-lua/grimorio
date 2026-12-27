@@ -1180,6 +1180,11 @@ function UI:palette_commands()
     { id = "section-body-insert-note-lines", label = "Insert section body NOTE lines" },
     { id = "section-body-insert-warning-lines", label = "Insert section body WARNING lines" },
     { id = "section-body-insert-hack-lines", label = "Insert section body HACK lines" },
+    { id = "section-body-markdown-link-line-count", label = "Insert section body Markdown link line count" },
+    { id = "section-body-wiki-link-line-count", label = "Insert section body wiki link line count" },
+    { id = "section-body-tag-line-count", label = "Insert section body tag line count" },
+    { id = "section-body-inline-code-line-count", label = "Insert section body inline code line count" },
+    { id = "section-body-emphasis-line-count", label = "Insert section body emphasis line count" },
     { id = "section-body-insert-markdown-link-lines", label = "Insert section body Markdown link lines" },
     { id = "section-body-insert-wiki-link-lines", label = "Insert section body wiki link lines" },
     { id = "section-body-insert-tag-lines", label = "Insert section body tag lines" },
@@ -2749,6 +2754,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_warning_lines()
   elseif id == "section-body-insert-hack-lines" then
     self.app:insert_section_body_hack_lines()
+  elseif id == "section-body-markdown-link-line-count" then
+    self.app:insert_section_body_markdown_link_line_count()
+  elseif id == "section-body-wiki-link-line-count" then
+    self.app:insert_section_body_wiki_link_line_count()
+  elseif id == "section-body-tag-line-count" then
+    self.app:insert_section_body_tag_line_count()
+  elseif id == "section-body-inline-code-line-count" then
+    self.app:insert_section_body_inline_code_line_count()
+  elseif id == "section-body-emphasis-line-count" then
+    self.app:insert_section_body_emphasis_line_count()
   elseif id == "section-body-insert-markdown-link-lines" then
     self.app:insert_section_body_markdown_link_lines()
   elseif id == "section-body-insert-wiki-link-lines" then

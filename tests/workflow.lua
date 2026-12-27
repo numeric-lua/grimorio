@@ -406,6 +406,11 @@ local calls = {
   section_body_insert_note_lines = 0,
   section_body_insert_warning_lines = 0,
   section_body_insert_hack_lines = 0,
+  section_body_markdown_link_line_count = 0,
+  section_body_wiki_link_line_count = 0,
+  section_body_tag_line_count = 0,
+  section_body_inline_code_line_count = 0,
+  section_body_emphasis_line_count = 0,
   section_body_insert_markdown_link_lines = 0,
   section_body_insert_wiki_link_lines = 0,
   section_body_insert_tag_lines = 0,
@@ -1287,6 +1292,11 @@ local app = {
   insert_section_body_note_lines = function(self) calls.section_body_insert_note_lines = calls.section_body_insert_note_lines + 1 end,
   insert_section_body_warning_lines = function(self) calls.section_body_insert_warning_lines = calls.section_body_insert_warning_lines + 1 end,
   insert_section_body_hack_lines = function(self) calls.section_body_insert_hack_lines = calls.section_body_insert_hack_lines + 1 end,
+  insert_section_body_markdown_link_line_count = function(self) calls.section_body_markdown_link_line_count = calls.section_body_markdown_link_line_count + 1 end,
+  insert_section_body_wiki_link_line_count = function(self) calls.section_body_wiki_link_line_count = calls.section_body_wiki_link_line_count + 1 end,
+  insert_section_body_tag_line_count = function(self) calls.section_body_tag_line_count = calls.section_body_tag_line_count + 1 end,
+  insert_section_body_inline_code_line_count = function(self) calls.section_body_inline_code_line_count = calls.section_body_inline_code_line_count + 1 end,
+  insert_section_body_emphasis_line_count = function(self) calls.section_body_emphasis_line_count = calls.section_body_emphasis_line_count + 1 end,
   insert_section_body_markdown_link_lines = function(self) calls.section_body_insert_markdown_link_lines = calls.section_body_insert_markdown_link_lines + 1 end,
   insert_section_body_wiki_link_lines = function(self) calls.section_body_insert_wiki_link_lines = calls.section_body_insert_wiki_link_lines + 1 end,
   insert_section_body_tag_lines = function(self) calls.section_body_insert_tag_lines = calls.section_body_insert_tag_lines + 1 end,
@@ -2670,6 +2680,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-hack-line-count", "section-body-insert-todo-lines", "section-body-insert-fixme-lines",
     "section-body-insert-note-lines", "section-body-insert-warning-lines",
     "section-body-insert-hack-lines",
+    "section-body-markdown-link-line-count",
+    "section-body-wiki-link-line-count", "section-body-tag-line-count",
+    "section-body-inline-code-line-count", "section-body-emphasis-line-count",
     "section-body-insert-markdown-link-lines",
     "section-body-insert-wiki-link-lines", "section-body-insert-tag-lines",
     "section-body-insert-inline-code-lines", "section-body-insert-emphasis-lines",
@@ -4316,6 +4329,17 @@ assert(calls.section_body_insert_todo_lines == 1 and
   calls.section_body_insert_warning_lines == 1 and
   calls.section_body_insert_hack_lines == 1,
   "palette section-body marker line insertions are miswired")
+ui:run_palette_command("section-body-markdown-link-line-count")
+ui:run_palette_command("section-body-wiki-link-line-count")
+ui:run_palette_command("section-body-tag-line-count")
+ui:run_palette_command("section-body-inline-code-line-count")
+ui:run_palette_command("section-body-emphasis-line-count")
+assert(calls.section_body_markdown_link_line_count == 1 and
+  calls.section_body_wiki_link_line_count == 1 and
+  calls.section_body_tag_line_count == 1 and
+  calls.section_body_inline_code_line_count == 1 and
+  calls.section_body_emphasis_line_count == 1,
+  "palette section-body inline markup line counts are miswired")
 ui:run_palette_command("section-body-insert-markdown-link-lines")
 ui:run_palette_command("section-body-insert-wiki-link-lines")
 ui:run_palette_command("section-body-insert-tag-lines")

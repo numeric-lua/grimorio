@@ -3836,6 +3836,15 @@ function Format.section_inline_markup_lines(text, key)
   return table.concat(lines, "\n")
 end
 
+function Format.section_inline_markup_line_counts(text)
+  local counts = {}
+  for _, key in ipairs({ "link", "wiki", "tag", "code", "emphasis" }) do
+    local lines = Format.section_inline_markup_lines(text, key)
+    counts[key] = lines == "" and 0 or select(2, lines:gsub("\n", "")) + 1
+  end
+  return counts
+end
+
 function Format.section_marker_line_percentages(text)
   local counts = Format.section_marker_line_counts(text)
   local total = 0
