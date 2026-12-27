@@ -4,6 +4,11 @@
 
 ### Added
 
+- remove the current section body Markdown link lines;
+- remove the current section body wiki link lines;
+- remove the current section body tag lines;
+- remove the current section body inline code lines;
+- remove the current section body emphasis lines;
 - insert the current section body Markdown link line percentage;
 - insert the current section body wiki link line percentage;
 - insert the current section body tag line percentage;

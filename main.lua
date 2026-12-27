@@ -4070,6 +4070,32 @@ function App:remove_section_body_twenty_one_plus_occurrence_words()
     "words occurring 21+ times removed")
 end
 
+function App:remove_section_body_inline_markup_lines(key, label)
+  local changed = self:notebook():remove_current_section_body_inline_markup_band(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:remove_section_body_markdown_link_lines()
+  self:remove_section_body_inline_markup_lines("link",
+    "Markdown link lines removed")
+end
+function App:remove_section_body_wiki_link_lines()
+  self:remove_section_body_inline_markup_lines("wiki",
+    "wiki link lines removed")
+end
+function App:remove_section_body_tag_lines()
+  self:remove_section_body_inline_markup_lines("tag", "tag lines removed")
+end
+function App:remove_section_body_inline_code_lines()
+  self:remove_section_body_inline_markup_lines("code",
+    "inline code lines removed")
+end
+function App:remove_section_body_emphasis_lines()
+  self:remove_section_body_inline_markup_lines("emphasis",
+    "emphasis lines removed")
+end
+
 function App:insert_section_body_inline_markup_line_percentage(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

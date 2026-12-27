@@ -520,6 +520,19 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("removes lines by inline markup in place", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\n## B\nSee [Docs](https://example.com)\nplain\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:remove_current_section_body_inline_markup_band("link"), true)
+  eq(cell.source, "# A\n## B\nplain\n# C\nend")
+  eq(notebook:remove_current_section_body_inline_markup_band("link"), false)
+end)
+
 test("keeps lines by ending punctuation in place", function()
   local Notebook = require("notebook.model")
   local source = "# A\n## B\nKeep.\nQuestion?\n# C\nend"
@@ -1411,6 +1424,19 @@ test("counts lines by inline markup", function()
   counts = Format.section_inline_markup_line_counts("")
   eq(counts.link, 0)
   eq(counts.emphasis, 0)
+end)
+
+test("removes lines by inline markup", function()
+  local lines = {
+    "See [Docs](https://example.com)", "See [[Page]]", "Has #tag here",
+    "Run `code` here", "This is **bold** text",
+  }
+  local text = table.concat(lines, "\n") .. "\nplain line"
+  eq(Format.section_remove_inline_markup_lines(text, "link"),
+    table.concat({ lines[2], lines[3], lines[4], lines[5], "plain line" }, "\n"))
+  eq(Format.section_remove_inline_markup_lines(text, "emphasis"),
+    table.concat({ lines[1], lines[2], lines[3], lines[4], "plain line" }, "\n"))
+  eq(Format.section_remove_inline_markup_lines(text, "bogus"), nil)
 end)
 
 test("filters lines by inline markup", function()

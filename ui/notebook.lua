@@ -1180,6 +1180,11 @@ function UI:palette_commands()
     { id = "section-body-insert-note-lines", label = "Insert section body NOTE lines" },
     { id = "section-body-insert-warning-lines", label = "Insert section body WARNING lines" },
     { id = "section-body-insert-hack-lines", label = "Insert section body HACK lines" },
+    { id = "section-body-remove-markdown-link-lines", label = "Remove section body Markdown link lines" },
+    { id = "section-body-remove-wiki-link-lines", label = "Remove section body wiki link lines" },
+    { id = "section-body-remove-tag-lines", label = "Remove section body tag lines" },
+    { id = "section-body-remove-inline-code-lines", label = "Remove section body inline code lines" },
+    { id = "section-body-remove-emphasis-lines", label = "Remove section body emphasis lines" },
     { id = "section-body-markdown-link-line-percentage", label = "Insert section body Markdown link line percentage" },
     { id = "section-body-wiki-link-line-percentage", label = "Insert section body wiki link line percentage" },
     { id = "section-body-tag-line-percentage", label = "Insert section body tag line percentage" },
@@ -2759,6 +2764,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_warning_lines()
   elseif id == "section-body-insert-hack-lines" then
     self.app:insert_section_body_hack_lines()
+  elseif id == "section-body-remove-markdown-link-lines" then
+    self.app:remove_section_body_markdown_link_lines()
+  elseif id == "section-body-remove-wiki-link-lines" then
+    self.app:remove_section_body_wiki_link_lines()
+  elseif id == "section-body-remove-tag-lines" then
+    self.app:remove_section_body_tag_lines()
+  elseif id == "section-body-remove-inline-code-lines" then
+    self.app:remove_section_body_inline_code_lines()
+  elseif id == "section-body-remove-emphasis-lines" then
+    self.app:remove_section_body_emphasis_lines()
   elseif id == "section-body-markdown-link-line-percentage" then
     self.app:insert_section_body_markdown_link_line_percentage()
   elseif id == "section-body-wiki-link-line-percentage" then

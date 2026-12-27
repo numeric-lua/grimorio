@@ -3826,6 +3826,16 @@ local function section_inline_markup_matches(line, key)
   return nil
 end
 
+function Format.section_remove_inline_markup_lines(text, key)
+  local lines = {}
+  for _, line in ipairs(section_split_lines(text)) do
+    local match = section_inline_markup_matches(line, key)
+    if match == nil then return nil end
+    if not match then lines[#lines + 1] = line end
+  end
+  return table.concat(lines, "\n")
+end
+
 function Format.section_inline_markup_lines(text, key)
   local lines = {}
   for _, line in ipairs(section_split_lines(text)) do
