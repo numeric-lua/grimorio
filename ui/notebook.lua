@@ -1180,6 +1180,11 @@ function UI:palette_commands()
     { id = "section-body-insert-note-lines", label = "Insert section body NOTE lines" },
     { id = "section-body-insert-warning-lines", label = "Insert section body WARNING lines" },
     { id = "section-body-insert-hack-lines", label = "Insert section body HACK lines" },
+    { id = "section-body-insert-markdown-link-lines", label = "Insert section body Markdown link lines" },
+    { id = "section-body-insert-wiki-link-lines", label = "Insert section body wiki link lines" },
+    { id = "section-body-insert-tag-lines", label = "Insert section body tag lines" },
+    { id = "section-body-insert-inline-code-lines", label = "Insert section body inline code lines" },
+    { id = "section-body-insert-emphasis-lines", label = "Insert section body emphasis lines" },
     { id = "section-body-copy-markdown-link-lines", label = "Copy section body Markdown link lines" },
     { id = "section-body-copy-wiki-link-lines", label = "Copy section body wiki link lines" },
     { id = "section-body-copy-tag-lines", label = "Copy section body tag lines" },
@@ -2744,6 +2749,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_warning_lines()
   elseif id == "section-body-insert-hack-lines" then
     self.app:insert_section_body_hack_lines()
+  elseif id == "section-body-insert-markdown-link-lines" then
+    self.app:insert_section_body_markdown_link_lines()
+  elseif id == "section-body-insert-wiki-link-lines" then
+    self.app:insert_section_body_wiki_link_lines()
+  elseif id == "section-body-insert-tag-lines" then
+    self.app:insert_section_body_tag_lines()
+  elseif id == "section-body-insert-inline-code-lines" then
+    self.app:insert_section_body_inline_code_lines()
+  elseif id == "section-body-insert-emphasis-lines" then
+    self.app:insert_section_body_emphasis_lines()
   elseif id == "section-body-copy-markdown-link-lines" then
     self.app:copy_section_body_markdown_link_lines()
   elseif id == "section-body-copy-wiki-link-lines" then

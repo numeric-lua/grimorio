@@ -4,6 +4,11 @@
 
 ### Added
 
+- insert the current section body Markdown link lines;
+- insert the current section body wiki link lines;
+- insert the current section body tag lines;
+- insert the current section body inline code lines;
+- insert the current section body emphasis lines;
 - copy the current section body Markdown link lines;
 - copy the current section body wiki link lines;
 - copy the current section body tag lines;

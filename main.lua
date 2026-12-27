@@ -4070,6 +4070,37 @@ function App:remove_section_body_twenty_one_plus_occurrence_words()
     "words occurring 21+ times removed")
 end
 
+function App:insert_section_body_inline_markup_lines(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_inline_markup_lines(body, key)
+  self:insert_snippet(value, label)
+end
+
+function App:insert_section_body_markdown_link_lines()
+  self:insert_section_body_inline_markup_lines("link",
+    "section body Markdown link lines")
+end
+function App:insert_section_body_wiki_link_lines()
+  self:insert_section_body_inline_markup_lines("wiki",
+    "section body wiki link lines")
+end
+function App:insert_section_body_tag_lines()
+  self:insert_section_body_inline_markup_lines("tag",
+    "section body tag lines")
+end
+function App:insert_section_body_inline_code_lines()
+  self:insert_section_body_inline_markup_lines("code",
+    "section body inline code lines")
+end
+function App:insert_section_body_emphasis_lines()
+  self:insert_section_body_inline_markup_lines("emphasis",
+    "section body emphasis lines")
+end
+
 function App:copy_section_body_inline_markup_lines(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
