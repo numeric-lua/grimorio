@@ -4070,6 +4070,37 @@ function App:remove_section_body_twenty_one_plus_occurrence_words()
     "words occurring 21+ times removed")
 end
 
+function App:insert_section_body_marker_line_percentage(marker, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_marker_line_percentages(body)[marker:lower()]
+  self:insert_snippet(string.format("%.1f%%", value), label)
+end
+
+function App:insert_section_body_todo_line_percentage()
+  self:insert_section_body_marker_line_percentage("TODO",
+    "section body TODO line percentage")
+end
+function App:insert_section_body_fixme_line_percentage()
+  self:insert_section_body_marker_line_percentage("FIXME",
+    "section body FIXME line percentage")
+end
+function App:insert_section_body_note_line_percentage()
+  self:insert_section_body_marker_line_percentage("NOTE",
+    "section body NOTE line percentage")
+end
+function App:insert_section_body_warning_line_percentage()
+  self:insert_section_body_marker_line_percentage("WARNING",
+    "section body WARNING line percentage")
+end
+function App:insert_section_body_hack_line_percentage()
+  self:insert_section_body_marker_line_percentage("HACK",
+    "section body HACK line percentage")
+end
+
 function App:insert_section_body_marker_line_count(marker, label)
   local body = self:notebook():current_section_body()
   if body == nil then

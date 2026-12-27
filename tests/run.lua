@@ -1349,6 +1349,22 @@ test("keeps words by frequency band", function()
   eq(Format.section_keep_words_in_frequency_band(text, "bogus"), nil)
 end)
 
+test("computes diagnostic marker line percentages", function()
+  local text = table.concat({
+    "TODO: first item", "FIXME later", "Note: important",
+    "notebook only", "WARNING: danger", "HACK around", "plain",
+  }, "\n")
+  local stats = Format.section_marker_line_percentages(text)
+  eq(math.abs(stats.todo - 100 / 7) < 0.001, true)
+  eq(math.abs(stats.fixme - 100 / 7) < 0.001, true)
+  eq(math.abs(stats.note - 100 / 7) < 0.001, true)
+  eq(math.abs(stats.warning - 100 / 7) < 0.001, true)
+  eq(math.abs(stats.hack - 100 / 7) < 0.001, true)
+  stats = Format.section_marker_line_percentages("")
+  eq(stats.todo, 0)
+  eq(stats.hack, 0)
+end)
+
 test("counts lines by diagnostic marker", function()
   local text = table.concat({
     "TODO: first item", "FIXME later", "Note: important",

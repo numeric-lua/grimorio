@@ -391,6 +391,11 @@ local calls = {
   section_body_insert_exclamation_lines = 0,
   section_body_insert_colon_lines = 0,
   section_body_insert_semicolon_lines = 0,
+  section_body_todo_line_pct = 0,
+  section_body_fixme_line_pct = 0,
+  section_body_note_line_pct = 0,
+  section_body_warning_line_pct = 0,
+  section_body_hack_line_pct = 0,
   section_body_todo_line_count = 0,
   section_body_fixme_line_count = 0,
   section_body_note_line_count = 0,
@@ -1257,6 +1262,11 @@ local app = {
   insert_section_body_exclamation_lines = function(self) calls.section_body_insert_exclamation_lines = calls.section_body_insert_exclamation_lines + 1 end,
   insert_section_body_colon_lines = function(self) calls.section_body_insert_colon_lines = calls.section_body_insert_colon_lines + 1 end,
   insert_section_body_semicolon_lines = function(self) calls.section_body_insert_semicolon_lines = calls.section_body_insert_semicolon_lines + 1 end,
+  insert_section_body_todo_line_percentage = function(self) calls.section_body_todo_line_pct = calls.section_body_todo_line_pct + 1 end,
+  insert_section_body_fixme_line_percentage = function(self) calls.section_body_fixme_line_pct = calls.section_body_fixme_line_pct + 1 end,
+  insert_section_body_note_line_percentage = function(self) calls.section_body_note_line_pct = calls.section_body_note_line_pct + 1 end,
+  insert_section_body_warning_line_percentage = function(self) calls.section_body_warning_line_pct = calls.section_body_warning_line_pct + 1 end,
+  insert_section_body_hack_line_percentage = function(self) calls.section_body_hack_line_pct = calls.section_body_hack_line_pct + 1 end,
   insert_section_body_todo_line_count = function(self) calls.section_body_todo_line_count = calls.section_body_todo_line_count + 1 end,
   insert_section_body_fixme_line_count = function(self) calls.section_body_fixme_line_count = calls.section_body_fixme_line_count + 1 end,
   insert_section_body_note_line_count = function(self) calls.section_body_note_line_count = calls.section_body_note_line_count + 1 end,
@@ -2632,6 +2642,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-exclamation-lines",
     "section-body-insert-colon-lines",
     "section-body-insert-semicolon-lines",
+    "section-body-todo-line-percentage", "section-body-fixme-line-percentage",
+    "section-body-note-line-percentage", "section-body-warning-line-percentage",
+    "section-body-hack-line-percentage",
     "section-body-todo-line-count", "section-body-fixme-line-count",
     "section-body-note-line-count", "section-body-warning-line-count",
     "section-body-hack-line-count", "section-body-insert-todo-lines", "section-body-insert-fixme-lines",
@@ -4243,6 +4256,17 @@ assert(calls.section_body_insert_period_lines == 1 and
   calls.section_body_insert_colon_lines == 1 and
   calls.section_body_insert_semicolon_lines == 1,
   "palette section-body punctuation line insertions are miswired")
+ui:run_palette_command("section-body-todo-line-percentage")
+ui:run_palette_command("section-body-fixme-line-percentage")
+ui:run_palette_command("section-body-note-line-percentage")
+ui:run_palette_command("section-body-warning-line-percentage")
+ui:run_palette_command("section-body-hack-line-percentage")
+assert(calls.section_body_todo_line_pct == 1 and
+  calls.section_body_fixme_line_pct == 1 and
+  calls.section_body_note_line_pct == 1 and
+  calls.section_body_warning_line_pct == 1 and
+  calls.section_body_hack_line_pct == 1,
+  "palette section-body marker line percentages are miswired")
 ui:run_palette_command("section-body-todo-line-count")
 ui:run_palette_command("section-body-fixme-line-count")
 ui:run_palette_command("section-body-note-line-count")

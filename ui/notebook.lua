@@ -1165,6 +1165,11 @@ function UI:palette_commands()
     { id = "section-body-insert-exclamation-lines", label = "Insert section body exclamation-ending lines" },
     { id = "section-body-insert-colon-lines", label = "Insert section body colon-ending lines" },
     { id = "section-body-insert-semicolon-lines", label = "Insert section body semicolon-ending lines" },
+    { id = "section-body-todo-line-percentage", label = "Insert section body TODO line percentage" },
+    { id = "section-body-fixme-line-percentage", label = "Insert section body FIXME line percentage" },
+    { id = "section-body-note-line-percentage", label = "Insert section body NOTE line percentage" },
+    { id = "section-body-warning-line-percentage", label = "Insert section body WARNING line percentage" },
+    { id = "section-body-hack-line-percentage", label = "Insert section body HACK line percentage" },
     { id = "section-body-todo-line-count", label = "Insert section body TODO line count" },
     { id = "section-body-fixme-line-count", label = "Insert section body FIXME line count" },
     { id = "section-body-note-line-count", label = "Insert section body NOTE line count" },
@@ -2704,6 +2709,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_colon_lines()
   elseif id == "section-body-insert-semicolon-lines" then
     self.app:insert_section_body_semicolon_lines()
+  elseif id == "section-body-todo-line-percentage" then
+    self.app:insert_section_body_todo_line_percentage()
+  elseif id == "section-body-fixme-line-percentage" then
+    self.app:insert_section_body_fixme_line_percentage()
+  elseif id == "section-body-note-line-percentage" then
+    self.app:insert_section_body_note_line_percentage()
+  elseif id == "section-body-warning-line-percentage" then
+    self.app:insert_section_body_warning_line_percentage()
+  elseif id == "section-body-hack-line-percentage" then
+    self.app:insert_section_body_hack_line_percentage()
   elseif id == "section-body-todo-line-count" then
     self.app:insert_section_body_todo_line_count()
   elseif id == "section-body-fixme-line-count" then

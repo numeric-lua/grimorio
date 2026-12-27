@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- insert the current section body TODO line percentage;
+- insert the current section body FIXME line percentage;
+- insert the current section body NOTE line percentage;
+- insert the current section body WARNING line percentage;
+- insert the current section body HACK line percentage;
+
 ## [2.3.0] — 2026-12-26
 
 ### Added
