@@ -1165,6 +1165,11 @@ function UI:palette_commands()
     { id = "section-body-insert-exclamation-lines", label = "Insert section body exclamation-ending lines" },
     { id = "section-body-insert-colon-lines", label = "Insert section body colon-ending lines" },
     { id = "section-body-insert-semicolon-lines", label = "Insert section body semicolon-ending lines" },
+    { id = "section-body-remove-todo-lines", label = "Remove section body TODO lines" },
+    { id = "section-body-remove-fixme-lines", label = "Remove section body FIXME lines" },
+    { id = "section-body-remove-note-lines", label = "Remove section body NOTE lines" },
+    { id = "section-body-remove-warning-lines", label = "Remove section body WARNING lines" },
+    { id = "section-body-remove-hack-lines", label = "Remove section body HACK lines" },
     { id = "section-body-todo-line-percentage", label = "Insert section body TODO line percentage" },
     { id = "section-body-fixme-line-percentage", label = "Insert section body FIXME line percentage" },
     { id = "section-body-note-line-percentage", label = "Insert section body NOTE line percentage" },
@@ -2739,6 +2744,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_colon_lines()
   elseif id == "section-body-insert-semicolon-lines" then
     self.app:insert_section_body_semicolon_lines()
+  elseif id == "section-body-remove-todo-lines" then
+    self.app:remove_section_body_todo_lines()
+  elseif id == "section-body-remove-fixme-lines" then
+    self.app:remove_section_body_fixme_lines()
+  elseif id == "section-body-remove-note-lines" then
+    self.app:remove_section_body_note_lines()
+  elseif id == "section-body-remove-warning-lines" then
+    self.app:remove_section_body_warning_lines()
+  elseif id == "section-body-remove-hack-lines" then
+    self.app:remove_section_body_hack_lines()
   elseif id == "section-body-todo-line-percentage" then
     self.app:insert_section_body_todo_line_percentage()
   elseif id == "section-body-fixme-line-percentage" then

@@ -520,6 +520,19 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("removes lines by diagnostic marker in place", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\n## B\nTODO fix\nplain\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:remove_current_section_body_marker_band("TODO"), true)
+  eq(cell.source, "# A\n## B\nplain\n# C\nend")
+  eq(notebook:remove_current_section_body_marker_band("TODO"), false)
+end)
+
 test("keeps lines by inline markup in place", function()
   local Notebook = require("notebook.model")
   local link = "See [Docs](https://example.com)"
@@ -1374,6 +1387,19 @@ test("keeps words by frequency band", function()
   local kept = Format.section_keep_words_in_frequency_band(text, "twenty_one_plus")
   eq(kept, string.rep("twentyfive ", 24) .. "twentyfive")
   eq(Format.section_keep_words_in_frequency_band(text, "bogus"), nil)
+end)
+
+test("removes lines by diagnostic marker", function()
+  local lines = {
+    "TODO: first item", "FIXME later", "Note: important",
+    "notebook only", "WARNING: danger", "HACK around",
+  }
+  local text = table.concat(lines, "\n")
+  eq(Format.section_remove_lines_with_marker(text, "TODO"),
+    table.concat({ lines[2], lines[3], lines[4], lines[5], lines[6] }, "\n"))
+  eq(Format.section_remove_lines_with_marker(text, "HACK"),
+    table.concat({ lines[1], lines[2], lines[3], lines[4], lines[5] }, "\n"))
+  eq(Format.section_remove_lines_with_marker(text, "OTHER"), nil)
 end)
 
 test("computes diagnostic marker line percentages", function()

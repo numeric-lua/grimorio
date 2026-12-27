@@ -3867,6 +3867,19 @@ function Format.section_inline_markup_line_counts(text)
   return counts
 end
 
+function Format.section_remove_lines_with_marker(text, marker)
+  local valid = { TODO = true, FIXME = true, NOTE = true,
+    WARNING = true, HACK = true }
+  marker = tostring(marker):upper()
+  if not valid[marker] then return nil end
+  local pattern = "%f[%a]" .. marker:lower() .. "%f[%A]"
+  local lines = {}
+  for _, line in ipairs(section_split_lines(text)) do
+    if not line:lower():find(pattern) then lines[#lines + 1] = line end
+  end
+  return table.concat(lines, "\n")
+end
+
 function Format.section_marker_line_percentages(text)
   local counts = Format.section_marker_line_counts(text)
   local total = 0
