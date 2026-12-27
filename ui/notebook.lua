@@ -1180,6 +1180,11 @@ function UI:palette_commands()
     { id = "section-body-insert-note-lines", label = "Insert section body NOTE lines" },
     { id = "section-body-insert-warning-lines", label = "Insert section body WARNING lines" },
     { id = "section-body-insert-hack-lines", label = "Insert section body HACK lines" },
+    { id = "section-body-keep-markdown-link-lines", label = "Keep only section body Markdown link lines" },
+    { id = "section-body-keep-wiki-link-lines", label = "Keep only section body wiki link lines" },
+    { id = "section-body-keep-tag-lines", label = "Keep only section body tag lines" },
+    { id = "section-body-keep-inline-code-lines", label = "Keep only section body inline code lines" },
+    { id = "section-body-keep-emphasis-lines", label = "Keep only section body emphasis lines" },
     { id = "section-body-remove-markdown-link-lines", label = "Remove section body Markdown link lines" },
     { id = "section-body-remove-wiki-link-lines", label = "Remove section body wiki link lines" },
     { id = "section-body-remove-tag-lines", label = "Remove section body tag lines" },
@@ -2764,6 +2769,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_warning_lines()
   elseif id == "section-body-insert-hack-lines" then
     self.app:insert_section_body_hack_lines()
+  elseif id == "section-body-keep-markdown-link-lines" then
+    self.app:keep_section_body_markdown_link_lines()
+  elseif id == "section-body-keep-wiki-link-lines" then
+    self.app:keep_section_body_wiki_link_lines()
+  elseif id == "section-body-keep-tag-lines" then
+    self.app:keep_section_body_tag_lines()
+  elseif id == "section-body-keep-inline-code-lines" then
+    self.app:keep_section_body_inline_code_lines()
+  elseif id == "section-body-keep-emphasis-lines" then
+    self.app:keep_section_body_emphasis_lines()
   elseif id == "section-body-remove-markdown-link-lines" then
     self.app:remove_section_body_markdown_link_lines()
   elseif id == "section-body-remove-wiki-link-lines" then

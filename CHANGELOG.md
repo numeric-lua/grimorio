@@ -4,6 +4,11 @@
 
 ### Added
 
+- keep only current section body Markdown link lines;
+- keep only current section body wiki link lines;
+- keep only current section body tag lines;
+- keep only current section body inline code lines;
+- keep only current section body emphasis lines;
 - remove the current section body Markdown link lines;
 - remove the current section body wiki link lines;
 - remove the current section body tag lines;

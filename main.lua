@@ -4070,6 +4070,32 @@ function App:remove_section_body_twenty_one_plus_occurrence_words()
     "words occurring 21+ times removed")
 end
 
+function App:keep_section_body_inline_markup_lines(key, label)
+  local changed = self:notebook():keep_current_section_body_inline_markup_band(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:keep_section_body_markdown_link_lines()
+  self:keep_section_body_inline_markup_lines("link",
+    "kept only Markdown link lines")
+end
+function App:keep_section_body_wiki_link_lines()
+  self:keep_section_body_inline_markup_lines("wiki",
+    "kept only wiki link lines")
+end
+function App:keep_section_body_tag_lines()
+  self:keep_section_body_inline_markup_lines("tag", "kept only tag lines")
+end
+function App:keep_section_body_inline_code_lines()
+  self:keep_section_body_inline_markup_lines("code",
+    "kept only inline code lines")
+end
+function App:keep_section_body_emphasis_lines()
+  self:keep_section_body_inline_markup_lines("emphasis",
+    "kept only emphasis lines")
+end
+
 function App:remove_section_body_inline_markup_lines(key, label)
   local changed = self:notebook():remove_current_section_body_inline_markup_band(key)
   self.status = changed and ("section body " .. label) or

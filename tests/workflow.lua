@@ -406,6 +406,11 @@ local calls = {
   section_body_insert_note_lines = 0,
   section_body_insert_warning_lines = 0,
   section_body_insert_hack_lines = 0,
+  section_body_keep_markdown_link_lines = 0,
+  section_body_keep_wiki_link_lines = 0,
+  section_body_keep_tag_lines = 0,
+  section_body_keep_inline_code_lines = 0,
+  section_body_keep_emphasis_lines = 0,
   section_body_remove_markdown_link_lines = 0,
   section_body_remove_wiki_link_lines = 0,
   section_body_remove_tag_lines = 0,
@@ -1302,6 +1307,11 @@ local app = {
   insert_section_body_note_lines = function(self) calls.section_body_insert_note_lines = calls.section_body_insert_note_lines + 1 end,
   insert_section_body_warning_lines = function(self) calls.section_body_insert_warning_lines = calls.section_body_insert_warning_lines + 1 end,
   insert_section_body_hack_lines = function(self) calls.section_body_insert_hack_lines = calls.section_body_insert_hack_lines + 1 end,
+  keep_section_body_markdown_link_lines = function(self) calls.section_body_keep_markdown_link_lines = calls.section_body_keep_markdown_link_lines + 1 end,
+  keep_section_body_wiki_link_lines = function(self) calls.section_body_keep_wiki_link_lines = calls.section_body_keep_wiki_link_lines + 1 end,
+  keep_section_body_tag_lines = function(self) calls.section_body_keep_tag_lines = calls.section_body_keep_tag_lines + 1 end,
+  keep_section_body_inline_code_lines = function(self) calls.section_body_keep_inline_code_lines = calls.section_body_keep_inline_code_lines + 1 end,
+  keep_section_body_emphasis_lines = function(self) calls.section_body_keep_emphasis_lines = calls.section_body_keep_emphasis_lines + 1 end,
   remove_section_body_markdown_link_lines = function(self) calls.section_body_remove_markdown_link_lines = calls.section_body_remove_markdown_link_lines + 1 end,
   remove_section_body_wiki_link_lines = function(self) calls.section_body_remove_wiki_link_lines = calls.section_body_remove_wiki_link_lines + 1 end,
   remove_section_body_tag_lines = function(self) calls.section_body_remove_tag_lines = calls.section_body_remove_tag_lines + 1 end,
@@ -2700,6 +2710,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-hack-line-count", "section-body-insert-todo-lines", "section-body-insert-fixme-lines",
     "section-body-insert-note-lines", "section-body-insert-warning-lines",
     "section-body-insert-hack-lines",
+    "section-body-keep-markdown-link-lines",
+    "section-body-keep-wiki-link-lines", "section-body-keep-tag-lines",
+    "section-body-keep-inline-code-lines", "section-body-keep-emphasis-lines",
     "section-body-remove-markdown-link-lines",
     "section-body-remove-wiki-link-lines", "section-body-remove-tag-lines",
     "section-body-remove-inline-code-lines", "section-body-remove-emphasis-lines",
@@ -4355,6 +4368,17 @@ assert(calls.section_body_insert_todo_lines == 1 and
   calls.section_body_insert_warning_lines == 1 and
   calls.section_body_insert_hack_lines == 1,
   "palette section-body marker line insertions are miswired")
+ui:run_palette_command("section-body-keep-markdown-link-lines")
+ui:run_palette_command("section-body-keep-wiki-link-lines")
+ui:run_palette_command("section-body-keep-tag-lines")
+ui:run_palette_command("section-body-keep-inline-code-lines")
+ui:run_palette_command("section-body-keep-emphasis-lines")
+assert(calls.section_body_keep_markdown_link_lines == 1 and
+  calls.section_body_keep_wiki_link_lines == 1 and
+  calls.section_body_keep_tag_lines == 1 and
+  calls.section_body_keep_inline_code_lines == 1 and
+  calls.section_body_keep_emphasis_lines == 1,
+  "palette section-body inline markup line keeps are miswired")
 ui:run_palette_command("section-body-remove-markdown-link-lines")
 ui:run_palette_command("section-body-remove-wiki-link-lines")
 ui:run_palette_command("section-body-remove-tag-lines")
