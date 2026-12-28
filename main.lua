@@ -4070,6 +4070,37 @@ function App:remove_section_body_twenty_one_plus_occurrence_words()
     "words occurring 21+ times removed")
 end
 
+function App:insert_section_body_words_in_case_band(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_words_in_case_band(body, key)
+  self:insert_snippet(value, label)
+end
+
+function App:insert_section_body_uppercase_words()
+  self:insert_section_body_words_in_case_band("uppercase",
+    "section body uppercase words")
+end
+function App:insert_section_body_lowercase_words()
+  self:insert_section_body_words_in_case_band("lowercase",
+    "section body lowercase words")
+end
+function App:insert_section_body_capitalized_words()
+  self:insert_section_body_words_in_case_band("capitalized",
+    "section body capitalized words")
+end
+function App:insert_section_body_mixed_case_words()
+  self:insert_section_body_words_in_case_band("mixed",
+    "section body mixed-case words")
+end
+function App:insert_section_body_numeric_words()
+  self:insert_section_body_words_in_case_band("numeric",
+    "section body numeric words")
+end
+
 function App:copy_section_body_words_in_case_band(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

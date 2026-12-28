@@ -34,6 +34,11 @@
 - copy the current section body tag lines;
 - copy the current section body inline code lines;
 - copy the current section body emphasis lines;
+- insert the current section body uppercase words;
+- insert the current section body lowercase words;
+- insert the current section body capitalized words;
+- insert the current section body mixed-case words;
+- insert the current section body numeric words;
 - copy the current section body uppercase words;
 - copy the current section body lowercase words;
 - copy the current section body capitalized words;
