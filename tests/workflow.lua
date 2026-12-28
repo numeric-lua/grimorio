@@ -441,6 +441,11 @@ local calls = {
   section_body_insert_capitalized_words = 0,
   section_body_insert_mixed_case_words = 0,
   section_body_insert_numeric_words = 0,
+  section_body_hyphenated_word_pct = 0,
+  section_body_underscored_word_pct = 0,
+  section_body_apostrophe_word_pct = 0,
+  section_body_dotted_word_pct = 0,
+  section_body_slashed_word_pct = 0,
   section_body_hyphenated_word_count = 0,
   section_body_underscored_word_count = 0,
   section_body_apostrophe_word_count = 0,
@@ -1397,6 +1402,11 @@ local app = {
   insert_section_body_capitalized_words = function(self) calls.section_body_insert_capitalized_words = calls.section_body_insert_capitalized_words + 1 end,
   insert_section_body_mixed_case_words = function(self) calls.section_body_insert_mixed_case_words = calls.section_body_insert_mixed_case_words + 1 end,
   insert_section_body_numeric_words = function(self) calls.section_body_insert_numeric_words = calls.section_body_insert_numeric_words + 1 end,
+  insert_section_body_hyphenated_word_percentage = function(self) calls.section_body_hyphenated_word_pct = calls.section_body_hyphenated_word_pct + 1 end,
+  insert_section_body_underscored_word_percentage = function(self) calls.section_body_underscored_word_pct = calls.section_body_underscored_word_pct + 1 end,
+  insert_section_body_apostrophe_word_percentage = function(self) calls.section_body_apostrophe_word_pct = calls.section_body_apostrophe_word_pct + 1 end,
+  insert_section_body_dotted_word_percentage = function(self) calls.section_body_dotted_word_pct = calls.section_body_dotted_word_pct + 1 end,
+  insert_section_body_slashed_word_percentage = function(self) calls.section_body_slashed_word_pct = calls.section_body_slashed_word_pct + 1 end,
   insert_section_body_hyphenated_word_count = function(self) calls.section_body_hyphenated_word_count = calls.section_body_hyphenated_word_count + 1 end,
   insert_section_body_underscored_word_count = function(self) calls.section_body_underscored_word_count = calls.section_body_underscored_word_count + 1 end,
   insert_section_body_apostrophe_word_count = function(self) calls.section_body_apostrophe_word_count = calls.section_body_apostrophe_word_count + 1 end,
@@ -2856,6 +2866,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-uppercase-words", "section-body-insert-lowercase-words",
     "section-body-insert-capitalized-words", "section-body-insert-mixed-case-words",
     "section-body-insert-numeric-words",
+    "section-body-hyphenated-word-percentage", "section-body-underscored-word-percentage",
+    "section-body-apostrophe-word-percentage", "section-body-dotted-word-percentage",
+    "section-body-slashed-word-percentage",
     "section-body-hyphenated-word-count", "section-body-underscored-word-count",
     "section-body-apostrophe-word-count", "section-body-dotted-word-count",
     "section-body-slashed-word-count",
@@ -4643,6 +4656,17 @@ assert(calls.section_body_insert_uppercase_words == 1 and
   calls.section_body_insert_mixed_case_words == 1 and
   calls.section_body_insert_numeric_words == 1,
   "palette section-body word case insertions are miswired")
+ui:run_palette_command("section-body-hyphenated-word-percentage")
+ui:run_palette_command("section-body-underscored-word-percentage")
+ui:run_palette_command("section-body-apostrophe-word-percentage")
+ui:run_palette_command("section-body-dotted-word-percentage")
+ui:run_palette_command("section-body-slashed-word-percentage")
+assert(calls.section_body_hyphenated_word_pct == 1 and
+  calls.section_body_underscored_word_pct == 1 and
+  calls.section_body_apostrophe_word_pct == 1 and
+  calls.section_body_dotted_word_pct == 1 and
+  calls.section_body_slashed_word_pct == 1,
+  "palette section-body symbol word percentages are miswired")
 ui:run_palette_command("section-body-hyphenated-word-count")
 ui:run_palette_command("section-body-underscored-word-count")
 ui:run_palette_command("section-body-apostrophe-word-count")

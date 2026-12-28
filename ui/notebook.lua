@@ -1240,6 +1240,11 @@ function UI:palette_commands()
     { id = "section-body-insert-capitalized-words", label = "Insert section body capitalized words" },
     { id = "section-body-insert-mixed-case-words", label = "Insert section body mixed-case words" },
     { id = "section-body-insert-numeric-words", label = "Insert section body numeric words" },
+    { id = "section-body-hyphenated-word-percentage", label = "Insert section body hyphenated word percentage" },
+    { id = "section-body-underscored-word-percentage", label = "Insert section body underscored word percentage" },
+    { id = "section-body-apostrophe-word-percentage", label = "Insert section body apostrophe word percentage" },
+    { id = "section-body-dotted-word-percentage", label = "Insert section body dotted word percentage" },
+    { id = "section-body-slashed-word-percentage", label = "Insert section body slashed word percentage" },
     { id = "section-body-hyphenated-word-count", label = "Insert section body hyphenated word count" },
     { id = "section-body-underscored-word-count", label = "Insert section body underscored word count" },
     { id = "section-body-apostrophe-word-count", label = "Insert section body apostrophe word count" },
@@ -2944,6 +2949,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_mixed_case_words()
   elseif id == "section-body-insert-numeric-words" then
     self.app:insert_section_body_numeric_words()
+  elseif id == "section-body-hyphenated-word-percentage" then
+    self.app:insert_section_body_hyphenated_word_percentage()
+  elseif id == "section-body-underscored-word-percentage" then
+    self.app:insert_section_body_underscored_word_percentage()
+  elseif id == "section-body-apostrophe-word-percentage" then
+    self.app:insert_section_body_apostrophe_word_percentage()
+  elseif id == "section-body-dotted-word-percentage" then
+    self.app:insert_section_body_dotted_word_percentage()
+  elseif id == "section-body-slashed-word-percentage" then
+    self.app:insert_section_body_slashed_word_percentage()
   elseif id == "section-body-hyphenated-word-count" then
     self.app:insert_section_body_hyphenated_word_count()
   elseif id == "section-body-underscored-word-count" then

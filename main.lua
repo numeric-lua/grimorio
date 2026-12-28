@@ -4070,6 +4070,37 @@ function App:remove_section_body_twenty_one_plus_occurrence_words()
     "words occurring 21+ times removed")
 end
 
+function App:insert_section_body_symbol_word_percentage(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_symbol_word_percentages(body)[key]
+  self:insert_snippet(string.format("%.1f%%", value), label)
+end
+
+function App:insert_section_body_hyphenated_word_percentage()
+  self:insert_section_body_symbol_word_percentage("hyphen",
+    "section body hyphenated word percentage")
+end
+function App:insert_section_body_underscored_word_percentage()
+  self:insert_section_body_symbol_word_percentage("underscore",
+    "section body underscored word percentage")
+end
+function App:insert_section_body_apostrophe_word_percentage()
+  self:insert_section_body_symbol_word_percentage("apostrophe",
+    "section body apostrophe word percentage")
+end
+function App:insert_section_body_dotted_word_percentage()
+  self:insert_section_body_symbol_word_percentage("dot",
+    "section body dotted word percentage")
+end
+function App:insert_section_body_slashed_word_percentage()
+  self:insert_section_body_symbol_word_percentage("slash",
+    "section body slashed word percentage")
+end
+
 function App:insert_section_body_symbol_word_count(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
