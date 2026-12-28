@@ -3232,6 +3232,28 @@ local function word_case_shape(word)
   return "mixed"
 end
 
+local function word_has_symbol(word, key)
+  if key == "hyphen" then return word:find("%-") ~= nil
+  elseif key == "underscore" then return word:find("_", 1, true) ~= nil
+  elseif key == "apostrophe" then
+    return word:find("'", 1, true) ~= nil or word:find("’", 1, true) ~= nil
+  elseif key == "dot" then return word:find("%.") ~= nil
+  elseif key == "slash" then return word:find("/", 1, true) ~= nil
+  end
+  return nil
+end
+
+function Format.section_words_with_symbol(text, key)
+  local valid = { hyphen = true, underscore = true, apostrophe = true,
+    dot = true, slash = true }
+  if not valid[key] then return nil end
+  local words = {}
+  for word in (text or ""):gmatch("%S+") do
+    if word_has_symbol(word, key) then words[#words + 1] = word end
+  end
+  return table.concat(words, "\n")
+end
+
 function Format.section_word_case_percentages(text)
   local counts = Format.section_word_case_counts(text)
   local total, alpha, digit_only = 0, 0, 0

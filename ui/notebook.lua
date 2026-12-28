@@ -1240,6 +1240,11 @@ function UI:palette_commands()
     { id = "section-body-insert-capitalized-words", label = "Insert section body capitalized words" },
     { id = "section-body-insert-mixed-case-words", label = "Insert section body mixed-case words" },
     { id = "section-body-insert-numeric-words", label = "Insert section body numeric words" },
+    { id = "section-body-copy-hyphenated-words", label = "Copy section body hyphenated words" },
+    { id = "section-body-copy-underscored-words", label = "Copy section body underscored words" },
+    { id = "section-body-copy-apostrophe-words", label = "Copy section body apostrophe words" },
+    { id = "section-body-copy-dotted-words", label = "Copy section body dotted words" },
+    { id = "section-body-copy-slashed-words", label = "Copy section body slashed words" },
     { id = "section-body-copy-uppercase-words", label = "Copy section body uppercase words" },
     { id = "section-body-copy-lowercase-words", label = "Copy section body lowercase words" },
     { id = "section-body-copy-capitalized-words", label = "Copy section body capitalized words" },
@@ -2929,6 +2934,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_mixed_case_words()
   elseif id == "section-body-insert-numeric-words" then
     self.app:insert_section_body_numeric_words()
+  elseif id == "section-body-copy-hyphenated-words" then
+    self.app:copy_section_body_hyphenated_words()
+  elseif id == "section-body-copy-underscored-words" then
+    self.app:copy_section_body_underscored_words()
+  elseif id == "section-body-copy-apostrophe-words" then
+    self.app:copy_section_body_apostrophe_words()
+  elseif id == "section-body-copy-dotted-words" then
+    self.app:copy_section_body_dotted_words()
+  elseif id == "section-body-copy-slashed-words" then
+    self.app:copy_section_body_slashed_words()
   elseif id == "section-body-copy-uppercase-words" then
     self.app:copy_section_body_uppercase_words()
   elseif id == "section-body-copy-lowercase-words" then

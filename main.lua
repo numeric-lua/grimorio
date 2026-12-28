@@ -4070,6 +4070,37 @@ function App:remove_section_body_twenty_one_plus_occurrence_words()
     "words occurring 21+ times removed")
 end
 
+function App:copy_section_body_words_with_symbol(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local value = require("notebook.format").section_words_with_symbol(body, key)
+  local ok = copy_text(value)
+  self.status = ok and ("copied section body " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_body_hyphenated_words()
+  return self:copy_section_body_words_with_symbol("hyphen", "hyphenated words")
+end
+function App:copy_section_body_underscored_words()
+  return self:copy_section_body_words_with_symbol("underscore",
+    "underscored words")
+end
+function App:copy_section_body_apostrophe_words()
+  return self:copy_section_body_words_with_symbol("apostrophe",
+    "apostrophe words")
+end
+function App:copy_section_body_dotted_words()
+  return self:copy_section_body_words_with_symbol("dot", "dotted words")
+end
+function App:copy_section_body_slashed_words()
+  return self:copy_section_body_words_with_symbol("slash", "slashed words")
+end
+
 function App:keep_section_body_words_in_case_band(key, label)
   local changed = self:notebook():keep_current_section_body_word_case_band(key)
   self.status = changed and ("section body " .. label) or

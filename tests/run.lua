@@ -1518,6 +1518,17 @@ test("removes lines by inline markup", function()
   eq(Format.section_remove_inline_markup_lines(text, "bogus"), nil)
 end)
 
+test("filters words by symbol", function()
+  local text = "well-known snake_case don't file.txt a/b plain"
+  eq(Format.section_words_with_symbol(text, "hyphen"), "well-known")
+  eq(Format.section_words_with_symbol(text, "underscore"), "snake_case")
+  eq(Format.section_words_with_symbol(text, "apostrophe"), "don't")
+  eq(Format.section_words_with_symbol(text, "dot"), "file.txt")
+  eq(Format.section_words_with_symbol(text, "slash"), "a/b")
+  eq(Format.section_words_with_symbol("", "hyphen"), "")
+  eq(Format.section_words_with_symbol(text, "bogus"), nil)
+end)
+
 test("removes words by case shape", function()
   local text = "TODO API\nhello world\nHello World\nGitHub iPhone\nv2 123\n"
   eq(Format.section_remove_words_in_case_band(text, "uppercase"),
