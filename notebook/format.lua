@@ -3232,6 +3232,22 @@ local function word_case_shape(word)
   return "mixed"
 end
 
+function Format.section_word_case_percentages(text)
+  local counts = Format.section_word_case_counts(text)
+  local total, alpha, digit_only = 0, 0, 0
+  for word in (text or ""):gmatch("%S+") do
+    total = total + 1
+    if word:find("%a") and not word:find("%d") then alpha = alpha + 1 end
+    if word:match("^%d+$") then digit_only = digit_only + 1 end
+  end
+  for key, value in pairs(counts) do
+    counts[key] = total > 0 and value / total * 100 or 0
+  end
+  counts.alpha = total > 0 and alpha / total * 100 or 0
+  counts.digit_only = total > 0 and digit_only / total * 100 or 0
+  return counts
+end
+
 function Format.section_word_case_counts(text)
   local counts = {}
   for _, key in ipairs({ "uppercase", "lowercase", "capitalized",

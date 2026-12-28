@@ -39,6 +39,11 @@
 - insert the current section body capitalized word count;
 - insert the current section body mixed-case word count;
 - insert the current section body numeric word count;
+- insert the current section body uppercase word percentage;
+- insert the current section body lowercase word percentage;
+- insert the current section body mixed-case word percentage;
+- insert the current section body alphabetic word percentage;
+- insert the current section body digit-only word percentage;
 - insert the current section body uppercase words;
 - insert the current section body lowercase words;
 - insert the current section body capitalized words;

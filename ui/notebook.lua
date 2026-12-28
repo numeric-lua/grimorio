@@ -1215,6 +1215,11 @@ function UI:palette_commands()
     { id = "section-body-insert-tag-lines", label = "Insert section body tag lines" },
     { id = "section-body-insert-inline-code-lines", label = "Insert section body inline code lines" },
     { id = "section-body-insert-emphasis-lines", label = "Insert section body emphasis lines" },
+    { id = "section-body-uppercase-word-percentage", label = "Insert section body uppercase word percentage" },
+    { id = "section-body-lowercase-word-percentage", label = "Insert section body lowercase word percentage" },
+    { id = "section-body-mixed-case-word-percentage", label = "Insert section body mixed-case word percentage" },
+    { id = "section-body-alphabetic-word-percentage", label = "Insert section body alphabetic word percentage" },
+    { id = "section-body-digit-only-word-percentage", label = "Insert section body digit-only word percentage" },
     { id = "section-body-uppercase-word-count", label = "Insert section body uppercase word count" },
     { id = "section-body-lowercase-word-count", label = "Insert section body lowercase word count" },
     { id = "section-body-capitalized-word-count", label = "Insert section body capitalized word count" },
@@ -2864,6 +2869,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_inline_code_lines()
   elseif id == "section-body-insert-emphasis-lines" then
     self.app:insert_section_body_emphasis_lines()
+  elseif id == "section-body-uppercase-word-percentage" then
+    self.app:insert_section_body_uppercase_word_percentage()
+  elseif id == "section-body-lowercase-word-percentage" then
+    self.app:insert_section_body_lowercase_word_percentage()
+  elseif id == "section-body-mixed-case-word-percentage" then
+    self.app:insert_section_body_mixed_case_word_percentage()
+  elseif id == "section-body-alphabetic-word-percentage" then
+    self.app:insert_section_body_alphabetic_word_percentage()
+  elseif id == "section-body-digit-only-word-percentage" then
+    self.app:insert_section_body_digit_only_word_percentage()
   elseif id == "section-body-uppercase-word-count" then
     self.app:insert_section_body_uppercase_word_count()
   elseif id == "section-body-lowercase-word-count" then
