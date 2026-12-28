@@ -1492,6 +1492,20 @@ test("removes lines by inline markup", function()
   eq(Format.section_remove_inline_markup_lines(text, "bogus"), nil)
 end)
 
+test("filters words by case shape", function()
+  local text = "TODO API\nhello world\nHello World\nGitHub iPhone\nv2 123\n"
+  eq(Format.section_words_in_case_band(text, "uppercase"), "TODO\nAPI")
+  eq(Format.section_words_in_case_band(text, "lowercase"),
+    "hello\nworld\nv2")
+  eq(Format.section_words_in_case_band(text, "capitalized"),
+    "Hello\nWorld")
+  eq(Format.section_words_in_case_band(text, "mixed"),
+    "GitHub\niPhone")
+  eq(Format.section_words_in_case_band(text, "numeric"), "v2\n123")
+  eq(Format.section_words_in_case_band("", "uppercase"), "")
+  eq(Format.section_words_in_case_band(text, "bogus"), nil)
+end)
+
 test("filters lines by inline markup", function()
   local lines = {
     "See [Docs](https://example.com)", "See [[Page]]", "Has #tag here",

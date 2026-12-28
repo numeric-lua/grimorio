@@ -34,6 +34,11 @@
 - copy the current section body tag lines;
 - copy the current section body inline code lines;
 - copy the current section body emphasis lines;
+- copy the current section body uppercase words;
+- copy the current section body lowercase words;
+- copy the current section body capitalized words;
+- copy the current section body mixed-case words;
+- copy the current section body numeric words;
 - keep only current section body TODO lines;
 - keep only current section body FIXME lines;
 - keep only current section body NOTE lines;

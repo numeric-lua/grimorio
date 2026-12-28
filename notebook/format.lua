@@ -3215,6 +3215,36 @@ local function word_length_band(word)
   return "huge"
 end
 
+local function word_letters(word)
+  return (word:gsub("[^%a]", ""))
+end
+
+local function word_case_shape(word)
+  local letters = word_letters(word)
+  if letters == "" then return nil end
+  local has_upper = letters:find("%u") ~= nil
+  local has_lower = letters:find("%l") ~= nil
+  if has_upper and not has_lower then return "uppercase" end
+  if has_lower and not has_upper then return "lowercase" end
+  if letters:sub(1, 1):match("%u") and letters:sub(2):match("^%l*$") then
+    return "capitalized"
+  end
+  return "mixed"
+end
+
+function Format.section_words_in_case_band(text, key)
+  local valid = { uppercase = true, lowercase = true, capitalized = true,
+    mixed = true, numeric = true }
+  if not valid[key] then return nil end
+  local words = {}
+  for word in (text or ""):gmatch("%S+") do
+    local match = key == "numeric" and word:find("%d") ~= nil or
+      word_case_shape(word) == key
+    if match then words[#words + 1] = word end
+  end
+  return table.concat(words, "\n")
+end
+
 function Format.section_words_in_word_length_band(text, key)
   local valid = { tiny = true, small = true, medium = true,
     long = true, huge = true }

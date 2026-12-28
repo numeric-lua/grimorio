@@ -4070,6 +4070,38 @@ function App:remove_section_body_twenty_one_plus_occurrence_words()
     "words occurring 21+ times removed")
 end
 
+function App:copy_section_body_words_in_case_band(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local value = require("notebook.format").section_words_in_case_band(body, key)
+  local ok = copy_text(value)
+  self.status = ok and ("copied section body " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_body_uppercase_words()
+  return self:copy_section_body_words_in_case_band("uppercase",
+    "uppercase words")
+end
+function App:copy_section_body_lowercase_words()
+  return self:copy_section_body_words_in_case_band("lowercase",
+    "lowercase words")
+end
+function App:copy_section_body_capitalized_words()
+  return self:copy_section_body_words_in_case_band("capitalized",
+    "capitalized words")
+end
+function App:copy_section_body_mixed_case_words()
+  return self:copy_section_body_words_in_case_band("mixed", "mixed-case words")
+end
+function App:copy_section_body_numeric_words()
+  return self:copy_section_body_words_in_case_band("numeric", "numeric words")
+end
+
 function App:keep_section_body_inline_markup_lines(key, label)
   local changed = self:notebook():keep_current_section_body_inline_markup_band(key)
   self.status = changed and ("section body " .. label) or
