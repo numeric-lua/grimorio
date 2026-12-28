@@ -4070,6 +4070,37 @@ function App:remove_section_body_twenty_one_plus_occurrence_words()
     "words occurring 21+ times removed")
 end
 
+function App:insert_section_body_word_case_count(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_word_case_counts(body)[key]
+  self:insert_snippet(tostring(value), label)
+end
+
+function App:insert_section_body_uppercase_word_count()
+  self:insert_section_body_word_case_count("uppercase",
+    "section body uppercase word count")
+end
+function App:insert_section_body_lowercase_word_count()
+  self:insert_section_body_word_case_count("lowercase",
+    "section body lowercase word count")
+end
+function App:insert_section_body_capitalized_word_count()
+  self:insert_section_body_word_case_count("capitalized",
+    "section body capitalized word count")
+end
+function App:insert_section_body_mixed_case_word_count()
+  self:insert_section_body_word_case_count("mixed",
+    "section body mixed-case word count")
+end
+function App:insert_section_body_numeric_word_count()
+  self:insert_section_body_word_case_count("numeric",
+    "section body numeric word count")
+end
+
 function App:insert_section_body_words_in_case_band(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

@@ -416,6 +416,11 @@ local calls = {
   section_body_insert_note_lines = 0,
   section_body_insert_warning_lines = 0,
   section_body_insert_hack_lines = 0,
+  section_body_uppercase_word_count = 0,
+  section_body_lowercase_word_count = 0,
+  section_body_capitalized_word_count = 0,
+  section_body_mixed_case_word_count = 0,
+  section_body_numeric_word_count = 0,
   section_body_insert_uppercase_words = 0,
   section_body_insert_lowercase_words = 0,
   section_body_insert_capitalized_words = 0,
@@ -1337,6 +1342,11 @@ local app = {
   insert_section_body_note_lines = function(self) calls.section_body_insert_note_lines = calls.section_body_insert_note_lines + 1 end,
   insert_section_body_warning_lines = function(self) calls.section_body_insert_warning_lines = calls.section_body_insert_warning_lines + 1 end,
   insert_section_body_hack_lines = function(self) calls.section_body_insert_hack_lines = calls.section_body_insert_hack_lines + 1 end,
+  insert_section_body_uppercase_word_count = function(self) calls.section_body_uppercase_word_count = calls.section_body_uppercase_word_count + 1 end,
+  insert_section_body_lowercase_word_count = function(self) calls.section_body_lowercase_word_count = calls.section_body_lowercase_word_count + 1 end,
+  insert_section_body_capitalized_word_count = function(self) calls.section_body_capitalized_word_count = calls.section_body_capitalized_word_count + 1 end,
+  insert_section_body_mixed_case_word_count = function(self) calls.section_body_mixed_case_word_count = calls.section_body_mixed_case_word_count + 1 end,
+  insert_section_body_numeric_word_count = function(self) calls.section_body_numeric_word_count = calls.section_body_numeric_word_count + 1 end,
   insert_section_body_uppercase_words = function(self) calls.section_body_insert_uppercase_words = calls.section_body_insert_uppercase_words + 1 end,
   insert_section_body_lowercase_words = function(self) calls.section_body_insert_lowercase_words = calls.section_body_insert_lowercase_words + 1 end,
   insert_section_body_capitalized_words = function(self) calls.section_body_insert_capitalized_words = calls.section_body_insert_capitalized_words + 1 end,
@@ -2771,6 +2781,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-markdown-link-lines",
     "section-body-insert-wiki-link-lines", "section-body-insert-tag-lines",
     "section-body-insert-inline-code-lines", "section-body-insert-emphasis-lines",
+    "section-body-uppercase-word-count", "section-body-lowercase-word-count",
+    "section-body-capitalized-word-count", "section-body-mixed-case-word-count",
+    "section-body-numeric-word-count",
     "section-body-insert-uppercase-words", "section-body-insert-lowercase-words",
     "section-body-insert-capitalized-words", "section-body-insert-mixed-case-words",
     "section-body-insert-numeric-words",
@@ -4497,6 +4510,17 @@ assert(calls.section_body_insert_markdown_link_lines == 1 and
   calls.section_body_insert_inline_code_lines == 1 and
   calls.section_body_insert_emphasis_lines == 1,
   "palette section-body inline markup line insertions are miswired")
+ui:run_palette_command("section-body-uppercase-word-count")
+ui:run_palette_command("section-body-lowercase-word-count")
+ui:run_palette_command("section-body-capitalized-word-count")
+ui:run_palette_command("section-body-mixed-case-word-count")
+ui:run_palette_command("section-body-numeric-word-count")
+assert(calls.section_body_uppercase_word_count == 1 and
+  calls.section_body_lowercase_word_count == 1 and
+  calls.section_body_capitalized_word_count == 1 and
+  calls.section_body_mixed_case_word_count == 1 and
+  calls.section_body_numeric_word_count == 1,
+  "palette section-body word case counts are miswired")
 ui:run_palette_command("section-body-insert-uppercase-words")
 ui:run_palette_command("section-body-insert-lowercase-words")
 ui:run_palette_command("section-body-insert-capitalized-words")

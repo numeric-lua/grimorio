@@ -1215,6 +1215,11 @@ function UI:palette_commands()
     { id = "section-body-insert-tag-lines", label = "Insert section body tag lines" },
     { id = "section-body-insert-inline-code-lines", label = "Insert section body inline code lines" },
     { id = "section-body-insert-emphasis-lines", label = "Insert section body emphasis lines" },
+    { id = "section-body-uppercase-word-count", label = "Insert section body uppercase word count" },
+    { id = "section-body-lowercase-word-count", label = "Insert section body lowercase word count" },
+    { id = "section-body-capitalized-word-count", label = "Insert section body capitalized word count" },
+    { id = "section-body-mixed-case-word-count", label = "Insert section body mixed-case word count" },
+    { id = "section-body-numeric-word-count", label = "Insert section body numeric word count" },
     { id = "section-body-insert-uppercase-words", label = "Insert section body uppercase words" },
     { id = "section-body-insert-lowercase-words", label = "Insert section body lowercase words" },
     { id = "section-body-insert-capitalized-words", label = "Insert section body capitalized words" },
@@ -2859,6 +2864,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_inline_code_lines()
   elseif id == "section-body-insert-emphasis-lines" then
     self.app:insert_section_body_emphasis_lines()
+  elseif id == "section-body-uppercase-word-count" then
+    self.app:insert_section_body_uppercase_word_count()
+  elseif id == "section-body-lowercase-word-count" then
+    self.app:insert_section_body_lowercase_word_count()
+  elseif id == "section-body-capitalized-word-count" then
+    self.app:insert_section_body_capitalized_word_count()
+  elseif id == "section-body-mixed-case-word-count" then
+    self.app:insert_section_body_mixed_case_word_count()
+  elseif id == "section-body-numeric-word-count" then
+    self.app:insert_section_body_numeric_word_count()
   elseif id == "section-body-insert-uppercase-words" then
     self.app:insert_section_body_uppercase_words()
   elseif id == "section-body-insert-lowercase-words" then

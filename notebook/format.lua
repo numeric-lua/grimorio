@@ -3232,6 +3232,16 @@ local function word_case_shape(word)
   return "mixed"
 end
 
+function Format.section_word_case_counts(text)
+  local counts = {}
+  for _, key in ipairs({ "uppercase", "lowercase", "capitalized",
+    "mixed", "numeric" }) do
+    local words = Format.section_words_in_case_band(text, key)
+    counts[key] = words == "" and 0 or select(2, words:gsub("\n", "")) + 1
+  end
+  return counts
+end
+
 function Format.section_words_in_case_band(text, key)
   local valid = { uppercase = true, lowercase = true, capitalized = true,
     mixed = true, numeric = true }

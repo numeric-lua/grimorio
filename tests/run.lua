@@ -1492,6 +1492,19 @@ test("removes lines by inline markup", function()
   eq(Format.section_remove_inline_markup_lines(text, "bogus"), nil)
 end)
 
+test("counts words by case shape", function()
+  local text = "TODO API\nhello world\nHello World\nGitHub iPhone\nv2 123\n"
+  local counts = Format.section_word_case_counts(text)
+  eq(counts.uppercase, 2)
+  eq(counts.lowercase, 3)
+  eq(counts.capitalized, 2)
+  eq(counts.mixed, 2)
+  eq(counts.numeric, 2)
+  counts = Format.section_word_case_counts("")
+  eq(counts.uppercase, 0)
+  eq(counts.numeric, 0)
+end)
+
 test("filters words by case shape", function()
   local text = "TODO API\nhello world\nHello World\nGitHub iPhone\nv2 123\n"
   eq(Format.section_words_in_case_band(text, "uppercase"), "TODO\nAPI")
