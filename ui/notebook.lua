@@ -1240,6 +1240,11 @@ function UI:palette_commands()
     { id = "section-body-insert-capitalized-words", label = "Insert section body capitalized words" },
     { id = "section-body-insert-mixed-case-words", label = "Insert section body mixed-case words" },
     { id = "section-body-insert-numeric-words", label = "Insert section body numeric words" },
+    { id = "section-body-insert-hyphenated-words", label = "Insert section body hyphenated words" },
+    { id = "section-body-insert-underscored-words", label = "Insert section body underscored words" },
+    { id = "section-body-insert-apostrophe-words", label = "Insert section body apostrophe words" },
+    { id = "section-body-insert-dotted-words", label = "Insert section body dotted words" },
+    { id = "section-body-insert-slashed-words", label = "Insert section body slashed words" },
     { id = "section-body-copy-hyphenated-words", label = "Copy section body hyphenated words" },
     { id = "section-body-copy-underscored-words", label = "Copy section body underscored words" },
     { id = "section-body-copy-apostrophe-words", label = "Copy section body apostrophe words" },
@@ -2934,6 +2939,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_mixed_case_words()
   elseif id == "section-body-insert-numeric-words" then
     self.app:insert_section_body_numeric_words()
+  elseif id == "section-body-insert-hyphenated-words" then
+    self.app:insert_section_body_hyphenated_words()
+  elseif id == "section-body-insert-underscored-words" then
+    self.app:insert_section_body_underscored_words()
+  elseif id == "section-body-insert-apostrophe-words" then
+    self.app:insert_section_body_apostrophe_words()
+  elseif id == "section-body-insert-dotted-words" then
+    self.app:insert_section_body_dotted_words()
+  elseif id == "section-body-insert-slashed-words" then
+    self.app:insert_section_body_slashed_words()
   elseif id == "section-body-copy-hyphenated-words" then
     self.app:copy_section_body_hyphenated_words()
   elseif id == "section-body-copy-underscored-words" then
