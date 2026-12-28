@@ -1240,6 +1240,11 @@ function UI:palette_commands()
     { id = "section-body-insert-capitalized-words", label = "Insert section body capitalized words" },
     { id = "section-body-insert-mixed-case-words", label = "Insert section body mixed-case words" },
     { id = "section-body-insert-numeric-words", label = "Insert section body numeric words" },
+    { id = "section-body-hyphenated-word-count", label = "Insert section body hyphenated word count" },
+    { id = "section-body-underscored-word-count", label = "Insert section body underscored word count" },
+    { id = "section-body-apostrophe-word-count", label = "Insert section body apostrophe word count" },
+    { id = "section-body-dotted-word-count", label = "Insert section body dotted word count" },
+    { id = "section-body-slashed-word-count", label = "Insert section body slashed word count" },
     { id = "section-body-insert-hyphenated-words", label = "Insert section body hyphenated words" },
     { id = "section-body-insert-underscored-words", label = "Insert section body underscored words" },
     { id = "section-body-insert-apostrophe-words", label = "Insert section body apostrophe words" },
@@ -2939,6 +2944,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_mixed_case_words()
   elseif id == "section-body-insert-numeric-words" then
     self.app:insert_section_body_numeric_words()
+  elseif id == "section-body-hyphenated-word-count" then
+    self.app:insert_section_body_hyphenated_word_count()
+  elseif id == "section-body-underscored-word-count" then
+    self.app:insert_section_body_underscored_word_count()
+  elseif id == "section-body-apostrophe-word-count" then
+    self.app:insert_section_body_apostrophe_word_count()
+  elseif id == "section-body-dotted-word-count" then
+    self.app:insert_section_body_dotted_word_count()
+  elseif id == "section-body-slashed-word-count" then
+    self.app:insert_section_body_slashed_word_count()
   elseif id == "section-body-insert-hyphenated-words" then
     self.app:insert_section_body_hyphenated_words()
   elseif id == "section-body-insert-underscored-words" then

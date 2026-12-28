@@ -1518,6 +1518,19 @@ test("removes lines by inline markup", function()
   eq(Format.section_remove_inline_markup_lines(text, "bogus"), nil)
 end)
 
+test("counts words by symbol", function()
+  local text = "well-known snake_case don't file.txt a/b plain"
+  local counts = Format.section_symbol_word_counts(text)
+  eq(counts.hyphen, 1)
+  eq(counts.underscore, 1)
+  eq(counts.apostrophe, 1)
+  eq(counts.dot, 1)
+  eq(counts.slash, 1)
+  counts = Format.section_symbol_word_counts("")
+  eq(counts.hyphen, 0)
+  eq(counts.slash, 0)
+end)
+
 test("filters words by symbol", function()
   local text = "well-known snake_case don't file.txt a/b plain"
   eq(Format.section_words_with_symbol(text, "hyphen"), "well-known")

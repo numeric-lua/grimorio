@@ -3243,6 +3243,15 @@ local function word_has_symbol(word, key)
   return nil
 end
 
+function Format.section_symbol_word_counts(text)
+  local counts = {}
+  for _, key in ipairs({ "hyphen", "underscore", "apostrophe", "dot", "slash" }) do
+    local words = Format.section_words_with_symbol(text, key)
+    counts[key] = words == "" and 0 or select(2, words:gsub("\n", "")) + 1
+  end
+  return counts
+end
+
 function Format.section_words_with_symbol(text, key)
   local valid = { hyphen = true, underscore = true, apostrophe = true,
     dot = true, slash = true }

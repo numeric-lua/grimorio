@@ -4070,6 +4070,37 @@ function App:remove_section_body_twenty_one_plus_occurrence_words()
     "words occurring 21+ times removed")
 end
 
+function App:insert_section_body_symbol_word_count(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_symbol_word_counts(body)[key]
+  self:insert_snippet(tostring(value), label)
+end
+
+function App:insert_section_body_hyphenated_word_count()
+  self:insert_section_body_symbol_word_count("hyphen",
+    "section body hyphenated word count")
+end
+function App:insert_section_body_underscored_word_count()
+  self:insert_section_body_symbol_word_count("underscore",
+    "section body underscored word count")
+end
+function App:insert_section_body_apostrophe_word_count()
+  self:insert_section_body_symbol_word_count("apostrophe",
+    "section body apostrophe word count")
+end
+function App:insert_section_body_dotted_word_count()
+  self:insert_section_body_symbol_word_count("dot",
+    "section body dotted word count")
+end
+function App:insert_section_body_slashed_word_count()
+  self:insert_section_body_symbol_word_count("slash",
+    "section body slashed word count")
+end
+
 function App:insert_section_body_words_with_symbol(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
