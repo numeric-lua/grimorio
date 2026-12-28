@@ -520,6 +520,19 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("keeps words by case shape in place", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\n## B\nTODO API\nplain\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:keep_current_section_body_word_case_band("uppercase"), true)
+  eq(cell.source, "# A\n## B\nTODO\nAPI\n# C\nend")
+  eq(notebook:keep_current_section_body_word_case_band("lowercase"), false)
+end)
+
 test("removes words by case shape in place", function()
   local Notebook = require("notebook.model")
   local source = "# A\n## B\nTODO API\nplain\n# C\nend"

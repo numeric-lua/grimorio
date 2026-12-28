@@ -1215,6 +1215,11 @@ function UI:palette_commands()
     { id = "section-body-insert-tag-lines", label = "Insert section body tag lines" },
     { id = "section-body-insert-inline-code-lines", label = "Insert section body inline code lines" },
     { id = "section-body-insert-emphasis-lines", label = "Insert section body emphasis lines" },
+    { id = "section-body-keep-uppercase-words", label = "Keep only section body uppercase words" },
+    { id = "section-body-keep-lowercase-words", label = "Keep only section body lowercase words" },
+    { id = "section-body-keep-capitalized-words", label = "Keep only section body capitalized words" },
+    { id = "section-body-keep-mixed-case-words", label = "Keep only section body mixed-case words" },
+    { id = "section-body-keep-numeric-words", label = "Keep only section body numeric words" },
     { id = "section-body-remove-uppercase-words", label = "Remove section body uppercase words" },
     { id = "section-body-remove-lowercase-words", label = "Remove section body lowercase words" },
     { id = "section-body-remove-capitalized-words", label = "Remove section body capitalized words" },
@@ -2874,6 +2879,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_inline_code_lines()
   elseif id == "section-body-insert-emphasis-lines" then
     self.app:insert_section_body_emphasis_lines()
+  elseif id == "section-body-keep-uppercase-words" then
+    self.app:keep_section_body_uppercase_words()
+  elseif id == "section-body-keep-lowercase-words" then
+    self.app:keep_section_body_lowercase_words()
+  elseif id == "section-body-keep-capitalized-words" then
+    self.app:keep_section_body_capitalized_words()
+  elseif id == "section-body-keep-mixed-case-words" then
+    self.app:keep_section_body_mixed_case_words()
+  elseif id == "section-body-keep-numeric-words" then
+    self.app:keep_section_body_numeric_words()
   elseif id == "section-body-remove-uppercase-words" then
     self.app:remove_section_body_uppercase_words()
   elseif id == "section-body-remove-lowercase-words" then

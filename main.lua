@@ -4070,6 +4070,33 @@ function App:remove_section_body_twenty_one_plus_occurrence_words()
     "words occurring 21+ times removed")
 end
 
+function App:keep_section_body_words_in_case_band(key, label)
+  local changed = self:notebook():keep_current_section_body_word_case_band(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:keep_section_body_uppercase_words()
+  self:keep_section_body_words_in_case_band("uppercase",
+    "kept only uppercase words")
+end
+function App:keep_section_body_lowercase_words()
+  self:keep_section_body_words_in_case_band("lowercase",
+    "kept only lowercase words")
+end
+function App:keep_section_body_capitalized_words()
+  self:keep_section_body_words_in_case_band("capitalized",
+    "kept only capitalized words")
+end
+function App:keep_section_body_mixed_case_words()
+  self:keep_section_body_words_in_case_band("mixed",
+    "kept only mixed-case words")
+end
+function App:keep_section_body_numeric_words()
+  self:keep_section_body_words_in_case_band("numeric",
+    "kept only numeric words")
+end
+
 function App:remove_section_body_words_in_case_band(key, label)
   local changed = self:notebook():remove_current_section_body_word_case_band(key)
   self.status = changed and ("section body " .. label) or
