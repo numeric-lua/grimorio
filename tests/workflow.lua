@@ -416,6 +416,11 @@ local calls = {
   section_body_insert_note_lines = 0,
   section_body_insert_warning_lines = 0,
   section_body_insert_hack_lines = 0,
+  section_body_remove_uppercase_words = 0,
+  section_body_remove_lowercase_words = 0,
+  section_body_remove_capitalized_words = 0,
+  section_body_remove_mixed_case_words = 0,
+  section_body_remove_numeric_words = 0,
   section_body_uppercase_word_pct = 0,
   section_body_lowercase_word_pct = 0,
   section_body_mixed_case_word_pct = 0,
@@ -1347,6 +1352,11 @@ local app = {
   insert_section_body_note_lines = function(self) calls.section_body_insert_note_lines = calls.section_body_insert_note_lines + 1 end,
   insert_section_body_warning_lines = function(self) calls.section_body_insert_warning_lines = calls.section_body_insert_warning_lines + 1 end,
   insert_section_body_hack_lines = function(self) calls.section_body_insert_hack_lines = calls.section_body_insert_hack_lines + 1 end,
+  remove_section_body_uppercase_words = function(self) calls.section_body_remove_uppercase_words = calls.section_body_remove_uppercase_words + 1 end,
+  remove_section_body_lowercase_words = function(self) calls.section_body_remove_lowercase_words = calls.section_body_remove_lowercase_words + 1 end,
+  remove_section_body_capitalized_words = function(self) calls.section_body_remove_capitalized_words = calls.section_body_remove_capitalized_words + 1 end,
+  remove_section_body_mixed_case_words = function(self) calls.section_body_remove_mixed_case_words = calls.section_body_remove_mixed_case_words + 1 end,
+  remove_section_body_numeric_words = function(self) calls.section_body_remove_numeric_words = calls.section_body_remove_numeric_words + 1 end,
   insert_section_body_uppercase_word_percentage = function(self) calls.section_body_uppercase_word_pct = calls.section_body_uppercase_word_pct + 1 end,
   insert_section_body_lowercase_word_percentage = function(self) calls.section_body_lowercase_word_pct = calls.section_body_lowercase_word_pct + 1 end,
   insert_section_body_mixed_case_word_percentage = function(self) calls.section_body_mixed_case_word_pct = calls.section_body_mixed_case_word_pct + 1 end,
@@ -2773,6 +2783,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-keep-todo-lines", "section-body-keep-fixme-lines",
     "section-body-keep-note-lines", "section-body-keep-warning-lines",
     "section-body-keep-hack-lines",
+    "section-body-remove-uppercase-words", "section-body-remove-lowercase-words",
+    "section-body-remove-capitalized-words", "section-body-remove-mixed-case-words",
+    "section-body-remove-numeric-words",
     "section-body-remove-todo-lines", "section-body-remove-fixme-lines",
     "section-body-remove-note-lines", "section-body-remove-warning-lines",
     "section-body-remove-hack-lines",
@@ -4523,6 +4536,17 @@ assert(calls.section_body_insert_markdown_link_lines == 1 and
   calls.section_body_insert_inline_code_lines == 1 and
   calls.section_body_insert_emphasis_lines == 1,
   "palette section-body inline markup line insertions are miswired")
+ui:run_palette_command("section-body-remove-uppercase-words")
+ui:run_palette_command("section-body-remove-lowercase-words")
+ui:run_palette_command("section-body-remove-capitalized-words")
+ui:run_palette_command("section-body-remove-mixed-case-words")
+ui:run_palette_command("section-body-remove-numeric-words")
+assert(calls.section_body_remove_uppercase_words == 1 and
+  calls.section_body_remove_lowercase_words == 1 and
+  calls.section_body_remove_capitalized_words == 1 and
+  calls.section_body_remove_mixed_case_words == 1 and
+  calls.section_body_remove_numeric_words == 1,
+  "palette section-body word case removals are miswired")
 ui:run_palette_command("section-body-uppercase-word-percentage")
 ui:run_palette_command("section-body-lowercase-word-percentage")
 ui:run_palette_command("section-body-mixed-case-word-percentage")

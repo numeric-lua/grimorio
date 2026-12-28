@@ -3258,6 +3258,26 @@ function Format.section_word_case_counts(text)
   return counts
 end
 
+function Format.section_remove_words_in_case_band(text, key)
+  local valid = { uppercase = true, lowercase = true, capitalized = true,
+    mixed = true, numeric = true }
+  if not valid[key] then return nil end
+  local source = text or ""
+  if source == "" then return "" end
+  if source:sub(-1) == "\n" then source = source:sub(1, -2) end
+  local lines = {}
+  for line in (source .. "\n"):gmatch("(.-)\n") do
+    local words = {}
+    for word in line:gmatch("%S+") do
+      local match = key == "numeric" and word:find("%d") ~= nil or
+        word_case_shape(word) == key
+      if not match then words[#words + 1] = word end
+    end
+    lines[#lines + 1] = table.concat(words, " ")
+  end
+  return table.concat(lines, "\n")
+end
+
 function Format.section_words_in_case_band(text, key)
   local valid = { uppercase = true, lowercase = true, capitalized = true,
     mixed = true, numeric = true }

@@ -520,6 +520,19 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("removes words by case shape in place", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\n## B\nTODO API\nplain\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:remove_current_section_body_word_case_band("uppercase"), true)
+  eq(cell.source, "# A\n## B\n\nplain\n# C\nend")
+  eq(notebook:remove_current_section_body_word_case_band("uppercase"), false)
+end)
+
 test("keeps lines by diagnostic marker in place", function()
   local Notebook = require("notebook.model")
   local source = "# A\n## B\nTODO fix\nplain\n# C\nend"
@@ -1490,6 +1503,19 @@ test("removes lines by inline markup", function()
   eq(Format.section_remove_inline_markup_lines(text, "emphasis"),
     table.concat({ lines[1], lines[2], lines[3], lines[4], "plain line" }, "\n"))
   eq(Format.section_remove_inline_markup_lines(text, "bogus"), nil)
+end)
+
+test("removes words by case shape", function()
+  local text = "TODO API\nhello world\nHello World\nGitHub iPhone\nv2 123\n"
+  eq(Format.section_remove_words_in_case_band(text, "uppercase"),
+    "\nhello world\nHello World\nGitHub iPhone\nv2 123")
+  eq(Format.section_remove_words_in_case_band(text, "lowercase"),
+    "TODO API\n\nHello World\nGitHub iPhone\n123")
+  eq(Format.section_remove_words_in_case_band(text, "mixed"),
+    "TODO API\nhello world\nHello World\n\nv2 123")
+  eq(Format.section_remove_words_in_case_band(text, "numeric"),
+    "TODO API\nhello world\nHello World\nGitHub iPhone\n")
+  eq(Format.section_remove_words_in_case_band(text, "bogus"), nil)
 end)
 
 test("computes word case percentages", function()
