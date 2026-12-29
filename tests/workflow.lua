@@ -466,6 +466,11 @@ local calls = {
   section_body_insert_apostrophe_words = 0,
   section_body_insert_dotted_words = 0,
   section_body_insert_slashed_words = 0,
+  section_body_indented_line_count = 0,
+  section_body_trailing_whitespace_line_count = 0,
+  section_body_tab_line_count = 0,
+  section_body_double_space_line_count = 0,
+  section_body_whitespace_only_line_count = 0,
   section_body_insert_indented_lines = 0,
   section_body_insert_trailing_whitespace_lines = 0,
   section_body_insert_tab_lines = 0,
@@ -1447,6 +1452,11 @@ local app = {
   insert_section_body_apostrophe_words = function(self) calls.section_body_insert_apostrophe_words = calls.section_body_insert_apostrophe_words + 1 end,
   insert_section_body_dotted_words = function(self) calls.section_body_insert_dotted_words = calls.section_body_insert_dotted_words + 1 end,
   insert_section_body_slashed_words = function(self) calls.section_body_insert_slashed_words = calls.section_body_insert_slashed_words + 1 end,
+  insert_section_body_indented_line_count = function(self) calls.section_body_indented_line_count = calls.section_body_indented_line_count + 1 end,
+  insert_section_body_trailing_whitespace_line_count = function(self) calls.section_body_trailing_whitespace_line_count = calls.section_body_trailing_whitespace_line_count + 1 end,
+  insert_section_body_tab_line_count = function(self) calls.section_body_tab_line_count = calls.section_body_tab_line_count + 1 end,
+  insert_section_body_double_space_line_count = function(self) calls.section_body_double_space_line_count = calls.section_body_double_space_line_count + 1 end,
+  insert_section_body_whitespace_only_line_count = function(self) calls.section_body_whitespace_only_line_count = calls.section_body_whitespace_only_line_count + 1 end,
   insert_section_body_indented_lines = function(self) calls.section_body_insert_indented_lines = calls.section_body_insert_indented_lines + 1 end,
   insert_section_body_trailing_whitespace_lines = function(self) calls.section_body_insert_trailing_whitespace_lines = calls.section_body_insert_trailing_whitespace_lines + 1 end,
   insert_section_body_tab_lines = function(self) calls.section_body_insert_tab_lines = calls.section_body_insert_tab_lines + 1 end,
@@ -2921,6 +2931,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-hyphenated-words", "section-body-insert-underscored-words",
     "section-body-insert-apostrophe-words", "section-body-insert-dotted-words",
     "section-body-insert-slashed-words",
+    "section-body-indented-line-count", "section-body-trailing-whitespace-line-count",
+    "section-body-tab-line-count", "section-body-double-space-line-count",
+    "section-body-whitespace-only-line-count",
     "section-body-insert-indented-lines", "section-body-insert-trailing-whitespace-lines",
     "section-body-insert-tab-lines", "section-body-insert-double-space-lines",
     "section-body-insert-whitespace-only-lines",
@@ -4763,6 +4776,17 @@ assert(calls.section_body_insert_hyphenated_words == 1 and
   calls.section_body_insert_dotted_words == 1 and
   calls.section_body_insert_slashed_words == 1,
   "palette section-body symbol word insertions are miswired")
+ui:run_palette_command("section-body-indented-line-count")
+ui:run_palette_command("section-body-trailing-whitespace-line-count")
+ui:run_palette_command("section-body-tab-line-count")
+ui:run_palette_command("section-body-double-space-line-count")
+ui:run_palette_command("section-body-whitespace-only-line-count")
+assert(calls.section_body_indented_line_count == 1 and
+  calls.section_body_trailing_whitespace_line_count == 1 and
+  calls.section_body_tab_line_count == 1 and
+  calls.section_body_double_space_line_count == 1 and
+  calls.section_body_whitespace_only_line_count == 1,
+  "palette section-body whitespace line counts are miswired")
 ui:run_palette_command("section-body-insert-indented-lines")
 ui:run_palette_command("section-body-insert-trailing-whitespace-lines")
 ui:run_palette_command("section-body-insert-tab-lines")

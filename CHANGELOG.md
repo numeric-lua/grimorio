@@ -4,6 +4,11 @@
 
 ### Added
 
+- insert the current section body indented line count;
+- insert the current section body trailing-whitespace line count;
+- insert the current section body tab line count;
+- insert the current section body double-space line count;
+- insert the current section body whitespace-only line count;
 - insert the current section body indented lines;
 - insert the current section body trailing-whitespace lines;
 - insert the current section body tab lines;

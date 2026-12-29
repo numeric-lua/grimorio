@@ -1265,6 +1265,11 @@ function UI:palette_commands()
     { id = "section-body-insert-apostrophe-words", label = "Insert section body apostrophe words" },
     { id = "section-body-insert-dotted-words", label = "Insert section body dotted words" },
     { id = "section-body-insert-slashed-words", label = "Insert section body slashed words" },
+    { id = "section-body-indented-line-count", label = "Insert section body indented line count" },
+    { id = "section-body-trailing-whitespace-line-count", label = "Insert section body trailing-whitespace line count" },
+    { id = "section-body-tab-line-count", label = "Insert section body tab line count" },
+    { id = "section-body-double-space-line-count", label = "Insert section body double-space line count" },
+    { id = "section-body-whitespace-only-line-count", label = "Insert section body whitespace-only line count" },
     { id = "section-body-insert-indented-lines", label = "Insert section body indented lines" },
     { id = "section-body-insert-trailing-whitespace-lines", label = "Insert section body trailing-whitespace lines" },
     { id = "section-body-insert-tab-lines", label = "Insert section body tab lines" },
@@ -3019,6 +3024,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_dotted_words()
   elseif id == "section-body-insert-slashed-words" then
     self.app:insert_section_body_slashed_words()
+  elseif id == "section-body-indented-line-count" then
+    self.app:insert_section_body_indented_line_count()
+  elseif id == "section-body-trailing-whitespace-line-count" then
+    self.app:insert_section_body_trailing_whitespace_line_count()
+  elseif id == "section-body-tab-line-count" then
+    self.app:insert_section_body_tab_line_count()
+  elseif id == "section-body-double-space-line-count" then
+    self.app:insert_section_body_double_space_line_count()
+  elseif id == "section-body-whitespace-only-line-count" then
+    self.app:insert_section_body_whitespace_only_line_count()
   elseif id == "section-body-insert-indented-lines" then
     self.app:insert_section_body_indented_lines()
   elseif id == "section-body-insert-trailing-whitespace-lines" then

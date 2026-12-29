@@ -3253,6 +3253,16 @@ local function whitespace_line_matches(line, key)
   return nil
 end
 
+function Format.section_whitespace_line_counts(text)
+  local counts = {}
+  for _, key in ipairs({ "indent", "trailing", "tab", "double_space",
+    "whitespace_only" }) do
+    local lines = Format.section_whitespace_lines(text, key)
+    counts[key] = lines == "" and 0 or select(2, lines:gsub("\n", "")) + 1
+  end
+  return counts
+end
+
 function Format.section_whitespace_lines(text, key)
   local valid = { indent = true, trailing = true, tab = true,
     double_space = true, whitespace_only = true }
