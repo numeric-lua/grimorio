@@ -4,6 +4,11 @@
 
 ### Added
 
+- copy the current section body indented lines;
+- copy the current section body trailing-whitespace lines;
+- copy the current section body tab lines;
+- copy the current section body double-space lines;
+- copy the current section body whitespace-only lines;
 - keep only current section body Markdown link lines;
 - keep only current section body wiki link lines;
 - keep only current section body tag lines;

@@ -4212,6 +4212,38 @@ function App:insert_section_body_slashed_words()
     "section body slashed words")
 end
 
+function App:copy_section_body_whitespace_lines(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local value = require("notebook.format").section_whitespace_lines(body, key)
+  local ok = copy_text(value)
+  self.status = ok and ("copied section body " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_body_indented_lines()
+  return self:copy_section_body_whitespace_lines("indent", "indented lines")
+end
+function App:copy_section_body_trailing_whitespace_lines()
+  return self:copy_section_body_whitespace_lines("trailing",
+    "trailing-whitespace lines")
+end
+function App:copy_section_body_tab_lines()
+  return self:copy_section_body_whitespace_lines("tab", "tab lines")
+end
+function App:copy_section_body_double_space_lines()
+  return self:copy_section_body_whitespace_lines("double_space",
+    "double-space lines")
+end
+function App:copy_section_body_whitespace_only_lines()
+  return self:copy_section_body_whitespace_lines("whitespace_only",
+    "whitespace-only lines")
+end
+
 function App:copy_section_body_words_with_symbol(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

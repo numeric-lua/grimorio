@@ -1544,6 +1544,21 @@ test("removes lines by inline markup", function()
   eq(Format.section_remove_inline_markup_lines(text, "bogus"), nil)
 end)
 
+test("filters lines by whitespace", function()
+  local lines = {
+    "  indented", "plain", "trailing   ", "with\ttab", "double  space", "   ",
+  }
+  local text = table.concat(lines, "\n")
+  eq(Format.section_whitespace_lines(text, "indent"), lines[1])
+  eq(Format.section_whitespace_lines(text, "trailing"), lines[3])
+  eq(Format.section_whitespace_lines(text, "tab"), lines[4])
+  eq(Format.section_whitespace_lines(text, "double_space"),
+    lines[3] .. "\n" .. lines[5])
+  eq(Format.section_whitespace_lines(text, "whitespace_only"), lines[6])
+  eq(Format.section_whitespace_lines("", "indent"), "")
+  eq(Format.section_whitespace_lines(text, "bogus"), nil)
+end)
+
 test("removes words by symbol", function()
   local text = "well-known snake_case don't file.txt a/b plain"
   eq(Format.section_remove_words_with_symbol(text, "hyphen"),

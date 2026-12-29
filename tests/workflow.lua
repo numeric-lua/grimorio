@@ -466,6 +466,11 @@ local calls = {
   section_body_insert_apostrophe_words = 0,
   section_body_insert_dotted_words = 0,
   section_body_insert_slashed_words = 0,
+  section_body_copy_indented_lines = 0,
+  section_body_copy_trailing_whitespace_lines = 0,
+  section_body_copy_tab_lines = 0,
+  section_body_copy_double_space_lines = 0,
+  section_body_copy_whitespace_only_lines = 0,
   section_body_copy_hyphenated_words = 0,
   section_body_copy_underscored_words = 0,
   section_body_copy_apostrophe_words = 0,
@@ -1437,6 +1442,11 @@ local app = {
   insert_section_body_apostrophe_words = function(self) calls.section_body_insert_apostrophe_words = calls.section_body_insert_apostrophe_words + 1 end,
   insert_section_body_dotted_words = function(self) calls.section_body_insert_dotted_words = calls.section_body_insert_dotted_words + 1 end,
   insert_section_body_slashed_words = function(self) calls.section_body_insert_slashed_words = calls.section_body_insert_slashed_words + 1 end,
+  copy_section_body_indented_lines = function(self) calls.section_body_copy_indented_lines = calls.section_body_copy_indented_lines + 1 end,
+  copy_section_body_trailing_whitespace_lines = function(self) calls.section_body_copy_trailing_whitespace_lines = calls.section_body_copy_trailing_whitespace_lines + 1 end,
+  copy_section_body_tab_lines = function(self) calls.section_body_copy_tab_lines = calls.section_body_copy_tab_lines + 1 end,
+  copy_section_body_double_space_lines = function(self) calls.section_body_copy_double_space_lines = calls.section_body_copy_double_space_lines + 1 end,
+  copy_section_body_whitespace_only_lines = function(self) calls.section_body_copy_whitespace_only_lines = calls.section_body_copy_whitespace_only_lines + 1 end,
   copy_section_body_hyphenated_words = function(self) calls.section_body_copy_hyphenated_words = calls.section_body_copy_hyphenated_words + 1 end,
   copy_section_body_underscored_words = function(self) calls.section_body_copy_underscored_words = calls.section_body_copy_underscored_words + 1 end,
   copy_section_body_apostrophe_words = function(self) calls.section_body_copy_apostrophe_words = calls.section_body_copy_apostrophe_words + 1 end,
@@ -2901,6 +2911,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-hyphenated-words", "section-body-insert-underscored-words",
     "section-body-insert-apostrophe-words", "section-body-insert-dotted-words",
     "section-body-insert-slashed-words",
+    "section-body-copy-indented-lines", "section-body-copy-trailing-whitespace-lines",
+    "section-body-copy-tab-lines", "section-body-copy-double-space-lines",
+    "section-body-copy-whitespace-only-lines",
     "section-body-copy-hyphenated-words", "section-body-copy-underscored-words",
     "section-body-copy-apostrophe-words", "section-body-copy-dotted-words",
     "section-body-copy-slashed-words",
@@ -4737,6 +4750,17 @@ assert(calls.section_body_insert_hyphenated_words == 1 and
   calls.section_body_insert_dotted_words == 1 and
   calls.section_body_insert_slashed_words == 1,
   "palette section-body symbol word insertions are miswired")
+ui:run_palette_command("section-body-copy-indented-lines")
+ui:run_palette_command("section-body-copy-trailing-whitespace-lines")
+ui:run_palette_command("section-body-copy-tab-lines")
+ui:run_palette_command("section-body-copy-double-space-lines")
+ui:run_palette_command("section-body-copy-whitespace-only-lines")
+assert(calls.section_body_copy_indented_lines == 1 and
+  calls.section_body_copy_trailing_whitespace_lines == 1 and
+  calls.section_body_copy_tab_lines == 1 and
+  calls.section_body_copy_double_space_lines == 1 and
+  calls.section_body_copy_whitespace_only_lines == 1,
+  "palette section-body whitespace line copies are miswired")
 ui:run_palette_command("section-body-copy-hyphenated-words")
 ui:run_palette_command("section-body-copy-underscored-words")
 ui:run_palette_command("section-body-copy-apostrophe-words")

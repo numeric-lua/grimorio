@@ -3243,6 +3243,30 @@ local function word_has_symbol(word, key)
   return nil
 end
 
+local function whitespace_line_matches(line, key)
+  if key == "indent" then return line:match("^%s+%S") ~= nil
+  elseif key == "trailing" then return line:find("%S%s+$") ~= nil
+  elseif key == "tab" then return line:find("\t", 1, true) ~= nil
+  elseif key == "double_space" then return line:find("%S  ") ~= nil
+  elseif key == "whitespace_only" then return line:match("^%s+$") ~= nil
+  end
+  return nil
+end
+
+function Format.section_whitespace_lines(text, key)
+  local valid = { indent = true, trailing = true, tab = true,
+    double_space = true, whitespace_only = true }
+  if not valid[key] then return nil end
+  local source = text or ""
+  if source == "" then return "" end
+  if source:sub(-1) == "\n" then source = source:sub(1, -2) end
+  local lines = {}
+  for line in (source .. "\n"):gmatch("(.-)\n") do
+    if whitespace_line_matches(line, key) then lines[#lines + 1] = line end
+  end
+  return table.concat(lines, "\n")
+end
+
 function Format.section_remove_words_with_symbol(text, key)
   local valid = { hyphen = true, underscore = true, apostrophe = true,
     dot = true, slash = true }

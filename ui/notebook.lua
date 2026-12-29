@@ -1265,6 +1265,11 @@ function UI:palette_commands()
     { id = "section-body-insert-apostrophe-words", label = "Insert section body apostrophe words" },
     { id = "section-body-insert-dotted-words", label = "Insert section body dotted words" },
     { id = "section-body-insert-slashed-words", label = "Insert section body slashed words" },
+    { id = "section-body-copy-indented-lines", label = "Copy section body indented lines" },
+    { id = "section-body-copy-trailing-whitespace-lines", label = "Copy section body trailing-whitespace lines" },
+    { id = "section-body-copy-tab-lines", label = "Copy section body tab lines" },
+    { id = "section-body-copy-double-space-lines", label = "Copy section body double-space lines" },
+    { id = "section-body-copy-whitespace-only-lines", label = "Copy section body whitespace-only lines" },
     { id = "section-body-copy-hyphenated-words", label = "Copy section body hyphenated words" },
     { id = "section-body-copy-underscored-words", label = "Copy section body underscored words" },
     { id = "section-body-copy-apostrophe-words", label = "Copy section body apostrophe words" },
@@ -3009,6 +3014,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_dotted_words()
   elseif id == "section-body-insert-slashed-words" then
     self.app:insert_section_body_slashed_words()
+  elseif id == "section-body-copy-indented-lines" then
+    self.app:copy_section_body_indented_lines()
+  elseif id == "section-body-copy-trailing-whitespace-lines" then
+    self.app:copy_section_body_trailing_whitespace_lines()
+  elseif id == "section-body-copy-tab-lines" then
+    self.app:copy_section_body_tab_lines()
+  elseif id == "section-body-copy-double-space-lines" then
+    self.app:copy_section_body_double_space_lines()
+  elseif id == "section-body-copy-whitespace-only-lines" then
+    self.app:copy_section_body_whitespace_only_lines()
   elseif id == "section-body-copy-hyphenated-words" then
     self.app:copy_section_body_hyphenated_words()
   elseif id == "section-body-copy-underscored-words" then
