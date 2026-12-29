@@ -1544,6 +1544,22 @@ test("removes lines by inline markup", function()
   eq(Format.section_remove_inline_markup_lines(text, "bogus"), nil)
 end)
 
+test("computes line whitespace percentages", function()
+  local lines = {
+    "  indented", "plain", "trailing   ", "with\ttab", "double  space", "   ",
+  }
+  local text = table.concat(lines, "\n")
+  local stats = Format.section_whitespace_line_percentages(text)
+  eq(math.abs(stats.indent - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.trailing - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.tab - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.double_space - 200 / 6) < 0.001, true)
+  eq(math.abs(stats.whitespace_only - 100 / 6) < 0.001, true)
+  stats = Format.section_whitespace_line_percentages("")
+  eq(stats.indent, 0)
+  eq(stats.whitespace_only, 0)
+end)
+
 test("counts lines by whitespace", function()
   local lines = {
     "  indented", "plain", "trailing   ", "with\ttab", "double  space", "   ",

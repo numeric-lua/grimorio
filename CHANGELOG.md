@@ -4,6 +4,11 @@
 
 ### Added
 
+- insert the current section body indented line percentage;
+- insert the current section body trailing-whitespace line percentage;
+- insert the current section body tab line percentage;
+- insert the current section body double-space line percentage;
+- insert the current section body whitespace-only line percentage;
 - insert the current section body indented line count;
 - insert the current section body trailing-whitespace line count;
 - insert the current section body tab line count;

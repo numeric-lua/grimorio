@@ -3253,6 +3253,20 @@ local function whitespace_line_matches(line, key)
   return nil
 end
 
+function Format.section_whitespace_line_percentages(text)
+  local counts = Format.section_whitespace_line_counts(text)
+  local source = text or ""
+  local total = 0
+  if source ~= "" then
+    if source:sub(-1) == "\n" then source = source:sub(1, -2) end
+    for _ in (source .. "\n"):gmatch("(.-)\n") do total = total + 1 end
+  end
+  for key, value in pairs(counts) do
+    counts[key] = total > 0 and value / total * 100 or 0
+  end
+  return counts
+end
+
 function Format.section_whitespace_line_counts(text)
   local counts = {}
   for _, key in ipairs({ "indent", "trailing", "tab", "double_space",
