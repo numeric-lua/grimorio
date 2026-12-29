@@ -520,6 +520,19 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("removes words by symbol in place", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\n## B\nwell-known plain\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:remove_current_section_body_symbol_word_band("hyphen"), true)
+  eq(cell.source, "# A\n## B\nplain\n# C\nend")
+  eq(notebook:remove_current_section_body_symbol_word_band("hyphen"), false)
+end)
+
 test("keeps words by case shape in place", function()
   local Notebook = require("notebook.model")
   local source = "# A\n## B\nTODO API\nplain\n# C\nend"
@@ -1516,6 +1529,21 @@ test("removes lines by inline markup", function()
   eq(Format.section_remove_inline_markup_lines(text, "emphasis"),
     table.concat({ lines[1], lines[2], lines[3], lines[4], "plain line" }, "\n"))
   eq(Format.section_remove_inline_markup_lines(text, "bogus"), nil)
+end)
+
+test("removes words by symbol", function()
+  local text = "well-known snake_case don't file.txt a/b plain"
+  eq(Format.section_remove_words_with_symbol(text, "hyphen"),
+    "snake_case don't file.txt a/b plain")
+  eq(Format.section_remove_words_with_symbol(text, "underscore"),
+    "well-known don't file.txt a/b plain")
+  eq(Format.section_remove_words_with_symbol(text, "apostrophe"),
+    "well-known snake_case file.txt a/b plain")
+  eq(Format.section_remove_words_with_symbol(text, "dot"),
+    "well-known snake_case don't a/b plain")
+  eq(Format.section_remove_words_with_symbol(text, "slash"),
+    "well-known snake_case don't file.txt plain")
+  eq(Format.section_remove_words_with_symbol(text, "bogus"), nil)
 end)
 
 test("computes word symbol percentages", function()

@@ -3243,6 +3243,24 @@ local function word_has_symbol(word, key)
   return nil
 end
 
+function Format.section_remove_words_with_symbol(text, key)
+  local valid = { hyphen = true, underscore = true, apostrophe = true,
+    dot = true, slash = true }
+  if not valid[key] then return nil end
+  local source = text or ""
+  if source == "" then return "" end
+  if source:sub(-1) == "\n" then source = source:sub(1, -2) end
+  local lines = {}
+  for line in (source .. "\n"):gmatch("(.-)\n") do
+    local words = {}
+    for word in line:gmatch("%S+") do
+      if not word_has_symbol(word, key) then words[#words + 1] = word end
+    end
+    lines[#lines + 1] = table.concat(words, " ")
+  end
+  return table.concat(lines, "\n")
+end
+
 function Format.section_symbol_word_percentages(text)
   local counts = Format.section_symbol_word_counts(text)
   local total = select(2, (text or ""):gsub("%S+", ""))

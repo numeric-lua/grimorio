@@ -4070,6 +4070,31 @@ function App:remove_section_body_twenty_one_plus_occurrence_words()
     "words occurring 21+ times removed")
 end
 
+function App:remove_section_body_words_with_symbol(key, label)
+  local changed = self:notebook():remove_current_section_body_symbol_word_band(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:remove_section_body_hyphenated_words()
+  self:remove_section_body_words_with_symbol("hyphen",
+    "hyphenated words removed")
+end
+function App:remove_section_body_underscored_words()
+  self:remove_section_body_words_with_symbol("underscore",
+    "underscored words removed")
+end
+function App:remove_section_body_apostrophe_words()
+  self:remove_section_body_words_with_symbol("apostrophe",
+    "apostrophe words removed")
+end
+function App:remove_section_body_dotted_words()
+  self:remove_section_body_words_with_symbol("dot", "dotted words removed")
+end
+function App:remove_section_body_slashed_words()
+  self:remove_section_body_words_with_symbol("slash", "slashed words removed")
+end
+
 function App:insert_section_body_symbol_word_percentage(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
