@@ -1265,6 +1265,11 @@ function UI:palette_commands()
     { id = "section-body-insert-apostrophe-words", label = "Insert section body apostrophe words" },
     { id = "section-body-insert-dotted-words", label = "Insert section body dotted words" },
     { id = "section-body-insert-slashed-words", label = "Insert section body slashed words" },
+    { id = "section-body-insert-indented-lines", label = "Insert section body indented lines" },
+    { id = "section-body-insert-trailing-whitespace-lines", label = "Insert section body trailing-whitespace lines" },
+    { id = "section-body-insert-tab-lines", label = "Insert section body tab lines" },
+    { id = "section-body-insert-double-space-lines", label = "Insert section body double-space lines" },
+    { id = "section-body-insert-whitespace-only-lines", label = "Insert section body whitespace-only lines" },
     { id = "section-body-copy-indented-lines", label = "Copy section body indented lines" },
     { id = "section-body-copy-trailing-whitespace-lines", label = "Copy section body trailing-whitespace lines" },
     { id = "section-body-copy-tab-lines", label = "Copy section body tab lines" },
@@ -3014,6 +3019,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_dotted_words()
   elseif id == "section-body-insert-slashed-words" then
     self.app:insert_section_body_slashed_words()
+  elseif id == "section-body-insert-indented-lines" then
+    self.app:insert_section_body_indented_lines()
+  elseif id == "section-body-insert-trailing-whitespace-lines" then
+    self.app:insert_section_body_trailing_whitespace_lines()
+  elseif id == "section-body-insert-tab-lines" then
+    self.app:insert_section_body_tab_lines()
+  elseif id == "section-body-insert-double-space-lines" then
+    self.app:insert_section_body_double_space_lines()
+  elseif id == "section-body-insert-whitespace-only-lines" then
+    self.app:insert_section_body_whitespace_only_lines()
   elseif id == "section-body-copy-indented-lines" then
     self.app:copy_section_body_indented_lines()
   elseif id == "section-body-copy-trailing-whitespace-lines" then

@@ -4212,6 +4212,36 @@ function App:insert_section_body_slashed_words()
     "section body slashed words")
 end
 
+function App:insert_section_body_whitespace_lines(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_whitespace_lines(body, key)
+  self:insert_snippet(value, label)
+end
+
+function App:insert_section_body_indented_lines()
+  self:insert_section_body_whitespace_lines("indent",
+    "section body indented lines")
+end
+function App:insert_section_body_trailing_whitespace_lines()
+  self:insert_section_body_whitespace_lines("trailing",
+    "section body trailing-whitespace lines")
+end
+function App:insert_section_body_tab_lines()
+  self:insert_section_body_whitespace_lines("tab", "section body tab lines")
+end
+function App:insert_section_body_double_space_lines()
+  self:insert_section_body_whitespace_lines("double_space",
+    "section body double-space lines")
+end
+function App:insert_section_body_whitespace_only_lines()
+  self:insert_section_body_whitespace_lines("whitespace_only",
+    "section body whitespace-only lines")
+end
+
 function App:copy_section_body_whitespace_lines(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

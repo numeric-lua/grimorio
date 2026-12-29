@@ -4,6 +4,11 @@
 
 ### Added
 
+- insert the current section body indented lines;
+- insert the current section body trailing-whitespace lines;
+- insert the current section body tab lines;
+- insert the current section body double-space lines;
+- insert the current section body whitespace-only lines;
 - copy the current section body indented lines;
 - copy the current section body trailing-whitespace lines;
 - copy the current section body tab lines;
