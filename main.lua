@@ -4070,6 +4070,31 @@ function App:remove_section_body_twenty_one_plus_occurrence_words()
     "words occurring 21+ times removed")
 end
 
+function App:keep_section_body_words_with_symbol(key, label)
+  local changed = self:notebook():keep_current_section_body_symbol_word_band(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:keep_section_body_hyphenated_words()
+  self:keep_section_body_words_with_symbol("hyphen",
+    "kept only hyphenated words")
+end
+function App:keep_section_body_underscored_words()
+  self:keep_section_body_words_with_symbol("underscore",
+    "kept only underscored words")
+end
+function App:keep_section_body_apostrophe_words()
+  self:keep_section_body_words_with_symbol("apostrophe",
+    "kept only apostrophe words")
+end
+function App:keep_section_body_dotted_words()
+  self:keep_section_body_words_with_symbol("dot", "kept only dotted words")
+end
+function App:keep_section_body_slashed_words()
+  self:keep_section_body_words_with_symbol("slash", "kept only slashed words")
+end
+
 function App:remove_section_body_words_with_symbol(key, label)
   local changed = self:notebook():remove_current_section_body_symbol_word_band(key)
   self.status = changed and ("section body " .. label) or

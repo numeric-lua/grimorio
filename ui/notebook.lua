@@ -1240,6 +1240,11 @@ function UI:palette_commands()
     { id = "section-body-insert-capitalized-words", label = "Insert section body capitalized words" },
     { id = "section-body-insert-mixed-case-words", label = "Insert section body mixed-case words" },
     { id = "section-body-insert-numeric-words", label = "Insert section body numeric words" },
+    { id = "section-body-keep-hyphenated-words", label = "Keep only section body hyphenated words" },
+    { id = "section-body-keep-underscored-words", label = "Keep only section body underscored words" },
+    { id = "section-body-keep-apostrophe-words", label = "Keep only section body apostrophe words" },
+    { id = "section-body-keep-dotted-words", label = "Keep only section body dotted words" },
+    { id = "section-body-keep-slashed-words", label = "Keep only section body slashed words" },
     { id = "section-body-remove-hyphenated-words", label = "Remove section body hyphenated words" },
     { id = "section-body-remove-underscored-words", label = "Remove section body underscored words" },
     { id = "section-body-remove-apostrophe-words", label = "Remove section body apostrophe words" },
@@ -2954,6 +2959,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_mixed_case_words()
   elseif id == "section-body-insert-numeric-words" then
     self.app:insert_section_body_numeric_words()
+  elseif id == "section-body-keep-hyphenated-words" then
+    self.app:keep_section_body_hyphenated_words()
+  elseif id == "section-body-keep-underscored-words" then
+    self.app:keep_section_body_underscored_words()
+  elseif id == "section-body-keep-apostrophe-words" then
+    self.app:keep_section_body_apostrophe_words()
+  elseif id == "section-body-keep-dotted-words" then
+    self.app:keep_section_body_dotted_words()
+  elseif id == "section-body-keep-slashed-words" then
+    self.app:keep_section_body_slashed_words()
   elseif id == "section-body-remove-hyphenated-words" then
     self.app:remove_section_body_hyphenated_words()
   elseif id == "section-body-remove-underscored-words" then

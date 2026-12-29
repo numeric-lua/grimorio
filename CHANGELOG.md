@@ -39,6 +39,11 @@
 - insert the current section body capitalized word count;
 - insert the current section body mixed-case word count;
 - insert the current section body numeric word count;
+- keep only current section body hyphenated words;
+- keep only current section body underscored words;
+- keep only current section body apostrophe words;
+- keep only current section body dotted words;
+- keep only current section body slashed words;
 - remove the current section body hyphenated words;
 - remove the current section body underscored words;
 - remove the current section body apostrophe words;

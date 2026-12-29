@@ -441,6 +441,11 @@ local calls = {
   section_body_insert_capitalized_words = 0,
   section_body_insert_mixed_case_words = 0,
   section_body_insert_numeric_words = 0,
+  section_body_keep_hyphenated_words = 0,
+  section_body_keep_underscored_words = 0,
+  section_body_keep_apostrophe_words = 0,
+  section_body_keep_dotted_words = 0,
+  section_body_keep_slashed_words = 0,
   section_body_remove_hyphenated_words = 0,
   section_body_remove_underscored_words = 0,
   section_body_remove_apostrophe_words = 0,
@@ -1407,6 +1412,11 @@ local app = {
   insert_section_body_capitalized_words = function(self) calls.section_body_insert_capitalized_words = calls.section_body_insert_capitalized_words + 1 end,
   insert_section_body_mixed_case_words = function(self) calls.section_body_insert_mixed_case_words = calls.section_body_insert_mixed_case_words + 1 end,
   insert_section_body_numeric_words = function(self) calls.section_body_insert_numeric_words = calls.section_body_insert_numeric_words + 1 end,
+  keep_section_body_hyphenated_words = function(self) calls.section_body_keep_hyphenated_words = calls.section_body_keep_hyphenated_words + 1 end,
+  keep_section_body_underscored_words = function(self) calls.section_body_keep_underscored_words = calls.section_body_keep_underscored_words + 1 end,
+  keep_section_body_apostrophe_words = function(self) calls.section_body_keep_apostrophe_words = calls.section_body_keep_apostrophe_words + 1 end,
+  keep_section_body_dotted_words = function(self) calls.section_body_keep_dotted_words = calls.section_body_keep_dotted_words + 1 end,
+  keep_section_body_slashed_words = function(self) calls.section_body_keep_slashed_words = calls.section_body_keep_slashed_words + 1 end,
   remove_section_body_hyphenated_words = function(self) calls.section_body_remove_hyphenated_words = calls.section_body_remove_hyphenated_words + 1 end,
   remove_section_body_underscored_words = function(self) calls.section_body_remove_underscored_words = calls.section_body_remove_underscored_words + 1 end,
   remove_section_body_apostrophe_words = function(self) calls.section_body_remove_apostrophe_words = calls.section_body_remove_apostrophe_words + 1 end,
@@ -2876,6 +2886,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-uppercase-words", "section-body-insert-lowercase-words",
     "section-body-insert-capitalized-words", "section-body-insert-mixed-case-words",
     "section-body-insert-numeric-words",
+    "section-body-keep-hyphenated-words", "section-body-keep-underscored-words",
+    "section-body-keep-apostrophe-words", "section-body-keep-dotted-words",
+    "section-body-keep-slashed-words",
     "section-body-remove-hyphenated-words", "section-body-remove-underscored-words",
     "section-body-remove-apostrophe-words", "section-body-remove-dotted-words",
     "section-body-remove-slashed-words",
@@ -4669,6 +4682,17 @@ assert(calls.section_body_insert_uppercase_words == 1 and
   calls.section_body_insert_mixed_case_words == 1 and
   calls.section_body_insert_numeric_words == 1,
   "palette section-body word case insertions are miswired")
+ui:run_palette_command("section-body-keep-hyphenated-words")
+ui:run_palette_command("section-body-keep-underscored-words")
+ui:run_palette_command("section-body-keep-apostrophe-words")
+ui:run_palette_command("section-body-keep-dotted-words")
+ui:run_palette_command("section-body-keep-slashed-words")
+assert(calls.section_body_keep_hyphenated_words == 1 and
+  calls.section_body_keep_underscored_words == 1 and
+  calls.section_body_keep_apostrophe_words == 1 and
+  calls.section_body_keep_dotted_words == 1 and
+  calls.section_body_keep_slashed_words == 1,
+  "palette section-body symbol word keeps are miswired")
 ui:run_palette_command("section-body-remove-hyphenated-words")
 ui:run_palette_command("section-body-remove-underscored-words")
 ui:run_palette_command("section-body-remove-apostrophe-words")
