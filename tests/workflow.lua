@@ -491,6 +491,11 @@ local calls = {
   section_body_insert_tab_lines = 0,
   section_body_insert_double_space_lines = 0,
   section_body_insert_whitespace_only_lines = 0,
+  section_body_remove_http_url_lines = 0,
+  section_body_remove_https_url_lines = 0,
+  section_body_remove_ftp_url_lines = 0,
+  section_body_remove_mailto_url_lines = 0,
+  section_body_remove_file_url_lines = 0,
   section_body_http_url_line_pct = 0,
   section_body_https_url_line_pct = 0,
   section_body_ftp_url_line_pct = 0,
@@ -1512,6 +1517,11 @@ local app = {
   insert_section_body_tab_lines = function(self) calls.section_body_insert_tab_lines = calls.section_body_insert_tab_lines + 1 end,
   insert_section_body_double_space_lines = function(self) calls.section_body_insert_double_space_lines = calls.section_body_insert_double_space_lines + 1 end,
   insert_section_body_whitespace_only_lines = function(self) calls.section_body_insert_whitespace_only_lines = calls.section_body_insert_whitespace_only_lines + 1 end,
+  remove_section_body_http_url_lines = function(self) calls.section_body_remove_http_url_lines = calls.section_body_remove_http_url_lines + 1 end,
+  remove_section_body_https_url_lines = function(self) calls.section_body_remove_https_url_lines = calls.section_body_remove_https_url_lines + 1 end,
+  remove_section_body_ftp_url_lines = function(self) calls.section_body_remove_ftp_url_lines = calls.section_body_remove_ftp_url_lines + 1 end,
+  remove_section_body_mailto_url_lines = function(self) calls.section_body_remove_mailto_url_lines = calls.section_body_remove_mailto_url_lines + 1 end,
+  remove_section_body_file_url_lines = function(self) calls.section_body_remove_file_url_lines = calls.section_body_remove_file_url_lines + 1 end,
   insert_section_body_http_url_line_percentage = function(self) calls.section_body_http_url_line_pct = calls.section_body_http_url_line_pct + 1 end,
   insert_section_body_https_url_line_percentage = function(self) calls.section_body_https_url_line_pct = calls.section_body_https_url_line_pct + 1 end,
   insert_section_body_ftp_url_line_percentage = function(self) calls.section_body_ftp_url_line_pct = calls.section_body_ftp_url_line_pct + 1 end,
@@ -3016,6 +3026,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-indented-lines", "section-body-insert-trailing-whitespace-lines",
     "section-body-insert-tab-lines", "section-body-insert-double-space-lines",
     "section-body-insert-whitespace-only-lines",
+    "section-body-remove-http-url-lines", "section-body-remove-https-url-lines",
+    "section-body-remove-ftp-url-lines", "section-body-remove-mailto-url-lines",
+    "section-body-remove-file-url-lines",
     "section-body-http-url-line-percentage", "section-body-https-url-line-percentage",
     "section-body-ftp-url-line-percentage", "section-body-mailto-url-line-percentage",
     "section-body-file-url-line-percentage",
@@ -4922,6 +4935,17 @@ assert(calls.section_body_insert_indented_lines == 1 and
   calls.section_body_insert_double_space_lines == 1 and
   calls.section_body_insert_whitespace_only_lines == 1,
   "palette section-body whitespace line insertions are miswired")
+ui:run_palette_command("section-body-remove-http-url-lines")
+ui:run_palette_command("section-body-remove-https-url-lines")
+ui:run_palette_command("section-body-remove-ftp-url-lines")
+ui:run_palette_command("section-body-remove-mailto-url-lines")
+ui:run_palette_command("section-body-remove-file-url-lines")
+assert(calls.section_body_remove_http_url_lines == 1 and
+  calls.section_body_remove_https_url_lines == 1 and
+  calls.section_body_remove_ftp_url_lines == 1 and
+  calls.section_body_remove_mailto_url_lines == 1 and
+  calls.section_body_remove_file_url_lines == 1,
+  "palette section-body URL line removals are miswired")
 ui:run_palette_command("section-body-http-url-line-percentage")
 ui:run_palette_command("section-body-https-url-line-percentage")
 ui:run_palette_command("section-body-ftp-url-line-percentage")

@@ -4354,6 +4354,28 @@ function App:insert_section_body_whitespace_only_lines()
     "section body whitespace-only lines")
 end
 
+function App:remove_section_body_url_lines(key, label)
+  local changed = self:notebook():remove_current_section_body_url_band(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:remove_section_body_http_url_lines()
+  self:remove_section_body_url_lines("http", "HTTP URL lines removed")
+end
+function App:remove_section_body_https_url_lines()
+  self:remove_section_body_url_lines("https", "HTTPS URL lines removed")
+end
+function App:remove_section_body_ftp_url_lines()
+  self:remove_section_body_url_lines("ftp", "FTP URL lines removed")
+end
+function App:remove_section_body_mailto_url_lines()
+  self:remove_section_body_url_lines("mailto", "mailto lines removed")
+end
+function App:remove_section_body_file_url_lines()
+  self:remove_section_body_url_lines("file", "file URL lines removed")
+end
+
 function App:insert_section_body_url_line_percentage(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

@@ -4,6 +4,11 @@
 
 ### Added
 
+- remove the current section body HTTP URL lines;
+- remove the current section body HTTPS URL lines;
+- remove the current section body FTP URL lines;
+- remove the current section body mailto lines;
+- remove the current section body file URL lines;
 - insert the current section body HTTP URL line percentage;
 - insert the current section body HTTPS URL line percentage;
 - insert the current section body FTP URL line percentage;

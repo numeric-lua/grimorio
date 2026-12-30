@@ -3259,6 +3259,19 @@ local function url_scheme_prefix(key)
   return schemes[key]
 end
 
+function Format.section_remove_url_lines(text, key)
+  local prefix = url_scheme_prefix(key)
+  if prefix == nil then return nil end
+  local source = text or ""
+  if source == "" then return "" end
+  if source:sub(-1) == "\n" then source = source:sub(1, -2) end
+  local lines = {}
+  for line in (source .. "\n"):gmatch("(.-)\n") do
+    if not line:lower():find(prefix, 1, true) then lines[#lines + 1] = line end
+  end
+  return table.concat(lines, "\n")
+end
+
 function Format.section_url_line_percentages(text)
   local counts = Format.section_url_line_counts(text)
   local total = 0

@@ -1290,6 +1290,11 @@ function UI:palette_commands()
     { id = "section-body-insert-tab-lines", label = "Insert section body tab lines" },
     { id = "section-body-insert-double-space-lines", label = "Insert section body double-space lines" },
     { id = "section-body-insert-whitespace-only-lines", label = "Insert section body whitespace-only lines" },
+    { id = "section-body-remove-http-url-lines", label = "Remove section body HTTP URL lines" },
+    { id = "section-body-remove-https-url-lines", label = "Remove section body HTTPS URL lines" },
+    { id = "section-body-remove-ftp-url-lines", label = "Remove section body FTP URL lines" },
+    { id = "section-body-remove-mailto-url-lines", label = "Remove section body mailto lines" },
+    { id = "section-body-remove-file-url-lines", label = "Remove section body file URL lines" },
     { id = "section-body-http-url-line-percentage", label = "Insert section body HTTP URL line percentage" },
     { id = "section-body-https-url-line-percentage", label = "Insert section body HTTPS URL line percentage" },
     { id = "section-body-ftp-url-line-percentage", label = "Insert section body FTP URL line percentage" },
@@ -3109,6 +3114,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_double_space_lines()
   elseif id == "section-body-insert-whitespace-only-lines" then
     self.app:insert_section_body_whitespace_only_lines()
+  elseif id == "section-body-remove-http-url-lines" then
+    self.app:remove_section_body_http_url_lines()
+  elseif id == "section-body-remove-https-url-lines" then
+    self.app:remove_section_body_https_url_lines()
+  elseif id == "section-body-remove-ftp-url-lines" then
+    self.app:remove_section_body_ftp_url_lines()
+  elseif id == "section-body-remove-mailto-url-lines" then
+    self.app:remove_section_body_mailto_url_lines()
+  elseif id == "section-body-remove-file-url-lines" then
+    self.app:remove_section_body_file_url_lines()
   elseif id == "section-body-http-url-line-percentage" then
     self.app:insert_section_body_http_url_line_percentage()
   elseif id == "section-body-https-url-line-percentage" then
