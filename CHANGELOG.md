@@ -4,6 +4,11 @@
 
 ### Added
 
+- insert the current section body HTTP URL lines;
+- insert the current section body HTTPS URL lines;
+- insert the current section body FTP URL lines;
+- insert the current section body mailto lines;
+- insert the current section body file URL lines;
 - copy the current section body HTTP URL lines;
 - copy the current section body HTTPS URL lines;
 - copy the current section body FTP URL lines;

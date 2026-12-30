@@ -4354,6 +4354,32 @@ function App:insert_section_body_whitespace_only_lines()
     "section body whitespace-only lines")
 end
 
+function App:insert_section_body_url_lines(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_url_lines(body, key)
+  self:insert_snippet(value, label)
+end
+
+function App:insert_section_body_http_url_lines()
+  self:insert_section_body_url_lines("http", "section body HTTP URL lines")
+end
+function App:insert_section_body_https_url_lines()
+  self:insert_section_body_url_lines("https", "section body HTTPS URL lines")
+end
+function App:insert_section_body_ftp_url_lines()
+  self:insert_section_body_url_lines("ftp", "section body FTP URL lines")
+end
+function App:insert_section_body_mailto_url_lines()
+  self:insert_section_body_url_lines("mailto", "section body mailto lines")
+end
+function App:insert_section_body_file_url_lines()
+  self:insert_section_body_url_lines("file", "section body file URL lines")
+end
+
 function App:copy_section_body_url_lines(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
