@@ -1570,6 +1570,21 @@ test("removes lines by inline markup", function()
   eq(Format.section_remove_inline_markup_lines(text, "bogus"), nil)
 end)
 
+test("filters lines by URL scheme", function()
+  local lines = {
+    "See http://example.com", "Use https://example.com", "Get ftp://host/file",
+    "Write mailto:user@example.com", "Open file:///tmp/data", "plain line",
+  }
+  local text = table.concat(lines, "\n")
+  eq(Format.section_url_lines(text, "http"), lines[1])
+  eq(Format.section_url_lines(text, "https"), lines[2])
+  eq(Format.section_url_lines(text, "ftp"), lines[3])
+  eq(Format.section_url_lines(text, "mailto"), lines[4])
+  eq(Format.section_url_lines(text, "file"), lines[5])
+  eq(Format.section_url_lines("", "https"), "")
+  eq(Format.section_url_lines(text, "bogus"), nil)
+end)
+
 test("removes lines by whitespace", function()
   local lines = {
     "  indented", "plain", "trailing   ", "with\ttab", "double  space", "   ",

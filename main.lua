@@ -4354,6 +4354,35 @@ function App:insert_section_body_whitespace_only_lines()
     "section body whitespace-only lines")
 end
 
+function App:copy_section_body_url_lines(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local value = require("notebook.format").section_url_lines(body, key)
+  local ok = copy_text(value)
+  self.status = ok and ("copied section body " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_body_http_url_lines()
+  return self:copy_section_body_url_lines("http", "HTTP URL lines")
+end
+function App:copy_section_body_https_url_lines()
+  return self:copy_section_body_url_lines("https", "HTTPS URL lines")
+end
+function App:copy_section_body_ftp_url_lines()
+  return self:copy_section_body_url_lines("ftp", "FTP URL lines")
+end
+function App:copy_section_body_mailto_url_lines()
+  return self:copy_section_body_url_lines("mailto", "mailto lines")
+end
+function App:copy_section_body_file_url_lines()
+  return self:copy_section_body_url_lines("file", "file URL lines")
+end
+
 function App:copy_section_body_whitespace_lines(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

@@ -3253,6 +3253,25 @@ local function whitespace_line_matches(line, key)
   return nil
 end
 
+local function url_scheme_prefix(key)
+  local schemes = { http = "http://", https = "https://", ftp = "ftp://",
+    mailto = "mailto:", file = "file://" }
+  return schemes[key]
+end
+
+function Format.section_url_lines(text, key)
+  local prefix = url_scheme_prefix(key)
+  if prefix == nil then return nil end
+  local source = text or ""
+  if source == "" then return "" end
+  if source:sub(-1) == "\n" then source = source:sub(1, -2) end
+  local lines = {}
+  for line in (source .. "\n"):gmatch("(.-)\n") do
+    if line:lower():find(prefix, 1, true) then lines[#lines + 1] = line end
+  end
+  return table.concat(lines, "\n")
+end
+
 function Format.section_remove_whitespace_lines(text, key)
   local valid = { indent = true, trailing = true, tab = true,
     double_space = true, whitespace_only = true }

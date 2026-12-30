@@ -4,6 +4,11 @@
 
 ### Added
 
+- copy the current section body HTTP URL lines;
+- copy the current section body HTTPS URL lines;
+- copy the current section body FTP URL lines;
+- copy the current section body mailto lines;
+- copy the current section body file URL lines;
 - keep only current section body indented lines;
 - keep only current section body trailing-whitespace lines;
 - keep only current section body tab lines;

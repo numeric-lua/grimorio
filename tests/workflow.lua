@@ -491,6 +491,11 @@ local calls = {
   section_body_insert_tab_lines = 0,
   section_body_insert_double_space_lines = 0,
   section_body_insert_whitespace_only_lines = 0,
+  section_body_copy_http_url_lines = 0,
+  section_body_copy_https_url_lines = 0,
+  section_body_copy_ftp_url_lines = 0,
+  section_body_copy_mailto_url_lines = 0,
+  section_body_copy_file_url_lines = 0,
   section_body_copy_indented_lines = 0,
   section_body_copy_trailing_whitespace_lines = 0,
   section_body_copy_tab_lines = 0,
@@ -1492,6 +1497,11 @@ local app = {
   insert_section_body_tab_lines = function(self) calls.section_body_insert_tab_lines = calls.section_body_insert_tab_lines + 1 end,
   insert_section_body_double_space_lines = function(self) calls.section_body_insert_double_space_lines = calls.section_body_insert_double_space_lines + 1 end,
   insert_section_body_whitespace_only_lines = function(self) calls.section_body_insert_whitespace_only_lines = calls.section_body_insert_whitespace_only_lines + 1 end,
+  copy_section_body_http_url_lines = function(self) calls.section_body_copy_http_url_lines = calls.section_body_copy_http_url_lines + 1 end,
+  copy_section_body_https_url_lines = function(self) calls.section_body_copy_https_url_lines = calls.section_body_copy_https_url_lines + 1 end,
+  copy_section_body_ftp_url_lines = function(self) calls.section_body_copy_ftp_url_lines = calls.section_body_copy_ftp_url_lines + 1 end,
+  copy_section_body_mailto_url_lines = function(self) calls.section_body_copy_mailto_url_lines = calls.section_body_copy_mailto_url_lines + 1 end,
+  copy_section_body_file_url_lines = function(self) calls.section_body_copy_file_url_lines = calls.section_body_copy_file_url_lines + 1 end,
   copy_section_body_indented_lines = function(self) calls.section_body_copy_indented_lines = calls.section_body_copy_indented_lines + 1 end,
   copy_section_body_trailing_whitespace_lines = function(self) calls.section_body_copy_trailing_whitespace_lines = calls.section_body_copy_trailing_whitespace_lines + 1 end,
   copy_section_body_tab_lines = function(self) calls.section_body_copy_tab_lines = calls.section_body_copy_tab_lines + 1 end,
@@ -2976,6 +2986,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-indented-lines", "section-body-insert-trailing-whitespace-lines",
     "section-body-insert-tab-lines", "section-body-insert-double-space-lines",
     "section-body-insert-whitespace-only-lines",
+    "section-body-copy-http-url-lines", "section-body-copy-https-url-lines",
+    "section-body-copy-ftp-url-lines", "section-body-copy-mailto-url-lines",
+    "section-body-copy-file-url-lines",
     "section-body-copy-indented-lines", "section-body-copy-trailing-whitespace-lines",
     "section-body-copy-tab-lines", "section-body-copy-double-space-lines",
     "section-body-copy-whitespace-only-lines",
@@ -4870,6 +4883,17 @@ assert(calls.section_body_insert_indented_lines == 1 and
   calls.section_body_insert_double_space_lines == 1 and
   calls.section_body_insert_whitespace_only_lines == 1,
   "palette section-body whitespace line insertions are miswired")
+ui:run_palette_command("section-body-copy-http-url-lines")
+ui:run_palette_command("section-body-copy-https-url-lines")
+ui:run_palette_command("section-body-copy-ftp-url-lines")
+ui:run_palette_command("section-body-copy-mailto-url-lines")
+ui:run_palette_command("section-body-copy-file-url-lines")
+assert(calls.section_body_copy_http_url_lines == 1 and
+  calls.section_body_copy_https_url_lines == 1 and
+  calls.section_body_copy_ftp_url_lines == 1 and
+  calls.section_body_copy_mailto_url_lines == 1 and
+  calls.section_body_copy_file_url_lines == 1,
+  "palette section-body URL line copies are miswired")
 ui:run_palette_command("section-body-copy-indented-lines")
 ui:run_palette_command("section-body-copy-trailing-whitespace-lines")
 ui:run_palette_command("section-body-copy-tab-lines")

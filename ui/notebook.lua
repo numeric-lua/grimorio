@@ -1290,6 +1290,11 @@ function UI:palette_commands()
     { id = "section-body-insert-tab-lines", label = "Insert section body tab lines" },
     { id = "section-body-insert-double-space-lines", label = "Insert section body double-space lines" },
     { id = "section-body-insert-whitespace-only-lines", label = "Insert section body whitespace-only lines" },
+    { id = "section-body-copy-http-url-lines", label = "Copy section body HTTP URL lines" },
+    { id = "section-body-copy-https-url-lines", label = "Copy section body HTTPS URL lines" },
+    { id = "section-body-copy-ftp-url-lines", label = "Copy section body FTP URL lines" },
+    { id = "section-body-copy-mailto-url-lines", label = "Copy section body mailto lines" },
+    { id = "section-body-copy-file-url-lines", label = "Copy section body file URL lines" },
     { id = "section-body-copy-indented-lines", label = "Copy section body indented lines" },
     { id = "section-body-copy-trailing-whitespace-lines", label = "Copy section body trailing-whitespace lines" },
     { id = "section-body-copy-tab-lines", label = "Copy section body tab lines" },
@@ -3089,6 +3094,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_double_space_lines()
   elseif id == "section-body-insert-whitespace-only-lines" then
     self.app:insert_section_body_whitespace_only_lines()
+  elseif id == "section-body-copy-http-url-lines" then
+    self.app:copy_section_body_http_url_lines()
+  elseif id == "section-body-copy-https-url-lines" then
+    self.app:copy_section_body_https_url_lines()
+  elseif id == "section-body-copy-ftp-url-lines" then
+    self.app:copy_section_body_ftp_url_lines()
+  elseif id == "section-body-copy-mailto-url-lines" then
+    self.app:copy_section_body_mailto_url_lines()
+  elseif id == "section-body-copy-file-url-lines" then
+    self.app:copy_section_body_file_url_lines()
   elseif id == "section-body-copy-indented-lines" then
     self.app:copy_section_body_indented_lines()
   elseif id == "section-body-copy-trailing-whitespace-lines" then
