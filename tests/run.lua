@@ -1570,6 +1570,22 @@ test("removes lines by inline markup", function()
   eq(Format.section_remove_inline_markup_lines(text, "bogus"), nil)
 end)
 
+test("computes URL line percentages", function()
+  local text = table.concat({
+    "See http://example.com", "Use https://example.com", "Get ftp://host/file",
+    "Write mailto:user@example.com", "Open file:///tmp/data", "plain line",
+  }, "\n")
+  local stats = Format.section_url_line_percentages(text)
+  eq(math.abs(stats.http - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.https - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.ftp - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.mailto - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.file - 100 / 6) < 0.001, true)
+  stats = Format.section_url_line_percentages("")
+  eq(stats.http, 0)
+  eq(stats.file, 0)
+end)
+
 test("counts lines by URL scheme", function()
   local text = table.concat({
     "See http://example.com", "Use https://example.com", "Get ftp://host/file",

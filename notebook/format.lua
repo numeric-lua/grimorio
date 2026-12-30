@@ -3259,6 +3259,18 @@ local function url_scheme_prefix(key)
   return schemes[key]
 end
 
+function Format.section_url_line_percentages(text)
+  local counts = Format.section_url_line_counts(text)
+  local total = 0
+  for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+    if line:match("%S") then total = total + 1 end
+  end
+  for key, value in pairs(counts) do
+    counts[key] = total > 0 and value / total * 100 or 0
+  end
+  return counts
+end
+
 function Format.section_url_line_counts(text)
   local counts = {}
   for _, key in ipairs({ "http", "https", "ftp", "mailto", "file" }) do

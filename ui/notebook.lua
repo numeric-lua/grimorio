@@ -1290,6 +1290,11 @@ function UI:palette_commands()
     { id = "section-body-insert-tab-lines", label = "Insert section body tab lines" },
     { id = "section-body-insert-double-space-lines", label = "Insert section body double-space lines" },
     { id = "section-body-insert-whitespace-only-lines", label = "Insert section body whitespace-only lines" },
+    { id = "section-body-http-url-line-percentage", label = "Insert section body HTTP URL line percentage" },
+    { id = "section-body-https-url-line-percentage", label = "Insert section body HTTPS URL line percentage" },
+    { id = "section-body-ftp-url-line-percentage", label = "Insert section body FTP URL line percentage" },
+    { id = "section-body-mailto-url-line-percentage", label = "Insert section body mailto line percentage" },
+    { id = "section-body-file-url-line-percentage", label = "Insert section body file URL line percentage" },
     { id = "section-body-http-url-line-count", label = "Insert section body HTTP URL line count" },
     { id = "section-body-https-url-line-count", label = "Insert section body HTTPS URL line count" },
     { id = "section-body-ftp-url-line-count", label = "Insert section body FTP URL line count" },
@@ -3104,6 +3109,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_double_space_lines()
   elseif id == "section-body-insert-whitespace-only-lines" then
     self.app:insert_section_body_whitespace_only_lines()
+  elseif id == "section-body-http-url-line-percentage" then
+    self.app:insert_section_body_http_url_line_percentage()
+  elseif id == "section-body-https-url-line-percentage" then
+    self.app:insert_section_body_https_url_line_percentage()
+  elseif id == "section-body-ftp-url-line-percentage" then
+    self.app:insert_section_body_ftp_url_line_percentage()
+  elseif id == "section-body-mailto-url-line-percentage" then
+    self.app:insert_section_body_mailto_url_line_percentage()
+  elseif id == "section-body-file-url-line-percentage" then
+    self.app:insert_section_body_file_url_line_percentage()
   elseif id == "section-body-http-url-line-count" then
     self.app:insert_section_body_http_url_line_count()
   elseif id == "section-body-https-url-line-count" then

@@ -4,6 +4,11 @@
 
 ### Added
 
+- insert the current section body HTTP URL line percentage;
+- insert the current section body HTTPS URL line percentage;
+- insert the current section body FTP URL line percentage;
+- insert the current section body mailto line percentage;
+- insert the current section body file URL line percentage;
 - insert the current section body HTTP URL line count;
 - insert the current section body HTTPS URL line count;
 - insert the current section body FTP URL line count;
