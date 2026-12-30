@@ -1570,6 +1570,22 @@ test("removes lines by inline markup", function()
   eq(Format.section_remove_inline_markup_lines(text, "bogus"), nil)
 end)
 
+test("counts lines by URL scheme", function()
+  local text = table.concat({
+    "See http://example.com", "Use https://example.com", "Get ftp://host/file",
+    "Write mailto:user@example.com", "Open file:///tmp/data", "plain line",
+  }, "\n")
+  local counts = Format.section_url_line_counts(text)
+  eq(counts.http, 1)
+  eq(counts.https, 1)
+  eq(counts.ftp, 1)
+  eq(counts.mailto, 1)
+  eq(counts.file, 1)
+  counts = Format.section_url_line_counts("")
+  eq(counts.http, 0)
+  eq(counts.file, 0)
+end)
+
 test("filters lines by URL scheme", function()
   local lines = {
     "See http://example.com", "Use https://example.com", "Get ftp://host/file",

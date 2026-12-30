@@ -4,6 +4,11 @@
 
 ### Added
 
+- insert the current section body HTTP URL line count;
+- insert the current section body HTTPS URL line count;
+- insert the current section body FTP URL line count;
+- insert the current section body mailto line count;
+- insert the current section body file URL line count;
 - insert the current section body HTTP URL lines;
 - insert the current section body HTTPS URL lines;
 - insert the current section body FTP URL lines;

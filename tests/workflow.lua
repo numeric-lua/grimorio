@@ -491,6 +491,11 @@ local calls = {
   section_body_insert_tab_lines = 0,
   section_body_insert_double_space_lines = 0,
   section_body_insert_whitespace_only_lines = 0,
+  section_body_http_url_line_count = 0,
+  section_body_https_url_line_count = 0,
+  section_body_ftp_url_line_count = 0,
+  section_body_mailto_url_line_count = 0,
+  section_body_file_url_line_count = 0,
   section_body_insert_http_url_lines = 0,
   section_body_insert_https_url_lines = 0,
   section_body_insert_ftp_url_lines = 0,
@@ -1502,6 +1507,11 @@ local app = {
   insert_section_body_tab_lines = function(self) calls.section_body_insert_tab_lines = calls.section_body_insert_tab_lines + 1 end,
   insert_section_body_double_space_lines = function(self) calls.section_body_insert_double_space_lines = calls.section_body_insert_double_space_lines + 1 end,
   insert_section_body_whitespace_only_lines = function(self) calls.section_body_insert_whitespace_only_lines = calls.section_body_insert_whitespace_only_lines + 1 end,
+  insert_section_body_http_url_line_count = function(self) calls.section_body_http_url_line_count = calls.section_body_http_url_line_count + 1 end,
+  insert_section_body_https_url_line_count = function(self) calls.section_body_https_url_line_count = calls.section_body_https_url_line_count + 1 end,
+  insert_section_body_ftp_url_line_count = function(self) calls.section_body_ftp_url_line_count = calls.section_body_ftp_url_line_count + 1 end,
+  insert_section_body_mailto_url_line_count = function(self) calls.section_body_mailto_url_line_count = calls.section_body_mailto_url_line_count + 1 end,
+  insert_section_body_file_url_line_count = function(self) calls.section_body_file_url_line_count = calls.section_body_file_url_line_count + 1 end,
   insert_section_body_http_url_lines = function(self) calls.section_body_insert_http_url_lines = calls.section_body_insert_http_url_lines + 1 end,
   insert_section_body_https_url_lines = function(self) calls.section_body_insert_https_url_lines = calls.section_body_insert_https_url_lines + 1 end,
   insert_section_body_ftp_url_lines = function(self) calls.section_body_insert_ftp_url_lines = calls.section_body_insert_ftp_url_lines + 1 end,
@@ -2996,6 +3006,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-indented-lines", "section-body-insert-trailing-whitespace-lines",
     "section-body-insert-tab-lines", "section-body-insert-double-space-lines",
     "section-body-insert-whitespace-only-lines",
+    "section-body-http-url-line-count", "section-body-https-url-line-count",
+    "section-body-ftp-url-line-count", "section-body-mailto-url-line-count",
+    "section-body-file-url-line-count",
     "section-body-insert-http-url-lines", "section-body-insert-https-url-lines",
     "section-body-insert-ftp-url-lines", "section-body-insert-mailto-url-lines",
     "section-body-insert-file-url-lines",
@@ -4896,6 +4909,17 @@ assert(calls.section_body_insert_indented_lines == 1 and
   calls.section_body_insert_double_space_lines == 1 and
   calls.section_body_insert_whitespace_only_lines == 1,
   "palette section-body whitespace line insertions are miswired")
+ui:run_palette_command("section-body-http-url-line-count")
+ui:run_palette_command("section-body-https-url-line-count")
+ui:run_palette_command("section-body-ftp-url-line-count")
+ui:run_palette_command("section-body-mailto-url-line-count")
+ui:run_palette_command("section-body-file-url-line-count")
+assert(calls.section_body_http_url_line_count == 1 and
+  calls.section_body_https_url_line_count == 1 and
+  calls.section_body_ftp_url_line_count == 1 and
+  calls.section_body_mailto_url_line_count == 1 and
+  calls.section_body_file_url_line_count == 1,
+  "palette section-body URL line counts are miswired")
 ui:run_palette_command("section-body-insert-http-url-lines")
 ui:run_palette_command("section-body-insert-https-url-lines")
 ui:run_palette_command("section-body-insert-ftp-url-lines")
