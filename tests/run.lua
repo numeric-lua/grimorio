@@ -520,6 +520,19 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("keeps lines by whitespace in place", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\n## B\n  indented\nplain\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:keep_current_section_body_whitespace_band("indent"), true)
+  eq(cell.source, "# A\n## B\n  indented\n# C\nend")
+  eq(notebook:keep_current_section_body_whitespace_band("tab"), false)
+end)
+
 test("removes lines by whitespace in place", function()
   local Notebook = require("notebook.model")
   local source = "# A\n## B\n  indented\nplain\n# C\nend"

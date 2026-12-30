@@ -466,6 +466,11 @@ local calls = {
   section_body_insert_apostrophe_words = 0,
   section_body_insert_dotted_words = 0,
   section_body_insert_slashed_words = 0,
+  section_body_keep_indented_lines = 0,
+  section_body_keep_trailing_whitespace_lines = 0,
+  section_body_keep_tab_lines = 0,
+  section_body_keep_double_space_lines = 0,
+  section_body_keep_whitespace_only_lines = 0,
   section_body_remove_indented_lines = 0,
   section_body_remove_trailing_whitespace_lines = 0,
   section_body_remove_tab_lines = 0,
@@ -1462,6 +1467,11 @@ local app = {
   insert_section_body_apostrophe_words = function(self) calls.section_body_insert_apostrophe_words = calls.section_body_insert_apostrophe_words + 1 end,
   insert_section_body_dotted_words = function(self) calls.section_body_insert_dotted_words = calls.section_body_insert_dotted_words + 1 end,
   insert_section_body_slashed_words = function(self) calls.section_body_insert_slashed_words = calls.section_body_insert_slashed_words + 1 end,
+  keep_section_body_indented_lines = function(self) calls.section_body_keep_indented_lines = calls.section_body_keep_indented_lines + 1 end,
+  keep_section_body_trailing_whitespace_lines = function(self) calls.section_body_keep_trailing_whitespace_lines = calls.section_body_keep_trailing_whitespace_lines + 1 end,
+  keep_section_body_tab_lines = function(self) calls.section_body_keep_tab_lines = calls.section_body_keep_tab_lines + 1 end,
+  keep_section_body_double_space_lines = function(self) calls.section_body_keep_double_space_lines = calls.section_body_keep_double_space_lines + 1 end,
+  keep_section_body_whitespace_only_lines = function(self) calls.section_body_keep_whitespace_only_lines = calls.section_body_keep_whitespace_only_lines + 1 end,
   remove_section_body_indented_lines = function(self) calls.section_body_remove_indented_lines = calls.section_body_remove_indented_lines + 1 end,
   remove_section_body_trailing_whitespace_lines = function(self) calls.section_body_remove_trailing_whitespace_lines = calls.section_body_remove_trailing_whitespace_lines + 1 end,
   remove_section_body_tab_lines = function(self) calls.section_body_remove_tab_lines = calls.section_body_remove_tab_lines + 1 end,
@@ -2951,6 +2961,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-hyphenated-words", "section-body-insert-underscored-words",
     "section-body-insert-apostrophe-words", "section-body-insert-dotted-words",
     "section-body-insert-slashed-words",
+    "section-body-keep-indented-lines", "section-body-keep-trailing-whitespace-lines",
+    "section-body-keep-tab-lines", "section-body-keep-double-space-lines",
+    "section-body-keep-whitespace-only-lines",
     "section-body-remove-indented-lines", "section-body-remove-trailing-whitespace-lines",
     "section-body-remove-tab-lines", "section-body-remove-double-space-lines",
     "section-body-remove-whitespace-only-lines",
@@ -4802,6 +4815,17 @@ assert(calls.section_body_insert_hyphenated_words == 1 and
   calls.section_body_insert_dotted_words == 1 and
   calls.section_body_insert_slashed_words == 1,
   "palette section-body symbol word insertions are miswired")
+ui:run_palette_command("section-body-keep-indented-lines")
+ui:run_palette_command("section-body-keep-trailing-whitespace-lines")
+ui:run_palette_command("section-body-keep-tab-lines")
+ui:run_palette_command("section-body-keep-double-space-lines")
+ui:run_palette_command("section-body-keep-whitespace-only-lines")
+assert(calls.section_body_keep_indented_lines == 1 and
+  calls.section_body_keep_trailing_whitespace_lines == 1 and
+  calls.section_body_keep_tab_lines == 1 and
+  calls.section_body_keep_double_space_lines == 1 and
+  calls.section_body_keep_whitespace_only_lines == 1,
+  "palette section-body whitespace line keeps are miswired")
 ui:run_palette_command("section-body-remove-indented-lines")
 ui:run_palette_command("section-body-remove-trailing-whitespace-lines")
 ui:run_palette_command("section-body-remove-tab-lines")

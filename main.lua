@@ -4212,6 +4212,31 @@ function App:insert_section_body_slashed_words()
     "section body slashed words")
 end
 
+function App:keep_section_body_whitespace_lines(key, label)
+  local changed = self:notebook():keep_current_section_body_whitespace_band(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:keep_section_body_indented_lines()
+  self:keep_section_body_whitespace_lines("indent", "kept only indented lines")
+end
+function App:keep_section_body_trailing_whitespace_lines()
+  self:keep_section_body_whitespace_lines("trailing",
+    "kept only trailing-whitespace lines")
+end
+function App:keep_section_body_tab_lines()
+  self:keep_section_body_whitespace_lines("tab", "kept only tab lines")
+end
+function App:keep_section_body_double_space_lines()
+  self:keep_section_body_whitespace_lines("double_space",
+    "kept only double-space lines")
+end
+function App:keep_section_body_whitespace_only_lines()
+  self:keep_section_body_whitespace_lines("whitespace_only",
+    "kept only whitespace-only lines")
+end
+
 function App:remove_section_body_whitespace_lines(key, label)
   local changed = self:notebook():remove_current_section_body_whitespace_band(key)
   self.status = changed and ("section body " .. label) or

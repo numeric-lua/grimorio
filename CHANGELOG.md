@@ -4,6 +4,11 @@
 
 ### Added
 
+- keep only current section body indented lines;
+- keep only current section body trailing-whitespace lines;
+- keep only current section body tab lines;
+- keep only current section body double-space lines;
+- keep only current section body whitespace-only lines;
 - remove the current section body indented lines;
 - remove the current section body trailing-whitespace lines;
 - remove the current section body tab lines;
