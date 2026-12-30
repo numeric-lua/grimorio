@@ -520,6 +520,19 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("removes lines by whitespace in place", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\n## B\n  indented\nplain\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:remove_current_section_body_whitespace_band("indent"), true)
+  eq(cell.source, "# A\n## B\nplain\n# C\nend")
+  eq(notebook:remove_current_section_body_whitespace_band("indent"), false)
+end)
+
 test("keeps words by symbol in place", function()
   local Notebook = require("notebook.model")
   local source = "# A\n## B\nwell-known plain\n# C\nend"
@@ -1542,6 +1555,18 @@ test("removes lines by inline markup", function()
   eq(Format.section_remove_inline_markup_lines(text, "emphasis"),
     table.concat({ lines[1], lines[2], lines[3], lines[4], "plain line" }, "\n"))
   eq(Format.section_remove_inline_markup_lines(text, "bogus"), nil)
+end)
+
+test("removes lines by whitespace", function()
+  local lines = {
+    "  indented", "plain", "trailing   ", "with\ttab", "double  space", "   ",
+  }
+  local text = table.concat(lines, "\n")
+  eq(Format.section_remove_whitespace_lines(text, "indent"),
+    table.concat({ lines[2], lines[3], lines[4], lines[5], lines[6] }, "\n"))
+  eq(Format.section_remove_whitespace_lines(text, "whitespace_only"),
+    table.concat({ lines[1], lines[2], lines[3], lines[4], lines[5] }, "\n"))
+  eq(Format.section_remove_whitespace_lines(text, "bogus"), nil)
 end)
 
 test("computes line whitespace percentages", function()

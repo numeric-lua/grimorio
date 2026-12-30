@@ -1265,6 +1265,11 @@ function UI:palette_commands()
     { id = "section-body-insert-apostrophe-words", label = "Insert section body apostrophe words" },
     { id = "section-body-insert-dotted-words", label = "Insert section body dotted words" },
     { id = "section-body-insert-slashed-words", label = "Insert section body slashed words" },
+    { id = "section-body-remove-indented-lines", label = "Remove section body indented lines" },
+    { id = "section-body-remove-trailing-whitespace-lines", label = "Remove section body trailing-whitespace lines" },
+    { id = "section-body-remove-tab-lines", label = "Remove section body tab lines" },
+    { id = "section-body-remove-double-space-lines", label = "Remove section body double-space lines" },
+    { id = "section-body-remove-whitespace-only-lines", label = "Remove section body whitespace-only lines" },
     { id = "section-body-indented-line-percentage", label = "Insert section body indented line percentage" },
     { id = "section-body-trailing-whitespace-line-percentage", label = "Insert section body trailing-whitespace line percentage" },
     { id = "section-body-tab-line-percentage", label = "Insert section body tab line percentage" },
@@ -3029,6 +3034,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_dotted_words()
   elseif id == "section-body-insert-slashed-words" then
     self.app:insert_section_body_slashed_words()
+  elseif id == "section-body-remove-indented-lines" then
+    self.app:remove_section_body_indented_lines()
+  elseif id == "section-body-remove-trailing-whitespace-lines" then
+    self.app:remove_section_body_trailing_whitespace_lines()
+  elseif id == "section-body-remove-tab-lines" then
+    self.app:remove_section_body_tab_lines()
+  elseif id == "section-body-remove-double-space-lines" then
+    self.app:remove_section_body_double_space_lines()
+  elseif id == "section-body-remove-whitespace-only-lines" then
+    self.app:remove_section_body_whitespace_only_lines()
   elseif id == "section-body-indented-line-percentage" then
     self.app:insert_section_body_indented_line_percentage()
   elseif id == "section-body-trailing-whitespace-line-percentage" then

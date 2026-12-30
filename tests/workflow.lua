@@ -466,6 +466,11 @@ local calls = {
   section_body_insert_apostrophe_words = 0,
   section_body_insert_dotted_words = 0,
   section_body_insert_slashed_words = 0,
+  section_body_remove_indented_lines = 0,
+  section_body_remove_trailing_whitespace_lines = 0,
+  section_body_remove_tab_lines = 0,
+  section_body_remove_double_space_lines = 0,
+  section_body_remove_whitespace_only_lines = 0,
   section_body_indented_line_pct = 0,
   section_body_trailing_whitespace_line_pct = 0,
   section_body_tab_line_pct = 0,
@@ -1457,6 +1462,11 @@ local app = {
   insert_section_body_apostrophe_words = function(self) calls.section_body_insert_apostrophe_words = calls.section_body_insert_apostrophe_words + 1 end,
   insert_section_body_dotted_words = function(self) calls.section_body_insert_dotted_words = calls.section_body_insert_dotted_words + 1 end,
   insert_section_body_slashed_words = function(self) calls.section_body_insert_slashed_words = calls.section_body_insert_slashed_words + 1 end,
+  remove_section_body_indented_lines = function(self) calls.section_body_remove_indented_lines = calls.section_body_remove_indented_lines + 1 end,
+  remove_section_body_trailing_whitespace_lines = function(self) calls.section_body_remove_trailing_whitespace_lines = calls.section_body_remove_trailing_whitespace_lines + 1 end,
+  remove_section_body_tab_lines = function(self) calls.section_body_remove_tab_lines = calls.section_body_remove_tab_lines + 1 end,
+  remove_section_body_double_space_lines = function(self) calls.section_body_remove_double_space_lines = calls.section_body_remove_double_space_lines + 1 end,
+  remove_section_body_whitespace_only_lines = function(self) calls.section_body_remove_whitespace_only_lines = calls.section_body_remove_whitespace_only_lines + 1 end,
   insert_section_body_indented_line_percentage = function(self) calls.section_body_indented_line_pct = calls.section_body_indented_line_pct + 1 end,
   insert_section_body_trailing_whitespace_line_percentage = function(self) calls.section_body_trailing_whitespace_line_pct = calls.section_body_trailing_whitespace_line_pct + 1 end,
   insert_section_body_tab_line_percentage = function(self) calls.section_body_tab_line_pct = calls.section_body_tab_line_pct + 1 end,
@@ -2941,6 +2951,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-hyphenated-words", "section-body-insert-underscored-words",
     "section-body-insert-apostrophe-words", "section-body-insert-dotted-words",
     "section-body-insert-slashed-words",
+    "section-body-remove-indented-lines", "section-body-remove-trailing-whitespace-lines",
+    "section-body-remove-tab-lines", "section-body-remove-double-space-lines",
+    "section-body-remove-whitespace-only-lines",
     "section-body-indented-line-percentage", "section-body-trailing-whitespace-line-percentage",
     "section-body-tab-line-percentage", "section-body-double-space-line-percentage",
     "section-body-whitespace-only-line-percentage",
@@ -4789,6 +4802,17 @@ assert(calls.section_body_insert_hyphenated_words == 1 and
   calls.section_body_insert_dotted_words == 1 and
   calls.section_body_insert_slashed_words == 1,
   "palette section-body symbol word insertions are miswired")
+ui:run_palette_command("section-body-remove-indented-lines")
+ui:run_palette_command("section-body-remove-trailing-whitespace-lines")
+ui:run_palette_command("section-body-remove-tab-lines")
+ui:run_palette_command("section-body-remove-double-space-lines")
+ui:run_palette_command("section-body-remove-whitespace-only-lines")
+assert(calls.section_body_remove_indented_lines == 1 and
+  calls.section_body_remove_trailing_whitespace_lines == 1 and
+  calls.section_body_remove_tab_lines == 1 and
+  calls.section_body_remove_double_space_lines == 1 and
+  calls.section_body_remove_whitespace_only_lines == 1,
+  "palette section-body whitespace line removals are miswired")
 ui:run_palette_command("section-body-indented-line-percentage")
 ui:run_palette_command("section-body-trailing-whitespace-line-percentage")
 ui:run_palette_command("section-body-tab-line-percentage")

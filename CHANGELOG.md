@@ -4,6 +4,11 @@
 
 ### Added
 
+- remove the current section body indented lines;
+- remove the current section body trailing-whitespace lines;
+- remove the current section body tab lines;
+- remove the current section body double-space lines;
+- remove the current section body whitespace-only lines;
 - insert the current section body indented line percentage;
 - insert the current section body trailing-whitespace line percentage;
 - insert the current section body tab line percentage;

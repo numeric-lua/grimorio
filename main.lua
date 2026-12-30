@@ -4212,6 +4212,31 @@ function App:insert_section_body_slashed_words()
     "section body slashed words")
 end
 
+function App:remove_section_body_whitespace_lines(key, label)
+  local changed = self:notebook():remove_current_section_body_whitespace_band(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:remove_section_body_indented_lines()
+  self:remove_section_body_whitespace_lines("indent", "indented lines removed")
+end
+function App:remove_section_body_trailing_whitespace_lines()
+  self:remove_section_body_whitespace_lines("trailing",
+    "trailing-whitespace lines removed")
+end
+function App:remove_section_body_tab_lines()
+  self:remove_section_body_whitespace_lines("tab", "tab lines removed")
+end
+function App:remove_section_body_double_space_lines()
+  self:remove_section_body_whitespace_lines("double_space",
+    "double-space lines removed")
+end
+function App:remove_section_body_whitespace_only_lines()
+  self:remove_section_body_whitespace_lines("whitespace_only",
+    "whitespace-only lines removed")
+end
+
 function App:insert_section_body_whitespace_line_percentage(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
