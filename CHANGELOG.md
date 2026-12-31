@@ -4,6 +4,11 @@
 
 ### Added
 
+- insert the current section body period-ending sentences;
+- insert the current section body ellipsis-ending sentences;
+- insert the current section body question-ending sentences;
+- insert the current section body exclamation-ending sentences;
+- insert the current section body mixed-ending sentences;
 - copy the current section body period-ending sentences;
 - copy the current section body ellipsis-ending sentences;
 - copy the current section body question-ending sentences;
