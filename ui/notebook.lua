@@ -1315,6 +1315,11 @@ function UI:palette_commands()
     { id = "section-body-insert-ftp-url-lines", label = "Insert section body FTP URL lines" },
     { id = "section-body-insert-mailto-url-lines", label = "Insert section body mailto lines" },
     { id = "section-body-insert-file-url-lines", label = "Insert section body file URL lines" },
+    { id = "section-body-period-sentence-percentage", label = "Insert section body period-ending sentence percentage" },
+    { id = "section-body-ellipsis-sentence-percentage", label = "Insert section body ellipsis-ending sentence percentage" },
+    { id = "section-body-question-sentence-percentage", label = "Insert section body question-ending sentence percentage" },
+    { id = "section-body-exclamation-sentence-percentage", label = "Insert section body exclamation-ending sentence percentage" },
+    { id = "section-body-mixed-ending-sentence-percentage", label = "Insert section body mixed-ending sentence percentage" },
     { id = "section-body-period-sentence-count", label = "Insert section body period-ending sentence count" },
     { id = "section-body-ellipsis-sentence-count", label = "Insert section body ellipsis-ending sentence count" },
     { id = "section-body-question-sentence-count", label = "Insert section body question-ending sentence count" },
@@ -3184,6 +3189,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_mailto_url_lines()
   elseif id == "section-body-insert-file-url-lines" then
     self.app:insert_section_body_file_url_lines()
+  elseif id == "section-body-period-sentence-percentage" then
+    self.app:insert_section_body_period_sentence_percentage()
+  elseif id == "section-body-ellipsis-sentence-percentage" then
+    self.app:insert_section_body_ellipsis_sentence_percentage()
+  elseif id == "section-body-question-sentence-percentage" then
+    self.app:insert_section_body_question_sentence_percentage()
+  elseif id == "section-body-exclamation-sentence-percentage" then
+    self.app:insert_section_body_exclamation_sentence_percentage()
+  elseif id == "section-body-mixed-ending-sentence-percentage" then
+    self.app:insert_section_body_mixed_ending_sentence_percentage()
   elseif id == "section-body-period-sentence-count" then
     self.app:insert_section_body_period_sentence_count()
   elseif id == "section-body-ellipsis-sentence-count" then

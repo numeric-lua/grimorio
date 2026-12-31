@@ -4,6 +4,11 @@
 
 ### Added
 
+- insert the current section body period-ending sentence percentage;
+- insert the current section body ellipsis-ending sentence percentage;
+- insert the current section body question-ending sentence percentage;
+- insert the current section body exclamation-ending sentence percentage;
+- insert the current section body mixed-ending sentence percentage;
 - insert the current section body period-ending sentence count;
 - insert the current section body ellipsis-ending sentence count;
 - insert the current section body question-ending sentence count;

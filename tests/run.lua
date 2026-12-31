@@ -1597,6 +1597,19 @@ test("removes lines by inline markup", function()
   eq(Format.section_remove_inline_markup_lines(text, "bogus"), nil)
 end)
 
+test("computes sentence ending percentages", function()
+  local text = "Stop. Wait... Really? Wow! What?! Plain"
+  local stats = Format.section_sentence_ending_percentages(text)
+  eq(math.abs(stats.period - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.ellipsis - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.question - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.exclamation - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.mixed - 100 / 6) < 0.001, true)
+  stats = Format.section_sentence_ending_percentages("")
+  eq(stats.period, 0)
+  eq(stats.mixed, 0)
+end)
+
 test("counts sentences by ending punctuation", function()
   local text = "Stop. Wait... Really? Wow! What?! Plain"
   local counts = Format.section_sentence_ending_counts(text)

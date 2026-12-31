@@ -3601,6 +3601,15 @@ local function sentence_ending_kind(sentence)
   return nil
 end
 
+function Format.section_sentence_ending_percentages(text)
+  local counts = Format.section_sentence_ending_counts(text)
+  local total = #section_split_sentences(text)
+  for key, value in pairs(counts) do
+    counts[key] = total > 0 and value / total * 100 or 0
+  end
+  return counts
+end
+
 function Format.section_sentence_ending_counts(text)
   local counts = {}
   for _, key in ipairs({ "period", "ellipsis", "question", "exclamation",

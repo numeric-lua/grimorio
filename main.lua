@@ -4354,6 +4354,37 @@ function App:insert_section_body_whitespace_only_lines()
     "section body whitespace-only lines")
 end
 
+function App:insert_section_body_sentence_ending_percentage(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_sentence_ending_percentages(body)[key]
+  self:insert_snippet(string.format("%.1f%%", value), label)
+end
+
+function App:insert_section_body_period_sentence_percentage()
+  self:insert_section_body_sentence_ending_percentage("period",
+    "section body period-ending sentence percentage")
+end
+function App:insert_section_body_ellipsis_sentence_percentage()
+  self:insert_section_body_sentence_ending_percentage("ellipsis",
+    "section body ellipsis-ending sentence percentage")
+end
+function App:insert_section_body_question_sentence_percentage()
+  self:insert_section_body_sentence_ending_percentage("question",
+    "section body question-ending sentence percentage")
+end
+function App:insert_section_body_exclamation_sentence_percentage()
+  self:insert_section_body_sentence_ending_percentage("exclamation",
+    "section body exclamation-ending sentence percentage")
+end
+function App:insert_section_body_mixed_ending_sentence_percentage()
+  self:insert_section_body_sentence_ending_percentage("mixed",
+    "section body mixed-ending sentence percentage")
+end
+
 function App:insert_section_body_sentence_ending_count(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

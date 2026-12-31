@@ -516,6 +516,11 @@ local calls = {
   section_body_insert_ftp_url_lines = 0,
   section_body_insert_mailto_url_lines = 0,
   section_body_insert_file_url_lines = 0,
+  section_body_period_sentence_pct = 0,
+  section_body_ellipsis_sentence_pct = 0,
+  section_body_question_sentence_pct = 0,
+  section_body_exclamation_sentence_pct = 0,
+  section_body_mixed_ending_sentence_pct = 0,
   section_body_period_sentence_count = 0,
   section_body_ellipsis_sentence_count = 0,
   section_body_question_sentence_count = 0,
@@ -1562,6 +1567,11 @@ local app = {
   insert_section_body_ftp_url_lines = function(self) calls.section_body_insert_ftp_url_lines = calls.section_body_insert_ftp_url_lines + 1 end,
   insert_section_body_mailto_url_lines = function(self) calls.section_body_insert_mailto_url_lines = calls.section_body_insert_mailto_url_lines + 1 end,
   insert_section_body_file_url_lines = function(self) calls.section_body_insert_file_url_lines = calls.section_body_insert_file_url_lines + 1 end,
+  insert_section_body_period_sentence_percentage = function(self) calls.section_body_period_sentence_pct = calls.section_body_period_sentence_pct + 1 end,
+  insert_section_body_ellipsis_sentence_percentage = function(self) calls.section_body_ellipsis_sentence_pct = calls.section_body_ellipsis_sentence_pct + 1 end,
+  insert_section_body_question_sentence_percentage = function(self) calls.section_body_question_sentence_pct = calls.section_body_question_sentence_pct + 1 end,
+  insert_section_body_exclamation_sentence_percentage = function(self) calls.section_body_exclamation_sentence_pct = calls.section_body_exclamation_sentence_pct + 1 end,
+  insert_section_body_mixed_ending_sentence_percentage = function(self) calls.section_body_mixed_ending_sentence_pct = calls.section_body_mixed_ending_sentence_pct + 1 end,
   insert_section_body_period_sentence_count = function(self) calls.section_body_period_sentence_count = calls.section_body_period_sentence_count + 1 end,
   insert_section_body_ellipsis_sentence_count = function(self) calls.section_body_ellipsis_sentence_count = calls.section_body_ellipsis_sentence_count + 1 end,
   insert_section_body_question_sentence_count = function(self) calls.section_body_question_sentence_count = calls.section_body_question_sentence_count + 1 end,
@@ -3081,6 +3091,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-http-url-lines", "section-body-insert-https-url-lines",
     "section-body-insert-ftp-url-lines", "section-body-insert-mailto-url-lines",
     "section-body-insert-file-url-lines",
+    "section-body-period-sentence-percentage", "section-body-ellipsis-sentence-percentage",
+    "section-body-question-sentence-percentage", "section-body-exclamation-sentence-percentage",
+    "section-body-mixed-ending-sentence-percentage",
     "section-body-period-sentence-count", "section-body-ellipsis-sentence-count",
     "section-body-question-sentence-count", "section-body-exclamation-sentence-count",
     "section-body-mixed-ending-sentence-count",
@@ -5042,6 +5055,17 @@ assert(calls.section_body_insert_http_url_lines == 1 and
   calls.section_body_insert_mailto_url_lines == 1 and
   calls.section_body_insert_file_url_lines == 1,
   "palette section-body URL line insertions are miswired")
+ui:run_palette_command("section-body-period-sentence-percentage")
+ui:run_palette_command("section-body-ellipsis-sentence-percentage")
+ui:run_palette_command("section-body-question-sentence-percentage")
+ui:run_palette_command("section-body-exclamation-sentence-percentage")
+ui:run_palette_command("section-body-mixed-ending-sentence-percentage")
+assert(calls.section_body_period_sentence_pct == 1 and
+  calls.section_body_ellipsis_sentence_pct == 1 and
+  calls.section_body_question_sentence_pct == 1 and
+  calls.section_body_exclamation_sentence_pct == 1 and
+  calls.section_body_mixed_ending_sentence_pct == 1,
+  "palette section-body sentence ending percentages are miswired")
 ui:run_palette_command("section-body-period-sentence-count")
 ui:run_palette_command("section-body-ellipsis-sentence-count")
 ui:run_palette_command("section-body-question-sentence-count")
