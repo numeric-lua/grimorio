@@ -3588,6 +3588,31 @@ local function section_split_sentences(text)
   return sentences
 end
 
+local function sentence_ending_kind(sentence)
+  local mark = sentence:match("[%.%!%?]+$")
+  if mark == nil then return nil end
+  local question = mark:find("?", 1, true) ~= nil
+  local exclamation = mark:find("!", 1, true) ~= nil
+  if question and exclamation then return "mixed" end
+  if question then return "question" end
+  if exclamation then return "exclamation" end
+  if mark:match("^%.%.%.+$") then return "ellipsis" end
+  if mark == "." then return "period" end
+  return nil
+end
+
+function Format.section_sentences_with_ending(text, key)
+  local valid = { period = true, ellipsis = true, question = true,
+    exclamation = true, mixed = true }
+  if not valid[key] then return nil end
+  local result = {}
+  for _, sentence in ipairs(section_split_sentences(text)) do
+    if sentence_ending_kind(sentence) == key then result[#result + 1] = sentence end
+  end
+  return table.concat(result, "\n")
+end
+
+
 local function sentence_word_count_band(sentence)
   local words = select(2, sentence:gsub("%S+", ""))
   if words <= 5 then return "tiny"

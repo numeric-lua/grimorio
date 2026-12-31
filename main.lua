@@ -4354,6 +4354,40 @@ function App:insert_section_body_whitespace_only_lines()
     "section body whitespace-only lines")
 end
 
+function App:copy_section_body_sentences_with_ending(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local value = require("notebook.format").section_sentences_with_ending(body, key)
+  local ok = copy_text(value)
+  self.status = ok and ("copied section body " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_body_period_sentences()
+  return self:copy_section_body_sentences_with_ending("period",
+    "period-ending sentences")
+end
+function App:copy_section_body_ellipsis_sentences()
+  return self:copy_section_body_sentences_with_ending("ellipsis",
+    "ellipsis-ending sentences")
+end
+function App:copy_section_body_question_sentences()
+  return self:copy_section_body_sentences_with_ending("question",
+    "question-ending sentences")
+end
+function App:copy_section_body_exclamation_sentences()
+  return self:copy_section_body_sentences_with_ending("exclamation",
+    "exclamation-ending sentences")
+end
+function App:copy_section_body_mixed_ending_sentences()
+  return self:copy_section_body_sentences_with_ending("mixed",
+    "mixed-ending sentences")
+end
+
 function App:keep_section_body_url_lines(key, label)
   local changed = self:notebook():keep_current_section_body_url_band(key)
   self.status = changed and ("section body " .. label) or

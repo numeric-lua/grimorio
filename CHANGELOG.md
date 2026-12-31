@@ -4,6 +4,11 @@
 
 ### Added
 
+- copy the current section body period-ending sentences;
+- copy the current section body ellipsis-ending sentences;
+- copy the current section body question-ending sentences;
+- copy the current section body exclamation-ending sentences;
+- copy the current section body mixed-ending sentences;
 - keep only current section body HTTP URL lines;
 - keep only current section body HTTPS URL lines;
 - keep only current section body FTP URL lines;

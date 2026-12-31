@@ -516,6 +516,11 @@ local calls = {
   section_body_insert_ftp_url_lines = 0,
   section_body_insert_mailto_url_lines = 0,
   section_body_insert_file_url_lines = 0,
+  section_body_copy_period_sentences = 0,
+  section_body_copy_ellipsis_sentences = 0,
+  section_body_copy_question_sentences = 0,
+  section_body_copy_exclamation_sentences = 0,
+  section_body_copy_mixed_ending_sentences = 0,
   section_body_copy_http_url_lines = 0,
   section_body_copy_https_url_lines = 0,
   section_body_copy_ftp_url_lines = 0,
@@ -1547,6 +1552,11 @@ local app = {
   insert_section_body_ftp_url_lines = function(self) calls.section_body_insert_ftp_url_lines = calls.section_body_insert_ftp_url_lines + 1 end,
   insert_section_body_mailto_url_lines = function(self) calls.section_body_insert_mailto_url_lines = calls.section_body_insert_mailto_url_lines + 1 end,
   insert_section_body_file_url_lines = function(self) calls.section_body_insert_file_url_lines = calls.section_body_insert_file_url_lines + 1 end,
+  copy_section_body_period_sentences = function(self) calls.section_body_copy_period_sentences = calls.section_body_copy_period_sentences + 1 end,
+  copy_section_body_ellipsis_sentences = function(self) calls.section_body_copy_ellipsis_sentences = calls.section_body_copy_ellipsis_sentences + 1 end,
+  copy_section_body_question_sentences = function(self) calls.section_body_copy_question_sentences = calls.section_body_copy_question_sentences + 1 end,
+  copy_section_body_exclamation_sentences = function(self) calls.section_body_copy_exclamation_sentences = calls.section_body_copy_exclamation_sentences + 1 end,
+  copy_section_body_mixed_ending_sentences = function(self) calls.section_body_copy_mixed_ending_sentences = calls.section_body_copy_mixed_ending_sentences + 1 end,
   copy_section_body_http_url_lines = function(self) calls.section_body_copy_http_url_lines = calls.section_body_copy_http_url_lines + 1 end,
   copy_section_body_https_url_lines = function(self) calls.section_body_copy_https_url_lines = calls.section_body_copy_https_url_lines + 1 end,
   copy_section_body_ftp_url_lines = function(self) calls.section_body_copy_ftp_url_lines = calls.section_body_copy_ftp_url_lines + 1 end,
@@ -3051,6 +3061,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-http-url-lines", "section-body-insert-https-url-lines",
     "section-body-insert-ftp-url-lines", "section-body-insert-mailto-url-lines",
     "section-body-insert-file-url-lines",
+    "section-body-copy-period-sentences", "section-body-copy-ellipsis-sentences",
+    "section-body-copy-question-sentences", "section-body-copy-exclamation-sentences",
+    "section-body-copy-mixed-ending-sentences",
     "section-body-copy-http-url-lines", "section-body-copy-https-url-lines",
     "section-body-copy-ftp-url-lines", "section-body-copy-mailto-url-lines",
     "section-body-copy-file-url-lines",
@@ -5003,6 +5016,17 @@ assert(calls.section_body_insert_http_url_lines == 1 and
   calls.section_body_insert_mailto_url_lines == 1 and
   calls.section_body_insert_file_url_lines == 1,
   "palette section-body URL line insertions are miswired")
+ui:run_palette_command("section-body-copy-period-sentences")
+ui:run_palette_command("section-body-copy-ellipsis-sentences")
+ui:run_palette_command("section-body-copy-question-sentences")
+ui:run_palette_command("section-body-copy-exclamation-sentences")
+ui:run_palette_command("section-body-copy-mixed-ending-sentences")
+assert(calls.section_body_copy_period_sentences == 1 and
+  calls.section_body_copy_ellipsis_sentences == 1 and
+  calls.section_body_copy_question_sentences == 1 and
+  calls.section_body_copy_exclamation_sentences == 1 and
+  calls.section_body_copy_mixed_ending_sentences == 1,
+  "palette section-body sentence ending copies are miswired")
 ui:run_palette_command("section-body-copy-http-url-lines")
 ui:run_palette_command("section-body-copy-https-url-lines")
 ui:run_palette_command("section-body-copy-ftp-url-lines")

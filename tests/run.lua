@@ -1597,6 +1597,17 @@ test("removes lines by inline markup", function()
   eq(Format.section_remove_inline_markup_lines(text, "bogus"), nil)
 end)
 
+test("filters sentences by ending punctuation", function()
+  local text = "Stop. Wait... Really? Wow! What?! Plain"
+  eq(Format.section_sentences_with_ending(text, "period"), "Stop.")
+  eq(Format.section_sentences_with_ending(text, "ellipsis"), "Wait...")
+  eq(Format.section_sentences_with_ending(text, "question"), "Really?")
+  eq(Format.section_sentences_with_ending(text, "exclamation"), "Wow!")
+  eq(Format.section_sentences_with_ending(text, "mixed"), "What?!")
+  eq(Format.section_sentences_with_ending("", "period"), "")
+  eq(Format.section_sentences_with_ending(text, "bogus"), nil)
+end)
+
 test("removes lines by URL scheme", function()
   local lines = {
     "See http://example.com", "Use https://example.com", "Get ftp://host/file",
