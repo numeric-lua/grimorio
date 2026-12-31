@@ -520,6 +520,20 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("keeps lines by URL scheme in place", function()
+  local Notebook = require("notebook.model")
+  local link = "See https://example.com"
+  local source = "# A\n## B\n" .. link .. "\nplain\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:keep_current_section_body_url_band("https"), true)
+  eq(cell.source, "# A\n## B\n" .. link .. "\n# C\nend")
+  eq(notebook:keep_current_section_body_url_band("ftp"), false)
+end)
+
 test("removes lines by URL scheme in place", function()
   local Notebook = require("notebook.model")
   local source = "# A\n## B\nSee https://example.com\nplain\n# C\nend"

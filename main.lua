@@ -4354,6 +4354,28 @@ function App:insert_section_body_whitespace_only_lines()
     "section body whitespace-only lines")
 end
 
+function App:keep_section_body_url_lines(key, label)
+  local changed = self:notebook():keep_current_section_body_url_band(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:keep_section_body_http_url_lines()
+  self:keep_section_body_url_lines("http", "kept only HTTP URL lines")
+end
+function App:keep_section_body_https_url_lines()
+  self:keep_section_body_url_lines("https", "kept only HTTPS URL lines")
+end
+function App:keep_section_body_ftp_url_lines()
+  self:keep_section_body_url_lines("ftp", "kept only FTP URL lines")
+end
+function App:keep_section_body_mailto_url_lines()
+  self:keep_section_body_url_lines("mailto", "kept only mailto lines")
+end
+function App:keep_section_body_file_url_lines()
+  self:keep_section_body_url_lines("file", "kept only file URL lines")
+end
+
 function App:remove_section_body_url_lines(key, label)
   local changed = self:notebook():remove_current_section_body_url_band(key)
   self.status = changed and ("section body " .. label) or
