@@ -4,6 +4,11 @@
 
 ### Added
 
+- insert the current section body period-ending sentence count;
+- insert the current section body ellipsis-ending sentence count;
+- insert the current section body question-ending sentence count;
+- insert the current section body exclamation-ending sentence count;
+- insert the current section body mixed-ending sentence count;
 - insert the current section body period-ending sentences;
 - insert the current section body ellipsis-ending sentences;
 - insert the current section body question-ending sentences;

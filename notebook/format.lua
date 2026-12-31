@@ -3601,6 +3601,17 @@ local function sentence_ending_kind(sentence)
   return nil
 end
 
+function Format.section_sentence_ending_counts(text)
+  local counts = {}
+  for _, key in ipairs({ "period", "ellipsis", "question", "exclamation",
+    "mixed" }) do
+    local sentences = Format.section_sentences_with_ending(text, key)
+    counts[key] = sentences == "" and 0 or
+      select(2, sentences:gsub("\n", "")) + 1
+  end
+  return counts
+end
+
 function Format.section_sentences_with_ending(text, key)
   local valid = { period = true, ellipsis = true, question = true,
     exclamation = true, mixed = true }

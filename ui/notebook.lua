@@ -1315,6 +1315,11 @@ function UI:palette_commands()
     { id = "section-body-insert-ftp-url-lines", label = "Insert section body FTP URL lines" },
     { id = "section-body-insert-mailto-url-lines", label = "Insert section body mailto lines" },
     { id = "section-body-insert-file-url-lines", label = "Insert section body file URL lines" },
+    { id = "section-body-period-sentence-count", label = "Insert section body period-ending sentence count" },
+    { id = "section-body-ellipsis-sentence-count", label = "Insert section body ellipsis-ending sentence count" },
+    { id = "section-body-question-sentence-count", label = "Insert section body question-ending sentence count" },
+    { id = "section-body-exclamation-sentence-count", label = "Insert section body exclamation-ending sentence count" },
+    { id = "section-body-mixed-ending-sentence-count", label = "Insert section body mixed-ending sentence count" },
     { id = "section-body-insert-period-sentences", label = "Insert section body period-ending sentences" },
     { id = "section-body-insert-ellipsis-sentences", label = "Insert section body ellipsis-ending sentences" },
     { id = "section-body-insert-question-sentences", label = "Insert section body question-ending sentences" },
@@ -3179,6 +3184,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_mailto_url_lines()
   elseif id == "section-body-insert-file-url-lines" then
     self.app:insert_section_body_file_url_lines()
+  elseif id == "section-body-period-sentence-count" then
+    self.app:insert_section_body_period_sentence_count()
+  elseif id == "section-body-ellipsis-sentence-count" then
+    self.app:insert_section_body_ellipsis_sentence_count()
+  elseif id == "section-body-question-sentence-count" then
+    self.app:insert_section_body_question_sentence_count()
+  elseif id == "section-body-exclamation-sentence-count" then
+    self.app:insert_section_body_exclamation_sentence_count()
+  elseif id == "section-body-mixed-ending-sentence-count" then
+    self.app:insert_section_body_mixed_ending_sentence_count()
   elseif id == "section-body-insert-period-sentences" then
     self.app:insert_section_body_period_sentences()
   elseif id == "section-body-insert-ellipsis-sentences" then

@@ -516,6 +516,11 @@ local calls = {
   section_body_insert_ftp_url_lines = 0,
   section_body_insert_mailto_url_lines = 0,
   section_body_insert_file_url_lines = 0,
+  section_body_period_sentence_count = 0,
+  section_body_ellipsis_sentence_count = 0,
+  section_body_question_sentence_count = 0,
+  section_body_exclamation_sentence_count = 0,
+  section_body_mixed_ending_sentence_count = 0,
   section_body_insert_period_sentences = 0,
   section_body_insert_ellipsis_sentences = 0,
   section_body_insert_question_sentences = 0,
@@ -1557,6 +1562,11 @@ local app = {
   insert_section_body_ftp_url_lines = function(self) calls.section_body_insert_ftp_url_lines = calls.section_body_insert_ftp_url_lines + 1 end,
   insert_section_body_mailto_url_lines = function(self) calls.section_body_insert_mailto_url_lines = calls.section_body_insert_mailto_url_lines + 1 end,
   insert_section_body_file_url_lines = function(self) calls.section_body_insert_file_url_lines = calls.section_body_insert_file_url_lines + 1 end,
+  insert_section_body_period_sentence_count = function(self) calls.section_body_period_sentence_count = calls.section_body_period_sentence_count + 1 end,
+  insert_section_body_ellipsis_sentence_count = function(self) calls.section_body_ellipsis_sentence_count = calls.section_body_ellipsis_sentence_count + 1 end,
+  insert_section_body_question_sentence_count = function(self) calls.section_body_question_sentence_count = calls.section_body_question_sentence_count + 1 end,
+  insert_section_body_exclamation_sentence_count = function(self) calls.section_body_exclamation_sentence_count = calls.section_body_exclamation_sentence_count + 1 end,
+  insert_section_body_mixed_ending_sentence_count = function(self) calls.section_body_mixed_ending_sentence_count = calls.section_body_mixed_ending_sentence_count + 1 end,
   insert_section_body_period_sentences = function(self) calls.section_body_insert_period_sentences = calls.section_body_insert_period_sentences + 1 end,
   insert_section_body_ellipsis_sentences = function(self) calls.section_body_insert_ellipsis_sentences = calls.section_body_insert_ellipsis_sentences + 1 end,
   insert_section_body_question_sentences = function(self) calls.section_body_insert_question_sentences = calls.section_body_insert_question_sentences + 1 end,
@@ -3071,6 +3081,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-http-url-lines", "section-body-insert-https-url-lines",
     "section-body-insert-ftp-url-lines", "section-body-insert-mailto-url-lines",
     "section-body-insert-file-url-lines",
+    "section-body-period-sentence-count", "section-body-ellipsis-sentence-count",
+    "section-body-question-sentence-count", "section-body-exclamation-sentence-count",
+    "section-body-mixed-ending-sentence-count",
     "section-body-insert-period-sentences", "section-body-insert-ellipsis-sentences",
     "section-body-insert-question-sentences", "section-body-insert-exclamation-sentences",
     "section-body-insert-mixed-ending-sentences",
@@ -5029,6 +5042,17 @@ assert(calls.section_body_insert_http_url_lines == 1 and
   calls.section_body_insert_mailto_url_lines == 1 and
   calls.section_body_insert_file_url_lines == 1,
   "palette section-body URL line insertions are miswired")
+ui:run_palette_command("section-body-period-sentence-count")
+ui:run_palette_command("section-body-ellipsis-sentence-count")
+ui:run_palette_command("section-body-question-sentence-count")
+ui:run_palette_command("section-body-exclamation-sentence-count")
+ui:run_palette_command("section-body-mixed-ending-sentence-count")
+assert(calls.section_body_period_sentence_count == 1 and
+  calls.section_body_ellipsis_sentence_count == 1 and
+  calls.section_body_question_sentence_count == 1 and
+  calls.section_body_exclamation_sentence_count == 1 and
+  calls.section_body_mixed_ending_sentence_count == 1,
+  "palette section-body sentence ending counts are miswired")
 ui:run_palette_command("section-body-insert-period-sentences")
 ui:run_palette_command("section-body-insert-ellipsis-sentences")
 ui:run_palette_command("section-body-insert-question-sentences")

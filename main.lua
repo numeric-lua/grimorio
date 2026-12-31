@@ -4354,6 +4354,37 @@ function App:insert_section_body_whitespace_only_lines()
     "section body whitespace-only lines")
 end
 
+function App:insert_section_body_sentence_ending_count(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_sentence_ending_counts(body)[key]
+  self:insert_snippet(tostring(value), label)
+end
+
+function App:insert_section_body_period_sentence_count()
+  self:insert_section_body_sentence_ending_count("period",
+    "section body period-ending sentence count")
+end
+function App:insert_section_body_ellipsis_sentence_count()
+  self:insert_section_body_sentence_ending_count("ellipsis",
+    "section body ellipsis-ending sentence count")
+end
+function App:insert_section_body_question_sentence_count()
+  self:insert_section_body_sentence_ending_count("question",
+    "section body question-ending sentence count")
+end
+function App:insert_section_body_exclamation_sentence_count()
+  self:insert_section_body_sentence_ending_count("exclamation",
+    "section body exclamation-ending sentence count")
+end
+function App:insert_section_body_mixed_ending_sentence_count()
+  self:insert_section_body_sentence_ending_count("mixed",
+    "section body mixed-ending sentence count")
+end
+
 function App:insert_section_body_sentences_with_ending(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
