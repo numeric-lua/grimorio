@@ -520,6 +520,19 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("removes sentences by ending punctuation in place", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\n## B\nStop. Wait?\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:remove_current_section_body_sentence_ending_band("period"), true)
+  eq(cell.source, "# A\n## B\nWait?\n# C\nend")
+  eq(notebook:remove_current_section_body_sentence_ending_band("period"), false)
+end)
+
 test("keeps lines by URL scheme in place", function()
   local Notebook = require("notebook.model")
   local link = "See https://example.com"
@@ -1595,6 +1608,15 @@ test("removes lines by inline markup", function()
   eq(Format.section_remove_inline_markup_lines(text, "emphasis"),
     table.concat({ lines[1], lines[2], lines[3], lines[4], "plain line" }, "\n"))
   eq(Format.section_remove_inline_markup_lines(text, "bogus"), nil)
+end)
+
+test("removes sentences by ending punctuation", function()
+  local text = "Stop. Wait... Really? Wow! What?! Plain"
+  eq(Format.section_remove_sentences_with_ending(text, "period"),
+    "Wait... Really? Wow! What?! Plain")
+  eq(Format.section_remove_sentences_with_ending(text, "mixed"),
+    "Stop. Wait... Really? Wow! Plain")
+  eq(Format.section_remove_sentences_with_ending(text, "bogus"), nil)
 end)
 
 test("computes sentence ending percentages", function()

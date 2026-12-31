@@ -3601,6 +3601,17 @@ local function sentence_ending_kind(sentence)
   return nil
 end
 
+function Format.section_remove_sentences_with_ending(text, key)
+  local valid = { period = true, ellipsis = true, question = true,
+    exclamation = true, mixed = true }
+  if not valid[key] then return nil end
+  local result = {}
+  for _, sentence in ipairs(section_split_sentences(text)) do
+    if sentence_ending_kind(sentence) ~= key then result[#result + 1] = sentence end
+  end
+  return table.concat(result, " ")
+end
+
 function Format.section_sentence_ending_percentages(text)
   local counts = Format.section_sentence_ending_counts(text)
   local total = #section_split_sentences(text)

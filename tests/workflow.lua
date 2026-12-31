@@ -516,6 +516,11 @@ local calls = {
   section_body_insert_ftp_url_lines = 0,
   section_body_insert_mailto_url_lines = 0,
   section_body_insert_file_url_lines = 0,
+  section_body_remove_period_sentences = 0,
+  section_body_remove_ellipsis_sentences = 0,
+  section_body_remove_question_sentences = 0,
+  section_body_remove_exclamation_sentences = 0,
+  section_body_remove_mixed_ending_sentences = 0,
   section_body_period_sentence_pct = 0,
   section_body_ellipsis_sentence_pct = 0,
   section_body_question_sentence_pct = 0,
@@ -1567,6 +1572,11 @@ local app = {
   insert_section_body_ftp_url_lines = function(self) calls.section_body_insert_ftp_url_lines = calls.section_body_insert_ftp_url_lines + 1 end,
   insert_section_body_mailto_url_lines = function(self) calls.section_body_insert_mailto_url_lines = calls.section_body_insert_mailto_url_lines + 1 end,
   insert_section_body_file_url_lines = function(self) calls.section_body_insert_file_url_lines = calls.section_body_insert_file_url_lines + 1 end,
+  remove_section_body_period_sentences = function(self) calls.section_body_remove_period_sentences = calls.section_body_remove_period_sentences + 1 end,
+  remove_section_body_ellipsis_sentences = function(self) calls.section_body_remove_ellipsis_sentences = calls.section_body_remove_ellipsis_sentences + 1 end,
+  remove_section_body_question_sentences = function(self) calls.section_body_remove_question_sentences = calls.section_body_remove_question_sentences + 1 end,
+  remove_section_body_exclamation_sentences = function(self) calls.section_body_remove_exclamation_sentences = calls.section_body_remove_exclamation_sentences + 1 end,
+  remove_section_body_mixed_ending_sentences = function(self) calls.section_body_remove_mixed_ending_sentences = calls.section_body_remove_mixed_ending_sentences + 1 end,
   insert_section_body_period_sentence_percentage = function(self) calls.section_body_period_sentence_pct = calls.section_body_period_sentence_pct + 1 end,
   insert_section_body_ellipsis_sentence_percentage = function(self) calls.section_body_ellipsis_sentence_pct = calls.section_body_ellipsis_sentence_pct + 1 end,
   insert_section_body_question_sentence_percentage = function(self) calls.section_body_question_sentence_pct = calls.section_body_question_sentence_pct + 1 end,
@@ -3091,6 +3101,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-http-url-lines", "section-body-insert-https-url-lines",
     "section-body-insert-ftp-url-lines", "section-body-insert-mailto-url-lines",
     "section-body-insert-file-url-lines",
+    "section-body-remove-period-sentences", "section-body-remove-ellipsis-sentences",
+    "section-body-remove-question-sentences", "section-body-remove-exclamation-sentences",
+    "section-body-remove-mixed-ending-sentences",
     "section-body-period-sentence-percentage", "section-body-ellipsis-sentence-percentage",
     "section-body-question-sentence-percentage", "section-body-exclamation-sentence-percentage",
     "section-body-mixed-ending-sentence-percentage",
@@ -5055,6 +5068,17 @@ assert(calls.section_body_insert_http_url_lines == 1 and
   calls.section_body_insert_mailto_url_lines == 1 and
   calls.section_body_insert_file_url_lines == 1,
   "palette section-body URL line insertions are miswired")
+ui:run_palette_command("section-body-remove-period-sentences")
+ui:run_palette_command("section-body-remove-ellipsis-sentences")
+ui:run_palette_command("section-body-remove-question-sentences")
+ui:run_palette_command("section-body-remove-exclamation-sentences")
+ui:run_palette_command("section-body-remove-mixed-ending-sentences")
+assert(calls.section_body_remove_period_sentences == 1 and
+  calls.section_body_remove_ellipsis_sentences == 1 and
+  calls.section_body_remove_question_sentences == 1 and
+  calls.section_body_remove_exclamation_sentences == 1 and
+  calls.section_body_remove_mixed_ending_sentences == 1,
+  "palette section-body sentence ending removals are miswired")
 ui:run_palette_command("section-body-period-sentence-percentage")
 ui:run_palette_command("section-body-ellipsis-sentence-percentage")
 ui:run_palette_command("section-body-question-sentence-percentage")

@@ -4354,6 +4354,33 @@ function App:insert_section_body_whitespace_only_lines()
     "section body whitespace-only lines")
 end
 
+function App:remove_section_body_sentences_with_ending(key, label)
+  local changed = self:notebook():remove_current_section_body_sentence_ending_band(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:remove_section_body_period_sentences()
+  self:remove_section_body_sentences_with_ending("period",
+    "period-ending sentences removed")
+end
+function App:remove_section_body_ellipsis_sentences()
+  self:remove_section_body_sentences_with_ending("ellipsis",
+    "ellipsis-ending sentences removed")
+end
+function App:remove_section_body_question_sentences()
+  self:remove_section_body_sentences_with_ending("question",
+    "question-ending sentences removed")
+end
+function App:remove_section_body_exclamation_sentences()
+  self:remove_section_body_sentences_with_ending("exclamation",
+    "exclamation-ending sentences removed")
+end
+function App:remove_section_body_mixed_ending_sentences()
+  self:remove_section_body_sentences_with_ending("mixed",
+    "mixed-ending sentences removed")
+end
+
 function App:insert_section_body_sentence_ending_percentage(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
