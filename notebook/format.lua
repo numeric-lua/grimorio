@@ -3611,6 +3611,20 @@ local function list_line_matches(line, key)
   return nil
 end
 
+function Format.section_remove_list_lines(text, key)
+  local valid = { dash = true, asterisk = true, plus = true,
+    ordered_dot = true, ordered_paren = true }
+  if not valid[key] then return nil end
+  local source = text or ""
+  if source == "" then return "" end
+  if source:sub(-1) == "\n" then source = source:sub(1, -2) end
+  local lines = {}
+  for line in (source .. "\n"):gmatch("(.-)\n") do
+    if not list_line_matches(line, key) then lines[#lines + 1] = line end
+  end
+  return table.concat(lines, "\n")
+end
+
 function Format.section_list_line_percentages(text)
   local counts = Format.section_list_line_counts(text)
   local total = 0

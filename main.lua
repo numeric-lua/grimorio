@@ -4501,6 +4501,31 @@ function App:insert_section_body_mixed_ending_sentences()
     "section body mixed-ending sentences")
 end
 
+function App:remove_section_body_list_lines(key, label)
+  local changed = self:notebook():remove_current_section_body_list_band(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:remove_section_body_dash_list_lines()
+  self:remove_section_body_list_lines("dash", "dash list lines removed")
+end
+function App:remove_section_body_asterisk_list_lines()
+  self:remove_section_body_list_lines("asterisk",
+    "asterisk list lines removed")
+end
+function App:remove_section_body_plus_list_lines()
+  self:remove_section_body_list_lines("plus", "plus list lines removed")
+end
+function App:remove_section_body_ordered_dot_list_lines()
+  self:remove_section_body_list_lines("ordered_dot",
+    "ordered-dot list lines removed")
+end
+function App:remove_section_body_ordered_paren_list_lines()
+  self:remove_section_body_list_lines("ordered_paren",
+    "ordered-paren list lines removed")
+end
+
 function App:insert_section_body_list_line_percentage(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

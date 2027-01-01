@@ -4,6 +4,11 @@
 
 ### Added
 
+- remove the current section body dash list lines;
+- remove the current section body asterisk list lines;
+- remove the current section body plus list lines;
+- remove the current section body ordered-dot list lines;
+- remove the current section body ordered-paren list lines;
 - insert the current section body dash list line percentage;
 - insert the current section body asterisk list line percentage;
 - insert the current section body plus list line percentage;

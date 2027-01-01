@@ -1340,6 +1340,11 @@ function UI:palette_commands()
     { id = "section-body-insert-question-sentences", label = "Insert section body question-ending sentences" },
     { id = "section-body-insert-exclamation-sentences", label = "Insert section body exclamation-ending sentences" },
     { id = "section-body-insert-mixed-ending-sentences", label = "Insert section body mixed-ending sentences" },
+    { id = "section-body-remove-dash-list-lines", label = "Remove section body dash list lines" },
+    { id = "section-body-remove-asterisk-list-lines", label = "Remove section body asterisk list lines" },
+    { id = "section-body-remove-plus-list-lines", label = "Remove section body plus list lines" },
+    { id = "section-body-remove-ordered-dot-list-lines", label = "Remove section body ordered-dot list lines" },
+    { id = "section-body-remove-ordered-paren-list-lines", label = "Remove section body ordered-paren list lines" },
     { id = "section-body-dash-list-line-percentage", label = "Insert section body dash list line percentage" },
     { id = "section-body-asterisk-list-line-percentage", label = "Insert section body asterisk list line percentage" },
     { id = "section-body-plus-list-line-percentage", label = "Insert section body plus list line percentage" },
@@ -3269,6 +3274,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_exclamation_sentences()
   elseif id == "section-body-insert-mixed-ending-sentences" then
     self.app:insert_section_body_mixed_ending_sentences()
+  elseif id == "section-body-remove-dash-list-lines" then
+    self.app:remove_section_body_dash_list_lines()
+  elseif id == "section-body-remove-asterisk-list-lines" then
+    self.app:remove_section_body_asterisk_list_lines()
+  elseif id == "section-body-remove-plus-list-lines" then
+    self.app:remove_section_body_plus_list_lines()
+  elseif id == "section-body-remove-ordered-dot-list-lines" then
+    self.app:remove_section_body_ordered_dot_list_lines()
+  elseif id == "section-body-remove-ordered-paren-list-lines" then
+    self.app:remove_section_body_ordered_paren_list_lines()
   elseif id == "section-body-dash-list-line-percentage" then
     self.app:insert_section_body_dash_list_line_percentage()
   elseif id == "section-body-asterisk-list-line-percentage" then

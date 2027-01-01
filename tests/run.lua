@@ -520,6 +520,19 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("removes list lines by marker in place", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\n## B\n- item\nplain\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:remove_current_section_body_list_band("dash"), true)
+  eq(cell.source, "# A\n## B\nplain\n# C\nend")
+  eq(notebook:remove_current_section_body_list_band("dash"), false)
+end)
+
 test("keeps sentences by ending punctuation in place", function()
   local Notebook = require("notebook.model")
   local source = "# A\n## B\nStop. Wait?\n# C\nend"
@@ -1621,6 +1634,19 @@ test("removes lines by inline markup", function()
   eq(Format.section_remove_inline_markup_lines(text, "emphasis"),
     table.concat({ lines[1], lines[2], lines[3], lines[4], "plain line" }, "\n"))
   eq(Format.section_remove_inline_markup_lines(text, "bogus"), nil)
+end)
+
+test("removes list lines by marker", function()
+  local lines = {
+    "- dash item", "* star item", "+ plus item", "1. dot item",
+    "2) paren item", "plain line",
+  }
+  local text = table.concat(lines, "\n")
+  eq(Format.section_remove_list_lines(text, "dash"),
+    table.concat({ lines[2], lines[3], lines[4], lines[5], lines[6] }, "\n"))
+  eq(Format.section_remove_list_lines(text, "ordered_paren"),
+    table.concat({ lines[1], lines[2], lines[3], lines[4], lines[6] }, "\n"))
+  eq(Format.section_remove_list_lines(text, "bogus"), nil)
 end)
 
 test("computes list line percentages", function()

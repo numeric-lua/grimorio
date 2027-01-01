@@ -541,6 +541,11 @@ local calls = {
   section_body_insert_question_sentences = 0,
   section_body_insert_exclamation_sentences = 0,
   section_body_insert_mixed_ending_sentences = 0,
+  section_body_remove_dash_list_lines = 0,
+  section_body_remove_asterisk_list_lines = 0,
+  section_body_remove_plus_list_lines = 0,
+  section_body_remove_ordered_dot_list_lines = 0,
+  section_body_remove_ordered_paren_list_lines = 0,
   section_body_dash_list_line_pct = 0,
   section_body_asterisk_list_line_pct = 0,
   section_body_plus_list_line_pct = 0,
@@ -1622,6 +1627,11 @@ local app = {
   insert_section_body_question_sentences = function(self) calls.section_body_insert_question_sentences = calls.section_body_insert_question_sentences + 1 end,
   insert_section_body_exclamation_sentences = function(self) calls.section_body_insert_exclamation_sentences = calls.section_body_insert_exclamation_sentences + 1 end,
   insert_section_body_mixed_ending_sentences = function(self) calls.section_body_insert_mixed_ending_sentences = calls.section_body_insert_mixed_ending_sentences + 1 end,
+  remove_section_body_dash_list_lines = function(self) calls.section_body_remove_dash_list_lines = calls.section_body_remove_dash_list_lines + 1 end,
+  remove_section_body_asterisk_list_lines = function(self) calls.section_body_remove_asterisk_list_lines = calls.section_body_remove_asterisk_list_lines + 1 end,
+  remove_section_body_plus_list_lines = function(self) calls.section_body_remove_plus_list_lines = calls.section_body_remove_plus_list_lines + 1 end,
+  remove_section_body_ordered_dot_list_lines = function(self) calls.section_body_remove_ordered_dot_list_lines = calls.section_body_remove_ordered_dot_list_lines + 1 end,
+  remove_section_body_ordered_paren_list_lines = function(self) calls.section_body_remove_ordered_paren_list_lines = calls.section_body_remove_ordered_paren_list_lines + 1 end,
   insert_section_body_dash_list_line_percentage = function(self) calls.section_body_dash_list_line_pct = calls.section_body_dash_list_line_pct + 1 end,
   insert_section_body_asterisk_list_line_percentage = function(self) calls.section_body_asterisk_list_line_pct = calls.section_body_asterisk_list_line_pct + 1 end,
   insert_section_body_plus_list_line_percentage = function(self) calls.section_body_plus_list_line_pct = calls.section_body_plus_list_line_pct + 1 end,
@@ -3166,6 +3176,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-period-sentences", "section-body-insert-ellipsis-sentences",
     "section-body-insert-question-sentences", "section-body-insert-exclamation-sentences",
     "section-body-insert-mixed-ending-sentences",
+    "section-body-remove-dash-list-lines", "section-body-remove-asterisk-list-lines",
+    "section-body-remove-plus-list-lines", "section-body-remove-ordered-dot-list-lines",
+    "section-body-remove-ordered-paren-list-lines",
     "section-body-dash-list-line-percentage", "section-body-asterisk-list-line-percentage",
     "section-body-plus-list-line-percentage", "section-body-ordered-dot-list-line-percentage",
     "section-body-ordered-paren-list-line-percentage",
@@ -5188,6 +5201,17 @@ assert(calls.section_body_insert_period_sentences == 1 and
   calls.section_body_insert_exclamation_sentences == 1 and
   calls.section_body_insert_mixed_ending_sentences == 1,
   "palette section-body sentence ending insertions are miswired")
+ui:run_palette_command("section-body-remove-dash-list-lines")
+ui:run_palette_command("section-body-remove-asterisk-list-lines")
+ui:run_palette_command("section-body-remove-plus-list-lines")
+ui:run_palette_command("section-body-remove-ordered-dot-list-lines")
+ui:run_palette_command("section-body-remove-ordered-paren-list-lines")
+assert(calls.section_body_remove_dash_list_lines == 1 and
+  calls.section_body_remove_asterisk_list_lines == 1 and
+  calls.section_body_remove_plus_list_lines == 1 and
+  calls.section_body_remove_ordered_dot_list_lines == 1 and
+  calls.section_body_remove_ordered_paren_list_lines == 1,
+  "palette section-body list line removals are miswired")
 ui:run_palette_command("section-body-dash-list-line-percentage")
 ui:run_palette_command("section-body-asterisk-list-line-percentage")
 ui:run_palette_command("section-body-plus-list-line-percentage")
