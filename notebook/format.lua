@@ -3601,6 +3601,30 @@ local function sentence_ending_kind(sentence)
   return nil
 end
 
+local function list_line_matches(line, key)
+  if key == "dash" then return line:match("^%s*%-%s+") ~= nil
+  elseif key == "asterisk" then return line:match("^%s*%*%s+") ~= nil
+  elseif key == "plus" then return line:match("^%s*%+%s+") ~= nil
+  elseif key == "ordered_dot" then return line:match("^%s*%d+%.%s+") ~= nil
+  elseif key == "ordered_paren" then return line:match("^%s*%d+%)%s+") ~= nil
+  end
+  return nil
+end
+
+function Format.section_list_lines(text, key)
+  local valid = { dash = true, asterisk = true, plus = true,
+    ordered_dot = true, ordered_paren = true }
+  if not valid[key] then return nil end
+  local source = text or ""
+  if source == "" then return "" end
+  if source:sub(-1) == "\n" then source = source:sub(1, -2) end
+  local lines = {}
+  for line in (source .. "\n"):gmatch("(.-)\n") do
+    if list_line_matches(line, key) then lines[#lines + 1] = line end
+  end
+  return table.concat(lines, "\n")
+end
+
 function Format.section_remove_sentences_with_ending(text, key)
   local valid = { period = true, ellipsis = true, question = true,
     exclamation = true, mixed = true }

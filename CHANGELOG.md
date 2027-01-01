@@ -4,6 +4,11 @@
 
 ### Added
 
+- copy the current section body dash list lines;
+- copy the current section body asterisk list lines;
+- copy the current section body plus list lines;
+- copy the current section body ordered-dot list lines;
+- copy the current section body ordered-paren list lines;
 - keep only current section body period-ending sentences;
 - keep only current section body ellipsis-ending sentences;
 - keep only current section body question-ending sentences;

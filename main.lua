@@ -4501,6 +4501,37 @@ function App:insert_section_body_mixed_ending_sentences()
     "section body mixed-ending sentences")
 end
 
+function App:copy_section_body_list_lines(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local value = require("notebook.format").section_list_lines(body, key)
+  local ok = copy_text(value)
+  self.status = ok and ("copied section body " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_body_dash_list_lines()
+  return self:copy_section_body_list_lines("dash", "dash list lines")
+end
+function App:copy_section_body_asterisk_list_lines()
+  return self:copy_section_body_list_lines("asterisk", "asterisk list lines")
+end
+function App:copy_section_body_plus_list_lines()
+  return self:copy_section_body_list_lines("plus", "plus list lines")
+end
+function App:copy_section_body_ordered_dot_list_lines()
+  return self:copy_section_body_list_lines("ordered_dot",
+    "ordered-dot list lines")
+end
+function App:copy_section_body_ordered_paren_list_lines()
+  return self:copy_section_body_list_lines("ordered_paren",
+    "ordered-paren list lines")
+end
+
 function App:copy_section_body_sentences_with_ending(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

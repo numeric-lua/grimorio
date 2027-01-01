@@ -1623,6 +1623,21 @@ test("removes lines by inline markup", function()
   eq(Format.section_remove_inline_markup_lines(text, "bogus"), nil)
 end)
 
+test("filters list lines by marker", function()
+  local lines = {
+    "- dash item", "* star item", "+ plus item", "1. dot item",
+    "2) paren item", "plain line",
+  }
+  local text = table.concat(lines, "\n")
+  eq(Format.section_list_lines(text, "dash"), lines[1])
+  eq(Format.section_list_lines(text, "asterisk"), lines[2])
+  eq(Format.section_list_lines(text, "plus"), lines[3])
+  eq(Format.section_list_lines(text, "ordered_dot"), lines[4])
+  eq(Format.section_list_lines(text, "ordered_paren"), lines[5])
+  eq(Format.section_list_lines("", "dash"), "")
+  eq(Format.section_list_lines(text, "bogus"), nil)
+end)
+
 test("removes sentences by ending punctuation", function()
   local text = "Stop. Wait... Really? Wow! What?! Plain"
   eq(Format.section_remove_sentences_with_ending(text, "period"),
