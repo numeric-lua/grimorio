@@ -1315,6 +1315,11 @@ function UI:palette_commands()
     { id = "section-body-insert-ftp-url-lines", label = "Insert section body FTP URL lines" },
     { id = "section-body-insert-mailto-url-lines", label = "Insert section body mailto lines" },
     { id = "section-body-insert-file-url-lines", label = "Insert section body file URL lines" },
+    { id = "section-body-keep-period-sentences", label = "Keep only section body period-ending sentences" },
+    { id = "section-body-keep-ellipsis-sentences", label = "Keep only section body ellipsis-ending sentences" },
+    { id = "section-body-keep-question-sentences", label = "Keep only section body question-ending sentences" },
+    { id = "section-body-keep-exclamation-sentences", label = "Keep only section body exclamation-ending sentences" },
+    { id = "section-body-keep-mixed-ending-sentences", label = "Keep only section body mixed-ending sentences" },
     { id = "section-body-remove-period-sentences", label = "Remove section body period-ending sentences" },
     { id = "section-body-remove-ellipsis-sentences", label = "Remove section body ellipsis-ending sentences" },
     { id = "section-body-remove-question-sentences", label = "Remove section body question-ending sentences" },
@@ -3194,6 +3199,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_mailto_url_lines()
   elseif id == "section-body-insert-file-url-lines" then
     self.app:insert_section_body_file_url_lines()
+  elseif id == "section-body-keep-period-sentences" then
+    self.app:keep_section_body_period_sentences()
+  elseif id == "section-body-keep-ellipsis-sentences" then
+    self.app:keep_section_body_ellipsis_sentences()
+  elseif id == "section-body-keep-question-sentences" then
+    self.app:keep_section_body_question_sentences()
+  elseif id == "section-body-keep-exclamation-sentences" then
+    self.app:keep_section_body_exclamation_sentences()
+  elseif id == "section-body-keep-mixed-ending-sentences" then
+    self.app:keep_section_body_mixed_ending_sentences()
   elseif id == "section-body-remove-period-sentences" then
     self.app:remove_section_body_period_sentences()
   elseif id == "section-body-remove-ellipsis-sentences" then

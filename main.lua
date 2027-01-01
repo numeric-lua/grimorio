@@ -4354,6 +4354,33 @@ function App:insert_section_body_whitespace_only_lines()
     "section body whitespace-only lines")
 end
 
+function App:keep_section_body_sentences_with_ending(key, label)
+  local changed = self:notebook():keep_current_section_body_sentence_ending_band(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:keep_section_body_period_sentences()
+  self:keep_section_body_sentences_with_ending("period",
+    "kept only period-ending sentences")
+end
+function App:keep_section_body_ellipsis_sentences()
+  self:keep_section_body_sentences_with_ending("ellipsis",
+    "kept only ellipsis-ending sentences")
+end
+function App:keep_section_body_question_sentences()
+  self:keep_section_body_sentences_with_ending("question",
+    "kept only question-ending sentences")
+end
+function App:keep_section_body_exclamation_sentences()
+  self:keep_section_body_sentences_with_ending("exclamation",
+    "kept only exclamation-ending sentences")
+end
+function App:keep_section_body_mixed_ending_sentences()
+  self:keep_section_body_sentences_with_ending("mixed",
+    "kept only mixed-ending sentences")
+end
+
 function App:remove_section_body_sentences_with_ending(key, label)
   local changed = self:notebook():remove_current_section_body_sentence_ending_band(key)
   self.status = changed and ("section body " .. label) or

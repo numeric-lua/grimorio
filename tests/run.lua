@@ -520,6 +520,19 @@ test("numbers section body lines in place", function()
   eq(notebook:number_current_section_body("bogus"), false)
 end)
 
+test("keeps sentences by ending punctuation in place", function()
+  local Notebook = require("notebook.model")
+  local source = "# A\n## B\nStop. Wait?\n# C\nend"
+  local notebook = Notebook.new({ cells = {
+    { kind = "markdown", source = source },
+  } })
+  local cell = notebook.cells[1]
+  cell.cursor = source:find("## B", 1, true)
+  eq(notebook:keep_current_section_body_sentence_ending_band("question"), true)
+  eq(cell.source, "# A\n## B\nWait?\n# C\nend")
+  eq(notebook:keep_current_section_body_sentence_ending_band("period"), false)
+end)
+
 test("removes sentences by ending punctuation in place", function()
   local Notebook = require("notebook.model")
   local source = "# A\n## B\nStop. Wait?\n# C\nend"

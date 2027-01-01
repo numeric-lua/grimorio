@@ -4,6 +4,11 @@
 
 ### Added
 
+- keep only current section body period-ending sentences;
+- keep only current section body ellipsis-ending sentences;
+- keep only current section body question-ending sentences;
+- keep only current section body exclamation-ending sentences;
+- keep only current section body mixed-ending sentences;
 - remove the current section body period-ending sentences;
 - remove the current section body ellipsis-ending sentences;
 - remove the current section body question-ending sentences;
