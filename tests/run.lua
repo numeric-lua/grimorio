@@ -1623,6 +1623,22 @@ test("removes lines by inline markup", function()
   eq(Format.section_remove_inline_markup_lines(text, "bogus"), nil)
 end)
 
+test("computes list line percentages", function()
+  local text = table.concat({
+    "- dash item", "* star item", "+ plus item", "1. dot item",
+    "2) paren item", "plain line",
+  }, "\n")
+  local stats = Format.section_list_line_percentages(text)
+  eq(math.abs(stats.dash - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.asterisk - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.plus - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.ordered_dot - 100 / 6) < 0.001, true)
+  eq(math.abs(stats.ordered_paren - 100 / 6) < 0.001, true)
+  stats = Format.section_list_line_percentages("")
+  eq(stats.dash, 0)
+  eq(stats.ordered_paren, 0)
+end)
+
 test("counts list lines by marker", function()
   local text = table.concat({
     "- dash item", "* star item", "+ plus item", "1. dot item",

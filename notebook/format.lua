@@ -3611,6 +3611,18 @@ local function list_line_matches(line, key)
   return nil
 end
 
+function Format.section_list_line_percentages(text)
+  local counts = Format.section_list_line_counts(text)
+  local total = 0
+  for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+    if line:match("%S") then total = total + 1 end
+  end
+  for key, value in pairs(counts) do
+    counts[key] = total > 0 and value / total * 100 or 0
+  end
+  return counts
+end
+
 function Format.section_list_line_counts(text)
   local counts = {}
   for _, key in ipairs({ "dash", "asterisk", "plus", "ordered_dot",

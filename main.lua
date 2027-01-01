@@ -4501,6 +4501,37 @@ function App:insert_section_body_mixed_ending_sentences()
     "section body mixed-ending sentences")
 end
 
+function App:insert_section_body_list_line_percentage(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_list_line_percentages(body)[key]
+  self:insert_snippet(string.format("%.1f%%", value), label)
+end
+
+function App:insert_section_body_dash_list_line_percentage()
+  self:insert_section_body_list_line_percentage("dash",
+    "section body dash list line percentage")
+end
+function App:insert_section_body_asterisk_list_line_percentage()
+  self:insert_section_body_list_line_percentage("asterisk",
+    "section body asterisk list line percentage")
+end
+function App:insert_section_body_plus_list_line_percentage()
+  self:insert_section_body_list_line_percentage("plus",
+    "section body plus list line percentage")
+end
+function App:insert_section_body_ordered_dot_list_line_percentage()
+  self:insert_section_body_list_line_percentage("ordered_dot",
+    "section body ordered-dot list line percentage")
+end
+function App:insert_section_body_ordered_paren_list_line_percentage()
+  self:insert_section_body_list_line_percentage("ordered_paren",
+    "section body ordered-paren list line percentage")
+end
+
 function App:insert_section_body_list_line_count(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then
