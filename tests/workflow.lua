@@ -541,6 +541,11 @@ local calls = {
   section_body_insert_question_sentences = 0,
   section_body_insert_exclamation_sentences = 0,
   section_body_insert_mixed_ending_sentences = 0,
+  section_body_dash_list_line_count = 0,
+  section_body_asterisk_list_line_count = 0,
+  section_body_plus_list_line_count = 0,
+  section_body_ordered_dot_list_line_count = 0,
+  section_body_ordered_paren_list_line_count = 0,
   section_body_insert_dash_list_lines = 0,
   section_body_insert_asterisk_list_lines = 0,
   section_body_insert_plus_list_lines = 0,
@@ -1612,6 +1617,11 @@ local app = {
   insert_section_body_question_sentences = function(self) calls.section_body_insert_question_sentences = calls.section_body_insert_question_sentences + 1 end,
   insert_section_body_exclamation_sentences = function(self) calls.section_body_insert_exclamation_sentences = calls.section_body_insert_exclamation_sentences + 1 end,
   insert_section_body_mixed_ending_sentences = function(self) calls.section_body_insert_mixed_ending_sentences = calls.section_body_insert_mixed_ending_sentences + 1 end,
+  insert_section_body_dash_list_line_count = function(self) calls.section_body_dash_list_line_count = calls.section_body_dash_list_line_count + 1 end,
+  insert_section_body_asterisk_list_line_count = function(self) calls.section_body_asterisk_list_line_count = calls.section_body_asterisk_list_line_count + 1 end,
+  insert_section_body_plus_list_line_count = function(self) calls.section_body_plus_list_line_count = calls.section_body_plus_list_line_count + 1 end,
+  insert_section_body_ordered_dot_list_line_count = function(self) calls.section_body_ordered_dot_list_line_count = calls.section_body_ordered_dot_list_line_count + 1 end,
+  insert_section_body_ordered_paren_list_line_count = function(self) calls.section_body_ordered_paren_list_line_count = calls.section_body_ordered_paren_list_line_count + 1 end,
   insert_section_body_dash_list_lines = function(self) calls.section_body_insert_dash_list_lines = calls.section_body_insert_dash_list_lines + 1 end,
   insert_section_body_asterisk_list_lines = function(self) calls.section_body_insert_asterisk_list_lines = calls.section_body_insert_asterisk_list_lines + 1 end,
   insert_section_body_plus_list_lines = function(self) calls.section_body_insert_plus_list_lines = calls.section_body_insert_plus_list_lines + 1 end,
@@ -3146,6 +3156,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-period-sentences", "section-body-insert-ellipsis-sentences",
     "section-body-insert-question-sentences", "section-body-insert-exclamation-sentences",
     "section-body-insert-mixed-ending-sentences",
+    "section-body-dash-list-line-count", "section-body-asterisk-list-line-count",
+    "section-body-plus-list-line-count", "section-body-ordered-dot-list-line-count",
+    "section-body-ordered-paren-list-line-count",
     "section-body-insert-dash-list-lines", "section-body-insert-asterisk-list-lines",
     "section-body-insert-plus-list-lines", "section-body-insert-ordered-dot-list-lines",
     "section-body-insert-ordered-paren-list-lines",
@@ -5162,6 +5175,17 @@ assert(calls.section_body_insert_period_sentences == 1 and
   calls.section_body_insert_exclamation_sentences == 1 and
   calls.section_body_insert_mixed_ending_sentences == 1,
   "palette section-body sentence ending insertions are miswired")
+ui:run_palette_command("section-body-dash-list-line-count")
+ui:run_palette_command("section-body-asterisk-list-line-count")
+ui:run_palette_command("section-body-plus-list-line-count")
+ui:run_palette_command("section-body-ordered-dot-list-line-count")
+ui:run_palette_command("section-body-ordered-paren-list-line-count")
+assert(calls.section_body_dash_list_line_count == 1 and
+  calls.section_body_asterisk_list_line_count == 1 and
+  calls.section_body_plus_list_line_count == 1 and
+  calls.section_body_ordered_dot_list_line_count == 1 and
+  calls.section_body_ordered_paren_list_line_count == 1,
+  "palette section-body list line counts are miswired")
 ui:run_palette_command("section-body-insert-dash-list-lines")
 ui:run_palette_command("section-body-insert-asterisk-list-lines")
 ui:run_palette_command("section-body-insert-plus-list-lines")

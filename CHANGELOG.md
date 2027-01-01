@@ -4,6 +4,11 @@
 
 ### Added
 
+- insert the current section body dash list line count;
+- insert the current section body asterisk list line count;
+- insert the current section body plus list line count;
+- insert the current section body ordered-dot list line count;
+- insert the current section body ordered-paren list line count;
 - insert the current section body dash list lines;
 - insert the current section body asterisk list lines;
 - insert the current section body plus list lines;

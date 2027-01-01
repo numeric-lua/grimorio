@@ -1623,6 +1623,22 @@ test("removes lines by inline markup", function()
   eq(Format.section_remove_inline_markup_lines(text, "bogus"), nil)
 end)
 
+test("counts list lines by marker", function()
+  local text = table.concat({
+    "- dash item", "* star item", "+ plus item", "1. dot item",
+    "2) paren item", "plain line",
+  }, "\n")
+  local counts = Format.section_list_line_counts(text)
+  eq(counts.dash, 1)
+  eq(counts.asterisk, 1)
+  eq(counts.plus, 1)
+  eq(counts.ordered_dot, 1)
+  eq(counts.ordered_paren, 1)
+  counts = Format.section_list_line_counts("")
+  eq(counts.dash, 0)
+  eq(counts.ordered_paren, 0)
+end)
+
 test("filters list lines by marker", function()
   local lines = {
     "- dash item", "* star item", "+ plus item", "1. dot item",

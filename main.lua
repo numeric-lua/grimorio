@@ -4501,6 +4501,37 @@ function App:insert_section_body_mixed_ending_sentences()
     "section body mixed-ending sentences")
 end
 
+function App:insert_section_body_list_line_count(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return
+  end
+  local value = require("notebook.format").section_list_line_counts(body)[key]
+  self:insert_snippet(tostring(value), label)
+end
+
+function App:insert_section_body_dash_list_line_count()
+  self:insert_section_body_list_line_count("dash",
+    "section body dash list line count")
+end
+function App:insert_section_body_asterisk_list_line_count()
+  self:insert_section_body_list_line_count("asterisk",
+    "section body asterisk list line count")
+end
+function App:insert_section_body_plus_list_line_count()
+  self:insert_section_body_list_line_count("plus",
+    "section body plus list line count")
+end
+function App:insert_section_body_ordered_dot_list_line_count()
+  self:insert_section_body_list_line_count("ordered_dot",
+    "section body ordered-dot list line count")
+end
+function App:insert_section_body_ordered_paren_list_line_count()
+  self:insert_section_body_list_line_count("ordered_paren",
+    "section body ordered-paren list line count")
+end
+
 function App:insert_section_body_list_lines(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

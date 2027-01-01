@@ -3611,6 +3611,16 @@ local function list_line_matches(line, key)
   return nil
 end
 
+function Format.section_list_line_counts(text)
+  local counts = {}
+  for _, key in ipairs({ "dash", "asterisk", "plus", "ordered_dot",
+    "ordered_paren" }) do
+    local lines = Format.section_list_lines(text, key)
+    counts[key] = lines == "" and 0 or select(2, lines:gsub("\n", "")) + 1
+  end
+  return counts
+end
+
 function Format.section_list_lines(text, key)
   local valid = { dash = true, asterisk = true, plus = true,
     ordered_dot = true, ordered_paren = true }
