@@ -541,6 +541,11 @@ local calls = {
   section_body_insert_question_sentences = 0,
   section_body_insert_exclamation_sentences = 0,
   section_body_insert_mixed_ending_sentences = 0,
+  section_body_insert_dash_list_lines = 0,
+  section_body_insert_asterisk_list_lines = 0,
+  section_body_insert_plus_list_lines = 0,
+  section_body_insert_ordered_dot_list_lines = 0,
+  section_body_insert_ordered_paren_list_lines = 0,
   section_body_copy_dash_list_lines = 0,
   section_body_copy_asterisk_list_lines = 0,
   section_body_copy_plus_list_lines = 0,
@@ -1607,6 +1612,11 @@ local app = {
   insert_section_body_question_sentences = function(self) calls.section_body_insert_question_sentences = calls.section_body_insert_question_sentences + 1 end,
   insert_section_body_exclamation_sentences = function(self) calls.section_body_insert_exclamation_sentences = calls.section_body_insert_exclamation_sentences + 1 end,
   insert_section_body_mixed_ending_sentences = function(self) calls.section_body_insert_mixed_ending_sentences = calls.section_body_insert_mixed_ending_sentences + 1 end,
+  insert_section_body_dash_list_lines = function(self) calls.section_body_insert_dash_list_lines = calls.section_body_insert_dash_list_lines + 1 end,
+  insert_section_body_asterisk_list_lines = function(self) calls.section_body_insert_asterisk_list_lines = calls.section_body_insert_asterisk_list_lines + 1 end,
+  insert_section_body_plus_list_lines = function(self) calls.section_body_insert_plus_list_lines = calls.section_body_insert_plus_list_lines + 1 end,
+  insert_section_body_ordered_dot_list_lines = function(self) calls.section_body_insert_ordered_dot_list_lines = calls.section_body_insert_ordered_dot_list_lines + 1 end,
+  insert_section_body_ordered_paren_list_lines = function(self) calls.section_body_insert_ordered_paren_list_lines = calls.section_body_insert_ordered_paren_list_lines + 1 end,
   copy_section_body_dash_list_lines = function(self) calls.section_body_copy_dash_list_lines = calls.section_body_copy_dash_list_lines + 1 end,
   copy_section_body_asterisk_list_lines = function(self) calls.section_body_copy_asterisk_list_lines = calls.section_body_copy_asterisk_list_lines + 1 end,
   copy_section_body_plus_list_lines = function(self) calls.section_body_copy_plus_list_lines = calls.section_body_copy_plus_list_lines + 1 end,
@@ -3136,6 +3146,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-period-sentences", "section-body-insert-ellipsis-sentences",
     "section-body-insert-question-sentences", "section-body-insert-exclamation-sentences",
     "section-body-insert-mixed-ending-sentences",
+    "section-body-insert-dash-list-lines", "section-body-insert-asterisk-list-lines",
+    "section-body-insert-plus-list-lines", "section-body-insert-ordered-dot-list-lines",
+    "section-body-insert-ordered-paren-list-lines",
     "section-body-copy-dash-list-lines", "section-body-copy-asterisk-list-lines",
     "section-body-copy-plus-list-lines", "section-body-copy-ordered-dot-list-lines",
     "section-body-copy-ordered-paren-list-lines",
@@ -5149,6 +5162,17 @@ assert(calls.section_body_insert_period_sentences == 1 and
   calls.section_body_insert_exclamation_sentences == 1 and
   calls.section_body_insert_mixed_ending_sentences == 1,
   "palette section-body sentence ending insertions are miswired")
+ui:run_palette_command("section-body-insert-dash-list-lines")
+ui:run_palette_command("section-body-insert-asterisk-list-lines")
+ui:run_palette_command("section-body-insert-plus-list-lines")
+ui:run_palette_command("section-body-insert-ordered-dot-list-lines")
+ui:run_palette_command("section-body-insert-ordered-paren-list-lines")
+assert(calls.section_body_insert_dash_list_lines == 1 and
+  calls.section_body_insert_asterisk_list_lines == 1 and
+  calls.section_body_insert_plus_list_lines == 1 and
+  calls.section_body_insert_ordered_dot_list_lines == 1 and
+  calls.section_body_insert_ordered_paren_list_lines == 1,
+  "palette section-body list line insertions are miswired")
 ui:run_palette_command("section-body-copy-dash-list-lines")
 ui:run_palette_command("section-body-copy-asterisk-list-lines")
 ui:run_palette_command("section-body-copy-plus-list-lines")

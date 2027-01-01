@@ -1340,6 +1340,11 @@ function UI:palette_commands()
     { id = "section-body-insert-question-sentences", label = "Insert section body question-ending sentences" },
     { id = "section-body-insert-exclamation-sentences", label = "Insert section body exclamation-ending sentences" },
     { id = "section-body-insert-mixed-ending-sentences", label = "Insert section body mixed-ending sentences" },
+    { id = "section-body-insert-dash-list-lines", label = "Insert section body dash list lines" },
+    { id = "section-body-insert-asterisk-list-lines", label = "Insert section body asterisk list lines" },
+    { id = "section-body-insert-plus-list-lines", label = "Insert section body plus list lines" },
+    { id = "section-body-insert-ordered-dot-list-lines", label = "Insert section body ordered-dot list lines" },
+    { id = "section-body-insert-ordered-paren-list-lines", label = "Insert section body ordered-paren list lines" },
     { id = "section-body-copy-dash-list-lines", label = "Copy section body dash list lines" },
     { id = "section-body-copy-asterisk-list-lines", label = "Copy section body asterisk list lines" },
     { id = "section-body-copy-plus-list-lines", label = "Copy section body plus list lines" },
@@ -3254,6 +3259,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_exclamation_sentences()
   elseif id == "section-body-insert-mixed-ending-sentences" then
     self.app:insert_section_body_mixed_ending_sentences()
+  elseif id == "section-body-insert-dash-list-lines" then
+    self.app:insert_section_body_dash_list_lines()
+  elseif id == "section-body-insert-asterisk-list-lines" then
+    self.app:insert_section_body_asterisk_list_lines()
+  elseif id == "section-body-insert-plus-list-lines" then
+    self.app:insert_section_body_plus_list_lines()
+  elseif id == "section-body-insert-ordered-dot-list-lines" then
+    self.app:insert_section_body_ordered_dot_list_lines()
+  elseif id == "section-body-insert-ordered-paren-list-lines" then
+    self.app:insert_section_body_ordered_paren_list_lines()
   elseif id == "section-body-copy-dash-list-lines" then
     self.app:copy_section_body_dash_list_lines()
   elseif id == "section-body-copy-asterisk-list-lines" then

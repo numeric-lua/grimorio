@@ -4,6 +4,11 @@
 
 ### Added
 
+- insert the current section body dash list lines;
+- insert the current section body asterisk list lines;
+- insert the current section body plus list lines;
+- insert the current section body ordered-dot list lines;
+- insert the current section body ordered-paren list lines;
 - copy the current section body dash list lines;
 - copy the current section body asterisk list lines;
 - copy the current section body plus list lines;
