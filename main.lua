@@ -4501,6 +4501,31 @@ function App:insert_section_body_mixed_ending_sentences()
     "section body mixed-ending sentences")
 end
 
+function App:keep_section_body_list_lines(key, label)
+  local changed = self:notebook():keep_current_section_body_list_band(key)
+  self.status = changed and ("section body " .. label) or
+    "section body unchanged"
+end
+
+function App:keep_section_body_dash_list_lines()
+  self:keep_section_body_list_lines("dash", "kept only dash list lines")
+end
+function App:keep_section_body_asterisk_list_lines()
+  self:keep_section_body_list_lines("asterisk",
+    "kept only asterisk list lines")
+end
+function App:keep_section_body_plus_list_lines()
+  self:keep_section_body_list_lines("plus", "kept only plus list lines")
+end
+function App:keep_section_body_ordered_dot_list_lines()
+  self:keep_section_body_list_lines("ordered_dot",
+    "kept only ordered-dot list lines")
+end
+function App:keep_section_body_ordered_paren_list_lines()
+  self:keep_section_body_list_lines("ordered_paren",
+    "kept only ordered-paren list lines")
+end
+
 function App:remove_section_body_list_lines(key, label)
   local changed = self:notebook():remove_current_section_body_list_band(key)
   self.status = changed and ("section body " .. label) or

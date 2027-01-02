@@ -541,6 +541,11 @@ local calls = {
   section_body_insert_question_sentences = 0,
   section_body_insert_exclamation_sentences = 0,
   section_body_insert_mixed_ending_sentences = 0,
+  section_body_keep_dash_list_lines = 0,
+  section_body_keep_asterisk_list_lines = 0,
+  section_body_keep_plus_list_lines = 0,
+  section_body_keep_ordered_dot_list_lines = 0,
+  section_body_keep_ordered_paren_list_lines = 0,
   section_body_remove_dash_list_lines = 0,
   section_body_remove_asterisk_list_lines = 0,
   section_body_remove_plus_list_lines = 0,
@@ -1627,6 +1632,11 @@ local app = {
   insert_section_body_question_sentences = function(self) calls.section_body_insert_question_sentences = calls.section_body_insert_question_sentences + 1 end,
   insert_section_body_exclamation_sentences = function(self) calls.section_body_insert_exclamation_sentences = calls.section_body_insert_exclamation_sentences + 1 end,
   insert_section_body_mixed_ending_sentences = function(self) calls.section_body_insert_mixed_ending_sentences = calls.section_body_insert_mixed_ending_sentences + 1 end,
+  keep_section_body_dash_list_lines = function(self) calls.section_body_keep_dash_list_lines = calls.section_body_keep_dash_list_lines + 1 end,
+  keep_section_body_asterisk_list_lines = function(self) calls.section_body_keep_asterisk_list_lines = calls.section_body_keep_asterisk_list_lines + 1 end,
+  keep_section_body_plus_list_lines = function(self) calls.section_body_keep_plus_list_lines = calls.section_body_keep_plus_list_lines + 1 end,
+  keep_section_body_ordered_dot_list_lines = function(self) calls.section_body_keep_ordered_dot_list_lines = calls.section_body_keep_ordered_dot_list_lines + 1 end,
+  keep_section_body_ordered_paren_list_lines = function(self) calls.section_body_keep_ordered_paren_list_lines = calls.section_body_keep_ordered_paren_list_lines + 1 end,
   remove_section_body_dash_list_lines = function(self) calls.section_body_remove_dash_list_lines = calls.section_body_remove_dash_list_lines + 1 end,
   remove_section_body_asterisk_list_lines = function(self) calls.section_body_remove_asterisk_list_lines = calls.section_body_remove_asterisk_list_lines + 1 end,
   remove_section_body_plus_list_lines = function(self) calls.section_body_remove_plus_list_lines = calls.section_body_remove_plus_list_lines + 1 end,
@@ -3176,6 +3186,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-period-sentences", "section-body-insert-ellipsis-sentences",
     "section-body-insert-question-sentences", "section-body-insert-exclamation-sentences",
     "section-body-insert-mixed-ending-sentences",
+    "section-body-keep-dash-list-lines", "section-body-keep-asterisk-list-lines",
+    "section-body-keep-plus-list-lines", "section-body-keep-ordered-dot-list-lines",
+    "section-body-keep-ordered-paren-list-lines",
     "section-body-remove-dash-list-lines", "section-body-remove-asterisk-list-lines",
     "section-body-remove-plus-list-lines", "section-body-remove-ordered-dot-list-lines",
     "section-body-remove-ordered-paren-list-lines",
@@ -5201,6 +5214,17 @@ assert(calls.section_body_insert_period_sentences == 1 and
   calls.section_body_insert_exclamation_sentences == 1 and
   calls.section_body_insert_mixed_ending_sentences == 1,
   "palette section-body sentence ending insertions are miswired")
+ui:run_palette_command("section-body-keep-dash-list-lines")
+ui:run_palette_command("section-body-keep-asterisk-list-lines")
+ui:run_palette_command("section-body-keep-plus-list-lines")
+ui:run_palette_command("section-body-keep-ordered-dot-list-lines")
+ui:run_palette_command("section-body-keep-ordered-paren-list-lines")
+assert(calls.section_body_keep_dash_list_lines == 1 and
+  calls.section_body_keep_asterisk_list_lines == 1 and
+  calls.section_body_keep_plus_list_lines == 1 and
+  calls.section_body_keep_ordered_dot_list_lines == 1 and
+  calls.section_body_keep_ordered_paren_list_lines == 1,
+  "palette section-body list line keeps are miswired")
 ui:run_palette_command("section-body-remove-dash-list-lines")
 ui:run_palette_command("section-body-remove-asterisk-list-lines")
 ui:run_palette_command("section-body-remove-plus-list-lines")

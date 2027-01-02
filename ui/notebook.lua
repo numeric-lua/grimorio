@@ -1340,6 +1340,11 @@ function UI:palette_commands()
     { id = "section-body-insert-question-sentences", label = "Insert section body question-ending sentences" },
     { id = "section-body-insert-exclamation-sentences", label = "Insert section body exclamation-ending sentences" },
     { id = "section-body-insert-mixed-ending-sentences", label = "Insert section body mixed-ending sentences" },
+    { id = "section-body-keep-dash-list-lines", label = "Keep only section body dash list lines" },
+    { id = "section-body-keep-asterisk-list-lines", label = "Keep only section body asterisk list lines" },
+    { id = "section-body-keep-plus-list-lines", label = "Keep only section body plus list lines" },
+    { id = "section-body-keep-ordered-dot-list-lines", label = "Keep only section body ordered-dot list lines" },
+    { id = "section-body-keep-ordered-paren-list-lines", label = "Keep only section body ordered-paren list lines" },
     { id = "section-body-remove-dash-list-lines", label = "Remove section body dash list lines" },
     { id = "section-body-remove-asterisk-list-lines", label = "Remove section body asterisk list lines" },
     { id = "section-body-remove-plus-list-lines", label = "Remove section body plus list lines" },
@@ -3274,6 +3279,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_exclamation_sentences()
   elseif id == "section-body-insert-mixed-ending-sentences" then
     self.app:insert_section_body_mixed_ending_sentences()
+  elseif id == "section-body-keep-dash-list-lines" then
+    self.app:keep_section_body_dash_list_lines()
+  elseif id == "section-body-keep-asterisk-list-lines" then
+    self.app:keep_section_body_asterisk_list_lines()
+  elseif id == "section-body-keep-plus-list-lines" then
+    self.app:keep_section_body_plus_list_lines()
+  elseif id == "section-body-keep-ordered-dot-list-lines" then
+    self.app:keep_section_body_ordered_dot_list_lines()
+  elseif id == "section-body-keep-ordered-paren-list-lines" then
+    self.app:keep_section_body_ordered_paren_list_lines()
   elseif id == "section-body-remove-dash-list-lines" then
     self.app:remove_section_body_dash_list_lines()
   elseif id == "section-body-remove-asterisk-list-lines" then

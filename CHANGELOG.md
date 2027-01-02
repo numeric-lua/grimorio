@@ -4,6 +4,11 @@
 
 ### Added
 
+- keep only current section body dash list lines;
+- keep only current section body asterisk list lines;
+- keep only current section body plus list lines;
+- keep only current section body ordered-dot list lines;
+- keep only current section body ordered-paren list lines;
 - remove the current section body dash list lines;
 - remove the current section body asterisk list lines;
 - remove the current section body plus list lines;
