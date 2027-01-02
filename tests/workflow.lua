@@ -566,6 +566,11 @@ local calls = {
   section_body_insert_plus_list_lines = 0,
   section_body_insert_ordered_dot_list_lines = 0,
   section_body_insert_ordered_paren_list_lines = 0,
+  section_body_copy_h1_lines = 0,
+  section_body_copy_h2_lines = 0,
+  section_body_copy_h3_lines = 0,
+  section_body_copy_h4_lines = 0,
+  section_body_copy_h5_plus_lines = 0,
   section_body_copy_dash_list_lines = 0,
   section_body_copy_asterisk_list_lines = 0,
   section_body_copy_plus_list_lines = 0,
@@ -1657,6 +1662,11 @@ local app = {
   insert_section_body_plus_list_lines = function(self) calls.section_body_insert_plus_list_lines = calls.section_body_insert_plus_list_lines + 1 end,
   insert_section_body_ordered_dot_list_lines = function(self) calls.section_body_insert_ordered_dot_list_lines = calls.section_body_insert_ordered_dot_list_lines + 1 end,
   insert_section_body_ordered_paren_list_lines = function(self) calls.section_body_insert_ordered_paren_list_lines = calls.section_body_insert_ordered_paren_list_lines + 1 end,
+  copy_section_body_h1_lines = function(self) calls.section_body_copy_h1_lines = calls.section_body_copy_h1_lines + 1 end,
+  copy_section_body_h2_lines = function(self) calls.section_body_copy_h2_lines = calls.section_body_copy_h2_lines + 1 end,
+  copy_section_body_h3_lines = function(self) calls.section_body_copy_h3_lines = calls.section_body_copy_h3_lines + 1 end,
+  copy_section_body_h4_lines = function(self) calls.section_body_copy_h4_lines = calls.section_body_copy_h4_lines + 1 end,
+  copy_section_body_h5_plus_lines = function(self) calls.section_body_copy_h5_plus_lines = calls.section_body_copy_h5_plus_lines + 1 end,
   copy_section_body_dash_list_lines = function(self) calls.section_body_copy_dash_list_lines = calls.section_body_copy_dash_list_lines + 1 end,
   copy_section_body_asterisk_list_lines = function(self) calls.section_body_copy_asterisk_list_lines = calls.section_body_copy_asterisk_list_lines + 1 end,
   copy_section_body_plus_list_lines = function(self) calls.section_body_copy_plus_list_lines = calls.section_body_copy_plus_list_lines + 1 end,
@@ -3201,6 +3211,9 @@ for _, id in ipairs({ "restart-run-all", "copy-cell", "copy-cell-fence",
     "section-body-insert-dash-list-lines", "section-body-insert-asterisk-list-lines",
     "section-body-insert-plus-list-lines", "section-body-insert-ordered-dot-list-lines",
     "section-body-insert-ordered-paren-list-lines",
+    "section-body-copy-h1-lines", "section-body-copy-h2-lines",
+    "section-body-copy-h3-lines", "section-body-copy-h4-lines",
+    "section-body-copy-h5-plus-lines",
     "section-body-copy-dash-list-lines", "section-body-copy-asterisk-list-lines",
     "section-body-copy-plus-list-lines", "section-body-copy-ordered-dot-list-lines",
     "section-body-copy-ordered-paren-list-lines",
@@ -5269,6 +5282,17 @@ assert(calls.section_body_insert_dash_list_lines == 1 and
   calls.section_body_insert_ordered_dot_list_lines == 1 and
   calls.section_body_insert_ordered_paren_list_lines == 1,
   "palette section-body list line insertions are miswired")
+ui:run_palette_command("section-body-copy-h1-lines")
+ui:run_palette_command("section-body-copy-h2-lines")
+ui:run_palette_command("section-body-copy-h3-lines")
+ui:run_palette_command("section-body-copy-h4-lines")
+ui:run_palette_command("section-body-copy-h5-plus-lines")
+assert(calls.section_body_copy_h1_lines == 1 and
+  calls.section_body_copy_h2_lines == 1 and
+  calls.section_body_copy_h3_lines == 1 and
+  calls.section_body_copy_h4_lines == 1 and
+  calls.section_body_copy_h5_plus_lines == 1,
+  "palette section-body heading level line copies are miswired")
 ui:run_palette_command("section-body-copy-dash-list-lines")
 ui:run_palette_command("section-body-copy-asterisk-list-lines")
 ui:run_palette_command("section-body-copy-plus-list-lines")

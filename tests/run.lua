@@ -1649,6 +1649,22 @@ test("removes lines by inline markup", function()
   eq(Format.section_remove_inline_markup_lines(text, "bogus"), nil)
 end)
 
+test("filters heading lines by level", function()
+  local lines = {
+    "# One", "## Two", "### Three", "#### Four", "##### Five",
+    "###### Six", "plain line",
+  }
+  local text = table.concat(lines, "\n")
+  eq(Format.section_heading_level_lines(text, "h1"), lines[1])
+  eq(Format.section_heading_level_lines(text, "h2"), lines[2])
+  eq(Format.section_heading_level_lines(text, "h3"), lines[3])
+  eq(Format.section_heading_level_lines(text, "h4"), lines[4])
+  eq(Format.section_heading_level_lines(text, "h5_plus"),
+    lines[5] .. "\n" .. lines[6])
+  eq(Format.section_heading_level_lines("", "h1"), "")
+  eq(Format.section_heading_level_lines(text, "bogus"), nil)
+end)
+
 test("removes list lines by marker", function()
   local lines = {
     "- dash item", "* star item", "+ plus item", "1. dot item",

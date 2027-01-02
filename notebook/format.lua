@@ -3601,6 +3601,31 @@ local function sentence_ending_kind(sentence)
   return nil
 end
 
+local function heading_level_key(line)
+  local marks = line:match("^%s*(#+)%s+")
+  if marks == nil then return nil end
+  local level = #marks
+  if level == 1 then return "h1"
+  elseif level == 2 then return "h2"
+  elseif level == 3 then return "h3"
+  elseif level == 4 then return "h4" end
+  return "h5_plus"
+end
+
+function Format.section_heading_level_lines(text, key)
+  local valid = { h1 = true, h2 = true, h3 = true, h4 = true,
+    h5_plus = true }
+  if not valid[key] then return nil end
+  local source = text or ""
+  if source == "" then return "" end
+  if source:sub(-1) == "\n" then source = source:sub(1, -2) end
+  local lines = {}
+  for line in (source .. "\n"):gmatch("(.-)\n") do
+    if heading_level_key(line) == key then lines[#lines + 1] = line end
+  end
+  return table.concat(lines, "\n")
+end
+
 local function list_line_matches(line, key)
   if key == "dash" then return line:match("^%s*%-%s+") ~= nil
   elseif key == "asterisk" then return line:match("^%s*%*%s+") ~= nil

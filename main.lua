@@ -4642,6 +4642,36 @@ function App:insert_section_body_ordered_paren_list_lines()
     "section body ordered-paren list lines")
 end
 
+function App:copy_section_body_heading_level_lines(key, label)
+  local body = self:notebook():current_section_body()
+  if body == nil then
+    self.status = "no heading section"
+    return false
+  end
+  local value = require("notebook.format").section_heading_level_lines(body, key)
+  local ok = copy_text(value)
+  self.status = ok and ("copied section body " .. label) or
+    "clipboard is unavailable"
+  return ok
+end
+
+function App:copy_section_body_h1_lines()
+  return self:copy_section_body_heading_level_lines("h1", "H1 heading lines")
+end
+function App:copy_section_body_h2_lines()
+  return self:copy_section_body_heading_level_lines("h2", "H2 heading lines")
+end
+function App:copy_section_body_h3_lines()
+  return self:copy_section_body_heading_level_lines("h3", "H3 heading lines")
+end
+function App:copy_section_body_h4_lines()
+  return self:copy_section_body_heading_level_lines("h4", "H4 heading lines")
+end
+function App:copy_section_body_h5_plus_lines()
+  return self:copy_section_body_heading_level_lines("h5_plus",
+    "H5+ heading lines")
+end
+
 function App:copy_section_body_list_lines(key, label)
   local body = self:notebook():current_section_body()
   if body == nil then

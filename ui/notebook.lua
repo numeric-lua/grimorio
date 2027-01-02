@@ -1365,6 +1365,11 @@ function UI:palette_commands()
     { id = "section-body-insert-plus-list-lines", label = "Insert section body plus list lines" },
     { id = "section-body-insert-ordered-dot-list-lines", label = "Insert section body ordered-dot list lines" },
     { id = "section-body-insert-ordered-paren-list-lines", label = "Insert section body ordered-paren list lines" },
+    { id = "section-body-copy-h1-lines", label = "Copy section body H1 heading lines" },
+    { id = "section-body-copy-h2-lines", label = "Copy section body H2 heading lines" },
+    { id = "section-body-copy-h3-lines", label = "Copy section body H3 heading lines" },
+    { id = "section-body-copy-h4-lines", label = "Copy section body H4 heading lines" },
+    { id = "section-body-copy-h5-plus-lines", label = "Copy section body H5+ heading lines" },
     { id = "section-body-copy-dash-list-lines", label = "Copy section body dash list lines" },
     { id = "section-body-copy-asterisk-list-lines", label = "Copy section body asterisk list lines" },
     { id = "section-body-copy-plus-list-lines", label = "Copy section body plus list lines" },
@@ -3329,6 +3334,16 @@ function UI:run_palette_command(id)
     self.app:insert_section_body_ordered_dot_list_lines()
   elseif id == "section-body-insert-ordered-paren-list-lines" then
     self.app:insert_section_body_ordered_paren_list_lines()
+  elseif id == "section-body-copy-h1-lines" then
+    self.app:copy_section_body_h1_lines()
+  elseif id == "section-body-copy-h2-lines" then
+    self.app:copy_section_body_h2_lines()
+  elseif id == "section-body-copy-h3-lines" then
+    self.app:copy_section_body_h3_lines()
+  elseif id == "section-body-copy-h4-lines" then
+    self.app:copy_section_body_h4_lines()
+  elseif id == "section-body-copy-h5-plus-lines" then
+    self.app:copy_section_body_h5_plus_lines()
   elseif id == "section-body-copy-dash-list-lines" then
     self.app:copy_section_body_dash_list_lines()
   elseif id == "section-body-copy-asterisk-list-lines" then

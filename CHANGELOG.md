@@ -4,6 +4,11 @@
 
 ### Added
 
+- copy the current section body H1 heading lines;
+- copy the current section body H2 heading lines;
+- copy the current section body H3 heading lines;
+- copy the current section body H4 heading lines;
+- copy the current section body H5+ heading lines;
 - keep only current section body dash list lines;
 - keep only current section body asterisk list lines;
 - keep only current section body plus list lines;
